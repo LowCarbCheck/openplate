@@ -3217,7 +3217,7 @@
     "path": "common:summary.title",
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
-    "it": "Riepilogo di 30 giorni"
+    "it": "Riepilogo 30 giorni"
   },
   "1fbbfb3b6c4aa8e6": {
     "en": "Change password",
@@ -22832,6 +22832,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Grammi"
+  },
+  "eed7b686cc9486f4": {
+    "en": "You can log daily check-ins, check ingredient labels, run self-experiments, and connect AI agents.",
+    "path": "releases:v0_73_0.added.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-21",
+    "it": "Puoi registrare i check-in giornalieri, controllare le etichette degli ingredienti, condurre auto-esperimenti e connettere agenti IA."
   },
   "eed9155e2803ff21": {
     "en": "Pick one of the three.",

@@ -4313,7 +4313,7 @@
     "toExperiments": "Autoexperimentos"
   },
   "labelCheck": {
-    "title": "Comprobación de etiqueta",
+    "title": "Revisar etiqueta",
     "subtitle": "Pega una lista de ingredientes para contrastarla con tus alérgenos, fase vital y lista de seguimiento.",
     "loading": "Cargando reglas de etiquetas…",
     "inputLabel": "Lista de ingredientes",

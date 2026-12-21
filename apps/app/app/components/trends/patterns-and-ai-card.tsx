@@ -15,8 +15,6 @@ import { Link } from '#app/components/link';
 import { SectionEyebrow } from '#app/components/typography';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
-import { Switch } from '#app/components/ui/switch';
-import { Label } from '#app/components/ui/label';
 import type { LocalStoreSnapshot } from '#app/lib/local-store';
 import { buildCopyForMyAiDigest } from '#app/lib/ai-digest';
 import type { PatternFinderResult } from '#app/lib/pattern-finder';
@@ -65,7 +63,7 @@ export function PatternsAndAiCards({
               {patternResult.coverage === 'partial' && (
                 <p className="text-xs text-muted-foreground">{t('patterns.partialCoverage')}</p>
               )}
-              <Button asChild size="sm" variant="outline">
+              <Button asChild variant="outline" className="min-h-11">
                 <Link
                   to={`/experiments?subject=${encodeURIComponent(patternResult.suggestion.signal)}&signal=${encodeURIComponent(patternResult.suggestion.signal)}`}
                 >
@@ -83,15 +81,15 @@ export function PatternsAndAiCards({
           )}
 
           <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="outline" className="min-h-11">
               <Link to="/check-in">
                 {t('checkIn.title')}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="outline" className="min-h-11">
               <Link to="/experiments">
-                <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+                <FlaskConical className="h-4 w-4" aria-hidden="true" />
                 {t('patterns.openExperiments')}
               </Link>
             </Button>
@@ -105,35 +103,53 @@ export function PatternsAndAiCards({
           <CardDescription>{t('patterns.copyAiDescription')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-3">
-              <Label htmlFor="ai-digest-checkins" className="text-sm">
-                {t('patterns.includeCheckins')}
-              </Label>
-              <Switch
-                id="ai-digest-checkins"
-                checked={includeCheckins}
-                onCheckedChange={setIncludeCheckins}
-              />
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <Label htmlFor="ai-digest-pantry" className="text-sm">
-                {t('patterns.includePantry')}
-              </Label>
-              <Switch
-                id="ai-digest-pantry"
-                checked={includePantry}
-                onCheckedChange={setIncludePantry}
-              />
-            </div>
+          <div className="space-y-2">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={includeCheckins}
+              onClick={() => setIncludeCheckins((prev) => !prev)}
+              className="flex min-h-11 w-full items-center justify-between gap-3 border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted/50"
+            >
+              <span>{t('patterns.includeCheckins')}</span>
+              <span
+                aria-hidden="true"
+                className={
+                  includeCheckins
+                    ? 'inline-flex h-5 w-9 shrink-0 items-center justify-end rounded-full bg-foreground p-0.5 transition-colors'
+                    : 'inline-flex h-5 w-9 shrink-0 items-center justify-start rounded-full bg-input p-0.5 transition-colors'
+                }
+              >
+                <span className="h-4 w-4 rounded-full bg-background" />
+              </span>
+            </button>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={includePantry}
+              onClick={() => setIncludePantry((prev) => !prev)}
+              className="flex min-h-11 w-full items-center justify-between gap-3 border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted/50"
+            >
+              <span>{t('patterns.includePantry')}</span>
+              <span
+                aria-hidden="true"
+                className={
+                  includePantry
+                    ? 'inline-flex h-5 w-9 shrink-0 items-center justify-end rounded-full bg-foreground p-0.5 transition-colors'
+                    : 'inline-flex h-5 w-9 shrink-0 items-center justify-start rounded-full bg-input p-0.5 transition-colors'
+                }
+              >
+                <span className="h-4 w-4 rounded-full bg-background" />
+              </span>
+            </button>
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" onClick={() => void handleCopyForAi()}>
+            <Button type="button" variant="outline" className="min-h-11" onClick={() => void handleCopyForAi()}>
               <Copy className="h-4 w-4" aria-hidden="true" />
               {t('patterns.copyAiButton')}
             </Button>
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="min-h-11">
               <Link to="/summary">
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 {t('patterns.openSummary')}

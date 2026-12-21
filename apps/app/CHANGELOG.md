@@ -11,9 +11,11 @@ renames that heading to `## [x.y.z] - YYYY-MM-DD`, appends the commit links, and
 
 ## [Unreleased]
 
+## [0.73.0] - 2026-12-21
+
 ### Added
 
-- **You can log daily check-ins, check ingredient labels, run self-experiments, and connect AI agents.** The app adds a four-tap daily gut, urine, and symptom check-in screen, a local ingredient label checker with a personal watch-list, a two-bucket pattern finder framed as personal tests, a printable 30-day descriptive summary, generic coin-flip self-experiments, a Copy for my AI digest, a public zero-account MCP endpoint, and a local zero-knowledge MCP bridge.
+- **You can log daily check-ins, check ingredient labels, run self-experiments, and connect AI agents.** The app adds a four-tap daily gut, urine, and symptom check-in screen, a local ingredient label checker with a personal watch-list, a two-bucket pattern finder framed as personal tests, a printable 30-day descriptive summary (also available on shared clinician views), generic coin-flip self-experiments, a Copy for my AI digest, a public zero-account MCP endpoint, and a local zero-knowledge MCP bridge. ([8c3500b6](https://github.com/LowCarbCheck/openplate/commit/8c3500b6), [7d07c200](https://github.com/LowCarbCheck/openplate/commit/7d07c200), [72cc528e](https://github.com/LowCarbCheck/openplate/commit/72cc528e), [5579831a](https://github.com/LowCarbCheck/openplate/commit/5579831a))
 
 ## [0.72.2] - 2026-11-18
 

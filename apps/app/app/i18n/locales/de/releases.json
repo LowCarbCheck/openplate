@@ -1,4 +1,10 @@
 {
+  "v0_73_0": {
+    "date": "2026-12-21",
+    "added": {
+      "01": "Du kannst tägliche Check-ins eintragen, Zutatenlisten prüfen, Selbstexperimente durchführen und KI-Agenten anbinden."
+    }
+  },
   "v0_72_2": {
     "date": "2026-11-18",
     "fixed": {
@@ -9,15 +15,6 @@
     "date": "2026-11-07",
     "fixed": {
       "01": "Die Karte für Erinnerungs-E-Mails zählt Personen in jeder Sprache korrekt."
-    }
-  },
-  "v0_72_0": {
-    "date": "2026-11-06",
-    "added": {
-      "01": "Personen können Erinnerungs-E-Mails anfordern."
-    },
-    "fixed": {
-      "01": "Ein Tippen auf Tellerfoto direkt nach dem Neuladen öffnet die Kamera."
     }
   }
 }

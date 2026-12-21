@@ -1,4 +1,10 @@
 {
+  "v0_73_0": {
+    "date": "2026-12-21",
+    "added": {
+      "01": "Tu peux enregistrer des bilans quotidiens, vérifier les étiquettes d'ingrédients, mener des auto-expérimentations et connecter des agents IA."
+    }
+  },
   "v0_72_2": {
     "date": "2026-11-18",
     "fixed": {
@@ -9,15 +15,6 @@
     "date": "2026-11-07",
     "fixed": {
       "01": "La carte des e-mails de rappel compte correctement les personnes dans chaque langue."
-    }
-  },
-  "v0_72_0": {
-    "date": "2026-11-06",
-    "added": {
-      "01": "Les utilisateurs peuvent demander des e-mails de rappel."
-    },
-    "fixed": {
-      "01": "Appuyer sur Photo d'assiette juste après un rechargement ouvre l'appareil photo."
     }
   }
 }

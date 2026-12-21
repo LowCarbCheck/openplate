@@ -232,6 +232,8 @@ The core server container, `ghcr.io/lowcarbcheck/openplate-core`. It needs two v
 | `FEEDBACK_MAX_REQUEST_BYTES` | `8000000` | The largest report the service accepts, in bytes. | |
 | `SYNC_SHARING` | `false` | `true` turns on sharing a diary with a clinician. | |
 | `SYNC_RESEARCH` | `false` | `true` turns on research contributions and the study console. | [Sync](sync.md) |
+| `SYNC_HOUSEHOLDS` | `false` | `true` turns on encrypted shared household vaults (`/v1/households/*`, up to 6 adult members). | [Sync](sync.md) |
+| `MCP_ENABLED` | `false` | `true` turns on hosted MCP Agent View, Write Inbox, scoped tokens, and `POST /mcp`. | [MCP server](mcp.md) |
 
 ### Logging and other
 

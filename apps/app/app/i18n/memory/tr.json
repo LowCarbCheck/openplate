@@ -22833,6 +22833,13 @@
     "at": "2026-09-14",
     "tr": "Gram"
   },
+  "eed7b686cc9486f4": {
+    "en": "You can log daily check-ins, check ingredient labels, run self-experiments, and connect AI agents.",
+    "path": "releases:v0_73_0.added.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-21",
+    "tr": "Günlük durum bildirimleri kaydedebilir, içerik etiketlerini kontrol edebilir, kendi üzerinde deneyler yürütebilir ve yapay zeka aracıları bağlayabilirsin."
+  },
   "eed9155e2803ff21": {
     "en": "Pick one of the three.",
     "path": "common:admin.settings.invalid",

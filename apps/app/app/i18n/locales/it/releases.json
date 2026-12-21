@@ -1,4 +1,10 @@
 {
+  "v0_73_0": {
+    "date": "2026-12-21",
+    "added": {
+      "01": "Puoi registrare i check-in giornalieri, controllare le etichette degli ingredienti, condurre auto-esperimenti e connettere agenti IA."
+    }
+  },
   "v0_72_2": {
     "date": "2026-11-18",
     "fixed": {
@@ -9,15 +15,6 @@
     "date": "2026-11-07",
     "fixed": {
       "01": "La scheda delle email di promemoria conta le persone correttamente in ogni lingua."
-    }
-  },
-  "v0_72_0": {
-    "date": "2026-11-06",
-    "added": {
-      "01": "Le persone possono richiedere email di promemoria."
-    },
-    "fixed": {
-      "01": "Un tocco su Foto del piatto subito dopo una ricarica apre la fotocamera."
     }
   }
 }

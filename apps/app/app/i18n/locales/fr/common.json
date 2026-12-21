@@ -4313,7 +4313,7 @@
     "toExperiments": "Auto-expérimentations"
   },
   "labelCheck": {
-    "title": "Vérification d'étiquette",
+    "title": "Contrôle étiquette",
     "subtitle": "Colle une liste d'ingrédients pour la comparer à tes allergènes, ton étape de vie et ta liste de surveillance.",
     "loading": "Chargement des règles d'étiquetage…",
     "inputLabel": "Liste des ingrédients",

@@ -1,4 +1,10 @@
 {
+  "v0_73_0": {
+    "date": "2026-12-21",
+    "added": {
+      "01": "You can log daily check-ins, check ingredient labels, run self-experiments, and connect AI agents."
+    }
+  },
   "v0_72_2": {
     "date": "2026-11-18",
     "fixed": {
@@ -9,15 +15,6 @@
     "date": "2026-11-07",
     "fixed": {
       "01": "The reminder emails card counts people correctly in every language."
-    }
-  },
-  "v0_72_0": {
-    "date": "2026-11-06",
-    "added": {
-      "01": "People can ask for reminder emails."
-    },
-    "fixed": {
-      "01": "A tap on Plate photo right after a reload opens the camera."
     }
   }
 }

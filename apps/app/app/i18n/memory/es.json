@@ -12779,7 +12779,7 @@
     "path": "common:labelCheck.title",
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
-    "es": "Comprobación de etiqueta"
+    "es": "Revisar etiqueta"
   },
   "87786744eaa0c838": {
     "en": "Anyone who can write the link can write that name. What proves it is them is the fingerprint below.",
@@ -22832,6 +22832,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Gramos"
+  },
+  "eed7b686cc9486f4": {
+    "en": "You can log daily check-ins, check ingredient labels, run self-experiments, and connect AI agents.",
+    "path": "releases:v0_73_0.added.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-21",
+    "es": "Puedes registrar estados diarios, revisar etiquetas de ingredientes, realizar autoexperimentos y conectar agentes de IA."
   },
   "eed9155e2803ff21": {
     "en": "Pick one of the three.",

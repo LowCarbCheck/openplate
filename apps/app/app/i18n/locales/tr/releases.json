@@ -1,4 +1,10 @@
 {
+  "v0_73_0": {
+    "date": "2026-12-21",
+    "added": {
+      "01": "Günlük durum bildirimleri kaydedebilir, içerik etiketlerini kontrol edebilir, kendi üzerinde deneyler yürütebilir ve yapay zeka aracıları bağlayabilirsin."
+    }
+  },
   "v0_72_2": {
     "date": "2026-11-18",
     "fixed": {
@@ -9,15 +15,6 @@
     "date": "2026-11-07",
     "fixed": {
       "01": "Hatırlatma e-postaları kartı, kişileri her dilde doğru sayar."
-    }
-  },
-  "v0_72_0": {
-    "date": "2026-11-06",
-    "added": {
-      "01": "Kullanıcılar hatırlatma e-postaları isteyebilir."
-    },
-    "fixed": {
-      "01": "Sayfa yenilendikten hemen sonra Tabak fotoğrafı seçeneğine dokunulduğunda kamera açılır."
     }
   }
 }

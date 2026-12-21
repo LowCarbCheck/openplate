@@ -1,4 +1,10 @@
 {
+  "v0_73_0": {
+    "date": "2026-12-21",
+    "added": {
+      "01": "Puedes registrar estados diarios, revisar etiquetas de ingredientes, realizar autoexperimentos y conectar agentes de IA."
+    }
+  },
   "v0_72_2": {
     "date": "2026-11-18",
     "fixed": {
@@ -9,15 +15,6 @@
     "date": "2026-11-07",
     "fixed": {
       "01": "La tarjeta de correos de recordatorio cuenta a las personas correctamente en todos los idiomas."
-    }
-  },
-  "v0_72_0": {
-    "date": "2026-11-06",
-    "added": {
-      "01": "Los usuarios pueden solicitar correos electrónicos de recordatorio."
-    },
-    "fixed": {
-      "01": "Al pulsar en Foto del plato justo después de recargar, se abre la cámara."
     }
   }
 }
