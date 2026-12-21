@@ -120,6 +120,37 @@ test('every tier of the shipped ai-tiers.json pins at least one provider and ask
   assert.deepEqual(unpinnedTiers(accepts(noZdr)), [...accepts(noZdr).tiers.keys()]);
 });
 
+const SHIPPED_OUTPUT_TOKEN_CEILING = 2048;
+
+/** The names of tiers lacking an explicit `maxOutputTokens` cap at or below `SHIPPED_OUTPUT_TOKEN_CEILING`. */
+function uncappedOutputTiers(tiers: ModelTiers): string[] {
+  return [...tiers.tiers]
+    .filter(([, entry]) => entry.maxOutputTokens === null || entry.maxOutputTokens > SHIPPED_OUTPUT_TOKEN_CEILING)
+    .map(([name]) => name);
+}
+
+test('every tier of the shipped ai-tiers.json bounds maxOutputTokens to at most 2048', () => {
+  // WHY THIS TEST EXISTS. Without an explicit tier cap, the proxy defaults to 8192 output tokens,
+  // which pushes worst-case request cost past 0.03 USD and breaks the 11.88 EUR/year margin math.
+  assert.deepEqual(uncappedOutputTiers(accepts(BUNDLED_MODEL_TIERS)), []);
+  for (const entry of accepts(BUNDLED_MODEL_TIERS).tiers.values()) {
+    assert.ok(
+      entry.maxOutputTokens !== null && entry.maxOutputTokens <= SHIPPED_OUTPUT_TOKEN_CEILING,
+      'shipped tier must carry an explicit output token cap <= 2048',
+    );
+  }
+
+  // THE CONTROL: removing the cap or raising it above 2048 must trip the same helper.
+  const withoutCap: JsonValue = JSON.parse(JSON.stringify(BUNDLED_MODEL_TIERS), (key, value: JsonValue) =>
+    key === 'maxOutputTokens' ? undefined : value,
+  );
+  assert.deepEqual(uncappedOutputTiers(accepts(withoutCap)), [...accepts(withoutCap).tiers.keys()]);
+  const raisedCap: JsonValue = JSON.parse(JSON.stringify(BUNDLED_MODEL_TIERS), (key, value: JsonValue) =>
+    key === 'maxOutputTokens' ? 4096 : value,
+  );
+  assert.deepEqual(uncappedOutputTiers(accepts(raisedCap)), [...accepts(raisedCap).tiers.keys()]);
+});
+
 // ── the twelve boot rules ────────────────────────────────────────────────────
 
 test('rule 1: a version other than 1 is refused and names version', () => {

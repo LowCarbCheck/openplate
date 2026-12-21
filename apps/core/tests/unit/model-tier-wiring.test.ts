@@ -27,7 +27,7 @@ import {
   type ModelTier,
   type ModelTiers,
 } from '../../src/ai/model-tiers.js';
-import { asObject, asString, type JsonObject, type JsonValue } from '../../src/lib/json.js';
+import { asNumber, asObject, asString, type JsonObject, type JsonValue } from '../../src/lib/json.js';
 import { bareBody, effortBody, photoBody, readLegacyCases, type LegacyCase } from './legacy-request-bodies.js';
 
 const OPENROUTER = 'https://openrouter.ai/api/v1';
@@ -218,19 +218,26 @@ test('the shipped file gives the model and the provider block Bay production giv
       allow_fallbacks: false,
     });
     // The WHOLE body, byte for byte, not only the two fields named above. The
-    // one field left out is `reasoning`: the shipped file sets a reasoning
-    // effort (ADR 0025) that the legacy env has no way to say, and the test
-    // for that field is further down.
+    // two fields left out are `reasoning` (ADR 0025) and `max_tokens` (M7 Wave 0
+    // cost cap of 2048): the shipped file sets both and legacy env has no way
+    // to express per-tier values, so `max_tokens` is asserted explicitly below.
+    const requestedMax = asNumber(body.max_tokens);
+    const expectedShippedCap = requestedMax === null ? 2048 : Math.min(requestedMax, 2048);
+    const expectedLegacyCap = requestedMax === null ? CEILING : Math.min(requestedMax, CEILING);
+    assert.equal(fromFile.max_tokens, expectedShippedCap);
+    assert.equal(forwarded({ tiers: production, body }).max_tokens, expectedLegacyCap);
     assert.equal(
-      JSON.stringify(withoutReasoning(fromFile)),
-      JSON.stringify(withoutReasoning(forwarded({ tiers: production, body }))),
+      JSON.stringify(withoutTierOnlyFields(fromFile)),
+      JSON.stringify(withoutTierOnlyFields(forwarded({ tiers: production, body }))),
     );
   }
 });
 
-/** The body without its `reasoning` field, the one field the shipped tier file sets and the legacy env cannot. */
-function withoutReasoning(body: JsonObject): JsonObject {
-  return Object.fromEntries(Object.entries(body).filter(([field]) => field !== 'reasoning'));
+/** The body without `reasoning` and `max_tokens`, the two per-tier fields the shipped file sets and legacy env cannot. */
+function withoutTierOnlyFields(body: JsonObject): JsonObject {
+  return Object.fromEntries(
+    Object.entries(body).filter(([field]) => field !== 'reasoning' && field !== 'max_tokens'),
+  );
 }
 
 test('CONTROL: the model read from the file is a real id, and the equality fails for another id', () => {
@@ -466,11 +473,12 @@ test('CONTROL: the same bodies through a tier with no reasoningEffort keep the c
   });
   assert.equal(standardOf(withoutEffort).reasoningEffort, null);
 
-  // The caller's reasoning is capped (99999 becomes the ceiling) and otherwise kept, field for field.
+  // The caller's reasoning is capped (99999 becomes the tier cap or ceiling) and otherwise kept, field for field.
+  const effectiveCap = standardOf(withoutEffort).maxOutputTokens ?? CEILING;
   const fromPhoto = forwarded({ tiers: withoutEffort, body: photoBody });
   assert.equal(
     JSON.stringify(fromPhoto.reasoning),
-    JSON.stringify({ max_tokens: CEILING, effort: 'high', exclude: true }),
+    JSON.stringify({ max_tokens: effectiveCap, effort: 'high', exclude: true }),
   );
   assert.equal('reasoning' in forwarded({ tiers: withoutEffort, body: bareBody }), false);
   assert.equal(
