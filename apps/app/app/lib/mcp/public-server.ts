@@ -2,9 +2,9 @@
  * Wave 1 Public Zero-Account Grounding MCP Server (M7 Spec 04 & Spec 07).
  *
  * Exposes three stateless, zero-account, zero-model-cost tools over MCP:
- *   1. `lookup_food` — search curated nutrition rows with provenance/attribution
- *   2. `ground_meal` — resolve a list of `{ name, grams }` into grounded totals
- *   3. `check_label_text` — deterministic two-state ingredient check (text-only)
+ *   1. `lookup_food`: search curated nutrition rows with provenance/attribution
+ *   2. `ground_meal`: resolve a list of `{ name, grams }` into grounded totals
+ *   3. `check_label_text`: deterministic two-state ingredient check (text-only)
  *
  * Pure and injectable: `resolveFoods` is passed in so unit tests verify every
  * MCP response and edge case without touching the network.

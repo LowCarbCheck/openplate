@@ -5,7 +5,7 @@
  * backup/vault with ZERO new server trust. Supports:
  *   - Public grounding tools (`lookup_food`, `ground_meal`, `check_label_text`)
  *   - Personal read tools (`get_food_log`, `get_pantry`, `get_recipes`,
- *     `get_patterns_worth_testing`, `get_active_experiments`,
+ *     `get_patterns_worth_testing`, `get_active_experiment`,
  *     `get_thirty_day_summary`, plus `get_body_checkins` ONLY when explicitly
  *     enabled via `includeCheckins: true`)
  *   - Agent-Vision-In grounded write tools (`log_meal`, `log_body_checkin`,
@@ -118,8 +118,8 @@ const LOCAL_ONLY_TOOLS: readonly McpToolDefinition[] = [
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {
-    name: 'get_active_experiments',
-    description: 'List active N=1 self-experiments with raw descriptive test vs control day tallies.',
+    name: 'get_active_experiment',
+    description: 'Read active N=1 self-experiments with raw descriptive test vs control day tallies.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {
@@ -392,7 +392,7 @@ function getLocalPrompt(name: string, args: Record<string, string>): McpPromptRe
           role: 'user',
           content: {
             type: 'text',
-            text: 'Call "get_patterns_worth_testing" and "get_active_experiments". Present any candidate pattern strictly as "Worth a personal test" without claiming causation or pre-test effect size.',
+            text: 'Call "get_patterns_worth_testing" and "get_active_experiment". Present any candidate pattern strictly as "Worth a personal test" without claiming causation or pre-test effect size.',
           },
         },
       ],
@@ -557,7 +557,7 @@ export function createLocalMcpBridge(config: LocalBridgeConfig) {
       );
     }
 
-    if (name === 'get_active_experiments') {
+    if (name === 'get_active_experiment' || name === 'get_active_experiments') {
       const checkins = includeCheckins ? (snapshot.bodyCheckins ?? []) : [];
       const active = (snapshot.selfExperiments ?? []).filter((entry) => entry.status === 'active');
       const tallies = active.map((experiment) => summarizeSelfExperiment({ experiment, bodyCheckins: checkins }));

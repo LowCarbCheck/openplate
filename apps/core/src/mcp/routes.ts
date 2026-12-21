@@ -59,6 +59,11 @@ const HOSTED_MCP_TOOLS: readonly HostedToolMeta[] = [
     description: 'Read digestion, urine, and personal symptom check-ins when opted in.',
   },
   {
+    name: 'get_active_experiment',
+    requiredScope: 'experiments:read',
+    description: 'Read active N=1 self-experiments from the opted-in Agent View.',
+  },
+  {
     name: 'get_experiments',
     requiredScope: 'experiments:read',
     description: 'Read active N=1 self-experiments from the opted-in Agent View.',
@@ -597,6 +602,7 @@ export function registerMcpRoutes(app: Express, options: McpRoutesOptions): void
       const sectionKeyByTool = {
         get_food_log: 'foodLogs',
         get_body_checkins: 'bodyCheckins',
+        get_active_experiment: 'selfExperiments',
         get_experiments: 'selfExperiments',
         get_pantry: 'pantryItems',
         get_recipes: 'recipes',
@@ -608,8 +614,8 @@ export function registerMcpRoutes(app: Express, options: McpRoutesOptions): void
           ? sectionKeyByTool.get_food_log
           : toolName === 'get_body_checkins'
             ? sectionKeyByTool.get_body_checkins
-            : toolName === 'get_experiments'
-              ? sectionKeyByTool.get_experiments
+            : toolName === 'get_active_experiment' || toolName === 'get_experiments'
+              ? sectionKeyByTool.get_active_experiment
               : toolName === 'get_pantry'
                 ? sectionKeyByTool.get_pantry
                 : toolName === 'get_recipes'
