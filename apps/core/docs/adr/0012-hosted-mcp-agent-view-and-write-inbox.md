@@ -23,7 +23,7 @@ Hosted MCP is strictly opt-in and uses a **two-lane split** that keeps the user'
 3. **Hard scope isolation (anti prompt-injection boundary):** Every hosted MCP token carries explicit scopes from two mutually exclusive families:
    - **Personal scopes:** `diary:read`, `diary:write`, `checkins:read`, `checkins:write`, `experiments:read`, `experiments:write`
    - **Household scopes:** `pantry:read`, `pantry:write`, `recipes:read`, `household:read`
-   Token issuance and request authorization HARD-REJECT any token that combines a household scope with a personal scope (`400 scope-mix-forbidden`). An agent reading a shared household recipe or grocery note contributed by another adult can therefore never exfiltrate a member's private diary or stool/symptom check-ins in the same session.
+     Token issuance and request authorization HARD-REJECT any token that combines a household scope with a personal scope (`400 scope-mix-forbidden`). An agent reading a shared household recipe or grocery note contributed by another adult can therefore never exfiltrate a member's private diary or stool/symptom check-ins in the same session.
 4. **Dark by default:** When `MCP_ENABLED` is unset, `/v1/mcp/*` and `/mcp` answer the ordinary unknown-path 404 before bearer auth.
 
 ## Prohibitions

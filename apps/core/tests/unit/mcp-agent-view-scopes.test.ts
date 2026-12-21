@@ -130,8 +130,15 @@ describe('hosted MCP dark-by-default gating', () => {
     const harness = await startHarness(false);
     try {
       const user = await harness.seedUser('dark@example.test');
-      assert.equal((await harness.request({ method: 'GET', path: '/v1/mcp/tokens', token: user.accessToken })).status, 404);
-      assert.equal((await harness.request({ method: 'POST', path: '/mcp', body: { jsonrpc: '2.0', id: 1, method: 'ping' } })).status, 404);
+      assert.equal(
+        (await harness.request({ method: 'GET', path: '/v1/mcp/tokens', token: user.accessToken })).status,
+        404,
+      );
+      assert.equal(
+        (await harness.request({ method: 'POST', path: '/mcp', body: { jsonrpc: '2.0', id: 1, method: 'ping' } }))
+          .status,
+        404,
+      );
     } finally {
       await harness.close();
     }

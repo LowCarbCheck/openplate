@@ -4202,11 +4202,11 @@
   },
   "healthConsent": {
     "title": "Your consent",
-    "checkbox": "I agree that openplate processes my health data, such as what I eat, my weight and my fasting times, to run my account and sync my diary. A photo or text I send for analysis goes through this server to the AI service it uses. On app.openplate.de that is OpenRouter in the USA, which passes it to Google. The operator of this server holds a recovery key and can read my diary. The <privacy>privacy notice</privacy> explains how. I can withdraw my consent at any time by deleting my account.",
+    "checkbox": "I agree that openplate processes my health data, such as what I eat, my weight, my fasting times, and my digestion, urine, and personal symptom check-ins, to run my account and sync my diary. A photo or text I send for analysis goes through this server to the AI service it uses. On app.openplate.de that is OpenRouter in the USA, which passes it to Google. The operator of this server holds a recovery key and can read my diary. If I opt into a hosted AI agent view, the server reads only the categories I choose in plaintext to answer my agent. The <privacy>privacy notice</privacy> explains how. I can withdraw my consent at any time by deleting my account.",
     "requiredToCreate": "Please tick the box to create your account.",
     "requiredToContinue": "Please tick the box to continue.",
     "heading": "One more step: your consent",
-    "body": "Your diary holds health data. We need your explicit consent to keep an encrypted copy of it on our server, as the privacy notice explains.",
+    "body": "Your diary holds health data, including meals, weight, fasting, and any digestion, urine, or personal symptom check-ins you log. We need your explicit consent to keep an encrypted copy of it on our server, as the privacy notice explains.",
     "agree": "Agree and continue",
     "saving": "Saving…",
     "failed": "Your consent was not saved. Check your connection and try again.",

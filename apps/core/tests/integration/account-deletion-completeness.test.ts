@@ -59,8 +59,15 @@ import {
   aiUsageDays,
   feedbackImages,
   feedbackReports,
+  householdBlobs,
+  householdMembers,
+  households,
   instanceSettings,
   legalDeclarations,
+  mcpAgentViews,
+  mcpAuditLogs,
+  mcpTokens,
+  mcpWriteInbox,
   pulseDayContributors,
   pulseDays,
   pulseIdempotency,
@@ -157,6 +164,13 @@ const DECISIONS: ReadonlyMap<string, Decision> = new Map<string, Decision>([
   ['research_withdrawals', erased(`a tombstone addressed to a study account, ${CASCADE} with that study`)],
   ['feedback_reports', erased(`reported estimates, ${CASCADE}`)],
   ['feedback_images', erased(`the photograph of a report, ${CASCADE} through the report`)],
+  ['households', erased(`shared household vault owned by the account, ${CASCADE}`)],
+  ['household_members', erased(`household membership and wrapped household DEK, ${CASCADE}`)],
+  ['household_blobs', erased(`encrypted household vault blob, ${CASCADE} with the household`)],
+  ['mcp_tokens', erased(`hosted MCP bearer token hash, ${CASCADE}`)],
+  ['mcp_agent_views', erased(`opted-in hosted MCP plaintext Agent View, ${CASCADE}`)],
+  ['mcp_write_inbox', erased(`queued hosted MCP agent writes, ${CASCADE}`)],
+  ['mcp_audit_logs', erased(`per-account hosted MCP audit log, ${CASCADE}`)],
   [
     'trial_address_hashes',
     keptOnPurpose({
@@ -655,6 +669,58 @@ async function seedAccountRows(db: Database, input: SeedInput): Promise<void> {
   await db
     .insert(feedbackImages)
     .values({ reportId: report.id, contentType: 'image/jpeg', bytes: Buffer.from(`photo taken by ${address}`) });
+
+  const [household] = await db
+    .insert(households)
+    .values({ ownerAccountId: accountId, name: `Kitchen of ${address}` })
+    .returning({ id: households.id });
+  if (!household) throw new Error(`no household came back for ${tag}`);
+  await db.insert(householdMembers).values({
+    householdId: household.id,
+    accountId,
+    role: 'owner',
+    wrappedHouseholdDek: Buffer.alloc(125, 7),
+    keyVersion: 1,
+    recipientKeyFingerprint: `hh-fp-${tag}`,
+  });
+  await db.insert(householdBlobs).values({
+    householdId: household.id,
+    version: 1,
+    keyVersion: 1,
+    envelopeVersion: 1,
+    ciphertext: Buffer.from(`encrypted household vault for ${address}`),
+    sizeBytes: 64,
+    updatedByAccountId: accountId,
+  });
+  const mcpTokenId = `tok-${tag}`;
+  await db.insert(mcpTokens).values({
+    id: mcpTokenId,
+    accountId,
+    householdId: null,
+    label: `Agent for ${address}`,
+    tokenHash: `hash-${tag}-${accountId}`,
+    scopeFamily: 'personal',
+    scopes: ['diary:read'],
+  });
+  await db.insert(mcpAgentViews).values({
+    accountId,
+    payload: { owner: address, foodLogs: [] },
+    includesCheckins: false,
+  });
+  await db.insert(mcpWriteInbox).values({
+    id: `inbox-${tag}`,
+    accountId,
+    tokenId: mcpTokenId,
+    kind: 'meal',
+    payload: { loggedFor: address },
+  });
+  await db.insert(mcpAuditLogs).values({
+    accountId,
+    tokenId: mcpTokenId,
+    toolName: 'get_food_log',
+    scopeFamily: 'personal',
+    outcome: 'ok',
+  });
 }
 
 /** Rows in the tables that hold no account link, so a delete that wipes them is seen. */

@@ -156,10 +156,7 @@ export function createDrizzleMcpStore(db: Database, tokenPepper: string): McpSto
     },
 
     async getAgentView(accountId) {
-      const [row] = await db
-        .select()
-        .from(mcpAgentViews)
-        .where(eq(mcpAgentViews.accountId, accountId));
+      const [row] = await db.select().from(mcpAgentViews).where(eq(mcpAgentViews.accountId, accountId));
       if (!row) return null;
       return {
         accountId: row.accountId,
@@ -282,10 +279,7 @@ export function createDrizzleMcpStore(db: Database, tokenPepper: string): McpSto
     },
 
     async listInboxItems(accountId) {
-      const rows = await db
-        .select()
-        .from(mcpWriteInbox)
-        .where(eq(mcpWriteInbox.accountId, accountId));
+      const rows = await db.select().from(mcpWriteInbox).where(eq(mcpWriteInbox.accountId, accountId));
       return rows.map((row) => ({
         id: row.id,
         accountId: row.accountId,

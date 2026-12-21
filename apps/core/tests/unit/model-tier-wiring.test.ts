@@ -235,9 +235,7 @@ test('the shipped file gives the model and the provider block Bay production giv
 
 /** The body without `reasoning` and `max_tokens`, the two per-tier fields the shipped file sets and legacy env cannot. */
 function withoutTierOnlyFields(body: JsonObject): JsonObject {
-  return Object.fromEntries(
-    Object.entries(body).filter(([field]) => field !== 'reasoning' && field !== 'max_tokens'),
-  );
+  return Object.fromEntries(Object.entries(body).filter(([field]) => field !== 'reasoning' && field !== 'max_tokens'));
 }
 
 test('CONTROL: the model read from the file is a real id, and the equality fails for another id', () => {

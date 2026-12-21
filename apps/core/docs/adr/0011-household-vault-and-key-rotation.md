@@ -10,6 +10,7 @@
 Families want a shared kitchen experience: pantry and fridge snapshots, recipes, a shared shopping list, and a household allergy and life-phase matrix so any adult or connected household agent can answer "what can we cook tonight that is safe for everyone at the table?".
 
 Putting household items inside one person's personal diary blob breaks privacy in two directions:
+
 1. Sharing one person's diary DEK exposes their private food logs, weight entries, fasting history, and daily stool, urine, and symptom check-ins to every adult in the household.
 2. Creating child login accounts triggers GDPR Art. 8 verifiable parental consent obligations and unnecessary email collection for minors.
 
@@ -23,7 +24,7 @@ A household gets its own opaque encrypted blob (`household_blobs`) encrypted und
    - shared recipes and meal ideas
    - shared shopping list
    - household allergy and life-phase matrix (including parent-owned dependent child profiles)
-   Personal food logs, weight logs, fasts, daily stool/urine/symptom check-ins, and personal watch-lists NEVER enter the household blob.
+     Personal food logs, weight logs, fasts, daily stool/urine/symptom check-ins, and personal watch-lists NEVER enter the household blob.
 3. **Children are parent-owned dependent profiles, never accounts:** Parents store dependent child names/nicknames and allergy or dietary rules inside the encrypted household blob. Minors do not receive accounts, emails, credentials, or auth sessions, keeping openplate outside GDPR Art. 8 child-account processing.
 4. **Mandatory `H_DEK` rotation on adult removal:** Removing an adult member or revoking an invite deletes their wrap row AND requires the remaining adult(s) to push a rotated `keyVersion = current + 1` with fresh wraps for remaining members only and re-encrypted household ciphertext. The server rejects any blob push whose `keyVersion` does not match the household's active `keyVersion`, preventing a removed adult's stale device from writing or reading future updates.
 5. **Dark by default:** When `SYNC_HOUSEHOLDS` is unset, every `/v1/households*` route answers the ordinary unknown-path 404 before bearer auth so self-hosters who do not enable households see no extra surface.

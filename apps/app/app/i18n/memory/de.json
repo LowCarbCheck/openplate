@@ -3359,6 +3359,13 @@
     "at": "2026-09-14",
     "de": "Fasten wird nicht empfohlen während der Schwangerschaft oder Stillzeit, bei einer aktuellen oder früheren Essstörung, bei Typ-1-Diabetes oder Blutzuckermedikamenten oder unter 18 Jahren."
   },
+  "213c28c455b99bc0": {
+    "en": "Your diary holds health data, including meals, weight, fasting, and any digestion, urine, or personal symptom check-ins you log. We need your explicit consent to keep an encrypted copy of it on our server, as the privacy notice explains.",
+    "path": "common:healthConsent.body",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-21",
+    "de": "Dein Tagebuch enthält Gesundheitsdaten, darunter Mahlzeiten, Gewicht, Fastenzeiten und alle von dir erfassten Check-ins zu Verdauung, Urin oder persönlichen Symptomen. Wie in der Datenschutzerklärung erläutert, benötigen wir deine ausdrückliche Einwilligung, um eine verschlüsselte Kopie davon auf unserem Server zu speichern."
+  },
   "2140febb9dc91d21": {
     "en": "Overrides the model selected above when filled.",
     "path": "common:settingsAi.model.customHint",
@@ -11569,6 +11576,13 @@
     "model": "hand-written",
     "at": "2026-09-14",
     "de": "Zurück zur Anmeldung"
+  },
+  "7ba44b0221c6a7ad": {
+    "en": "I agree that openplate processes my health data, such as what I eat, my weight, my fasting times, and my digestion, urine, and personal symptom check-ins, to run my account and sync my diary. A photo or text I send for analysis goes through this server to the AI service it uses. On app.openplate.de that is OpenRouter in the USA, which passes it to Google. The operator of this server holds a recovery key and can read my diary. If I opt into a hosted AI agent view, the server reads only the categories I choose in plaintext to answer my agent. The <privacy>privacy notice</privacy> explains how. I can withdraw my consent at any time by deleting my account.",
+    "path": "common:healthConsent.checkbox",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-21",
+    "de": "Ich willige ein, dass openplate meine Gesundheitsdaten wie Mahlzeiten, Gewicht, Fastenzeiten sowie Check-ins zu Verdauung, Urin und persönlichen Symptomen verarbeitet, um mein Konto zu betreiben und mein Tagebuch zu synchronisieren. Fotos oder Texte, die ich zur Analyse sende, leitet dieser Server an den genutzten KI-Dienst weiter. Bei app.openplate.de ist das OpenRouter in den USA, das die Daten an Google übergibt. Die den Server betreibende Person besitzt einen Wiederherstellungsschlüssel und kann mein Tagebuch lesen. Aktiviere ich eine gehostete KI-Agentenansicht, liest der Server nur die von mir gewählten Kategorien im Klartext, um die Anfragen meines Agenten zu beantworten. Die <privacy>Datenschutzerklärung</privacy> erläutert die Details. Ich kann meine Einwilligung jederzeit widerrufen, indem ich mein Konto lösche."
   },
   "7bb00033667443bb": {
     "en": "What you get",

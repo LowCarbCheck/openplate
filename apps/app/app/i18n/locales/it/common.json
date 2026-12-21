@@ -4202,11 +4202,11 @@
   },
   "healthConsent": {
     "title": "Il tuo consenso",
-    "checkbox": "Accetto che openplate tratti i miei dati sanitari, come ciò che mangio, il mio peso e i miei orari di digiuno, per gestire il mio account e sincronizzare il mio diario. Una foto o un testo inviato per l'analisi passa attraverso questo server verso il servizio di IA utilizzato. Su app.openplate.de si tratta di OpenRouter negli USA, che lo passa a Google. Il gestore di questo server conserva una chiave di recupero e può leggere il mio diario. L'<privacy>informativa sulla privacy</privacy> ne illustra le modalità. Posso revocare il mio consenso in qualsiasi momento eliminando il mio account.",
+    "checkbox": "Accetto che openplate tratti i miei dati sanitari, come cosa mangio, il mio peso, i periodi di digiuno e le registrazioni su digestione, urina e sintomi personali, per gestire il mio account e sincronizzare il mio diario. Le foto o i testi che invio per l'analisi passano attraverso questo server verso il servizio di IA utilizzato. Su app.openplate.de si tratta di OpenRouter negli Stati Uniti, che li trasmette a Google. Il gestore di questo server possiede una chiave di recupero e può leggere il mio diario. Se attivo la vista con agente IA in hosting, il server legge in testo non cifrato solo le categorie che scelgo per rispondere al mio agente. L'<privacy>informativa sulla privacy</privacy> ne spiega i dettagli. Posso revocare il mio consenso in qualsiasi momento eliminando il mio account.",
     "requiredToCreate": "Seleziona la casella per creare il tuo account.",
     "requiredToContinue": "Seleziona la casella per continuare.",
     "heading": "Ancora un passaggio: il tuo consenso",
-    "body": "Il tuo diario contiene dati relativi alla salute. Abbiamo bisogno del tuo consenso esplicito per conservarne una copia cifrata sul nostro server, come spiegato nell'informativa sulla privacy.",
+    "body": "Il tuo diario contiene dati sanitari, tra cui pasti, peso, digiuno ed eventuali registrazioni su digestione, urina o sintomi personali che inserisci. Abbiamo bisogno del tuo consenso esplicito per conservare una copia cifrata sul nostro server, come spiegato nell'informativa sulla privacy.",
     "agree": "Accetta e continua",
     "saving": "Salvataggio in corso…",
     "failed": "Il tuo consenso non è stato salvato. Controlla la connessione e riprova.",

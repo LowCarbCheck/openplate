@@ -187,16 +187,10 @@ export function createDrizzleHouseholdStore(db: Database): HouseholdStore {
     },
 
     async listHouseholdsForAccount(accountId: number): Promise<HouseholdSummary[]> {
-      const memberships = await db
-        .select()
-        .from(householdMembers)
-        .where(eq(householdMembers.accountId, accountId));
+      const memberships = await db.select().from(householdMembers).where(eq(householdMembers.accountId, accountId));
       const summaries: HouseholdSummary[] = [];
       for (const membership of memberships) {
-        const [household] = await db
-          .select()
-          .from(households)
-          .where(eq(households.id, membership.householdId));
+        const [household] = await db.select().from(households).where(eq(households.id, membership.householdId));
         if (!household) continue;
         const allMembers = await db
           .select()
@@ -227,10 +221,7 @@ export function createDrizzleHouseholdStore(db: Database): HouseholdStore {
     async addAdultMember(input): Promise<AddMemberResult> {
       try {
         return await db.transaction(async (tx) => {
-          const [household] = await tx
-            .select()
-            .from(households)
-            .where(eq(households.id, input.householdId));
+          const [household] = await tx.select().from(households).where(eq(households.id, input.householdId));
           if (!household) return { ok: false, reason: 'not-found' };
           if (household.ownerAccountId !== input.actorAccountId) return { ok: false, reason: 'forbidden' };
 
@@ -284,10 +275,7 @@ export function createDrizzleHouseholdStore(db: Database): HouseholdStore {
 
     async removeMemberAndRotate(input): Promise<RemoveMemberResult> {
       return db.transaction(async (tx) => {
-        const [household] = await tx
-          .select()
-          .from(households)
-          .where(eq(households.id, input.householdId));
+        const [household] = await tx.select().from(households).where(eq(households.id, input.householdId));
         if (!household) return { ok: false, reason: 'not-found' };
 
         const members = await tx
@@ -390,10 +378,7 @@ export function createDrizzleHouseholdStore(db: Database): HouseholdStore {
 
     async transferOwnership(input) {
       return db.transaction(async (tx) => {
-        const [household] = await tx
-          .select()
-          .from(households)
-          .where(eq(households.id, input.householdId));
+        const [household] = await tx.select().from(households).where(eq(households.id, input.householdId));
         if (!household) return { ok: false, reason: 'not-found' };
         if (household.ownerAccountId !== input.actorAccountId) return { ok: false, reason: 'forbidden' };
 
@@ -435,10 +420,7 @@ export function createDrizzleHouseholdStore(db: Database): HouseholdStore {
     },
 
     async dissolveHousehold(input) {
-      const [household] = await db
-        .select()
-        .from(households)
-        .where(eq(households.id, input.householdId));
+      const [household] = await db.select().from(households).where(eq(households.id, input.householdId));
       if (!household) return { ok: false, reason: 'not-found' };
       if (household.ownerAccountId !== input.actorAccountId) return { ok: false, reason: 'forbidden' };
       await db.delete(households).where(eq(households.id, input.householdId));
@@ -457,16 +439,10 @@ export function createDrizzleHouseholdStore(db: Database): HouseholdStore {
         );
       if (!membership) return { ok: false, reason: 'not-found' };
 
-      const [household] = await db
-        .select()
-        .from(households)
-        .where(eq(households.id, input.householdId));
+      const [household] = await db.select().from(households).where(eq(households.id, input.householdId));
       if (!household) return { ok: false, reason: 'not-found' };
 
-      const [blob] = await db
-        .select()
-        .from(householdBlobs)
-        .where(eq(householdBlobs.householdId, input.householdId));
+      const [blob] = await db.select().from(householdBlobs).where(eq(householdBlobs.householdId, input.householdId));
 
       return {
         ok: true,
@@ -500,10 +476,7 @@ export function createDrizzleHouseholdStore(db: Database): HouseholdStore {
           );
         if (!membership) return { ok: false, reason: 'not-found' };
 
-        const [household] = await tx
-          .select()
-          .from(households)
-          .where(eq(households.id, input.householdId));
+        const [household] = await tx.select().from(households).where(eq(households.id, input.householdId));
         if (!household) return { ok: false, reason: 'not-found' };
 
         if (input.keyVersion !== household.keyVersion) {
@@ -736,9 +709,7 @@ export function createInMemoryHouseholdStore(): HouseholdStore {
         ok: true,
         keyVersion: row.keyVersion,
         myWrappedHouseholdDek: new Uint8Array(member.wrappedHouseholdDek),
-        blob: row.blob
-          ? { ...row.blob, ciphertext: new Uint8Array(row.blob.ciphertext) }
-          : null,
+        blob: row.blob ? { ...row.blob, ciphertext: new Uint8Array(row.blob.ciphertext) } : null,
       };
     },
 

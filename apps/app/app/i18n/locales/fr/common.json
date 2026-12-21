@@ -4202,11 +4202,11 @@
   },
   "healthConsent": {
     "title": "Ton consentement",
-    "checkbox": "J'accepte qu'openplate traite mes données de santé, comme ce que je mange, mon poids et mes périodes de jeûne, pour faire fonctionner mon compte et synchroniser mon journal. Une photo ou un texte que j'envoie pour analyse transite par ce serveur jusqu'au service d'IA qu'il utilise. Sur app.openplate.de, il s'agit d'OpenRouter aux États-Unis, qui la transmet à Google. L'exploitant de ce serveur détient une clé de récupération et peut lire mon journal. La <privacy>politique de confidentialité</privacy> en explique le fonctionnement. Je peux retirer mon consentement à tout moment en supprimant mon compte.",
+    "checkbox": "J'accepte qu'openplate traite mes données de santé, comme ce que je mange, mon poids, mes périodes de jeûne, ainsi que mes suivis de digestion, d'urine et de symptômes personnels, pour faire fonctionner mon compte et synchroniser mon journal. Toute photo ou tout texte que j'envoie pour analyse transite par ce serveur vers le service d'IA qu'il utilise. Sur app.openplate.de, il s'agit d'OpenRouter aux États-Unis, qui transmet ces données à Google. L'administrateur de ce serveur détient une clé de récupération et peut lire mon journal. Si j'active la vue avec agent IA hébergé, le serveur lit uniquement les catégories que je choisis en texte clair pour répondre à mon agent. La <privacy>politique de confidentialité</privacy> explique ces modalités. Je peux retirer mon consentement à tout moment en supprimant mon compte.",
     "requiredToCreate": "Coche la case pour créer ton compte.",
     "requiredToContinue": "Coche la case pour continuer.",
     "heading": "Encore une étape : ton consentement",
-    "body": "Ton journal contient des données de santé. Nous avons besoin de ton consentement explicite pour en conserver une copie chiffrée sur notre serveur, comme l'explique la politique de confidentialité.",
+    "body": "Ton journal contient des données de santé, notamment tes repas, ton poids, ton jeûne et les suivis de digestion, d'urine ou de symptômes personnels que tu enregistres. Nous avons besoin de ton consentement explicite pour en conserver une copie chiffrée sur notre serveur, comme l'explique la politique de confidentialité.",
     "agree": "Accepter et continuer",
     "saving": "Enregistrement…",
     "failed": "Ton consentement n'a pas été enregistré. Vérifie ta connexion et réessaie.",

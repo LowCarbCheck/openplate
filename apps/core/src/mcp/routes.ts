@@ -292,9 +292,7 @@ export function registerMcpRoutes(app: Express, options: McpRoutesOptions): void
       const label = asTrimmedString(body?.label);
       const rawScopes = parseScopeStrings(body?.scopes);
       const householdId =
-        body?.householdId === undefined || body.householdId === null
-          ? null
-          : asPositiveInteger(body.householdId);
+        body?.householdId === undefined || body.householdId === null ? null : asPositiveInteger(body.householdId);
       if (
         label === null ||
         label.length > MAX_LABEL_CHARS ||
@@ -446,7 +444,9 @@ export function registerMcpRoutes(app: Express, options: McpRoutesOptions): void
       const method = asString(rpc?.method);
       const id = rpc?.id ?? null;
       if (jsonrpc !== '2.0' || method === null) {
-        res.status(400).json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid JSON-RPC request' } });
+        res
+          .status(400)
+          .json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid JSON-RPC request' } });
         return;
       }
 

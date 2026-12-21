@@ -830,6 +830,7 @@ All three bearer.
   "suspendedAt": null,
   "invitesLeft": 5,
   "invitesNeedAPlan": false,
+  "isPractitioner": false,
   "healthConsent": { "version": "2026-09-28", "at": "2026-09-04T10:11:12.000Z" },
   "activityMail": false,
   "createdAt": "2026-09-04T10:11:12.000Z"

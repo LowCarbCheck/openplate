@@ -3359,6 +3359,13 @@
     "at": "2026-09-14",
     "tr": "Hamileyken veya emzirirken, şu anda veya geçmişte yeme bozukluğu varsa, tip 1 diyabet ya da kan şekeri ilacı kullanımında veya 18 yaşın altındayken oruç tutulması önerilmez."
   },
+  "213c28c455b99bc0": {
+    "en": "Your diary holds health data, including meals, weight, fasting, and any digestion, urine, or personal symptom check-ins you log. We need your explicit consent to keep an encrypted copy of it on our server, as the privacy notice explains.",
+    "path": "common:healthConsent.body",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-21",
+    "tr": "Günlüğün; öğünler, kilo, oruç ve kaydettiğin tüm sindirim, idrar veya kişisel belirti kayıtları dahil olmak üzere sağlık verilerini barındırır. Gizlilik bildiriminde açıklandığı gibi, bunun şifrelenmiş bir kopyasını sunucumuzda tutmak için açık rızana ihtiyacımız var."
+  },
   "2140febb9dc91d21": {
     "en": "Overrides the model selected above when filled.",
     "path": "common:settingsAi.model.customHint",
@@ -11569,6 +11576,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Giriş yapmaya geri dön"
+  },
+  "7ba44b0221c6a7ad": {
+    "en": "I agree that openplate processes my health data, such as what I eat, my weight, my fasting times, and my digestion, urine, and personal symptom check-ins, to run my account and sync my diary. A photo or text I send for analysis goes through this server to the AI service it uses. On app.openplate.de that is OpenRouter in the USA, which passes it to Google. The operator of this server holds a recovery key and can read my diary. If I opt into a hosted AI agent view, the server reads only the categories I choose in plaintext to answer my agent. The <privacy>privacy notice</privacy> explains how. I can withdraw my consent at any time by deleting my account.",
+    "path": "common:healthConsent.checkbox",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-21",
+    "tr": "openplate uygulamasının hesabımı çalıştırmak ve günlüğümü eşitlemek amacıyla ne yediğim, kilom, oruç sürelerim ve sindirim, idrar ile kişisel belirti kayıtlarım gibi sağlık verilerimi işlemesini kabul ediyorum. Analiz için gönderdiğim bir fotoğraf veya metin, bu sunucu üzerinden kullandığı yapay zekâ hizmetine iletilir. app.openplate.de adresinde bu hizmet, veriyi Google tarafına aktaran ABD merkezli OpenRouter servisidir. Bu sunucunun işleticisi bir kurtarma anahtarı tutar ve günlüğümü okuyabilir. Barındırılan bir yapay zekâ aracısı görünümünü etkinleştirirsem sunucu, aracıma yanıt vermek için yalnızca seçtiğim kategorileri düz metin olarak okur. <privacy>Gizlilik bildirimi</privacy> ayrıntıları açıklar. Hesabımı silerek onayımı istediğim zaman geri çekebilirim."
   },
   "7bb00033667443bb": {
     "en": "What you get",

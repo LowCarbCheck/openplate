@@ -15,12 +15,7 @@ export const PERSONAL_MCP_SCOPES = [
   'experiments:write',
 ] as const;
 
-export const HOUSEHOLD_MCP_SCOPES = [
-  'pantry:read',
-  'pantry:write',
-  'recipes:read',
-  'household:read',
-] as const;
+export const HOUSEHOLD_MCP_SCOPES = ['pantry:read', 'pantry:write', 'recipes:read', 'household:read'] as const;
 
 export type PersonalMcpScope = (typeof PERSONAL_MCP_SCOPES)[number];
 export type HouseholdMcpScope = (typeof HOUSEHOLD_MCP_SCOPES)[number];

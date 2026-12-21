@@ -9,7 +9,15 @@
 import express from 'express';
 import type { Express, RequestHandler } from 'express';
 import { MAX_BLOB_BYTES } from '../protocol.js';
-import { asArray, asNumber, asObject, asPositiveInteger, asString, asTrimmedString, type JsonValue } from '../lib/json.js';
+import {
+  asArray,
+  asNumber,
+  asObject,
+  asPositiveInteger,
+  asString,
+  asTrimmedString,
+  type JsonValue,
+} from '../lib/json.js';
 import { asyncHandler } from '../server/async-handler.js';
 import { getRequestSession } from '../server/bearer-auth.js';
 import { SHARE_WRAPPED_DEK_BYTES } from '../server/share-routes.js';

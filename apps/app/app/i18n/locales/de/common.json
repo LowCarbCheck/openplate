@@ -4202,11 +4202,11 @@
   },
   "healthConsent": {
     "title": "Deine Einwilligung",
-    "checkbox": "Ich bin damit einverstanden, dass openplate meine Gesundheitsdaten wie meine Mahlzeiten, mein Gewicht und meine Fastenzeiten verarbeitet, um mein Konto zu führen und mein Tagebuch zu synchronisieren. Ein Foto oder ein Text, den ich zur Analyse sende, wird über diesen Server an den von ihm genutzten KI-Dienst weitergeleitet. Bei app.openplate.de ist das OpenRouter in den USA, das die Daten an Google weiterleitet. Der Betreiber dieses Servers besitzt einen Wiederherstellungsschlüssel und kann mein Tagebuch lesen. Die <privacy>Datenschutzerklärung</privacy> erläutert die Details. Ich kann meine Einwilligung jederzeit widerrufen, indem ich mein Konto lösche.",
+    "checkbox": "Ich willige ein, dass openplate meine Gesundheitsdaten wie Mahlzeiten, Gewicht, Fastenzeiten sowie Check-ins zu Verdauung, Urin und persönlichen Symptomen verarbeitet, um mein Konto zu betreiben und mein Tagebuch zu synchronisieren. Fotos oder Texte, die ich zur Analyse sende, leitet dieser Server an den genutzten KI-Dienst weiter. Bei app.openplate.de ist das OpenRouter in den USA, das die Daten an Google übergibt. Die den Server betreibende Person besitzt einen Wiederherstellungsschlüssel und kann mein Tagebuch lesen. Aktiviere ich eine gehostete KI-Agentenansicht, liest der Server nur die von mir gewählten Kategorien im Klartext, um die Anfragen meines Agenten zu beantworten. Die <privacy>Datenschutzerklärung</privacy> erläutert die Details. Ich kann meine Einwilligung jederzeit widerrufen, indem ich mein Konto lösche.",
     "requiredToCreate": "Bitte setze das Häkchen, um dein Konto zu erstellen.",
     "requiredToContinue": "Bitte setze das Häkchen, um fortzufahren.",
     "heading": "Noch ein Schritt: deine Einwilligung",
-    "body": "Dein Tagebuch enthält Gesundheitsdaten. Wir benötigen deine ausdrückliche Einwilligung, um eine verschlüsselte Kopie davon auf unserem Server zu speichern, wie in den Datenschutzhinweisen beschrieben.",
+    "body": "Dein Tagebuch enthält Gesundheitsdaten, darunter Mahlzeiten, Gewicht, Fastenzeiten und alle von dir erfassten Check-ins zu Verdauung, Urin oder persönlichen Symptomen. Wie in der Datenschutzerklärung erläutert, benötigen wir deine ausdrückliche Einwilligung, um eine verschlüsselte Kopie davon auf unserem Server zu speichern.",
     "agree": "Einwilligen und weiter",
     "saving": "Wird gespeichert…",
     "failed": "Deine Einwilligung wurde nicht gespeichert. Prüfe deine Verbindung und versuche es erneut.",

@@ -4202,11 +4202,11 @@
   },
   "healthConsent": {
     "title": "Açık rızan",
-    "checkbox": "Hesabımı çalıştırmak ve günlüğümü eşitlemek için openplate uygulamasının ne yediğim, kilom ve oruç sürelerim gibi sağlık verilerimi işlemesini kabul ediyorum. Analiz için gönderdiğim bir fotoğraf veya metin, bu sunucu üzerinden kullandığı yapay zeka hizmetine gider. app.openplate.de üzerinde bu, veriyi Google'a ileten ABD'deki OpenRouter hizmetidir. Bu sunucunun işletmecisi bir kurtarma anahtarı tutar ve günlüğümü okuyabilir. <privacy>Gizlilik bildirimi</privacy> bunun nasıl olduğunu açıklar. Onayımı istediğim zaman hesabımı silerek geri çekebilirim.",
+    "checkbox": "openplate uygulamasının hesabımı çalıştırmak ve günlüğümü eşitlemek amacıyla ne yediğim, kilom, oruç sürelerim ve sindirim, idrar ile kişisel belirti kayıtlarım gibi sağlık verilerimi işlemesini kabul ediyorum. Analiz için gönderdiğim bir fotoğraf veya metin, bu sunucu üzerinden kullandığı yapay zekâ hizmetine iletilir. app.openplate.de adresinde bu hizmet, veriyi Google tarafına aktaran ABD merkezli OpenRouter servisidir. Bu sunucunun işleticisi bir kurtarma anahtarı tutar ve günlüğümü okuyabilir. Barındırılan bir yapay zekâ aracısı görünümünü etkinleştirirsem sunucu, aracıma yanıt vermek için yalnızca seçtiğim kategorileri düz metin olarak okur. <privacy>Gizlilik bildirimi</privacy> ayrıntıları açıklar. Hesabımı silerek onayımı istediğim zaman geri çekebilirim.",
     "requiredToCreate": "Hesabını oluşturmak için lütfen kutuyu işaretle.",
     "requiredToContinue": "Devam etmek için lütfen kutuyu işaretle.",
     "heading": "Son bir adım: açık rızan",
-    "body": "Günlüğün sağlık verileri içerir. Gizlilik bildiriminde açıklandığı gibi, sunucumuzda şifrelenmiş bir kopyasını saklamak için açık rızana ihtiyacımız var.",
+    "body": "Günlüğün; öğünler, kilo, oruç ve kaydettiğin tüm sindirim, idrar veya kişisel belirti kayıtları dahil olmak üzere sağlık verilerini barındırır. Gizlilik bildiriminde açıklandığı gibi, bunun şifrelenmiş bir kopyasını sunucumuzda tutmak için açık rızana ihtiyacımız var.",
     "agree": "Kabul et ve devam et",
     "saving": "Kaydediliyor…",
     "failed": "Rızan kaydedilemedi. Bağlantını kontrol edip tekrar dene.",
