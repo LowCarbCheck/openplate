@@ -38,6 +38,7 @@ import {
 } from '#app/lib/local-store/persist';
 import { removeEntitiesWithoutJournal } from '#app/lib/local-store/primary-store';
 import {
+  BODY_CHECKINS_TABLE,
   DELETE_JOURNAL_TAG_BY_TABLE,
   entityKey,
   FASTS_TABLE,
@@ -45,6 +46,7 @@ import {
   PANTRY_ITEMS_TABLE,
   PERSONAL_FOODS_TABLE,
   SAVED_MEALS_TABLE,
+  SELF_EXPERIMENTS_TABLE,
   SHARE_IDENTITY_ROW_ID,
   SHARE_IDENTITY_TABLE,
   SHARE_PEERS_TABLE,
@@ -295,6 +297,8 @@ export async function applyMergedSnapshot({
   // `merged.pantryItems` was removed on another device and has to leave this
   // one, or the next cycle re-publishes it and the person's edit never lands.
   const survivingPantry = new Set(merged.pantryItems.map((entry) => entry.id));
+  const survivingCheckins = new Set((merged.bodyCheckins ?? []).map((entry) => entry.id));
+  const survivingExperiments = new Set((merged.selfExperiments ?? []).map((entry) => entry.id));
   //
   // No surviving-set for `fastingSettings`, and it IS merged too
   // (`snapshot-sync.ts`). It is a SINGLETON with no id
@@ -325,6 +329,12 @@ export async function applyMergedSnapshot({
     weightEntryIds: local.weightEntries.filter((entry) => !survivingWeights.has(entry.id)).map((entry) => entry.id),
     fastIds: local.fasts.filter((entry) => !survivingFasts.has(entry.id)).map((entry) => entry.id),
     pantryItemIds: local.pantryItems.filter((entry) => !survivingPantry.has(entry.id)).map((entry) => entry.id),
+    bodyCheckinIds: (local.bodyCheckins ?? [])
+      .filter((entry) => !survivingCheckins.has(entry.id))
+      .map((entry) => entry.id),
+    selfExperimentIds: (local.selfExperiments ?? [])
+      .filter((entry) => !survivingExperiments.has(entry.id))
+      .map((entry) => entry.id),
   });
 
   const writable = withoutJournalledRows({
@@ -408,6 +418,8 @@ function withoutJournalledRows({
     weightEntries: merged.weightEntries.filter((entry) => !isJournalled(WEIGHT_ENTRIES_TABLE, entry.id)),
     fasts: merged.fasts.filter((entry) => !isJournalled(FASTS_TABLE, entry.id)),
     pantryItems: merged.pantryItems.filter((entry) => !isJournalled(PANTRY_ITEMS_TABLE, entry.id)),
+    bodyCheckins: (merged.bodyCheckins ?? []).filter((entry) => !isJournalled(BODY_CHECKINS_TABLE, entry.id)),
+    selfExperiments: (merged.selfExperiments ?? []).filter((entry) => !isJournalled(SELF_EXPERIMENTS_TABLE, entry.id)),
     savedMeals: merged.savedMeals.filter((entry) => !isJournalled(SAVED_MEALS_TABLE, entry.id)),
     // A SINGLETON, so `null` is the whole removal: `importBackup` writes the
     // share identity only when the snapshot carries one.

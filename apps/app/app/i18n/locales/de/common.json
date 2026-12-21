@@ -1471,7 +1471,11 @@
     "recipes": "Rezepte · openplate",
     "awards": "Deine Übersicht · openplate",
     "whatsNew": "Was neu ist · openplate",
-    "healthConsent": "Deine Einwilligung · openplate"
+    "healthConsent": "Deine Einwilligung · openplate",
+    "checkIn": "Täglicher Check-in · openplate",
+    "labelCheck": "Etikettenprüfung · openplate",
+    "summary": "30-Tage-Zusammenfassung · openplate",
+    "experiments": "Selbstexperimente · openplate"
   },
   "nav": {
     "add": "Hinzufügen",
@@ -2261,6 +2265,13 @@
       "photosNote": "Fotos von deinen Mahlzeiten sind in diesem Download nicht enthalten: Sie werden nur auf diesem Gerät gespeichert (siehe „Fotos auf diesem Gerät“ unten) und nie in ein Backup oder einen Export gepackt. Dein Download enthält nur die erfassten Werte.",
       "keysNote": "Dein JSON-Download enthält den privaten Schlüssel, der verwendet wird, wenn jemand sein Tagebuch mit dir teilt, sowie den Seed für dein Forschungspseudonym. Verwahre diese Datei sicher, genau wie dein Tagebuch.",
       "preparing": "Wird vorbereitet…",
+      "share": {
+        "heading": "Mit deiner KI oder deiner Praxis teilen",
+        "description": "Kopiere eine 30-Tage-Markdown-Zusammenfassung für deinen eigenen KI-Chat oder drucke eine aussagekräftige 30-Tage-Übersicht.",
+        "copyAi": "Für meine KI kopieren",
+        "copied": "30-Tage-Übersicht kopiert",
+        "openSummary": "Druckbare 30-Tage-Zusammenfassung"
+      },
       "title": "Daten & Sicherung",
       "yazio": {
         "heading": "Aus YAZIO importieren",
@@ -4224,5 +4235,164 @@
         "failed": "Diese Änderung wurde nicht gespeichert. Versuche es erneut."
       }
     }
+  },
+  "checkIn": {
+    "title": "Täglicher Check-in",
+    "subtitle": "Erfasse Stuhl, Urin und dein tägliches Befinden mit vier kurzen Fingertipps.",
+    "loading": "Check-ins werden geladen…",
+    "bristolLabel": "Bristol-Stuhlformen-Skala",
+    "bristolScale": {
+      "1": "1 · Harte Klumpen",
+      "2": "2 · Klumpig",
+      "3": "3 · Rissig",
+      "4": "4 · Glatt",
+      "5": "5 · Weiche Klumpen",
+      "6": "6 · Breiig",
+      "7": "7 · Flüssig"
+    },
+    "easeLabel": "Stuhlgang-Aufwand",
+    "ease": {
+      "effortless": "Mühelos",
+      "normal": "Normal",
+      "straining": "Mit Pressen",
+      "painful": "Schmerzhaft",
+      "none": "Kein Stuhlgang"
+    },
+    "urineColorLabel": "Urinfarbe",
+    "urineColor": {
+      "clear": "Klar",
+      "pale": "Blass",
+      "yellow": "Gelb",
+      "amber": "Bernsteinfarben",
+      "dark": "Dunkel"
+    },
+    "gutComfortLabel": "Darmbefinden",
+    "gutComfort": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    },
+    "moreDetails": "Weitere Details (Geruch, Tags, Symptome)",
+    "lessDetails": "Zusätzliche Details ausblenden",
+    "urineSmellLabel": "Uringeruch",
+    "urineSmell": {
+      "normal": "Normal",
+      "strong": "Stark",
+      "unusual": "Ungewöhnlich"
+    },
+    "giTagsLabel": "Verdauungs-Tags",
+    "giTags": {
+      "bloated": "Blähungen",
+      "cramps": "Krämpfe",
+      "urgent": "Dringend",
+      "reflux": "Reflux"
+    },
+    "symptomsLabel": "Eigene Symptome",
+    "symptoms": {
+      "joint_stiffness": "Gelenksteifigkeit",
+      "skin_flare": "Hautreizung",
+      "brain_fog": "Gehirnnebel",
+      "headache": "Kopfschmerzen",
+      "fatigue": "Erschöpfung",
+      "low_energy": "Wenig Energie",
+      "poor_sleep": "Schlechter Schlaf"
+    },
+    "noteLabel": "Kurze Notiz (optional)",
+    "notePlaceholder": "Sonstige Ereignisse von heute",
+    "save": "Check-in speichern",
+    "saving": "Wird gespeichert…",
+    "saved": "Check-in auf diesem Gerät gespeichert.",
+    "nothingSelected": "Wähle vor dem Speichern mindestens einen Eintrag aus.",
+    "recentHeading": "Letzte 14 Tage",
+    "recentEmpty": "In den letzten 14 Tagen wurden keine Check-ins erfasst.",
+    "delete": "Check-in löschen",
+    "deleted": "Check-in entfernt.",
+    "toPatterns": "Muster, die einen Test wert sind",
+    "toExperiments": "Selbstexperimente"
+  },
+  "labelCheck": {
+    "title": "Etikettenprüfung",
+    "subtitle": "Füge eine Zutatenliste ein, um sie mit deinen Allergenen, deiner Lebensphase und deiner Beobachtungsliste abzugleichen.",
+    "loading": "Etikettenregeln werden geladen…",
+    "inputLabel": "Zutatenliste",
+    "inputPlaceholder": "Füge die auf der Packung gedruckten Zutaten ein oder tippe sie ein",
+    "clear": "Leeren",
+    "idleNotice": "Füge oben Zutaten ein oder tippe sie ein, um eine lokale Prüfung durchzuführen.",
+    "foundHeading": "Gefundene Treffer im eingefügten Text",
+    "noneFoundNotice": "Nichts im lesbaren Text gefunden, dies ist keine Sicherheitsprüfung. Prüfe die Packung immer selbst.",
+    "matchedRule": "{{rule}} (Treffer bei \"{{term}}\")",
+    "watchListHeading": "Deine Beobachtungsliste",
+    "watchListDescription": "Füge weitere Zutaten hinzu, die du meidest, wie etwa Zuckeralkohole oder Inulin.",
+    "watchListPlaceholder": "Zutat als Suchbegriff hinzufügen (zum Beispiel Maltit)",
+    "addTerm": "Hinzufügen",
+    "suggestedHeading": "Häufige Begriffe der Darm-Beobachtungsliste",
+    "profileAllergensLabel": "Allergene im Profil",
+    "profileAllergensNone": "Keine festgelegt",
+    "editAllergensLink": "Im Profil bearbeiten",
+    "disclaimer": "Deterministischer Textabgleich auf diesem Gerät. Dies ist keine Garantie für medizinische Sicherheit oder Allergenfreiheit."
+  },
+  "summary": {
+    "title": "30-Tage-Zusammenfassung",
+    "subtitle": "Eine einfache beschreibende Übersicht deiner Mahlzeiten und Check-ins.",
+    "loading": "30-Tage-Zusammenfassung wird erstellt…",
+    "print": "Drucken",
+    "copyMarkdown": "Als Markdown kopieren",
+    "copied": "Kopiert",
+    "periodLabel": "Persönliche Übersicht: {{from}} bis {{to}}",
+    "mealDays": "Tage mit Mahlzeiten",
+    "checkinDays": "Tage mit Check-ins",
+    "avgMacros": "Durchschnitt pro erfasstem Tag",
+    "bristolHeading": "Bristol-Stuhlformen",
+    "stoolEaseHeading": "Stuhlgang-Schweregrade",
+    "urineHeading": "Urinbeobachtungen",
+    "tagsAndSymptomsHeading": "Verdauungs-Tags und Symptome",
+    "timelineHeading": "Tagesverlauf",
+    "empty": "In diesem 30-Tage-Fenster wurden keine Mahlzeiten oder Check-ins erfasst.",
+    "disclaimer": "Nur persönliche Aufzeichnungen. Deskriptive Zählungen aus deinem eigenen Tagebuch, keine medizinische Beratung oder Diagnose."
+  },
+  "experiments": {
+    "title": "Selbstexperimente",
+    "subtitle": "Wähle ein beliebiges Lebensmittel oder eine Gewohnheit, wirf eine Münze für Test- vs. Kontrolltage und zähle deine eigenen Check-ins.",
+    "loading": "Selbstexperimente werden geladen…",
+    "newHeading": "Persönlichen Test starten",
+    "subjectLabel": "Was möchtest du testen?",
+    "subjectPlaceholder": "Zum Beispiel: Milchprodukte am Abend, Sorbit-Kaugummis, später Kaffee",
+    "modeLabel": "Zeitplan",
+    "modes": {
+      "coin_flip": "Münzwurf (50/50)",
+      "leave_out": "Weglassen",
+      "retest": "Weglassen, dann erneut testen"
+    },
+    "durationLabel": "Dauer",
+    "start": "Experiment starten",
+    "activeHeading": "Aktive Experimente",
+    "completedHeading": "Abgeschlossene Experimente",
+    "empty": "Noch keine aktiven Experimente.",
+    "testDay": "Testtag",
+    "controlDay": "Kontrolltag",
+    "followed": "Eingehalten",
+    "skipped": "Übersprungen",
+    "markComplete": "Abschließen",
+    "delete": "Experiment löschen",
+    "copyResult": "Zusammenfassung kopieren",
+    "copied": "Kopiert"
+  },
+  "patterns": {
+    "heading": "Muster, die einen Test wert sind",
+    "worthTestingBadge": "Einen Selbsttest wert",
+    "insufficient": "Erfasse Mahlzeiten und tägliche Check-ins für mindestens 14 Tage, um Zeiträume zu vergleichen (aktuell {{count}} Tage).",
+    "noneStandingOut": "Kein einzelnes Lebensmittelsignal war eindeutig genug, um aktuell einen Test nahezulegen.",
+    "partialCoverage": "Einigen Mahlzeiten in diesem Zeitraum fehlten vollständige Angaben zu Ballaststoffen oder Polyolen, daher ist die Erfassung unvollständig.",
+    "startExperiment": "Einen Selbsttest starten",
+    "copyAiHeading": "Für meine KI kopieren",
+    "copyAiDescription": "Eine 30-Tage-Übersicht in Markdown kopieren, um sie in Claude, ChatGPT, Gemini oder ein lokales Modell einzufügen.",
+    "includeCheckins": "Check-ins zu Verdauung, Urin und Symptomen einbeziehen",
+    "includePantry": "Einträge aus der Vorratskammer einbeziehen",
+    "copyAiButton": "30-Tage-Übersicht kopieren",
+    "copiedAi": "30-Tage-Übersicht in die Zwischenablage kopiert.",
+    "openSummary": "Druckbare 30-Tage-Zusammenfassung",
+    "openExperiments": "Selbstexperimente"
   }
 }

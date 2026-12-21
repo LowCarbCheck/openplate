@@ -153,6 +153,9 @@ describe('mergeSnapshots and savedMeals', () => {
       // AND THE PANTRY joined in M240/02 (ADR-0015), which leaves this file
       // pinning the LAST pass-through collection in the app.
       'pantryItem',
+      // Daily gut/urine/symptom check-ins and N=1 self-experiments (M7).
+      'bodyCheckin',
+      'selfExperiment',
       // The fasting ROUTINE is in the catalog, and saved meals still are not.
       'fastingSettings',
       // The marks and the awards joined the merged side in M235/03, and saved

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.openplate/openplate",
+  "title": "openplate",
+  "description": "Open, model-agnostic food, pantry, digestion, and personal symptom memory layer for AI agents.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/sprqvntrs/openplate",
+    "source": "github"
+  },
+  "websiteUrl": "https://openplate.de/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.openplate.de/api/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "openplate-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "OPENPLATE_MCP_BACKUP",
+          "description": "Path to your local openplate JSON backup file.",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "OPENPLATE_MCP_INCLUDE_CHECKINS",
+          "description": "Set to 1 to allow the agent to read your digestion, urine, and personal symptom check-ins (off by default).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

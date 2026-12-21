@@ -544,6 +544,10 @@ export const FASTING_SETTINGS_ROW_ID = 'me';
 export const SAVED_MEALS_TABLE = 'savedMeals';
 /** Table: what is in the fridge (M233/02), keyed by a client-generated id. */
 export const PANTRY_ITEMS_TABLE = 'pantryItems';
+/** Table: daily gut, urine, and personal symptom check-ins (M7 Spec 02), keyed by a client-generated id. */
+export const BODY_CHECKINS_TABLE = 'bodyCheckins';
+/** Table: user-defined N=1 self-experiments (M7 Spec 06), keyed by a client-generated id. */
+export const SELF_EXPERIMENTS_TABLE = 'selfExperiments';
 /** Table: one immutable row per (day, signal) the person performed (M235/02), keyed by `markId(dayKey, signal)`. */
 export const ACTIVITY_MARKS_TABLE = 'activityMarks';
 /** Table: one immutable row per earned award (M235/02), keyed by the catalog key itself. */
@@ -732,6 +736,10 @@ const DELETABLE_MERGED_ENTITY_TYPE_BY_TABLE = {
   // it cannot account for (ADR-0013). `replaceLocalPantry` reconciles a whole
   // list at once and journals every row it drops.
   [PANTRY_ITEMS_TABLE]: 'pantryItem',
+  /** Daily gut, urine, and personal symptom check-ins (M7 Spec 02), merged LWW with delete journal. */
+  [BODY_CHECKINS_TABLE]: 'bodyCheckin',
+  /** Generic user-defined N=1 self-experiments (M7 Spec 06), merged LWW with delete journal. */
+  [SELF_EXPERIMENTS_TABLE]: 'selfExperiment',
 } as const;
 
 /**
@@ -1328,6 +1336,103 @@ export interface LocalProfileGoals {
    * (D4b): the list gets no merge rule of its own.
    */
   allergens?: Allergen[];
+  /**
+   * Custom personal ingredient watch-list words for Label Check (M7 Spec 07),
+   * such as maltitol, sorbitol, or inulin. Stored on the profile row beside
+   * `allergens` and never sent to any external server.
+   */
+  labelWatchList?: string[];
+}
+
+/** Valid Bristol stool scale numbers (1 to 7). */
+export const BRISTOL_SCALES = [1, 2, 3, 4, 5, 6, 7] as const;
+export type BristolScale = (typeof BRISTOL_SCALES)[number];
+
+/** Subjective bowel movement ease tags. */
+export const STOOL_EASES = ['effortless', 'normal', 'straining', 'painful', 'none'] as const;
+export type StoolEase = (typeof STOOL_EASES)[number];
+
+/** Short GI comfort tags (descriptive record keeping only). */
+export const GI_TAGS = ['bloated', 'cramps', 'urgent', 'reflux'] as const;
+export type GiTag = (typeof GI_TAGS)[number];
+
+/** Descriptive hydration-oriented urine color steps. */
+export const URINE_COLORS = ['clear', 'pale', 'yellow', 'amber', 'dark'] as const;
+export type UrineColor = (typeof URINE_COLORS)[number];
+
+/** Strictly neutral sensory urine smell tags (no clinical or diagnostic cues). */
+export const URINE_SMELLS = ['normal', 'strong', 'unusual'] as const;
+export type UrineSmell = (typeof URINE_SMELLS)[number];
+
+/** Overall gut comfort rating on a 1 (uncomfortable) to 5 (comfortable) scale. */
+export const GUT_COMFORT_SCALES = [1, 2, 3, 4, 5] as const;
+export type GutComfortScale = (typeof GUT_COMFORT_SCALES)[number];
+
+/** Subjective personal symptom tags (descriptive record keeping only). */
+export const BODY_SYMPTOMS = [
+  'joint_stiffness',
+  'skin_flare',
+  'brain_fog',
+  'headache',
+  'fatigue',
+  'low_energy',
+  'poor_sleep',
+] as const;
+export type BodySymptom = (typeof BODY_SYMPTOMS)[number];
+
+/**
+ * One timestamped gut, urine, and personal symptom check-in (M7 Spec 02).
+ *
+ * Stored locally in IndexedDB and synced inside the encrypted personal diary.
+ * Multiple entries per day are allowed so a person can log individual bowel or
+ * urine observations as well as an evening symptom summary.
+ */
+export interface LocalBodyCheckin {
+  id: string;
+  /** Local calendar day (`YYYY-MM-DD`). */
+  dayKey: string;
+  /** Epoch-ms when the observation occurred. */
+  recordedAt: number;
+  bristolScale: BristolScale | null;
+  stoolEase: StoolEase | null;
+  giTags: GiTag[];
+  urineColor: UrineColor | null;
+  urineSmell: UrineSmell | null;
+  gutComfort: GutComfortScale | null;
+  symptoms: BodySymptom[];
+  note: string | null;
+  createdAt: number;
+  updatedAt: number;
+}
+
+/** Generic N=1 self-experiment modes (M7 Spec 06). */
+export const EXPERIMENT_MODES = ['leave_out', 'retest', 'coin_flip'] as const;
+export type ExperimentMode = (typeof EXPERIMENT_MODES)[number];
+
+export type ExperimentDayAssignment = 'test' | 'control';
+export type ExperimentDayAdherence = 'followed' | 'skipped';
+export type ExperimentStatus = 'active' | 'completed';
+
+/**
+ * One generic user-defined N=1 self-experiment (M7 Spec 06).
+ *
+ * No named medical or disease protocols: the user chooses any food or habit,
+ * optionally lets the app flip a coin for test vs control days, logs normally,
+ * and views raw descriptive outcome counts.
+ */
+export interface LocalSelfExperiment {
+  id: string;
+  title: string;
+  mode: ExperimentMode;
+  targetSignal: string | null;
+  startDayKey: string;
+  durationDays: number;
+  seed: number;
+  schedule: Record<string, ExperimentDayAssignment>;
+  adherence: Record<string, ExperimentDayAdherence>;
+  status: ExperimentStatus;
+  createdAt: number;
+  updatedAt: number;
 }
 
 /**
@@ -1894,6 +1999,18 @@ export interface LocalStoreSnapshot {
    * the person confirmed, which is the same class of fact as a meal they typed.
    */
   pantryItems: LocalPantryItem[];
+  /**
+   * Daily gut, urine, and personal symptom check-ins (M7 Spec 02). Optional on
+   * the snapshot type so pre-M7 fixtures compile unchanged; `backup.ts`
+   * defaults missing keys to `[]` without bumping `SCHEMA_VERSION`.
+   */
+  bodyCheckins?: LocalBodyCheckin[];
+  /**
+   * User-defined N=1 self-experiments (M7 Spec 06). Optional on the snapshot
+   * type for backward compatibility with pre-M7 envelopes; `backup.ts`
+   * defaults missing keys to `[]`.
+   */
+  selfExperiments?: LocalSelfExperiment[];
   /**
    * Added v23 (M235/02), one row per (day, signal) this person performed.
    *

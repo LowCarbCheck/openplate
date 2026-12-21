@@ -426,6 +426,8 @@ export async function openSharedDiary({
 function toShareableSnapshot(parsed: ShareableSnapshot): ShareableSnapshot {
   const { foods, foodLogs, weightEntries, profile, fasts, fastingSettings, savedMeals, pantryItems } = parsed;
   const { activityMarks, awards } = parsed;
+  const bodyCheckins = parsed.bodyCheckins ?? [];
+  const selfExperiments = parsed.selfExperiments ?? [];
   return {
     foods,
     foodLogs,
@@ -435,6 +437,8 @@ function toShareableSnapshot(parsed: ShareableSnapshot): ShareableSnapshot {
     fastingSettings,
     savedMeals,
     pantryItems,
+    bodyCheckins,
+    selfExperiments,
     activityMarks,
     awards,
   };

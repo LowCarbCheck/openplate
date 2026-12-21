@@ -749,6 +749,7 @@ function WeightGlanceCard({ weight }: { weight: WeightGlance }): ReactElement {
 ////////////////////////////////////////////////////////////////////////////////
 
 export default function Dashboard({ loaderData }: Route.ComponentProps) {
+  const { t } = useTranslation();
   const {
     hasLoggedToday,
     entryCount,
@@ -837,6 +838,16 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <WeekGlanceCard ridge={ridge} />
         <WeightGlanceCard weight={weight} />
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Link to="/check-in" className={PANTRY_DOOR_CLASS}>
+          <span className="text-sm font-medium text-foreground">{t('checkIn.title')}</span>
+          <span className="text-xs text-muted-foreground">{t('checkIn.subtitle')}</span>
+        </Link>
+        <Link to="/label-check" className={PANTRY_DOOR_CLASS}>
+          <span className="text-sm font-medium text-foreground">{t('labelCheck.title')}</span>
+          <span className="text-xs text-muted-foreground">{t('labelCheck.subtitle')}</span>
+        </Link>
       </div>
       {/*
         The one-time door to Insights (M239/06), UNDER the glance row: by this

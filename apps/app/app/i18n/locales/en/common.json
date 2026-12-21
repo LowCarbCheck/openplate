@@ -1471,7 +1471,11 @@
     "recipes": "Recipes · openplate",
     "awards": "Your record · openplate",
     "whatsNew": "What's new · openplate",
-    "healthConsent": "Your consent · openplate"
+    "healthConsent": "Your consent · openplate",
+    "checkIn": "Daily check-in · openplate",
+    "labelCheck": "Label check · openplate",
+    "summary": "30-day summary · openplate",
+    "experiments": "Self-experiments · openplate"
   },
   "nav": {
     "add": "Add",
@@ -2261,6 +2265,13 @@
       "photosNote": "Plate photos aren't included in this download: they're kept only on this device (see \"Photos on this device\" below), never bundled into a backup or export. Your download holds only the numbers you logged.",
       "keysNote": "Your JSON download contains the private key used when someone shares their diary with you, and the seed for your research pseudonym. Keep this file safe, just like your diary.",
       "preparing": "Preparing…",
+      "share": {
+        "heading": "Share with your AI or doctor",
+        "description": "Copy a 30-day markdown summary for your own AI chat, or print a descriptive 30-day record.",
+        "copyAi": "Copy for my AI",
+        "copied": "Copied 30-day digest",
+        "openSummary": "Printable 30-day summary"
+      },
       "title": "Data & backup",
       "yazio": {
         "heading": "Import from YAZIO",
@@ -4224,5 +4235,164 @@
         "failed": "That change did not save. Try again."
       }
     }
+  },
+  "checkIn": {
+    "title": "Daily check-in",
+    "subtitle": "Log stool, urine, and daily comfort in four quick taps.",
+    "loading": "Loading check-ins…",
+    "bristolLabel": "Bristol stool type",
+    "bristolScale": {
+      "1": "1 · Hard lumps",
+      "2": "2 · Lumpy",
+      "3": "3 · Cracked",
+      "4": "4 · Smooth",
+      "5": "5 · Soft blobs",
+      "6": "6 · Mushy",
+      "7": "7 · Liquid"
+    },
+    "easeLabel": "Stool ease",
+    "ease": {
+      "effortless": "Effortless",
+      "normal": "Normal",
+      "straining": "Straining",
+      "painful": "Painful",
+      "none": "No movement"
+    },
+    "urineColorLabel": "Urine color",
+    "urineColor": {
+      "clear": "Clear",
+      "pale": "Pale",
+      "yellow": "Yellow",
+      "amber": "Amber",
+      "dark": "Dark"
+    },
+    "gutComfortLabel": "Gut comfort",
+    "gutComfort": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    },
+    "moreDetails": "More details (smell, tags, symptoms)",
+    "lessDetails": "Hide extra details",
+    "urineSmellLabel": "Urine smell",
+    "urineSmell": {
+      "normal": "Normal",
+      "strong": "Strong",
+      "unusual": "Unusual"
+    },
+    "giTagsLabel": "Digestion tags",
+    "giTags": {
+      "bloated": "Bloated",
+      "cramps": "Cramps",
+      "urgent": "Urgent",
+      "reflux": "Reflux"
+    },
+    "symptomsLabel": "Personal symptoms",
+    "symptoms": {
+      "joint_stiffness": "Joint stiffness",
+      "skin_flare": "Skin flare",
+      "brain_fog": "Brain fog",
+      "headache": "Headache",
+      "fatigue": "Fatigue",
+      "low_energy": "Low energy",
+      "poor_sleep": "Poor sleep"
+    },
+    "noteLabel": "Short note (optional)",
+    "notePlaceholder": "Anything else worth remembering today",
+    "save": "Save check-in",
+    "saving": "Saving…",
+    "saved": "Check-in saved on this device.",
+    "nothingSelected": "Pick at least one item before saving.",
+    "recentHeading": "Last 14 days",
+    "recentEmpty": "No check-ins logged in the last 14 days.",
+    "delete": "Delete check-in",
+    "deleted": "Check-in removed.",
+    "toPatterns": "Patterns worth testing",
+    "toExperiments": "Self-experiments"
+  },
+  "labelCheck": {
+    "title": "Label check",
+    "subtitle": "Paste an ingredients list to scan against your allergens, life phase, and watch-list.",
+    "loading": "Loading label rules…",
+    "inputLabel": "Ingredients list",
+    "inputPlaceholder": "Paste or type the ingredients printed on the package",
+    "clear": "Clear",
+    "idleNotice": "Paste or type ingredients above to run a local check.",
+    "foundHeading": "Matched items in what you pasted",
+    "noneFoundNotice": "Nothing found in what I could read, this is not a safety check. Always check the package yourself.",
+    "matchedRule": "{{rule}} (matched \"{{term}}\")",
+    "watchListHeading": "Your watch-list",
+    "watchListDescription": "Add extra ingredients you avoid, such as sugar alcohols or inulin.",
+    "watchListPlaceholder": "Add ingredient word (for example maltitol)",
+    "addTerm": "Add",
+    "suggestedHeading": "Common gut watch-list terms",
+    "profileAllergensLabel": "Profile allergens",
+    "profileAllergensNone": "None set",
+    "editAllergensLink": "Edit in profile",
+    "disclaimer": "Deterministic text matching on this device. This is not a medical or allergen safety guarantee."
+  },
+  "summary": {
+    "title": "30-day summary",
+    "subtitle": "A plain descriptive record of your meals and check-ins.",
+    "loading": "Building 30-day summary…",
+    "print": "Print",
+    "copyMarkdown": "Copy as Markdown",
+    "copied": "Copied",
+    "periodLabel": "Personal record: {{from}} to {{to}}",
+    "mealDays": "Days with meals",
+    "checkinDays": "Days with check-ins",
+    "avgMacros": "Average per logged day",
+    "bristolHeading": "Bristol stool counts",
+    "stoolEaseHeading": "Stool ease counts",
+    "urineHeading": "Urine observations",
+    "tagsAndSymptomsHeading": "Digestion tags and symptoms",
+    "timelineHeading": "Daily timeline",
+    "empty": "No meals or check-ins logged in this 30-day window.",
+    "disclaimer": "Personal record only. Descriptive counts from your own diary, not medical advice or diagnosis."
+  },
+  "experiments": {
+    "title": "Self-experiments",
+    "subtitle": "Pick any food or habit, flip a coin for test vs control days, and count your own check-ins.",
+    "loading": "Loading self-experiments…",
+    "newHeading": "Start a personal test",
+    "subjectLabel": "What do you want to test?",
+    "subjectPlaceholder": "For example: evening dairy, sorbitol gums, late coffee",
+    "modeLabel": "Schedule",
+    "modes": {
+      "coin_flip": "Coin flip (50/50)",
+      "leave_out": "Leave out",
+      "retest": "Leave out then retest"
+    },
+    "durationLabel": "Duration",
+    "start": "Start experiment",
+    "activeHeading": "Active experiments",
+    "completedHeading": "Completed experiments",
+    "empty": "No active experiments yet.",
+    "testDay": "Test day",
+    "controlDay": "Control day",
+    "followed": "Followed",
+    "skipped": "Skipped",
+    "markComplete": "Complete",
+    "delete": "Delete experiment",
+    "copyResult": "Copy summary",
+    "copied": "Copied"
+  },
+  "patterns": {
+    "heading": "Patterns worth testing",
+    "worthTestingBadge": "Worth a personal test",
+    "insufficient": "Log food and daily check-ins for at least 14 days to compare windows (currently {{count}} days).",
+    "noneStandingOut": "No single food signal stood out strongly enough to suggest a test right now.",
+    "partialCoverage": "Some meals in this window were missing full fiber or polyol details, so coverage is partial.",
+    "startExperiment": "Start a personal test",
+    "copyAiHeading": "Copy for my AI",
+    "copyAiDescription": "Copy a 30-day markdown digest to paste into Claude, ChatGPT, Gemini, or a local model.",
+    "includeCheckins": "Include digestion, urine, and symptom check-ins",
+    "includePantry": "Include pantry items",
+    "copyAiButton": "Copy 30-day digest",
+    "copiedAi": "30-day digest copied to clipboard.",
+    "openSummary": "Printable 30-day summary",
+    "openExperiments": "Self-experiments"
   }
 }

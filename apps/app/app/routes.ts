@@ -13,6 +13,8 @@ export default [
   // Top-level routes (outside every layout)
   // =============================================================================
   route('/healthcheck', 'routes/healthcheck.ts'),
+  // Wave 1 public zero-account Streamable HTTP MCP endpoint (M7 Spec 04).
+  route('/api/mcp', 'routes/api.mcp.ts'),
 
   // PWA share target server fallback: when the service worker isn't active yet,
   // a shared photo POSTs here and gets bounced into the photo flow (`/add/photo`).
@@ -250,6 +252,14 @@ export default [
     // live in the on-device primary store and their status is derived from
     // timestamps, so there is nothing for a server loader to do.
     route('/fasting', 'routes/fasting.tsx'),
+    // Daily gut, urine, and personal symptom check-ins (M7 Spec 02).
+    route('/check-in', 'routes/check-in.tsx'),
+    // Deterministic ingredient Label Check and custom watch-list (M7 Spec 07).
+    route('/label-check', 'routes/label-check.tsx'),
+    // Printable descriptive 30-day personal summary (M7 Spec 06).
+    route('/summary', 'routes/summary.tsx'),
+    // Generic N=1 self-experiments (M7 Spec 06).
+    route('/experiments', 'routes/experiments.tsx'),
     // The one-time consent to health data (2026-09-28). Where the consent gate
     // in this layout's loader sends an account that never agreed to the
     // wording its instance asks for. INSIDE the layout, so the header and the

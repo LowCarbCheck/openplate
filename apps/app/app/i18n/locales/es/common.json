@@ -1471,7 +1471,11 @@
     "recipes": "Recetas · openplate",
     "awards": "Tu historial · openplate",
     "whatsNew": "Novedades · openplate",
-    "healthConsent": "Tu consentimiento · openplate"
+    "healthConsent": "Tu consentimiento · openplate",
+    "checkIn": "Registro diario · openplate",
+    "labelCheck": "Comprobación de etiquetas · openplate",
+    "summary": "Resumen de 30 días · openplate",
+    "experiments": "Autoexperimentos · openplate"
   },
   "nav": {
     "add": "Añadir",
@@ -2261,6 +2265,13 @@
       "photosNote": "Las fotos del plato no se incluyen en esta descarga: se conservan solo en este dispositivo (mira \"Fotos en este dispositivo\" más abajo), nunca se empaquetan en una copia de seguridad ni en una exportación. Tu descarga contiene solo los números que registraste.",
       "keysNote": "La descarga en formato JSON contiene la clave privada que se usa cuando alguien comparte su diario contigo, y la semilla de tu seudónimo de investigación. Guarda este archivo en un lugar seguro, al igual que tu diario.",
       "preparing": "Preparando…",
+      "share": {
+        "heading": "Comparte con tu IA o con tu médico",
+        "description": "Copia un resumen de 30 días en markdown para tu chat de IA, o imprime un informe descriptivo de 30 días.",
+        "copyAi": "Copiar para mi IA",
+        "copied": "Resumen de 30 días copiado",
+        "openSummary": "Resumen imprimible de 30 días"
+      },
       "title": "Datos y respaldo",
       "yazio": {
         "heading": "Importar desde YAZIO",
@@ -4224,5 +4235,164 @@
         "failed": "El cambio no se guardó. Inténtalo de nuevo."
       }
     }
+  },
+  "checkIn": {
+    "title": "Registro diario",
+    "subtitle": "Registra deposiciones, orina y bienestar diario con cuatro toques rápidos.",
+    "loading": "Cargando registros…",
+    "bristolLabel": "Tipo de escala de Bristol",
+    "bristolScale": {
+      "1": "1 · Trozos duros",
+      "2": "2 · Grumosa",
+      "3": "3 · Agrietada",
+      "4": "4 · Suave",
+      "5": "5 · Trozos blandos",
+      "6": "6 · Pastosa",
+      "7": "7 · Líquida"
+    },
+    "easeLabel": "Dificultad de evacuación",
+    "ease": {
+      "effortless": "Sin esfuerzo",
+      "normal": "Normal",
+      "straining": "Con esfuerzo",
+      "painful": "Dolorosa",
+      "none": "Sin evacuación"
+    },
+    "urineColorLabel": "Color de la orina",
+    "urineColor": {
+      "clear": "Transparente",
+      "pale": "Claro",
+      "yellow": "Amarillo",
+      "amber": "Ámbar",
+      "dark": "Oscura"
+    },
+    "gutComfortLabel": "Bienestar digestivo",
+    "gutComfort": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    },
+    "moreDetails": "Más detalles (olor, etiquetas, síntomas)",
+    "lessDetails": "Ocultar detalles adicionales",
+    "urineSmellLabel": "Olor de la orina",
+    "urineSmell": {
+      "normal": "Normal",
+      "strong": "Fuerte",
+      "unusual": "Inusual"
+    },
+    "giTagsLabel": "Etiquetas de digestión",
+    "giTags": {
+      "bloated": "Hinchazón",
+      "cramps": "Calambres",
+      "urgent": "Urgencia",
+      "reflux": "Reflujo"
+    },
+    "symptomsLabel": "Síntomas personales",
+    "symptoms": {
+      "joint_stiffness": "Rigidez articular",
+      "skin_flare": "Brote en la piel",
+      "brain_fog": "Niebla mental",
+      "headache": "Dolor de cabeza",
+      "fatigue": "Fatiga",
+      "low_energy": "Poca energía",
+      "poor_sleep": "Sueño deficiente"
+    },
+    "noteLabel": "Nota breve (opcional)",
+    "notePlaceholder": "Cualquier otra cosa que valga la pena recordar hoy",
+    "save": "Guardar registro",
+    "saving": "Guardando…",
+    "saved": "Registro guardado en este dispositivo.",
+    "nothingSelected": "Selecciona al menos un elemento antes de guardar.",
+    "recentHeading": "Últimos 14 días",
+    "recentEmpty": "No hay registros guardados en los últimos 14 días.",
+    "delete": "Eliminar registro",
+    "deleted": "Registro eliminado.",
+    "toPatterns": "Patrones que vale la pena probar",
+    "toExperiments": "Autoexperimentos"
+  },
+  "labelCheck": {
+    "title": "Comprobación de etiqueta",
+    "subtitle": "Pega una lista de ingredientes para contrastarla con tus alérgenos, fase vital y lista de seguimiento.",
+    "loading": "Cargando reglas de etiquetas…",
+    "inputLabel": "Lista de ingredientes",
+    "inputPlaceholder": "Pega o escribe los ingredientes impresos en el envase",
+    "clear": "Borrar",
+    "idleNotice": "Pega o escribe ingredientes arriba para ejecutar una comprobación local.",
+    "foundHeading": "Elementos coincidentes en lo que pegaste",
+    "noneFoundNotice": "No se encontró nada en lo que se pudo leer, esto no es una verificación de seguridad. Revisa siempre el envase tú mismo.",
+    "matchedRule": "{{rule}} (coincidencia con \"{{term}}\")",
+    "watchListHeading": "Tu lista de seguimiento",
+    "watchListDescription": "Añade ingredientes adicionales que evitas, como polialcoholes o inulina.",
+    "watchListPlaceholder": "Añade una palabra de ingrediente (por ejemplo, maltitol)",
+    "addTerm": "Añadir",
+    "suggestedHeading": "Términos habituales de seguimiento intestinal",
+    "profileAllergensLabel": "Alérgenos del perfil",
+    "profileAllergensNone": "Ninguno configurado",
+    "editAllergensLink": "Editar en el perfil",
+    "disclaimer": "Coincidencia determinista de texto en este dispositivo. Esto no es una garantía médica ni de seguridad frente a alérgenos."
+  },
+  "summary": {
+    "title": "Resumen de 30 días",
+    "subtitle": "Un registro descriptivo simple de tus comidas y registros.",
+    "loading": "Generando resumen de 30 días…",
+    "print": "Imprimir",
+    "copyMarkdown": "Copiar como Markdown",
+    "copied": "Copiado",
+    "periodLabel": "Registro personal: {{from}} a {{to}}",
+    "mealDays": "Días con comidas",
+    "checkinDays": "Días con registros",
+    "avgMacros": "Promedio por día registrado",
+    "bristolHeading": "Recuentos de la escala de Bristol",
+    "stoolEaseHeading": "Recuentos de facilidad de evacuación",
+    "urineHeading": "Observaciones de orina",
+    "tagsAndSymptomsHeading": "Etiquetas de digestión y síntomas",
+    "timelineHeading": "Cronología diaria",
+    "empty": "No hay comidas ni registros guardados en este periodo de 30 días.",
+    "disclaimer": "Solo registro personal. Recuentos descriptivos de tu propio diario, no constituyen asesoramiento médico ni diagnóstico."
+  },
+  "experiments": {
+    "title": "Autoexperimentos",
+    "subtitle": "Elige cualquier alimento o hábito, lanza una moneda para los días de prueba o control y cuenta tus propios registros.",
+    "loading": "Cargando autoexperimentos…",
+    "newHeading": "Iniciar una prueba personal",
+    "subjectLabel": "¿Qué quieres probar?",
+    "subjectPlaceholder": "Por ejemplo: lácteos por la noche, chicles con sorbitol, café a deshoras",
+    "modeLabel": "Programación",
+    "modes": {
+      "coin_flip": "Lanzar una moneda (50/50)",
+      "leave_out": "Eliminar",
+      "retest": "Eliminar y luego reintroducir"
+    },
+    "durationLabel": "Duración",
+    "start": "Iniciar experimento",
+    "activeHeading": "Experimentos activos",
+    "completedHeading": "Experimentos completados",
+    "empty": "Todavía no hay experimentos activos.",
+    "testDay": "Día de prueba",
+    "controlDay": "Día de control",
+    "followed": "Cumplido",
+    "skipped": "Omitido",
+    "markComplete": "Completar",
+    "delete": "Eliminar experimento",
+    "copyResult": "Copiar resumen",
+    "copied": "Copiado"
+  },
+  "patterns": {
+    "heading": "Patrones que conviene probar",
+    "worthTestingBadge": "Vale la pena hacer una prueba personal",
+    "insufficient": "Registra comidas y revisiones diarias durante al menos 14 días para comparar periodos (actualmente {{count}} días).",
+    "noneStandingOut": "Ningún indicio alimentario fue suficientemente claro como para sugerir una prueba ahora mismo.",
+    "partialCoverage": "A algunas comidas de este periodo les faltaban detalles completos de fibra o polioles, por lo que la cobertura es parcial.",
+    "startExperiment": "Iniciar una prueba personal",
+    "copyAiHeading": "Copiar para mi IA",
+    "copyAiDescription": "Copia un resumen en markdown de 30 días para pegarlo en Claude, ChatGPT, Gemini o en un modelo local.",
+    "includeCheckins": "Incluir registros de digestión, orina y síntomas",
+    "includePantry": "Incluir elementos de la Despensa",
+    "copyAiButton": "Copiar resumen de 30 días",
+    "copiedAi": "Resumen de 30 días copiado al portapapeles.",
+    "openSummary": "Resumen imprimible de 30 días",
+    "openExperiments": "Autoexperimentos"
   }
 }

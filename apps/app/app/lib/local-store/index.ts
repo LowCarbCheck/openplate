@@ -79,10 +79,13 @@ export {
   getLocalBodyMetrics,
   putLocalBodyMetrics,
   clearLocalBodyMetrics,
-  // Allergens (M219/02), one optional list on the same profile row, never
-  // part of any outbound request.
+  // Allergens (M219/02) and Label Check custom watch-list (M7 Spec 07) on the
+  // same profile row, never part of any outbound request.
   getLocalAllergens,
   putLocalAllergens,
+  normalizeLabelWatchList,
+  getLocalLabelWatchList,
+  putLocalLabelWatchList,
   // Fasts (M132). `createLocalFast` is the GUARDED create (one open fast at a
   // time); `putLocalFast` is the unguarded upsert the backup restore needs.
   createLocalFast,
@@ -118,6 +121,18 @@ export {
   listLocalPantryItems,
   deleteLocalPantryItem,
   replaceLocalPantry,
+  // Daily gut, urine, and personal symptom check-ins (M7 Spec 02).
+  putLocalBodyCheckin,
+  listLocalBodyCheckins,
+  listLocalBodyCheckinsForDay,
+  listLocalBodyCheckinsInRange,
+  getLocalBodyCheckin,
+  deleteLocalBodyCheckin,
+  // Generic N=1 self-experiments (M7 Spec 06).
+  putLocalSelfExperiment,
+  listLocalSelfExperiments,
+  getLocalSelfExperiment,
+  deleteLocalSelfExperiment,
   // The activity marks and the awards (M235/02). Both tables are WRITE-ONCE by
   // key and neither has a delete verb, so there is no `deleteLocal*` line here
   // to match the ones above: a day that carried a signal carried it, and an
@@ -262,7 +277,22 @@ export type { BackupEnvelope, RawBackupEnvelope } from './backup';
 export { hasEverHadData, getFirstDataAt, marksDeviceHasData } from './had-data';
 
 // Versioned schema: the constant + the entity/snapshot types.
-export { SCHEMA_VERSION, ANONYMOUS_USER_ID, ACTIVITY_MARKS_TABLE, AWARDS_TABLE } from './schema';
+export {
+  SCHEMA_VERSION,
+  ANONYMOUS_USER_ID,
+  ACTIVITY_MARKS_TABLE,
+  AWARDS_TABLE,
+  BODY_CHECKINS_TABLE,
+  SELF_EXPERIMENTS_TABLE,
+  BRISTOL_SCALES,
+  STOOL_EASES,
+  GI_TAGS,
+  URINE_COLORS,
+  URINE_SMELLS,
+  GUT_COMFORT_SCALES,
+  BODY_SYMPTOMS,
+  EXPERIMENT_MODES,
+} from './schema';
 export type {
   LocalPersonalFood,
   LocalFoodLog,
@@ -280,6 +310,19 @@ export type {
   LocalPantryItem,
   PantryUnit,
   PantryCategory,
+  BristolScale,
+  StoolEase,
+  GiTag,
+  UrineColor,
+  UrineSmell,
+  GutComfortScale,
+  BodySymptom,
+  LocalBodyCheckin,
+  ExperimentMode,
+  ExperimentDayAssignment,
+  ExperimentDayAdherence,
+  ExperimentStatus,
+  LocalSelfExperiment,
   LocalActivityMark,
   LocalAward,
   LocalShareIdentity,

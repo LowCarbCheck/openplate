@@ -1471,7 +1471,11 @@
     "recipes": "Recettes · openplate",
     "awards": "Ton historique · openplate",
     "whatsNew": "Nouveautés · openplate",
-    "healthConsent": "Ton consentement · openplate"
+    "healthConsent": "Ton consentement · openplate",
+    "checkIn": "Bilan quotidien · openplate",
+    "labelCheck": "Vérification d'étiquette · openplate",
+    "summary": "Résumé sur 30 jours · openplate",
+    "experiments": "Auto-expérimentations · openplate"
   },
   "nav": {
     "add": "Ajouter",
@@ -2261,6 +2265,13 @@
       "photosNote": "Les photos d'assiette ne sont pas incluses dans ce téléchargement : elles sont conservées uniquement sur cet appareil (voir « Photos sur cet appareil » ci-dessous), sans jamais être intégrées dans une sauvegarde ou un export. Ton téléchargement ne contient que les chiffres saisis.",
       "keysNote": "Ton téléchargement JSON contient la clé privée utilisée quand quelqu'un partage son journal avec toi, ainsi que la graine de ton pseudonyme de recherche. Garde ce fichier en lieu sûr, tout comme ton journal.",
       "preparing": "Préparation…",
+      "share": {
+        "heading": "Partager avec ton IA ou ton médecin",
+        "description": "Copie un résumé en markdown sur 30 jours pour ton propre chat IA, ou imprime un relevé descriptif sur 30 jours.",
+        "copyAi": "Copier pour mon IA",
+        "copied": "Résumé sur 30 jours copié",
+        "openSummary": "Résumé sur 30 jours imprimable"
+      },
       "title": "Données et sauvegarde",
       "yazio": {
         "heading": "Importer depuis YAZIO",
@@ -4224,5 +4235,164 @@
         "failed": "Cette modification n'a pas été enregistrée. Réessaie."
       }
     }
+  },
+  "checkIn": {
+    "title": "Bilan quotidien",
+    "subtitle": "Enregistre selles, urine et confort quotidien en quatre appuis rapides.",
+    "loading": "Chargement des bilans…",
+    "bristolLabel": "Type de selles selon l'échelle de Bristol",
+    "bristolScale": {
+      "1": "1 · Morceaux durs",
+      "2": "2 · Grumeleux",
+      "3": "3 · Craquelé",
+      "4": "4 · Lisse",
+      "5": "5 · Morceaux mous",
+      "6": "6 · Spongieux",
+      "7": "7 · Liquide"
+    },
+    "easeLabel": "Facilité d'évacuation",
+    "ease": {
+      "effortless": "Sans effort",
+      "normal": "Normale",
+      "straining": "Effort nécessaire",
+      "painful": "Douloureuse",
+      "none": "Aucune selle"
+    },
+    "urineColorLabel": "Couleur de l'urine",
+    "urineColor": {
+      "clear": "Claire",
+      "pale": "Pâle",
+      "yellow": "Jaune",
+      "amber": "Ambre",
+      "dark": "Foncé"
+    },
+    "gutComfortLabel": "Confort digestif",
+    "gutComfort": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    },
+    "moreDetails": "Plus de détails (odeur, étiquettes, symptômes)",
+    "lessDetails": "Masquer les détails supplémentaires",
+    "urineSmellLabel": "Odeur de l'urine",
+    "urineSmell": {
+      "normal": "Normale",
+      "strong": "Forte",
+      "unusual": "Inhabituelle"
+    },
+    "giTagsLabel": "Étiquettes de digestion",
+    "giTags": {
+      "bloated": "Ballonnements",
+      "cramps": "Crampes",
+      "urgent": "Urgent",
+      "reflux": "Reflux"
+    },
+    "symptomsLabel": "Symptômes personnels",
+    "symptoms": {
+      "joint_stiffness": "Raideur articulaire",
+      "skin_flare": "Poussée cutanée",
+      "brain_fog": "Brouillard mental",
+      "headache": "Maux de tête",
+      "fatigue": "Fatigue",
+      "low_energy": "Manque d'énergie",
+      "poor_sleep": "Sommeil perturbé"
+    },
+    "noteLabel": "Note courte (facultatif)",
+    "notePlaceholder": "Autre chose à retenir aujourd'hui",
+    "save": "Enregistrer le bilan",
+    "saving": "Enregistrement…",
+    "saved": "Bilan enregistré sur cet appareil.",
+    "nothingSelected": "Choisis au moins un élément avant d'enregistrer.",
+    "recentHeading": "14 derniers jours",
+    "recentEmpty": "Aucun bilan enregistré au cours des 14 derniers jours.",
+    "delete": "Supprimer le point d'étape",
+    "deleted": "Point d'étape supprimé.",
+    "toPatterns": "Pistes à tester",
+    "toExperiments": "Auto-expérimentations"
+  },
+  "labelCheck": {
+    "title": "Vérification d'étiquette",
+    "subtitle": "Colle une liste d'ingrédients pour la comparer à tes allergènes, ton étape de vie et ta liste de surveillance.",
+    "loading": "Chargement des règles d'étiquetage…",
+    "inputLabel": "Liste des ingrédients",
+    "inputPlaceholder": "Colle ou saisis les ingrédients imprimés sur l'emballage",
+    "clear": "Effacer",
+    "idleNotice": "Colle ou saisis des ingrédients ci-dessus pour lancer une vérification locale.",
+    "foundHeading": "Éléments détectés dans le texte collé",
+    "noneFoundNotice": "Rien trouvé dans ce qui a pu être lu, ceci n'est pas une garantie de sécurité. Vérifie toujours l'emballage toi-même.",
+    "matchedRule": "{{rule}} (correspondance avec \"{{term}}\")",
+    "watchListHeading": "Ta liste de surveillance",
+    "watchListDescription": "Ajoute d'autres ingrédients que tu évites, comme les polyols ou l'inuline.",
+    "watchListPlaceholder": "Ajoute un terme d'ingrédient (par exemple maltitol)",
+    "addTerm": "Ajouter",
+    "suggestedHeading": "Termes courants de surveillance digestive",
+    "profileAllergensLabel": "Allergènes du profil",
+    "profileAllergensNone": "Aucun défini",
+    "editAllergensLink": "Modifier dans le profil",
+    "disclaimer": "Correspondance textuelle déterministe sur cet appareil. Ceci ne constitue pas une garantie médicale ou d'absence d'allergènes."
+  },
+  "summary": {
+    "title": "Bilan sur 30 jours",
+    "subtitle": "Un relevé descriptif simple de tes repas et points d'étape.",
+    "loading": "Création du bilan sur 30 jours…",
+    "print": "Imprimer",
+    "copyMarkdown": "Copier au format Markdown",
+    "copied": "Copié",
+    "periodLabel": "Relevé personnel : du {{from}} au {{to}}",
+    "mealDays": "Jours avec repas",
+    "checkinDays": "Jours avec bilans",
+    "avgMacros": "Moyenne par jour renseigné",
+    "bristolHeading": "Décomptes de selles selon l'échelle de Bristol",
+    "stoolEaseHeading": "Décomptes de la facilité d'évacuation des selles",
+    "urineHeading": "Observations des urines",
+    "tagsAndSymptomsHeading": "Étiquettes de digestion et symptômes",
+    "timelineHeading": "Chronologie quotidienne",
+    "empty": "Aucun repas ni bilan consigné sur cette période de 30 jours.",
+    "disclaimer": "Registre personnel uniquement. Décomptes descriptifs issus de ton propre journal, sans valeur de conseil médical ni de diagnostic."
+  },
+  "experiments": {
+    "title": "Auto-expérimentations",
+    "subtitle": "Choisis un aliment ou une habitude, tire à pile ou face pour alterner jours de test et jours témoins, puis compte tes propres bilans.",
+    "loading": "Chargement des auto-expérimentations…",
+    "newHeading": "Démarrer un test personnel",
+    "subjectLabel": "Que veux-tu tester ?",
+    "subjectPlaceholder": "Par exemple : produits laitiers le soir, chewing-gums au sorbitol, café tardif",
+    "modeLabel": "Programme",
+    "modes": {
+      "coin_flip": "Pile ou face (50/50)",
+      "leave_out": "Supprimer",
+      "retest": "Supprimer puis réintroduire"
+    },
+    "durationLabel": "Durée",
+    "start": "Démarrer l'expérimentation",
+    "activeHeading": "Expérimentations en cours",
+    "completedHeading": "Expérimentations terminées",
+    "empty": "Aucune expérimentation en cours.",
+    "testDay": "Jour de test",
+    "controlDay": "Jour témoin",
+    "followed": "Suivi",
+    "skipped": "Ignoré",
+    "markComplete": "Terminer",
+    "delete": "Supprimer l'expérience",
+    "copyResult": "Copier le résumé",
+    "copied": "Copié"
+  },
+  "patterns": {
+    "heading": "Tendances à tester",
+    "worthTestingBadge": "À tester par toi-même",
+    "insufficient": "Enregistre tes repas et tes bilans quotidiens pendant au moins 14 jours pour comparer les périodes (actuellement {{count}} jours).",
+    "noneStandingOut": "Aucun signal alimentaire isolé n'est assez net pour suggérer un test pour le moment.",
+    "partialCoverage": "Certains repas de cette période ne comportaient pas le détail complet des fibres ou des polyols, la couverture est donc partielle.",
+    "startExperiment": "Lancer un test personnel",
+    "copyAiHeading": "Copier pour mon IA",
+    "copyAiDescription": "Copie un récapitulatif Markdown de 30 jours à coller dans Claude, ChatGPT, Gemini ou un modèle local.",
+    "includeCheckins": "Inclure la digestion, l'urine et les bilans de symptômes",
+    "includePantry": "Inclure les éléments du Garde-manger",
+    "copyAiButton": "Copier le récapitulatif de 30 jours",
+    "copiedAi": "Récapitulatif de 30 jours copié dans le presse-papiers.",
+    "openSummary": "Résumé imprimable de 30 jours",
+    "openExperiments": "Expériences personnelles"
   }
 }

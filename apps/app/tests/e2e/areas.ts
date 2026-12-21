@@ -70,7 +70,8 @@ export const PATH_RULES: ReadonlyArray<PathRule> = [
   // The committed output lives in apps/inference/eval/generated, which the selector is never given (it only
   // reads paths under apps/app), so a changed contract file maps to no area from here. The drift test
   // `tests/unit/vision-contract-export.test.ts` is what guards it.
-  { pattern: /^scripts\/(export-vision-contract|lib\/vision-contract)\.ts$/, area: 'none' },
+  { pattern: /^scripts\/(export-vision-contract|lib\/vision-contract|mcp-bridge)\.ts$/, area: 'none' },
+  { pattern: /^mcp-server\.json$/, area: 'none' },
   { pattern: /^(scripts|\.githooks|server|public)\//, area: 'all' },
   // The shared frame of the app: the root, the route table, the entries, the stylesheet, the
   // primitives and the translations are read by every screen.
@@ -91,13 +92,14 @@ export const PATH_RULES: ReadonlyArray<PathRule> = [
   { pattern: /^app\/routes\/settings\./, area: 'settings' },
   { pattern: /^app\/routes\/oauth\.openrouter\.callback\.tsx$/, area: 'settings' },
   { pattern: /^app\/routes\/admin[^/]*\.tsx$/, area: 'admin' },
-  { pattern: /^app\/routes\/(trends|insights)/, area: 'insights' },
+  { pattern: /^app\/routes\/(trends|insights|summary|experiments)/, area: 'insights' },
   // The micronutrient backfill's route serves the diary's vitamins block, not the scan, so it sits
   // above the `api.food-` rule; its spec lives with the block's.
   { pattern: /^app\/routes\/api\.food-micronutrients\.ts$/, area: 'diary-and-add' },
-  { pattern: /^app\/routes\/(add\.photo|api\.food-|pantry)/, area: 'scan' },
+  { pattern: /^app\/routes\/api\.mcp\.ts$/, area: 'none' },
+  { pattern: /^app\/routes\/(add\.photo|api\.food-|pantry|label-check)/, area: 'scan' },
   {
-    pattern: /^app\/routes\/(add|diary|dashboard|meals|foods|catch-up|awards|fasting)[.\w$]*\.tsx$/,
+    pattern: /^app\/routes\/(add|diary|dashboard|meals|foods|catch-up|awards|fasting|check-in)[.\w$]*\.tsx$/,
     area: 'diary-and-add',
   },
   { pattern: /^app\/routes\/onboarding\.tsx$/, area: 'onboarding' },
@@ -153,8 +155,9 @@ export const PATH_RULES: ReadonlyArray<PathRule> = [
   { pattern: /^app\/lib\/health-consent\//, area: 'health-consent' },
   { pattern: /^app\/lib\/content\//, area: 'content-and-legal' },
   { pattern: /^app\/lib\/(moved\/|update-|bundle-freshness|whats-new|service-worker)/, area: 'offline-and-updates' },
-  { pattern: /^app\/lib\/(trend-|adherence-|insights-|range-summary|rolling-average|slot-stats)/, area: 'insights' },
-  { pattern: /^app\/lib\/(scan-|intake-|photo-|plate-photo|pantry-|recipe-|camera-capture-)/, area: 'scan' },
+  { pattern: /^app\/lib\/(trend-|adherence-|insights-|range-summary|rolling-average|slot-stats|pattern-|self-experiments|ai-digest)/, area: 'insights' },
+  { pattern: /^app\/lib\/(scan-|intake-|photo-|plate-photo|pantry-|recipe-|camera-capture-|label-check)/, area: 'scan' },
+  { pattern: /^app\/lib\/mcp\//, area: 'none' },
   { pattern: /^app\/lib\/(onboarding|eating-style)/, area: 'onboarding' },
   { pattern: /^app\/lib\/(join-|sign-in-flow|turnstile)/, area: 'accounts-and-sign-in' },
   {

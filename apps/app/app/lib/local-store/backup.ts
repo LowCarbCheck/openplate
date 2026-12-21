@@ -27,7 +27,15 @@ import { micronutrientsPer100gSchema } from '#app/lib/micronutrients';
 import { storedNameTranslationsSchema } from '#app/lib/food-name';
 import { backfillSnapshotHistory, GAMIFICATION_BACKFILL_SCHEMA_VERSION } from '#app/lib/gamification/backfill';
 import { LAST_EXPORT_VALUE } from './store';
-import { SCHEMA_VERSION } from './schema';
+import {
+  BODY_SYMPTOMS,
+  EXPERIMENT_MODES,
+  GI_TAGS,
+  SCHEMA_VERSION,
+  STOOL_EASES,
+  URINE_COLORS,
+  URINE_SMELLS,
+} from './schema';
 import type { LocalStoreSnapshot } from './schema';
 import { getPrimaryStore } from './persist';
 import { getFirstDataAt } from './had-data';
@@ -40,12 +48,16 @@ import {
   listLocalFoods,
   listLocalSavedMeals,
   listLocalPantryItems,
+  listLocalBodyCheckins,
+  listLocalSelfExperiments,
   listLocalActivityMarks,
   listLocalAwards,
   listLocalSharePeers,
   listLocalStudyEnrolments,
   listLocalWeightEntries,
+  normalizeLabelWatchList,
   peekLocalFastingSettings,
+  putLocalBodyCheckin,
   putLocalFast,
   putLocalFastingSettingsRecord,
   putLocalFood,
@@ -53,6 +65,7 @@ import {
   putLocalProfileGoals,
   putLocalResearchIdentity,
   putLocalSavedMeal,
+  putLocalSelfExperiment,
   putLocalPantryItem,
   putLocalActivityMark,
   putLocalAward,
@@ -309,6 +322,8 @@ const profileGoalsSchema = z.object({
   // There is no `.nullable()` because the store never writes `null` here, an
   // empty list is how "none" is spelled (`putLocalAllergens`).
   allergens: z.array(z.string()).transform(parseAllergens).optional(),
+  // Added within v24 (M7 Spec 07), optional custom ingredient watch-list for Label Check.
+  labelWatchList: z.array(z.string()).transform(normalizeLabelWatchList).optional(),
   // Added within v24 (the main goal, 2026-09-23), one more OPTIONAL field on
   // the same entity, under the same rules as every one above it: an envelope
   // without the key reads as "never picked", and the diary then leads with
@@ -440,6 +455,49 @@ const pantryItemSchema = z.object({
   unit: z.enum(PANTRY_UNITS).nullable(),
   category: z.enum(PANTRY_CATEGORIES),
   source: z.enum(['photo', 'text', 'manual']),
+  createdAt: z.number(),
+  updatedAt: z.number(),
+});
+
+const bristolScaleSchema = z.union([
+  z.literal(1),
+  z.literal(2),
+  z.literal(3),
+  z.literal(4),
+  z.literal(5),
+  z.literal(6),
+  z.literal(7),
+]);
+
+const gutComfortScaleSchema = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]);
+
+const bodyCheckinSchema = z.object({
+  id: z.string(),
+  dayKey: z.string(),
+  recordedAt: z.number(),
+  bristolScale: bristolScaleSchema.nullable(),
+  stoolEase: z.enum(STOOL_EASES).nullable(),
+  giTags: z.array(z.enum(GI_TAGS)).default([]),
+  urineColor: z.enum(URINE_COLORS).nullable(),
+  urineSmell: z.enum(URINE_SMELLS).nullable(),
+  gutComfort: gutComfortScaleSchema.nullable(),
+  symptoms: z.array(z.enum(BODY_SYMPTOMS)).default([]),
+  note: z.string().nullable(),
+  createdAt: z.number(),
+  updatedAt: z.number(),
+});
+
+const selfExperimentSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  mode: z.enum(EXPERIMENT_MODES),
+  targetSignal: z.string().nullable(),
+  startDayKey: z.string(),
+  durationDays: z.number().int().positive(),
+  seed: z.number().int(),
+  schedule: z.record(z.string(), z.enum(['test', 'control'])),
+  adherence: z.record(z.string(), z.enum(['followed', 'skipped'])),
+  status: z.enum(['active', 'completed']),
   createdAt: z.number(),
   updatedAt: z.number(),
 });
@@ -597,6 +655,10 @@ export const shareableSnapshotFields = {
   // the region does not mean it MERGES: `snapshot-sync.ts` passes the local
   // side through untouched, the `fasts` stance.
   pantryItems: z.array(pantryItemSchema).default([]),
+  // Added within v24 (M7 Spec 02 and Spec 06). Defaulting to [] preserves full
+  // backward compatibility with v24 envelopes that lack these keys.
+  bodyCheckins: z.array(bodyCheckinSchema).default([]),
+  selfExperiments: z.array(selfExperimentSchema).default([]),
   // Added v23 (M235/02). Same rule as `fasts`, `savedMeals` and `pantryItems`
   // above (whole new entities, not optional fields on existing ones): a v22
   // envelope has NEITHER key, and these two `.default([])`s ARE the complete
@@ -898,6 +960,8 @@ async function readSnapshot(store?: Store): Promise<LocalStoreSnapshot> {
     fastingSettings: await peekLocalFastingSettings({ store }),
     savedMeals: await listLocalSavedMeals({ store }),
     pantryItems: await listLocalPantryItems({ store }),
+    bodyCheckins: await listLocalBodyCheckins({ store }),
+    selfExperiments: await listLocalSelfExperiments({ store }),
     activityMarks: await listLocalActivityMarks({ store }),
     awards: await listLocalAwards({ store }),
     shareIdentity: await getLocalShareIdentity({ store }),
@@ -927,6 +991,8 @@ export async function hasAnyLocalData({ store }: { store?: Store } = {}): Promis
     // and bundle, and losing it silently would be exactly the failure this
     // nudge exists to prevent.
     snapshot.savedMeals.length > 0 ||
+    (snapshot.bodyCheckins?.length ?? 0) > 0 ||
+    (snapshot.selfExperiments?.length ?? 0) > 0 ||
     // `fastingSettings` is deliberately NOT counted either, on the same
     // footing: a routine is a preference, not something a person would
     // recognise as data of theirs to lose, and counting it would fire the
@@ -975,6 +1041,8 @@ async function importSnapshot(snapshot: LocalStoreSnapshot, store?: Store): Prom
   // whatever the file remembered. `replaceLocalPantry` is the SCREEN's verb,
   // for a person confirming what is on the shelf now.
   for (const item of snapshot.pantryItems) await putLocalPantryItem(item, { store });
+  for (const checkin of snapshot.bodyCheckins ?? []) await putLocalBodyCheckin(checkin, { store });
+  for (const experiment of snapshot.selfExperiments ?? []) await putLocalSelfExperiment(experiment, { store });
   // WRITE-ONCE, so a restore onto a device that already earned an award keeps
   // the stamp it has rather than the file's. That is the right way round: the
   // store's copy may already carry a `seenAt` the file predates, and taking the

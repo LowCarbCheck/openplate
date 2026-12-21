@@ -11,6 +11,10 @@ renames that heading to `## [x.y.z] - YYYY-MM-DD`, appends the commit links, and
 
 ## [Unreleased]
 
+### Added
+
+- **You can log daily check-ins, check ingredient labels, run self-experiments, and connect AI agents.** The app adds a four-tap daily gut, urine, and symptom check-in screen, a local ingredient label checker with a personal watch-list, a two-bucket pattern finder framed as personal tests, a printable 30-day descriptive summary, generic coin-flip self-experiments, a Copy for my AI digest, a public zero-account MCP endpoint, and a local zero-knowledge MCP bridge.
+
 ## [0.72.2] - 2026-11-18
 
 ### Fixed

@@ -12,12 +12,17 @@ import {
   getLocalBodyMetrics,
   getLocalProfileGoals,
   listLocalActivityMarks,
+  listLocalBodyCheckinsInRange,
   listLocalFasts,
   listLocalFoodLogsInRange,
+  listLocalPantryItems,
+  listLocalSelfExperiments,
   listLocalWeightEntries,
   resolveLocalTimezone,
   upsertLocalWeightEntryForDay,
 } from '#app/lib/local-store';
+import { findPatternWorthTesting } from '#app/lib/pattern-finder';
+import { PatternsAndAiCards } from '#app/components/trends/patterns-and-ai-card';
 import { readMicronutrientBackfillLedger } from '#app/lib/local-store/micronutrient-backfill';
 import { hasPendingBackfill, withBackfilledMicronutrients } from '#app/lib/micronutrient-backfill';
 import { noteActivity } from '#app/lib/gamification/record';
@@ -356,10 +361,25 @@ export async function clientLoader({ request }: Route.ClientLoaderArgs) {
     .map((row) => ({ date: row.dayKey, weightKg: row.weightKg }));
 
   // "Fresh account" (empty state) only when nothing shows anywhere we looked —
-  // the chart window, the two recap weeks, or any weigh-in — so toggling the
-  // range never flips a returning user back into the onboarding nudge.
+  // the chart window, the two recap weeks, any check-in, or any weigh-in — so
+  // toggling the range never flips a returning user back into the onboarding nudge.
+  const digestFromDate = shiftDate(today, -29);
+  const [recentBodyCheckins, pantryItems, selfExperiments] = await Promise.all([
+    listLocalBodyCheckinsInRange({ fromDate: digestFromDate, toDate: today }),
+    listLocalPantryItems(),
+    listLocalSelfExperiments(),
+  ]);
+  const thirtyDayLogs = windowLogs.filter((log) => log.dayKey >= digestFromDate && log.dayKey <= today);
+  const patternResult = findPatternWorthTesting({
+    foodLogs: thirtyDayLogs,
+    bodyCheckins: recentBodyCheckins,
+  });
+
   const hasAnyData =
-    entries.some((day) => day.hasLogs) || weekEntries.some((day) => day.hasLogs) || weightRows.length > 0;
+    entries.some((day) => day.hasLogs) ||
+    weekEntries.some((day) => day.hasLogs) ||
+    weightRows.length > 0 ||
+    recentBodyCheckins.length > 0;
 
   return {
     entries,
@@ -383,6 +403,14 @@ export async function clientLoader({ request }: Route.ClientLoaderArgs) {
     // slot's logs, not just the chosen one `entries` was filtered to, to
     // build the per-slot averages and shares.
     windowLogs,
+    patternResult,
+    digestSnapshot: {
+      profile,
+      foodLogs: thirtyDayLogs,
+      bodyCheckins: recentBodyCheckins,
+      pantryItems,
+      selfExperiments,
+    },
     // The marks and the switch, read here rather than from inside the card:
     // this loader already reads the device, and a card that read the store from
     // an effect of its own could not be rendered in a test (M235/06).
@@ -623,6 +651,8 @@ export default function Trends({ loaderData }: Route.ComponentProps) {
     gamificationVisibility,
     fastTargets,
     windowLogs,
+    patternResult,
+    digestSnapshot,
     micronutrients,
     nutrientRange,
   } = loaderData;
@@ -663,23 +693,26 @@ export default function Trends({ loaderData }: Route.ComponentProps) {
           stays a dispatcher, the same split `GoalTabContent` and
           `MealsTabContent` use for their tabs. */}
         {tab === 'overview' && (
-          <OverviewTabContent
-            summary={rangeSummary}
-            range={range}
-            slot={slot}
-            metric={metric}
-            marks={marks}
-            today={today}
-            gamificationHidden={gamificationHidden}
-            recap={recap}
-            weight={weight}
-            eatingWindow={eatingWindow}
-            goals={{ netCarbsCeiling: goals.netCarbsCeiling, proteinFloor: goals.proteinFloor }}
-            weightWindow={weightWindow}
-            targetWeightKg={targetWeightKg}
-            todayWeightKg={todayWeightKg}
-            weightUnit={weightUnit}
-          />
+          <>
+            <OverviewTabContent
+              summary={rangeSummary}
+              range={range}
+              slot={slot}
+              metric={metric}
+              marks={marks}
+              today={today}
+              gamificationHidden={gamificationHidden}
+              recap={recap}
+              weight={weight}
+              eatingWindow={eatingWindow}
+              goals={{ netCarbsCeiling: goals.netCarbsCeiling, proteinFloor: goals.proteinFloor }}
+              weightWindow={weightWindow}
+              targetWeightKg={targetWeightKg}
+              todayWeightKg={todayWeightKg}
+              weightUnit={weightUnit}
+            />
+            <PatternsAndAiCards patternResult={patternResult} digestSnapshot={digestSnapshot} today={today} />
+          </>
         )}
 
         {/* The Goals tab (M239/05): per-goal records, fasting, and the 13-week

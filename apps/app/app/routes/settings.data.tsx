@@ -18,22 +18,28 @@ import type { ChangeEvent } from 'react';
 import type { Route } from './+types/settings.data';
 import { useTranslation } from 'react-i18next';
 import { publishStatus } from '#app/lib/status';
-import { Download, Upload } from 'lucide-react';
+import { Copy, Download, FileText, Upload } from 'lucide-react';
+import { Link } from '#app/components/link';
 
+import { buildCopyForMyAiDigest } from '#app/lib/ai-digest';
 import { buildLogsCsv, type ExportLogInput } from '#app/lib/export-format';
 import { trackBackupExported, trackBackupImported, trackCsvExported } from '#app/lib/matomo-events';
 import { noteActivity } from '#app/lib/gamification/record';
 import {
   exportBackup,
   getLocalProfileGoals,
+  listLocalBodyCheckinsInRange,
   listLocalFoodLogs,
+  listLocalFoodLogsInRange,
+  listLocalPantryItems,
+  listLocalSelfExperiments,
   localFoodLogToSnapshot,
   markExported,
   resolveLocalTimezone,
   restoreBackup,
   serializeBackup,
 } from '#app/lib/local-store';
-import { todayInTimezone } from '#app/lib/user-days';
+import { shiftDate, todayInTimezone } from '#app/lib/user-days';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { PhotoCacheCard } from '#app/components/photo-cache-card';
 import { useInstancePolicy } from '#app/hooks/use-public-config';
@@ -237,6 +243,54 @@ function DownloadButtons() {
   );
 }
 
+function CopyForMyAiSection() {
+  const { t } = useTranslation();
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopy(): Promise<void> {
+    const profile = await getLocalProfileGoals();
+    const today = todayInTimezone(resolveLocalTimezone(profile));
+    const fromDate = shiftDate(today, -29);
+    const [foodLogs, bodyCheckins, pantryItems, selfExperiments] = await Promise.all([
+      listLocalFoodLogsInRange({ fromDate, toDate: today }),
+      listLocalBodyCheckinsInRange({ fromDate, toDate: today }),
+      listLocalPantryItems(),
+      listLocalSelfExperiments(),
+    ]);
+    const markdown = buildCopyForMyAiDigest({
+      snapshot: { profile, foodLogs, bodyCheckins, pantryItems, selfExperiments },
+      endDayKey: today,
+      windowDays: 30,
+      includeCheckins: false,
+      includePantry: true,
+    });
+    await navigator.clipboard.writeText(markdown);
+    setCopied(true);
+  }
+
+  return (
+    <SettingsSection label={t('settings.data.share.heading')} description={t('settings.data.share.description')}>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <Button
+          type="button"
+          variant="outline"
+          className="h-11 w-full justify-center sm:h-10 sm:w-auto"
+          onClick={() => void handleCopy()}
+        >
+          <Copy />
+          {copied ? t('settings.data.share.copied') : t('settings.data.share.copyAi')}
+        </Button>
+        <Button asChild variant="outline" className="h-11 w-full justify-center sm:h-10 sm:w-auto">
+          <Link to="/summary">
+            <FileText />
+            {t('settings.data.share.openSummary')}
+          </Link>
+        </Button>
+      </div>
+    </SettingsSection>
+  );
+}
+
 export default function SettingsData() {
   const { t } = useTranslation();
   // The card's description is a claim about WHERE the diary is (M196 class).
@@ -264,6 +318,8 @@ export default function SettingsData() {
           <YazioImportSection />
         </SettingsSection>
       </div>
+
+      <CopyForMyAiSection />
 
       <PhotoCacheCard />
 

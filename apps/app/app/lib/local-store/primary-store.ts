@@ -70,6 +70,8 @@ import {
   RESEARCH_IDENTITY_TABLE,
   SAVED_MEALS_TABLE,
   PANTRY_ITEMS_TABLE,
+  BODY_CHECKINS_TABLE,
+  SELF_EXPERIMENTS_TABLE,
   ACTIVITY_MARKS_TABLE,
   AWARDS_TABLE,
   SCHEMA_VERSION_VALUE,
@@ -87,12 +89,14 @@ import type {
   FastProtocolId,
   LocalActivityMark,
   LocalAward,
+  LocalBodyCheckin,
   LocalFast,
   LocalFastingSettings,
   LocalFoodLog,
   LocalPersonalFood,
   LocalProfileGoals,
   LocalResearchIdentity,
+  LocalSelfExperiment,
   LocalSavedMeal,
   LocalPantryItem,
   LocalShareIdentity,
@@ -111,6 +115,8 @@ type PrimaryEntity =
   | LocalFastingSettings
   | LocalSavedMeal
   | LocalPantryItem
+  | LocalBodyCheckin
+  | LocalSelfExperiment
   | LocalActivityMark
   | LocalAward
   | LocalShareIdentity
@@ -217,6 +223,10 @@ export interface EntityRemovalWithoutJournal {
   fastIds: readonly string[];
   /** Pantry-item ids the merge resolved as buried elsewhere (M240/02, ADR-0015). Same one source as `fastIds`. */
   pantryItemIds: readonly string[];
+  /** Body check-in ids the merge resolved as buried elsewhere (M7 Spec 02). */
+  bodyCheckinIds?: readonly string[];
+  /** Self-experiment ids the merge resolved as buried elsewhere (M7 Spec 06). */
+  selfExperimentIds?: readonly string[];
 }
 
 /**
@@ -251,6 +261,8 @@ export async function removeEntitiesWithoutJournal(
     for (const id of removal.weightEntryIds) resolved.delRow(WEIGHT_ENTRIES_TABLE, id);
     for (const id of removal.fastIds) resolved.delRow(FASTS_TABLE, id);
     for (const id of removal.pantryItemIds) resolved.delRow(PANTRY_ITEMS_TABLE, id);
+    for (const id of removal.bodyCheckinIds ?? []) resolved.delRow(BODY_CHECKINS_TABLE, id);
+    for (const id of removal.selfExperimentIds ?? []) resolved.delRow(SELF_EXPERIMENTS_TABLE, id);
   });
 }
 
@@ -1193,6 +1205,123 @@ export async function replaceLocalPantry(
     for (const item of items) writeEntity(resolved, PANTRY_ITEMS_TABLE, item.id, item);
   });
   return [...items];
+}
+
+/**
+ * Normalizes a custom Label Check watch-list: trims whitespace, lowercases,
+ * drops empties, deduplicates in order, and caps at 60 terms.
+ */
+export function normalizeLabelWatchList(terms: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const normalized: string[] = [];
+  for (const raw of terms) {
+    const cleaned = raw.trim().toLowerCase();
+    if (cleaned === '' || seen.has(cleaned)) continue;
+    seen.add(cleaned);
+    normalized.push(cleaned);
+    if (normalized.length >= 60) break;
+  }
+  return normalized;
+}
+
+/** Custom Label Check watch-list words stored on the profile row. */
+export async function getLocalLabelWatchList({ store }: StoreOption = {}): Promise<string[]> {
+  const profile = await getLocalProfileGoals({ store });
+  return normalizeLabelWatchList(profile?.labelWatchList ?? []);
+}
+
+/** Saves the normalized Label Check watch-list onto the profile row. */
+export async function putLocalLabelWatchList(
+  terms: readonly string[],
+  { store }: StoreOption = {},
+): Promise<string[]> {
+  const normalized = normalizeLabelWatchList(terms);
+  await patchLocalProfileGoals({ labelWatchList: normalized }, { store });
+  return normalized;
+}
+
+// ---------------------------------------------------------------------------
+// Daily gut, urine, and personal symptom check-ins (M7 Spec 02)
+// ---------------------------------------------------------------------------
+
+/** Upserts one body check-in row (keyed by `id`). */
+export async function putLocalBodyCheckin(
+  checkin: LocalBodyCheckin,
+  { store }: StoreOption = {},
+): Promise<LocalBodyCheckin> {
+  writeEntity(await resolveStore(store), BODY_CHECKINS_TABLE, checkin.id, checkin);
+  return checkin;
+}
+
+/** Every body check-in on this device, oldest recorded first. */
+export async function listLocalBodyCheckins({ store }: StoreOption = {}): Promise<LocalBodyCheckin[]> {
+  return readEntities<LocalBodyCheckin>(await resolveStore(store), BODY_CHECKINS_TABLE).toSorted(
+    (left, right) => left.recordedAt - right.recordedAt || left.id.localeCompare(right.id),
+  );
+}
+
+/** Body check-ins recorded on a specific local calendar day (`YYYY-MM-DD`). */
+export async function listLocalBodyCheckinsForDay(
+  dayKey: string,
+  { store }: StoreOption = {},
+): Promise<LocalBodyCheckin[]> {
+  return (await listLocalBodyCheckins({ store })).filter((entry) => entry.dayKey === dayKey);
+}
+
+/** Body check-ins within an inclusive `YYYY-MM-DD` dayKey window. */
+export async function listLocalBodyCheckinsInRange(
+  range: DayKeyRange,
+  { store }: StoreOption = {},
+): Promise<LocalBodyCheckin[]> {
+  return (await listLocalBodyCheckins({ store })).filter(
+    (entry) => entry.dayKey >= range.fromDate && entry.dayKey <= range.toDate,
+  );
+}
+
+/** One body check-in by id, or null. */
+export async function getLocalBodyCheckin(
+  id: string,
+  { store }: StoreOption = {},
+): Promise<LocalBodyCheckin | null> {
+  return readEntity<LocalBodyCheckin>(await resolveStore(store), BODY_CHECKINS_TABLE, id);
+}
+
+/** Removes one body check-in by id and journals the deletion for sync. */
+export async function deleteLocalBodyCheckin(id: string, { store }: StoreOption = {}): Promise<void> {
+  deleteEntity(await resolveStore(store), BODY_CHECKINS_TABLE, id);
+}
+
+// ---------------------------------------------------------------------------
+// Generic N=1 self-experiments (M7 Spec 06)
+// ---------------------------------------------------------------------------
+
+/** Upserts one self-experiment row (keyed by `id`). */
+export async function putLocalSelfExperiment(
+  experiment: LocalSelfExperiment,
+  { store }: StoreOption = {},
+): Promise<LocalSelfExperiment> {
+  writeEntity(await resolveStore(store), SELF_EXPERIMENTS_TABLE, experiment.id, experiment);
+  return experiment;
+}
+
+/** Every self-experiment on this device, newest created first. */
+export async function listLocalSelfExperiments({ store }: StoreOption = {}): Promise<LocalSelfExperiment[]> {
+  return readEntities<LocalSelfExperiment>(await resolveStore(store), SELF_EXPERIMENTS_TABLE).toSorted(
+    (left, right) => right.createdAt - left.createdAt || left.id.localeCompare(right.id),
+  );
+}
+
+/** One self-experiment by id, or null. */
+export async function getLocalSelfExperiment(
+  id: string,
+  { store }: StoreOption = {},
+): Promise<LocalSelfExperiment | null> {
+  return readEntity<LocalSelfExperiment>(await resolveStore(store), SELF_EXPERIMENTS_TABLE, id);
+}
+
+/** Removes one self-experiment by id and journals the deletion for sync. */
+export async function deleteLocalSelfExperiment(id: string, { store }: StoreOption = {}): Promise<void> {
+  deleteEntity(await resolveStore(store), SELF_EXPERIMENTS_TABLE, id);
 }
 
 // ---------------------------------------------------------------------------

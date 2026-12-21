@@ -1471,7 +1471,11 @@
     "recipes": "Tarifler · openplate",
     "awards": "Kayıtların · openplate",
     "whatsNew": "Yenilikler · openplate",
-    "healthConsent": "Açık rızan · openplate"
+    "healthConsent": "Açık rızan · openplate",
+    "checkIn": "Günlük kontrol · openplate",
+    "labelCheck": "Etiket kontrolü · openplate",
+    "summary": "30 günlük özet · openplate",
+    "experiments": "Kişisel deneyler · openplate"
   },
   "nav": {
     "add": "Ekle",
@@ -2261,6 +2265,13 @@
       "photosNote": "Tabak fotoğrafları bu indirmeye dahil edilmez: yalnızca bu cihazda tutulurlar (aşağıdaki \"Bu cihazdaki fotoğraflar\" bölümüne bak), hiçbir zaman bir yedeğe veya dışa aktarıma eklenmezler. İndirdiğin dosya yalnızca kaydettiğin sayıları içerir.",
       "keysNote": "JSON indirmen, birisi günlüğünü seninle paylaştığında kullanılan özel anahtarı ve araştırma takma adının tohumunu içerir. Bu dosyayı tıpkı günlüğün gibi güvende tut.",
       "preparing": "Hazırlanıyor…",
+      "share": {
+        "heading": "Yapay zekanla veya doktorunla paylaş",
+        "description": "Kendi yapay zeka sohbetin için 30 günlük markdown özetini kopyala veya 30 günlük açıklayıcı bir döküm yazdır.",
+        "copyAi": "Yapay zekam için kopyala",
+        "copied": "30 günlük özet kopyalandı",
+        "openSummary": "Yazdırılabilir 30 günlük özet"
+      },
       "title": "Veriler ve yedekleme",
       "yazio": {
         "heading": "YAZIO'dan içe aktar",
@@ -4224,5 +4235,164 @@
         "failed": "Bu değişiklik kaydedilemedi. Tekrar dene."
       }
     }
+  },
+  "checkIn": {
+    "title": "Günlük kontrol",
+    "subtitle": "Dışkı, idrar ve günlük rahatlık durumunu dört hızlı dokunuşla kaydet.",
+    "loading": "Kontroller yükleniyor…",
+    "bristolLabel": "Bristol dışkı tipi",
+    "bristolScale": {
+      "1": "1 · Sert topaklar",
+      "2": "2 · Topaklı",
+      "3": "3 · Çatlak",
+      "4": "4 · Pürüzsüz",
+      "5": "5 · Yumuşak parçalar",
+      "6": "6 · Lapamsı",
+      "7": "7 · Sıvı"
+    },
+    "easeLabel": "Dışkılama kolaylığı",
+    "ease": {
+      "effortless": "Zahmetsiz",
+      "normal": "Normal",
+      "straining": "Ikınmalı",
+      "painful": "Ağrılı",
+      "none": "Boşaltım yok"
+    },
+    "urineColorLabel": "İdrar rengi",
+    "urineColor": {
+      "clear": "Berrak",
+      "pale": "Soluk",
+      "yellow": "Sarı",
+      "amber": "Kehribar",
+      "dark": "Koyu"
+    },
+    "gutComfortLabel": "Bağırsak rahatlığı",
+    "gutComfort": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    },
+    "moreDetails": "Daha fazla ayrıntı (koku, etiketler, belirtiler)",
+    "lessDetails": "Ek ayrıntıları gizle",
+    "urineSmellLabel": "İdrar kokusu",
+    "urineSmell": {
+      "normal": "Normal",
+      "strong": "Ağır",
+      "unusual": "Alışılmadık"
+    },
+    "giTagsLabel": "Sindirim etiketleri",
+    "giTags": {
+      "bloated": "Şişkinlik",
+      "cramps": "Kramplar",
+      "urgent": "Aciliyet",
+      "reflux": "Reflü"
+    },
+    "symptomsLabel": "Kişisel belirtiler",
+    "symptoms": {
+      "joint_stiffness": "Eklem sertliği",
+      "skin_flare": "Cilt alevlenmesi",
+      "brain_fog": "Zihin bulanıklığı",
+      "headache": "Baş ağrısı",
+      "fatigue": "Yorgunluk",
+      "low_energy": "Düşük enerji",
+      "poor_sleep": "Kötü uyku"
+    },
+    "noteLabel": "Kısa not (isteğe bağlı)",
+    "notePlaceholder": "Bugünden hatırlanmaya değer başka bir şey",
+    "save": "Durumu kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Durum bu cihaza kaydedildi.",
+    "nothingSelected": "Kaydetmeden önce en az bir öge seç.",
+    "recentHeading": "Son 14 gün",
+    "recentEmpty": "Son 14 günde kaydedilmiş durum yok.",
+    "delete": "Yoklamayı sil",
+    "deleted": "Yoklama kaldırıldı.",
+    "toPatterns": "Denemeye değer örüntüler",
+    "toExperiments": "Kişisel deneyler"
+  },
+  "labelCheck": {
+    "title": "Etiket kontrolü",
+    "subtitle": "Alerjenlerin, yaşam evren ve takip listenle karşılaştırmak için bir içindekiler listesi yapıştır.",
+    "loading": "Etiket kuralları yükleniyor…",
+    "inputLabel": "İçindekiler listesi",
+    "inputPlaceholder": "Pakette yazan içindekileri yapıştır veya yaz",
+    "clear": "Temizle",
+    "idleNotice": "Yerel bir kontrol çalıştırmak için yukarıya içindekileri yapıştır veya yaz.",
+    "foundHeading": "Yapıştırdığın metindeki eşleşen ögeler",
+    "noneFoundNotice": "Okuyabildiğim kısımda hiçbir şey bulunamadı, bu bir güvenlik kontrolü değildir. Paketi her zaman kendin kontrol et.",
+    "matchedRule": "{{rule}} (\"{{term}}\" ile eşleşti)",
+    "watchListHeading": "Takip listen",
+    "watchListDescription": "Şeker alkolleri veya inülin gibi uzak durduğun ek içerikleri ekle.",
+    "watchListPlaceholder": "İçerik kelimesi ekle (örneğin maltitol)",
+    "addTerm": "Ekle",
+    "suggestedHeading": "Yaygın bağırsak takip listesi terimleri",
+    "profileAllergensLabel": "Profil alerjenleri",
+    "profileAllergensNone": "Ayarlanmadı",
+    "editAllergensLink": "Profilden düzenle",
+    "disclaimer": "Bu cihazda kararlı metin eşleştirme yapılır. Bu, tıbbi bir güvence veya alerjen güvenliği garantisi değildir."
+  },
+  "summary": {
+    "title": "30 günlük özet",
+    "subtitle": "Öğünlerinin ve yoklamalarının sade, açıklayıcı bir kaydı.",
+    "loading": "30 günlük özet oluşturuluyor…",
+    "print": "Yazdır",
+    "copyMarkdown": "Markdown olarak kopyala",
+    "copied": "Kopyalandı",
+    "periodLabel": "Kişisel kayıt: {{from}} - {{to}}",
+    "mealDays": "Öğün girilen günler",
+    "checkinDays": "Giriş yapılan günler",
+    "avgMacros": "Kayıt girilen gün başına ortalama",
+    "bristolHeading": "Bristol dışkı sayıları",
+    "stoolEaseHeading": "Dışkılama kolaylığı sayıları",
+    "urineHeading": "İdrar gözlemleri",
+    "tagsAndSymptomsHeading": "Sindirim etiketleri ve belirtileri",
+    "timelineHeading": "Günlük zaman çizelgesi",
+    "empty": "Bu 30 günlük aralıkta kaydedilmiş bir öğün veya giriş yok.",
+    "disclaimer": "Yalnızca kişisel kayıttır. Tıbbi tavsiye veya tanı değil, kendi günlüğündeki açıklayıcı sayımlardır."
+  },
+  "experiments": {
+    "title": "Bireysel deneyler",
+    "subtitle": "Herhangi bir yiyecek ya da alışkanlık seç, test ve kontrol günleri için yazı tura at ve kendi girişlerini say.",
+    "loading": "Bireysel deneyler yükleniyor…",
+    "newHeading": "Kişisel bir test başlat",
+    "subjectLabel": "Neyi test etmek istiyorsun?",
+    "subjectPlaceholder": "Örneğin: akşam tüketilen süt ürünleri, sorbitollü sakızlar, geç saatte kahve",
+    "modeLabel": "Program",
+    "modes": {
+      "coin_flip": "Yazı tura (%50/%50)",
+      "leave_out": "Çıkar",
+      "retest": "Çıkar ve yeniden dene"
+    },
+    "durationLabel": "Süre",
+    "start": "Deneyi başlat",
+    "activeHeading": "Aktif deneyler",
+    "completedHeading": "Tamamlanan deneyler",
+    "empty": "Henüz aktif bir deney yok.",
+    "testDay": "Test günü",
+    "controlDay": "Kontrol günü",
+    "followed": "Uyuldu",
+    "skipped": "Atlandı",
+    "markComplete": "Tamamla",
+    "delete": "Deneyi sil",
+    "copyResult": "Özeti kopyala",
+    "copied": "Kopyalandı"
+  },
+  "patterns": {
+    "heading": "Test etmeye değer kalıplar",
+    "worthTestingBadge": "Kişisel bir teste değer",
+    "insufficient": "Aralıkları karşılaştırmak için en az 14 gün boyunca yiyecekleri ve günlük durum kontrollerini günlüğe kaydet (şu anda {{count}} gün).",
+    "noneStandingOut": "Şu anda bir test önerecek kadar güçlü tek bir yiyecek sinyali öne çıkmadı.",
+    "partialCoverage": "Bu aralıktaki bazı öğünlerde tam lif veya poliol ayrıntıları eksikti, bu yüzden kapsam kısmidir.",
+    "startExperiment": "Kişisel bir test başlat",
+    "copyAiHeading": "Yapay zekam için kopyala",
+    "copyAiDescription": "Claude, ChatGPT, Gemini veya yerel bir modele yapıştırmak için 30 günlük bir markdown özetini kopyala.",
+    "includeCheckins": "Sindirim, idrar ve semptom kontrollerini dahil et",
+    "includePantry": "Kilerdeki öğeleri dahil et",
+    "copyAiButton": "30 günlük özeti kopyala",
+    "copiedAi": "30 günlük özet panoya kopyalandı.",
+    "openSummary": "Yazdırılabilir 30 günlük özet",
+    "openExperiments": "Kendi üzerinde deneyler"
   }
 }

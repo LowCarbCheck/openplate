@@ -38,17 +38,20 @@ import type { SyncMetaPayload } from './engine/envelope/types';
 import type {
   LocalActivityMark,
   LocalAward,
+  LocalBodyCheckin,
   LocalFast,
   LocalFastingSettings,
   LocalFoodLog,
   LocalPantryItem,
   LocalPersonalFood,
   LocalProfileGoals,
+  LocalSelfExperiment,
   LocalWeightEntry,
 } from '#app/lib/local-store';
 import {
   ACTIVITY_MARKS_TABLE,
   AWARDS_TABLE,
+  BODY_CHECKINS_TABLE,
   entityKey as buildEntityKey,
   DELETE_JOURNAL_TAG_BY_TABLE,
   FASTING_SETTINGS_TABLE,
@@ -58,6 +61,7 @@ import {
   PERSONAL_FOODS_TABLE,
   PROFILE_GOALS_TABLE,
   SAVED_MEALS_TABLE,
+  SELF_EXPERIMENTS_TABLE,
   SYNC_ENTITY_TYPE_BY_TABLE,
   WEIGHT_ENTRIES_TABLE,
 } from '#app/lib/local-store/schema';
@@ -130,6 +134,10 @@ export const SYNC_ENTITY_TYPES = {
    * and never stored, so there is nothing here the partition has to hold back.
    */
   pantryItem: SYNC_ENTITY_TYPE_BY_TABLE[PANTRY_ITEMS_TABLE],
+  /** Daily gut, urine, and personal symptom check-in row (M7 Spec 02), merged LWW per id. */
+  bodyCheckin: SYNC_ENTITY_TYPE_BY_TABLE[BODY_CHECKINS_TABLE],
+  /** User-defined N=1 self-experiment row (M7 Spec 06), merged LWW per id. */
+  selfExperiment: SYNC_ENTITY_TYPE_BY_TABLE[SELF_EXPERIMENTS_TABLE],
   /**
    * THE FASTING ROUTINE (the fasting rework), the singleton settings record.
    *
@@ -385,6 +393,8 @@ export type SyncEntityValue =
   | LocalProfileGoals
   | LocalFast
   | LocalPantryItem
+  | LocalBodyCheckin
+  | LocalSelfExperiment
   | LocalFastingSettings
   | LocalActivityMark
   | LocalAward
@@ -414,6 +424,8 @@ function flattenSnapshot(snapshot: SyncedSnapshot): FlatEntity[] {
     // reconciles them on screen exactly as they already reconcile two captures
     // on one device.
     ...snapshot.pantryItems.map((entry) => toFlat(SYNC_ENTITY_TYPES.pantryItem, entry.id, entry)),
+    ...(snapshot.bodyCheckins ?? []).map((entry) => toFlat(SYNC_ENTITY_TYPES.bodyCheckin, entry.id, entry)),
+    ...(snapshot.selfExperiments ?? []).map((entry) => toFlat(SYNC_ENTITY_TYPES.selfExperiment, entry.id, entry)),
     // THE ROW IS THE FACT (M235/03). A mark is addressed by its own
     // `${dayKey}#${signal}` id and an award by its catalog key, which is why
     // both can be stamped and merged one row at a time without the engine
@@ -1119,6 +1131,8 @@ export function mergeSnapshots({
     else held.push(entry);
   }
   const mergedPantry: LocalPantryItem[] = [];
+  const mergedBodyCheckins: LocalBodyCheckin[] = [];
+  const mergedSelfExperiments: LocalSelfExperiment[] = [];
   const activityMarks: LocalActivityMark[] = [];
   const awards: LocalAward[] = [];
   let profile: LocalProfileGoals | null = null;
@@ -1174,6 +1188,16 @@ export function mergeSnapshots({
     if (entity.entityType === SYNC_ENTITY_TYPES.pantryItem) {
       // SAFETY: the `pantryItem` tag is only ever attached to a `LocalPantryItem`.
       mergedPantry.push(entity.value as LocalPantryItem);
+      continue;
+    }
+    if (entity.entityType === SYNC_ENTITY_TYPES.bodyCheckin) {
+      // SAFETY: the `bodyCheckin` tag is only ever attached to a `LocalBodyCheckin`.
+      mergedBodyCheckins.push(entity.value as LocalBodyCheckin);
+      continue;
+    }
+    if (entity.entityType === SYNC_ENTITY_TYPES.selfExperiment) {
+      // SAFETY: the `selfExperiment` tag is only ever attached to a `LocalSelfExperiment`.
+      mergedSelfExperiments.push(entity.value as LocalSelfExperiment);
       continue;
     }
     if (entity.entityType === SYNC_ENTITY_TYPES.activityMark) {
@@ -1268,6 +1292,8 @@ export function mergeSnapshots({
       // same thing they already do when they photograph the same fridge twice
       // on one device.
       pantryItems: mergedPantry,
+      bodyCheckins: mergedBodyCheckins,
+      selfExperiments: mergedSelfExperiments,
       // MARKS AND AWARDS ARE MERGED (M235/03), which replaces the pass-through
       // placeholder M235/02 left here.
       //
@@ -1415,6 +1441,8 @@ function canonicalize(payload: StampedSnapshot) {
       // already catch it; the list is compared as well, sorted through `byId`,
       // exactly as `fasts` and `savedMeals` above it are.
       pantryItems: byId(payload.snapshot.pantryItems),
+      bodyCheckins: byId(payload.snapshot.bodyCheckins ?? []),
+      selfExperiments: byId(payload.snapshot.selfExperiments ?? []),
       profile: payload.snapshot.profile,
       // The routine IS included, for the same reason `profile` beside it is:
       // it is merged, so a device that changes it has something another device

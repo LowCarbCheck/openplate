@@ -90,6 +90,7 @@ export const ROUTE_TREE: readonly RouteTreeEntry[] = [
   // and Back from it belongs on the list it was built from.
   // ---------------------------------------------------------------------------
   { pattern: '/pantry/recipes', parent: '/pantry' },
+  { pattern: '/label-check', parent: '/pantry' },
 
   // ---------------------------------------------------------------------------
   // Under the progress screen. The record (M235/06) is reached from the streak
@@ -97,10 +98,14 @@ export const ROUTE_TREE: readonly RouteTreeEntry[] = [
   // which is also what its own `handle.backTo` says.
   // ---------------------------------------------------------------------------
   { pattern: '/awards', parent: '/trends' },
+  { pattern: '/summary', parent: '/trends' },
+  { pattern: '/experiments', parent: '/trends' },
 
   // ---------------------------------------------------------------------------
   // Under the diary.
   // ---------------------------------------------------------------------------
+  // Daily gut, urine, and symptom check-in (M7 Spec 02).
+  { pattern: '/check-in', parent: '/diary' },
   // One logged entry. `diary.entry.$id.tsx`'s own `handle.backTo` is `/diary`,
   // and its loader narrows that to the entry's own DAY (`?date=`), which is
   // the same pathname; the ledger's pop matches on pathname, so both agree.

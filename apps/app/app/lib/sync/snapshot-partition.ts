@@ -109,6 +109,12 @@ export const SNAPSHOT_KEY_REGIONS = {
   // twice without this line moving: the pantry was passed through from the
   // local side until M240/02 (ADR-0015) and is merged now.
   pantryItems: 'shared',
+  // Daily gut, urine, and symptom check-ins plus user-defined N=1 self-experiments
+  // (M7 Spec 02 and Spec 06). `shared` means included in an explicit whole-diary
+  // clinician share grant (ADR-0002), not key material. Shared Family Vaults
+  // (Spec 03) use a separate household key and never read these personal tables.
+  bodyCheckins: 'shared',
+  selfExperiments: 'shared',
   // The activity marks and the awards (M235/02). `shared`, and the reasoning is
   // the pantry's one row up: there is no key material in either and no trust
   // pin, which are the only two things `owner-private` is for, and a clinician
@@ -311,12 +317,27 @@ export function partitionSnapshot(snapshot: LocalStoreSnapshot): SnapshotPartiti
 
   const { foods, foodLogs, weightEntries, profile, fasts, fastingSettings, savedMeals, pantryItems } = snapshot;
   const { activityMarks, awards } = snapshot;
+  const bodyCheckins = snapshot.bodyCheckins ?? [];
+  const selfExperiments = snapshot.selfExperiments ?? [];
   const { shareIdentity, sharePeers, researchIdentity, studyEnrolments } = snapshot;
   // Written out name by name, and the two literals are the type-level half of
   // the same guard: move a key between regions in the map above, or add one,
   // and these stop compiling until a human has put it on a side.
   return {
-    shareable: { foods, foodLogs, weightEntries, profile, fasts, fastingSettings, savedMeals, pantryItems, activityMarks, awards },
+    shareable: {
+      foods,
+      foodLogs,
+      weightEntries,
+      profile,
+      fasts,
+      fastingSettings,
+      savedMeals,
+      pantryItems,
+      bodyCheckins,
+      selfExperiments,
+      activityMarks,
+      awards,
+    },
     ownerPrivate: { shareIdentity, sharePeers, researchIdentity, studyEnrolments },
   };
 }
@@ -339,6 +360,8 @@ export function partitionSnapshot(snapshot: LocalStoreSnapshot): SnapshotPartiti
 export function recomposeSnapshot({ shareable, ownerPrivate }: SnapshotPartition): LocalStoreSnapshot {
   const { foods, foodLogs, weightEntries, profile, fasts, fastingSettings, savedMeals, pantryItems } = shareable;
   const { activityMarks, awards } = shareable;
+  const bodyCheckins = shareable.bodyCheckins ?? [];
+  const selfExperiments = shareable.selfExperiments ?? [];
   return {
     foods,
     foodLogs,
@@ -348,6 +371,8 @@ export function recomposeSnapshot({ shareable, ownerPrivate }: SnapshotPartition
     fastingSettings,
     savedMeals,
     pantryItems,
+    bodyCheckins,
+    selfExperiments,
     activityMarks,
     awards,
     ...ownerPrivate,
