@@ -7,13 +7,17 @@ change moves the minor.
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-21
+
+Note for operators: this release runs additive migration 0038 on start (`accounts.is_practitioner`, household vault tables, and hosted MCP tables). Household routes stay dark until `SYNC_HOUSEHOLDS=true` and hosted MCP routes stay dark until `MCP_ENABLED=true`.
+
 ### Added
 
-- **Shared household vault, hosted MCP Agent View, and free practitioner seat.** Migration 0038 adds `accounts.is_practitioner`, household vault tables (`households`, `household_members`, `household_blobs`), and hosted MCP tables (`mcp_tokens`, `mcp_agent_views`, `mcp_write_inbox`, `mcp_audit_logs`). Household routes (`/v1/households/*`) stay dark by default until `SYNC_HOUSEHOLDS=true`, enforce a 6-adult cap, isolate household data from personal diaries, and require atomic `keyVersion` rotation on member removal. Hosted MCP routes (`/v1/mcp/*`, `POST /mcp`) stay dark by default until `MCP_ENABLED=true`, read only an explicitly opted-in plaintext Agent View (check-ins off by default), queue agent writes into a Write Inbox, and hard-reject tokens combining household and personal scopes.
+- **Shared household vault, hosted MCP Agent View, and free practitioner seat.** Migration 0038 adds `accounts.is_practitioner`, household vault tables (`households`, `household_members`, `household_blobs`), and hosted MCP tables (`mcp_tokens`, `mcp_agent_views`, `mcp_write_inbox`, `mcp_audit_logs`). Household routes (`/v1/households/*`) stay dark by default until `SYNC_HOUSEHOLDS=true`, enforce a 6-adult cap, isolate household data from personal diaries, and require atomic `keyVersion` rotation on member removal. Hosted MCP routes (`/v1/mcp/*`, `POST /mcp`) stay dark by default until `MCP_ENABLED=true`, read only an explicitly opted-in plaintext Agent View (check-ins off by default), queue agent writes into a Write Inbox, and hard-reject tokens combining household and personal scopes. ([f5b963e3](https://github.com/LowCarbCheck/openplate/commit/f5b963e3), [72cc528e](https://github.com/LowCarbCheck/openplate/commit/72cc528e), [5579831a](https://github.com/LowCarbCheck/openplate/commit/5579831a))
 
 ### Changed
 
-- **Standard AI tier output cap.** `ai-tiers.json` sets `maxOutputTokens: 2048` on the default tier so runaway responses cannot inflate managed AI costs.
+- **Standard AI tier output cap.** `ai-tiers.json` sets `maxOutputTokens: 2048` on the default tier so runaway responses cannot inflate managed AI costs. ([a99c7ad5](https://github.com/LowCarbCheck/openplate/commit/a99c7ad5))
 
 ## [0.41.0] - 2026-11-06
 
