@@ -486,6 +486,8 @@ services:
 
       # "true" lets a person share their diary with a clinician. Off by default.
       SYNC_SHARING: ${SYNC_SHARING:-false}
+      SYNC_HOUSEHOLDS: ${SYNC_HOUSEHOLDS:-false}
+      MCP_ENABLED: ${MCP_ENABLED:-false}
       # "true" opens the research console at /study, and makes this server
       # hold study data. Read openplate-core's .env.example first. Off by default.
       SYNC_RESEARCH: ${SYNC_RESEARCH:-false}

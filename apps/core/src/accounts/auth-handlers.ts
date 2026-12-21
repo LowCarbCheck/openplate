@@ -401,6 +401,7 @@ async function toAccountView(account: AccountRecord, ctx: AuthContext): Promise<
     email: account.email,
     displayName: account.displayName,
     role: account.role,
+    isPractitioner: account.isPractitioner ?? false,
     dailyAiLimit: account.dailyAiLimit,
     aiLimitPeriod: account.aiLimitPeriod,
     aiUsedToday,

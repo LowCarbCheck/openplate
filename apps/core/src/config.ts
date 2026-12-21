@@ -555,6 +555,10 @@ export interface ServiceConfig {
    * must be indistinguishable from one where the feature was never written.
    */
   sharingEnabled: boolean;
+  /** Whether this instance enables ADR-0011 shared household vaults (`SYNC_HOUSEHOLDS`). Dark by default. */
+  householdsEnabled: boolean;
+  /** Whether this instance enables ADR-0012 hosted MCP Agent View and Write Inbox (`MCP_ENABLED`). Dark by default. */
+  mcpEnabled: boolean;
   /**
    * Whether this instance implements ADR-0003's research contributions.
    *
@@ -2226,6 +2230,8 @@ export function parseConfig(env: NodeJS.ProcessEnv): ServiceConfig {
     push: parsePush(env),
     pushEndpointHosts: parsePushEndpointHosts(env),
     sharingEnabled: parseBoolean(env, 'SYNC_SHARING', false),
+    householdsEnabled: parseBoolean(env, 'SYNC_HOUSEHOLDS', false),
+    mcpEnabled: parseBoolean(env, 'MCP_ENABLED', false),
     researchEnabled: parseBoolean(env, 'SYNC_RESEARCH', false),
     feedbackEnabled: parseBoolean(env, 'SYNC_FEEDBACK', false),
     feedbackDailyLimit: parsePositiveInteger(env, 'FEEDBACK_DAILY_LIMIT', DEFAULT_FEEDBACK_DAILY_LIMIT),

@@ -31,6 +31,8 @@ import { purgeExpiredTrialHashes } from './db/trial-hash-retention.js';
 import { createDrizzleShareStore } from './db/share-store.js';
 import { createDrizzleRotationStore } from './db/rotation-store.js';
 import { createDrizzleResearchStore } from './db/research-store.js';
+import { createDrizzleHouseholdStore } from './households/store.js';
+import { createDrizzleMcpStore } from './mcp/store.js';
 import { createDrizzleInstanceSettingsStore } from './db/settings-store.js';
 import { startInstanceSettings } from './instance/instance-settings.js';
 import { deriveServerSecrets } from './lib/server-secrets.js';
@@ -488,6 +490,8 @@ async function main(): Promise<void> {
   // `server/create-app.ts`. Decided independently of `shares`: neither flag
   // implies the other.
   const research = config.researchEnabled ? createDrizzleResearchStore(database.db) : null;
+  const households = config.householdsEnabled ? createDrizzleHouseholdStore(database.db) : null;
+  const mcp = config.mcpEnabled ? createDrizzleMcpStore(database.db, secrets.mcpTokenPepper) : null;
 
   // `null` unless SYNC_FEEDBACK is on, which leaves the whole `/v1/feedback`
   // subtree answering the ordinary unknown-path 404, see
@@ -582,6 +586,8 @@ async function main(): Promise<void> {
     plans: config.plans,
     shares,
     research,
+    households,
+    mcp,
     feedback,
     pulse,
     push,
@@ -632,6 +638,8 @@ async function main(): Promise<void> {
       aiBudgetWatch: budgetWatch !== null,
       sharing: shares !== null,
       research: research !== null,
+      households: households !== null,
+      mcp: mcp !== null,
       feedback: feedback !== null,
       memberInvites: config.memberInvites !== null,
       // Which member door, and the scan trial, never a number.

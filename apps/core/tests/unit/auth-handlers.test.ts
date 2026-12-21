@@ -751,6 +751,8 @@ test('GET /account reports the whole AccountView, including today’s AI spend',
     'invitesLeft',
     // M253/11: why `invitesLeft` is 0 for a scan trial nobody has paid for.
     'invitesNeedAPlan',
+    // M7 Spec 08: Free Dietitian / Practitioner seat flag.
+    'isPractitioner',
     'role',
     'suspendedAt',
     // M267: the day limit's end, `null` here because this account has no scan trial.

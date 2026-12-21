@@ -213,6 +213,12 @@ export const accounts = pgTable(
      */
     trialScans: integer('trial_scans'),
     /**
+     * Free Dietitian / Practitioner seat flag (M7 Spec 08). When true, this
+     * account is recognized as a clinician/practitioner viewer on `/shared`
+     * with zero subscription required and zero managed AI allowance by default.
+     */
+    isPractitioner: boolean('is_practitioner').default(false).notNull(),
+    /**
      * How many of those scans are used. Moved only by the proxy's claim and
      * its give-back (`ai/quota-store.ts`), each one statement whose `WHERE`
      * is the bound, so it never passes `trial_scans` and never goes below 0.
@@ -1896,3 +1902,120 @@ export const feedbackReportsRelations = relations(feedbackReports, ({ one }) => 
 export const feedbackImagesRelations = relations(feedbackImages, ({ one }) => ({
   report: one(feedbackReports, { fields: [feedbackImages.reportId], references: [feedbackReports.id] }),
 }));
+
+// =============================================================================
+// Shared Household Vault (M7 Spec 03, ADR-0011)
+// =============================================================================
+
+export const households = pgTable('households', {
+  id: serial('id').primaryKey(),
+  ownerAccountId: integer('owner_account_id')
+    .notNull()
+    .references(() => accounts.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  keyVersion: integer('key_version').default(1).notNull(),
+  maxMembers: integer('max_members').default(6).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const householdMembers = pgTable(
+  'household_members',
+  {
+    householdId: integer('household_id')
+      .notNull()
+      .references(() => households.id, { onDelete: 'cascade' }),
+    accountId: integer('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    role: text('role').$type<'owner' | 'adult'>().default('adult').notNull(),
+    wrappedHouseholdDek: bytea('wrapped_household_dek').notNull(),
+    keyVersion: integer('key_version').default(1).notNull(),
+    recipientKeyFingerprint: text('recipient_key_fingerprint').notNull(),
+    joinedAt: timestamp('joined_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.householdId, table.accountId] }),
+    index('household_members_account_idx').on(table.accountId),
+  ],
+);
+
+export const householdBlobs = pgTable('household_blobs', {
+  householdId: integer('household_id')
+    .primaryKey()
+    .references(() => households.id, { onDelete: 'cascade' }),
+  version: integer('version').default(0).notNull(),
+  keyVersion: integer('key_version').default(1).notNull(),
+  envelopeVersion: integer('envelope_version').default(1).notNull(),
+  ciphertext: bytea('ciphertext').notNull(),
+  sizeBytes: integer('size_bytes').notNull(),
+  updatedByAccountId: integer('updated_by_account_id').references(() => accounts.id, { onDelete: 'set null' }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+// =============================================================================
+// Hosted MCP Agent View, Write Inbox, Scoped Tokens, and Audit (M7 Spec 04, ADR-0012)
+// =============================================================================
+
+export const mcpTokens = pgTable(
+  'mcp_tokens',
+  {
+    id: text('id').primaryKey(),
+    accountId: integer('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    householdId: integer('household_id').references(() => households.id, { onDelete: 'cascade' }),
+    label: text('label').notNull(),
+    tokenHash: text('token_hash').notNull(),
+    scopeFamily: text('scope_family').$type<'personal' | 'household'>().notNull(),
+    scopes: text('scopes').array().notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex('mcp_tokens_hash_idx').on(table.tokenHash),
+    index('mcp_tokens_account_idx').on(table.accountId),
+  ],
+);
+
+export const mcpAgentViews = pgTable('mcp_agent_views', {
+  accountId: integer('account_id')
+    .primaryKey()
+    .references(() => accounts.id, { onDelete: 'cascade' }),
+  payload: jsonb('payload').$type<JsonObject>().notNull(),
+  includesCheckins: boolean('includes_checkins').default(false).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const mcpWriteInbox = pgTable(
+  'mcp_write_inbox',
+  {
+    id: text('id').primaryKey(),
+    accountId: integer('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    tokenId: text('token_id').references(() => mcpTokens.id, { onDelete: 'set null' }),
+    kind: text('kind').$type<'meal' | 'body_checkin' | 'pantry' | 'experiment_day'>().notNull(),
+    payload: jsonb('payload').$type<JsonObject>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('mcp_write_inbox_account_idx').on(table.accountId)],
+);
+
+export const mcpAuditLogs = pgTable(
+  'mcp_audit_logs',
+  {
+    id: serial('id').primaryKey(),
+    accountId: integer('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    tokenId: text('token_id'),
+    toolName: text('tool_name').notNull(),
+    scopeFamily: text('scope_family').$type<'personal' | 'household'>().notNull(),
+    outcome: text('outcome').$type<'ok' | 'denied' | 'error'>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('mcp_audit_logs_account_idx').on(table.accountId)],
+);

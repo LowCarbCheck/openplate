@@ -52,6 +52,8 @@ export interface AccountRecord {
    * effective value: that is the proxy's and the account view's to compute.
    */
   capabilities: string[] | null;
+  /** Free Dietitian / Practitioner seat flag (M7 Spec 08). */
+  isPractitioner?: boolean;
   /**
    * Non-`null` while the account is suspended. Every caller that authenticates
    * an account MUST check this — login, refresh, the bearer middleware and the
@@ -600,6 +602,7 @@ export interface UpdateStandingInput {
    * Written by an operator and by the biller's credential.
    */
   capabilities?: string[] | null;
+  isPractitioner?: boolean;
   displayName?: string | null;
   /**
    * The operator's label (`admin/account-label.ts`), already trimmed and

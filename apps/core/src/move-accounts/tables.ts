@@ -159,6 +159,8 @@ export const ACCOUNT_SET_COLUMNS = [
   'mail_language',
   'first_scan_mail_sent_at',
   'quiet_mail_sent_at',
+  // Free Dietitian / Practitioner seat flag (migration 0038): defaults to false on target.
+  'is_practitioner',
 ] as const;
 
 /** The account columns a source may lack, because the move never reads them from there. */
@@ -172,6 +174,7 @@ export const ACCOUNT_COLUMNS_ABSENT_FROM_OLDER_SOURCES = [
   'mail_language',
   'first_scan_mail_sent_at',
   'quiet_mail_sent_at',
+  'is_practitioner',
 ] as const;
 
 /** One source account row, by id, copied columns only. */
@@ -383,6 +386,15 @@ export const SKIPPED_TABLES = [
   'pulse_presence',
   'pulse_idempotency',
   'instance_settings',
+  // M7 Wave 2 multi-account households and instance-scoped hosted MCP tables:
+  // credentials, plaintext Agent Views, and multi-member vaults are recreated on the target.
+  'households',
+  'household_members',
+  'household_blobs',
+  'mcp_tokens',
+  'mcp_agent_views',
+  'mcp_write_inbox',
+  'mcp_audit_logs',
 ] as const;
 
 /** Every table the move copies rows into, `accounts` included. */

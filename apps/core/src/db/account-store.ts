@@ -116,6 +116,7 @@ function mapAccountRow(row: AccountRow): AccountRecord {
     allowanceExpiresAt: row.allowanceExpiresAt,
     freeDailyAiLimit: row.freeDailyAiLimit,
     capabilities: row.capabilities,
+    isPractitioner: row.isPractitioner,
     trialScans: row.trialScans,
     trialScansUsed: row.trialScansUsed,
     trialEndsAt: row.trialEndsAt,
@@ -560,6 +561,7 @@ export function createDrizzleAccountStore(db: Database, options: DrizzleAccountS
       if (input.allowanceExpiresAt !== undefined) changes.allowanceExpiresAt = input.allowanceExpiresAt;
       if (input.freeDailyAiLimit !== undefined) changes.freeDailyAiLimit = input.freeDailyAiLimit;
       if (input.capabilities !== undefined) changes.capabilities = input.capabilities;
+      if (input.isPractitioner !== undefined) changes.isPractitioner = input.isPractitioner;
       if (input.trialScans !== undefined) changes.trialScans = input.trialScans;
       if (input.displayName !== undefined) changes.displayName = input.displayName;
       if (input.label !== undefined) changes.label = input.label;

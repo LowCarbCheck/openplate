@@ -286,6 +286,8 @@ export interface AccountView {
   email: string;
   displayName: string | null;
   role: AccountRole;
+  /** Free Dietitian / Practitioner seat flag (M7 Spec 08). Additive, ignored by older clients. */
+  isPractitioner?: boolean;
   /**
    * The paid window's AI limit, counted per {@link AccountView.aiLimitPeriod}.
    * `0` means no paid limit.

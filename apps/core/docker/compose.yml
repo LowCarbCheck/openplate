@@ -120,6 +120,8 @@ services:
       # `.env` is all it takes. Empty means the default.
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
       SYNC_SHARING: ${SYNC_SHARING:-false}
+      SYNC_HOUSEHOLDS: ${SYNC_HOUSEHOLDS:-false}
+      MCP_ENABLED: ${MCP_ENABLED:-false}
       SYNC_RESEARCH: ${SYNC_RESEARCH:-false}
       # Reported estimates. On, this service KEEPS the photograph and the
       # figures a person reports, readable, for its retention window. The two

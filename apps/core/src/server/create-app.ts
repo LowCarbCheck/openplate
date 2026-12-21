@@ -118,6 +118,10 @@ import { DEFAULT_SERVICE_MAX_DAILY_AI_LIMIT, enforceServicePrincipalScope } from
 import { registerSyncRoutes } from './register-routes.js';
 import { SHARE_API_PREFIXES, registerShareRoutes } from './share-routes.js';
 import { RESEARCH_API_PREFIXES, registerResearchRoutes } from './research-routes.js';
+import { HOUSEHOLDS_API_PREFIX, registerHouseholdRoutes } from '../households/routes.js';
+import type { HouseholdStore } from '../households/store.js';
+import { MCP_API_PREFIX, MCP_HTTP_PATH, registerMcpRoutes } from '../mcp/routes.js';
+import type { McpStore } from '../mcp/store.js';
 import { registerRotateDekRoute } from './rotate-dek-route.js';
 import { CHAT_COMPLETIONS_PATH, registerAiRoute } from '../ai/register-ai-route.js';
 import { NO_INSTANCE_STANDING } from '../accounts/instance-standing.js';
@@ -363,6 +367,10 @@ export interface CreateAppOptions {
    * mounted-but-refusing surface.
    */
   shares?: SyncShareStore | null;
+  /** Shared household vault store (ADR-0011), or null when `SYNC_HOUSEHOLDS` is unset. */
+  households?: HouseholdStore | null;
+  /** Hosted MCP store (ADR-0012), or null when `MCP_ENABLED` is unset. */
+  mcp?: McpStore | null;
   /**
    * The study graph's storage, or `null`/absent for "this instance does not
    * host research contributions", the default, and what every deployment
@@ -624,6 +632,18 @@ export function createApp(options: CreateAppOptions): Express {
     app.use(PUSH_API_PREFIX, handleNotFound);
   }
 
+  // Dark-by-default terminators for ADR-0011 households and ADR-0012 hosted MCP,
+  // mounted ahead of authentication so unconfigured instances return 404 to everyone.
+  const households = options.households ?? null;
+  if (households === null) {
+    app.use(HOUSEHOLDS_API_PREFIX, handleNotFound);
+  }
+  const mcp = options.mcp ?? null;
+  if (mcp === null) {
+    app.use(MCP_API_PREFIX, handleNotFound);
+    app.use(MCP_HTTP_PATH, handleNotFound);
+  }
+
   // Every blob/key-record route is behind the bearer gate. `registerSyncRoutes`
   // still does its own `resolveEntitledUser` check, defence in depth, and the
   // seam a future entitlement rule would use.
@@ -683,6 +703,24 @@ export function createApp(options: CreateAppOptions): Express {
   // contributor's diary, the "share with a smaller UI" ADR-0003 forbids.
   if (research !== null) {
     registerResearchRoutes(app, { research, resolveEntitledUser });
+  }
+
+  if (households !== null) {
+    registerHouseholdRoutes(app, {
+      store: households,
+      requireAuth,
+      requireConsent,
+      now,
+    });
+  }
+
+  if (mcp !== null) {
+    registerMcpRoutes(app, {
+      store: mcp,
+      requireAuth,
+      requireConsent,
+      now,
+    });
   }
 
   // THE AI PROXY, OR NOTHING THAT ADMITS TO BEING ONE.

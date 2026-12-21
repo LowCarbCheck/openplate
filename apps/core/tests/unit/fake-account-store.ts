@@ -243,6 +243,7 @@ export function createFakeAccountStore(): FakeAccountStore {
       if (input.allowanceExpiresAt !== undefined) account.allowanceExpiresAt = input.allowanceExpiresAt;
       if (input.freeDailyAiLimit !== undefined) account.freeDailyAiLimit = input.freeDailyAiLimit;
       if (input.capabilities !== undefined) account.capabilities = input.capabilities;
+      if (input.isPractitioner !== undefined) account.isPractitioner = input.isPractitioner;
       if (input.trialScans !== undefined) account.trialScans = input.trialScans;
       if (input.displayName !== undefined) account.displayName = input.displayName;
       if (input.label === null) labelByAccount.delete(input.accountId);

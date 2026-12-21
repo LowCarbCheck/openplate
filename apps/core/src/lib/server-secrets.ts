@@ -44,6 +44,8 @@ export const ESCROW_KEY_LABEL = 'openplate-sync:escrow-key:v1';
  * working.
  */
 export const ACTIVITY_MAIL_UNSUBSCRIBE_KEY_LABEL = 'openplate-core:activity-mail-unsubscribe:v1';
+/** Feeds `mcp/store.ts` HMAC token hashing (M7 Spec 04, ADR-0012). */
+export const MCP_TOKEN_PEPPER_LABEL = 'openplate-core:mcp-token-pepper:v1';
 
 export interface ServerSecrets {
   verifierPepper: string;
@@ -52,6 +54,8 @@ export interface ServerSecrets {
   escrowKey: Buffer;
   /** HMAC key for the activity reminder's unsubscribe token, hex. */
   activityMailUnsubscribeKey: string;
+  /** HMAC key for hashing hosted MCP bearer tokens, hex. */
+  mcpTokenPepper: string;
 }
 
 function deriveSubkey(rootSecret: string, label: string): string {
@@ -69,5 +73,6 @@ export function deriveServerSecrets(rootSecret: string): ServerSecrets {
     // entropy.
     escrowKey: createHmac('sha256', rootSecret).update(ESCROW_KEY_LABEL).digest(),
     activityMailUnsubscribeKey: deriveSubkey(rootSecret, ACTIVITY_MAIL_UNSUBSCRIBE_KEY_LABEL),
+    mcpTokenPepper: deriveSubkey(rootSecret, MCP_TOKEN_PEPPER_LABEL),
   };
 }
