@@ -13,10 +13,18 @@
  * owner-private compartment — and lets this screen be rendered in a test.
  */
 import { useTranslation } from 'react-i18next';
+import { Printer } from 'lucide-react';
 import { displayFoodName } from '#app/lib/food-name';
+import { Button } from '#app/components/ui/button';
 
-import { computeDailyTotals } from '#app/lib/local-store';
+import {
+  BODY_SYMPTOMS,
+  BRISTOL_SCALES,
+  GI_TAGS,
+  computeDailyTotals,
+} from '#app/lib/local-store';
 import type { LocalFoodLog } from '#app/lib/local-store';
+import { buildPrintableThirtyDaySummary } from '#app/lib/self-experiments';
 import type { SharedDiary } from '#app/lib/sync/sharing';
 
 /** How many recent days the read view lists. A clinician wants the recent picture, not an archive. */
@@ -42,18 +50,72 @@ export function summariseSharedDiary(logs: readonly LocalFoodLog[], limit = DAYS
 export function SharedDiaryView({ diary }: { diary: SharedDiary }) {
   const { t, i18n } = useTranslation();
   const days = summariseSharedDiary(diary.snapshot.foodLogs);
+  const checkins = diary.snapshot.bodyCheckins ?? [];
+  const latestDayKey =
+    days[0]?.dayKey ??
+    checkins.map((entry) => entry.dayKey).toSorted().at(-1) ??
+    new Date(diary.createdAt).toISOString().slice(0, 10);
+  const summary30 = buildPrintableThirtyDaySummary({
+    foodLogs: diary.snapshot.foodLogs,
+    bodyCheckins: checkins,
+    endDayKey: latestDayKey,
+    windowDays: 30,
+  });
 
   return (
-    <section className="space-y-4">
-      <header className="space-y-1">
-        <h2 className="text-lg font-semibold">
-          {t('sharing.clinician.patientTitle', { accountId: diary.grantorAccountId })}
-        </h2>
-        <p className="text-xs text-muted-foreground">{t('sharing.clinician.readOnly')}</p>
-        <p className="text-xs text-muted-foreground">
-          {t('sharing.clinician.lastUpdated', { at: new Date(diary.createdAt).toLocaleString() })}
-        </p>
+    <section data-slot="shared-diary-view" className="space-y-4">
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <h2 className="text-lg font-semibold">
+            {t('sharing.clinician.patientTitle', { accountId: diary.grantorAccountId })}
+          </h2>
+          <p className="text-xs text-muted-foreground">{t('sharing.clinician.readOnly')}</p>
+          <p className="text-xs text-muted-foreground">
+            {t('sharing.clinician.lastUpdated', { at: new Date(diary.createdAt).toLocaleString() })}
+          </p>
+        </div>
+        <Button type="button" variant="outline" size="sm" className="print:hidden" onClick={() => window.print()}>
+          <Printer className="h-4 w-4" aria-hidden="true" />
+          {t('summary.print')}
+        </Button>
       </header>
+
+      <div data-slot="shared-thirty-day-summary" className="space-y-3 border bg-card p-4 text-sm">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <p className="font-medium">
+            {t('summary.periodLabel', { from: summary30.fromDayKey, to: summary30.toDayKey })}
+          </p>
+          <p className="text-xs text-muted-foreground tabular-nums">
+            {summary30.daysWithMeals}d meals · {summary30.daysWithCheckins}d check-ins
+          </p>
+        </div>
+        <p className="text-xs text-muted-foreground tabular-nums">
+          {t('summary.avgMacros')}: {summary30.avgKcalPerLoggedDay} kcal, {summary30.avgNetCarbsGPerLoggedDay}g net carbs,{' '}
+          {summary30.avgProteinGPerLoggedDay}g protein, {summary30.avgFiberGPerLoggedDay}g fiber
+        </p>
+        {summary30.daysWithCheckins > 0 && (
+          <div className="grid gap-2 border-t border-border pt-2 text-xs text-muted-foreground sm:grid-cols-2">
+            <div>
+              Bristol:{' '}
+              {BRISTOL_SCALES.filter((scale) => summary30.bristolCounts[scale] > 0)
+                .map((scale) => `T${scale} (${summary30.bristolCounts[scale]})`)
+                .join(', ') || 'none'}
+            </div>
+            <div>
+              Tags/symptoms:{' '}
+              {[
+                ...GI_TAGS.filter((tag) => summary30.giTagCounts[tag] > 0).map(
+                  (tag) => `${tag} (${summary30.giTagCounts[tag]})`,
+                ),
+                ...BODY_SYMPTOMS.filter((sym) => summary30.symptomCounts[sym] > 0).map(
+                  (sym) => `${sym} (${summary30.symptomCounts[sym]})`,
+                ),
+              ].join(', ') || 'none'}
+            </div>
+          </div>
+        )}
+        <p className="text-xs text-muted-foreground">{summary30.disclaimer}</p>
+      </div>
 
       {days.length === 0 && <p className="text-sm text-muted-foreground">{t('sharing.clinician.noEntries')}</p>}
 
