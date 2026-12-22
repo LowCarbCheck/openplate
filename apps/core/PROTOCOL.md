@@ -251,10 +251,11 @@ computes locally from her own key.
 window; it never supplies a field list. v1 defines one:
 
 `daily-intake:v1`: one row per calendar day in the window, with `date` (day
-granularity, no timestamps), `energyKcal`, `proteinG`, `carbsG`, `fatG`,
-`fiberG`, `loggedEntryCount`. The count exists because a researcher cannot
-otherwise tell "ate nothing" from "did not log"; it is a count, never the
-entries.
+granularity, no timestamps), `energyKcal`, `proteinG`, `carbsG` (total
+carbohydrates, fibre included, normalized across EU and US panel conventions),
+`fatG`, `fiberG`, `loggedEntryCount`. The count exists because a researcher
+cannot otherwise tell "ate nothing" from "did not log"; it is a count, never
+the entries.
 
 A new field is a protocol revision, never a configuration. See ADR-0003.
 
@@ -342,13 +343,15 @@ Both are 256 bits of randomness, both are stored only as a SHA-256 digest, and b
 
 ## 5. Endpoints
 
-Two families, under one versioned namespace:
+The route families:
 
-| Family                  | Prefix                         | Auth                       |
-| ----------------------- | ------------------------------ | -------------------------- |
-| Sync (§5.1 to §5.5)     | `/v1/sync` (`SYNC_API_PREFIX`) | Bearer, always             |
-| Handshake (§5.6)        | `/health`                      | None                       |
-| Account (§5.7 to §5.15) | `/v1/auth`                     | Mixed: stated per endpoint |
+| Family                  | Prefix                         | Auth                                    |
+| ----------------------- | ------------------------------ | --------------------------------------- |
+| Sync (§5.1 to §5.5)     | `/v1/sync` (`SYNC_API_PREFIX`) | Bearer, always                          |
+| Handshake (§5.6)        | `/health`                      | None                                    |
+| Account (§5.7 to §5.15) | `/v1/auth`                     | Mixed: stated per endpoint              |
+| Households (§5.27)      | `/v1/households`               | Bearer, always                          |
+| Hosted MCP (§5.28)      | `/v1/mcp`, `/mcp`              | Bearer; `/mcp` takes a token of its own |
 
 **A suspended account is refused everywhere.** `POST /login`, `POST /refresh`, `POST /recover`, `POST /recover-rotate`, every bearer-guarded route and the admin tree answer `403 {"error":"account-suspended"}`, that exact string, so a client can recognise it and say what happened. On `login` and the recovery paths the check runs AFTER the credential is verified, so an unknown address still gets the ordinary indistinguishable `401`.
 
@@ -903,6 +906,7 @@ Bearer. **Present only where `instance.healthConsent` is non-`null`**; everywher
 | Every route under `/v1/sync` but the two reads below: the blob push, key-record writes and deletes, `rotate-dek`, shares, research | They store or hand on the diary                                                                   |
 | `POST /v1/chat/completions` (§5.19), after the suspension and before the allowance                                                 | The body is a plate photograph                                                                    |
 | `POST /v1/feedback` (§5.25), `/v1/pulse/*` (§5.23), `/v1/push/*` (§5.24)                                                           | Each stores something drawn from the diary                                                        |
+| `/v1/households*` (§5.27), `/v1/mcp/*` (§5.28)                                                                                     | They store the vault of a household, or a readable part of the diary                              |
 | `/v1/plans/*` (§5.22), except the anonymous `GET /v1/plans/prices`                                                                 | Using the account, not agreeing or leaving                                                        |
 | `PATCH /v1/auth/account`, `POST /v1/auth/invites` (§5.21)                                                                          | Using the account, not agreeing or leaving                                                        |
 | `POST /v1/auth/change-passphrase` (§5.14)                                                                                          | Its second half rewrites the compartment on the blob, which is refused, so the whole change waits |
@@ -2212,7 +2216,7 @@ No route ever returns an endpoint or a device key, and the routes log a path, a 
 
 **Present only when the operator set `SYNC_FEEDBACK`.** Without it the path answers the ordinary unknown-path `404` to everybody, credentialed or not, and `GET /health` carries no `instance.feedback` (§5.6). A client MUST read `instance.feedback` before it offers a report. It MUST state the retention window that field advertises and no other.
 
-**This is the one write in this protocol that the server can read.** A person who thinks an estimate is wrong sends the figures of that entry. If the device still has the plate photograph, it sends that too. The person must first agree that both leave the device. The server keeps them readable until the window runs out. [ADR-0006](./docs/adr/0006-a-reported-photograph-is-the-second-hole-in-the-claim.md) explains why this exception exists.
+**This write is readable on the server, on purpose.** Hosted MCP (§5.28) is the other place that holds readable diary content. A person who thinks an estimate is wrong sends the figures of that entry. If the device still has the plate photograph, it sends that too. The person must first agree that both leave the device. The server keeps them readable until the window runs out. [ADR-0006](./docs/adr/0006-a-reported-photograph-is-the-second-hole-in-the-claim.md) explains why this exception exists.
 
 Authenticated with the account's ordinary **access token** (§4.1). An anonymous caller gets the ordinary `401`.
 
@@ -2257,6 +2261,67 @@ The mails are written in the language the person chose (`language`, §5.8 and §
 `GET /v1/admin/activity-mail/stats` (§5.20) counts accounts, not letters. `optedIn` is the accounts whose consent is active now. `sent` is the accounts that were claimed for a kind at least once, a failed send included, and for `quiet` only the most recent spell counts. `cameBack` is the part of `sent` that was seen again after that claim. It says that the person came back, not that the mail brought them.
 
 The token is `<accountId>.<mac>`, where `mac` is base64url HMAC-SHA-256 over the decimal account id, under a subkey of `SERVER_SECRET` with the frozen label `openplate-core:activity-mail-unsubscribe:v1`, compared in constant time. It grants one thing, turning that account's reminders off, and it is never logged. It does not expire: a link in an old mail keeps working.
+
+### 5.27 `/v1/households`: the shared household vault (ADR-0011)
+
+**Present only when the operator set `SYNC_HOUSEHOLDS`.** Without it the whole subtree answers the ordinary unknown-path `404` to everybody, credentialed or not. `/health` does not say whether it is on. Every route takes the account's access token (§4.1) and needs the instance's consent (§5.15.1).
+
+A household is one opaque blob under its own key, the household DEK, and one wrap of that key per member. It is separate from every member's own diary: no route here reads or writes `/v1/sync`. The server stores ciphertext and wraps and never receives the household DEK. [ADR-0011](./docs/adr/0011-household-vault-and-key-rotation.md) lists what a client may put in the blob, and what it may not: food logs, weights, fasts and check-ins stay in the personal diary, and a child is a record in the blob, never an account.
+
+A wrap is `125` bytes, the length of a share wrap (§3.4). **No released client implements this construction yet**, so this section fixes the length and the routes, and not a KDF label or an AAD.
+
+| Route                                          | Who may call it                     | What it does                                                                                      |
+| ---------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `POST /v1/households`                          | Any account                         | Creates a household with the caller as `owner`, at `keyVersion` 1. Answers `201`                  |
+| `GET /v1/households`                           | Any account                         | The households the caller belongs to, each with its members and the caller's own wrap             |
+| `POST /v1/households/:id/members`              | The owner                           | Adds an account as `adult`, with a wrap for it. Answers `201`                                     |
+| `DELETE /v1/households/:id/members/:accountId` | The owner, or the member who leaves | Removes a member and rotates the key, in one transaction                                          |
+| `POST /v1/households/:id/transfer`             | The owner                           | `{"newOwnerAccountId": n}`. Makes another member the owner                                        |
+| `DELETE /v1/households/:id`                    | The owner                           | Dissolves the household, with its blob and every wrap. Answers `204`                              |
+| `GET /v1/households/:id/blob`                  | A member                            | The current `keyVersion`, the caller's wrap and the blob, or `"blob": null` before the first push |
+| `POST /v1/households/:id/blob`                 | A member                            | `{"baseVersion", "keyVersion", "envelopeVersion", "ciphertext"}`. Compare-and-swap, as in §5.1    |
+
+A create and an add carry `wrappedHouseholdDek` (base64) and `recipientKeyFingerprint` (at most 128 characters). A create also carries `name` (at most 80 characters), and an add carries the `accountId`.
+
+Rules a conforming server MUST hold:
+
+1. **At most six members**, checked inside the transaction that adds one. The seventh gets `409 {"error":"member-limit-reached"}`, and an account that already belongs gets `409 {"error":"already-member"}`.
+2. **A removal is a rotation.** The body carries `rotatedWraps`, one new wrap for every member who stays, and optionally `rotatedCiphertext`. A missing wrap is `409 {"error":"incomplete-wraps"}` and nothing changes. On success the household's `keyVersion` goes up by one and the removed member's wrap is gone.
+3. **A push names the key it used.** A `keyVersion` other than the household's is `409 {"error":"key-rotation-required","currentKeyVersion":n}`. A stale `baseVersion` is `409 {"error":"conflict"}` with the current versions.
+4. **An owner cannot walk away from members.** Removing the owner while others remain is `409 {"error":"owner-must-transfer"}`.
+5. **A household the caller does not belong to does not exist.** The blob routes answer `404 {"error":"no such household"}`, the same body as for an unknown id.
+
+The blob has the size limit of §8 (`413`). The server keeps **one version of it, not the tiers of §8**, so a client has no older vault to fall back to.
+
+### 5.28 `/v1/mcp` and `POST /mcp`: hosted MCP (ADR-0012)
+
+**Present only when the operator set `MCP_ENABLED`.** Without it both paths answer the ordinary unknown-path `404`. `/health` does not say whether it is on. No released client uses these routes yet.
+
+**The server can read everything in this section.** An AI agent cannot use ciphertext, so the device publishes a JSON projection of the diary, the **Agent View**, and the server stores it as it is. What an agent writes waits, readable too, in the **Write Inbox** until the device collects it. The DEK is no part of either, and nothing here reads or writes a sync blob or a household blob. [ADR-0012](./docs/adr/0012-hosted-mcp-agent-view-and-write-inbox.md) explains why this exception exists.
+
+The account's own routes take its access token (§4.1) and need the instance's consent (§5.15.1):
+
+| Route                       | What it does                                                                              |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| `PUT /v1/mcp/agent-view`    | `{"payload": {...}, "includesCheckins": false}`. Replaces the Agent View, at most 512 KiB |
+| `GET /v1/mcp/agent-view`    | The stored view, or `404` when there is none                                              |
+| `DELETE /v1/mcp/agent-view` | Deletes it. Answers `204`                                                                 |
+| `GET /v1/mcp/inbox`         | What agents wrote and the device has not collected                                        |
+| `DELETE /v1/mcp/inbox/:id`  | Drops one item, after the device merged or refused it. Answers `204`                      |
+| `POST /v1/mcp/tokens`       | `{"label", "scopes", "householdId"}`. Mints a token and returns it once                   |
+| `GET /v1/mcp/tokens`        | The tokens, with scopes and last use, never the token values                              |
+| `DELETE /v1/mcp/tokens/:id` | Revokes one. The next call with it gets `401`. Answers `204`                              |
+| `GET /v1/mcp/audit`         | The newest 50 tool calls: token, tool, scope family, outcome, time                        |
+
+`POST /mcp` is the MCP endpoint itself, JSON-RPC 2.0 over Streamable HTTP. It takes an MCP token as its bearer and never the account's access token.
+
+Rules a conforming server MUST hold:
+
+1. **Two families of scope, never mixed.** Personal: `diary:read`, `diary:write`, `checkins:read`, `checkins:write`, `experiments:read`, `experiments:write`. Household: `pantry:read`, `pantry:write`, `recipes:read`, `household:read`. A request for scopes of both is `400 {"error":"scope-mix-forbidden"}`, and so is a personal token that names a `householdId`. The check runs again on every call.
+2. **Check-ins are out unless the person put them in.** Where `includesCheckins` is not `true` the server drops `bodyCheckins` from the payload before it stores it. Reading them also needs the `checkins:read` scope.
+3. **An agent never writes to the diary.** A write tool appends one item to the Write Inbox, and the device merges it.
+4. **A token value is stored as a keyed hash only**, and is shown once, when it is minted.
+5. **Every tool call leaves an audit row**, a refused one included, and never what was read or written.
 
 ## 6. Version handshake: required, and required to fail closed
 
@@ -2360,8 +2425,10 @@ Being honest about the metadata, because "end-to-end encrypted" is often heard a
 - **The sharing graph**, on a deployment with `SYNC_SHARING` set (§5.16): which account has granted read access to which other account, when the grant was made, and when the grantee exercises it. That is a relationship graph, and a genuine expansion of what this service knows, and in the setting the feature was built for (a patient and their dietician), an edge in that graph is itself health-adjacent personal data, because it says someone is under care. It is the minimum needed to authorise the read; both ends consent, since the grantor creates the row and the grantee can delete their side; and the edge is hard-deleted on revocation and cascades away when either account is deleted. A deployment that does not set `SYNC_SHARING` stores no such graph and has no table to put one in.
 
 - **Reported estimates**, on a deployment with `SYNC_FEEDBACK` set (§5.25, ADR-0006): the figures of each entry a person chose to report, the plate photograph when the device still had one, the account id, the consent record and the arrival time, all readable. They are kept for `instance.feedback.retentionDays`, then deleted by a sweep, and they go with the account. An operator can read them through §5.20, and every read of a photograph is logged. A deployment without the flag has no report and no photograph to hold.
+- **The household graph**, on a deployment with `SYNC_HOUSEHOLDS` set (§5.27, ADR-0011): each household's name, which accounts belong to it, who owns it and when each joined, the size of the vault, and when and by which account it was last written. The vault itself is ciphertext. The household goes with its owner's account, and a membership with the member's.
+- **The Agent View and the Write Inbox**, on a deployment with `MCP_ENABLED` set (§5.28, ADR-0012): the part of the diary a person published for AI agents, and what agents wrote for them, all readable. The view stays until the person replaces or deletes it, an inbox item until the device collects it. Beside them: each token's label, scopes, last use and hash, and a row for every tool call. All of it goes with the account.
 
-Not knowable from the metadata above: what was eaten, when, how much, or anything else inside the payload. Two entries above do give it away. The sealed recovery code opens the whole diary to whoever also holds `SERVER_SECRET`, and a reported estimate shows the one entry it carries.
+Not knowable from the metadata above: what was eaten, when, how much, or anything else inside the payload. Three entries above do give it away. The sealed recovery code opens the whole diary to whoever also holds `SERVER_SECRET`, a reported estimate shows the one entry it carries, and an Agent View shows what the person published in it.
 
 ## 10. Implementing an alternative server
 
