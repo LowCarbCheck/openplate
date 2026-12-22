@@ -820,10 +820,8 @@ test('a failed push leaves no phantom generation in the console’s vault', asyn
   assert.equal(afterFailure.fingerprint, null, 'and no fingerprint of it may be reported to be printed');
 
   // And the service agrees, which is what makes the two consistent rather than
-  // merely both empty.
-  const { http, dek } = await readStudyAccountFromOutside(study);
-  const onTheService = await pullStudyBlob({ transport: http, accountId: study.accountId, dek });
-  assert.equal(onTheService.sealed, null, 'the refused push must have written no compartment');
+  // merely both empty: the initial compartment exists, and holds zero keys.
+  assert.equal((await keyringOnTheService(study)).studyKeyring.length, 0, 'the refused push must have written no key');
 
   // NON-VACUITY: the SAME console mints successfully the moment the push is
   // allowed through, so the zero above is about the failed push and not about
@@ -832,4 +830,26 @@ test('a failed push leaves no phantom generation in the console’s vault', asyn
   assert.equal(minted.generationCount, 1);
   assert.ok(minted.fingerprint !== null);
   assert.equal((await keyringOnTheService(study)).studyKeyring.length, 1, 'and the service holds that one generation');
+});
+
+test('a study account closed before its first key mint still opens its compartment on sign-in', async () => {
+  const study = await createStudy('reopen-before-mint');
+  closeStudyConsole();
+
+  await signInToStudy({
+    serverUrl: service.url,
+    email: study.email,
+    passphrase: PASSPHRASE,
+    healthConsent: null,
+    deriveHash: fastDeriver,
+  });
+
+  const beforeMint = await loadStudyIdentity();
+  assert.equal(beforeMint.hasUnopenedCompartment, false);
+  assert.equal(beforeMint.generationCount, 0);
+
+  const minted = await generateStudyKey();
+  assert.equal(minted.generationCount, 1);
+  assert.ok(minted.fingerprint !== null);
+  assert.equal((await keyringOnTheService(study)).studyKeyring.length, 1);
 });

@@ -70,7 +70,7 @@ export const PATH_RULES: ReadonlyArray<PathRule> = [
   // The committed output lives in apps/inference/eval/generated, which the selector is never given (it only
   // reads paths under apps/app), so a changed contract file maps to no area from here. The drift test
   // `tests/unit/vision-contract-export.test.ts` is what guards it.
-  { pattern: /^scripts\/(export-vision-contract|lib\/vision-contract|mcp-bridge)\.ts$/, area: 'none' },
+  { pattern: /^scripts\/(export-vision-contract|lib\/vision-contract|mcp-bridge|study-link)\.ts$/, area: 'none' },
   { pattern: /^mcp-server\.json$/, area: 'none' },
   { pattern: /^(scripts|\.githooks|server|public)\//, area: 'all' },
   // The shared frame of the app: the root, the route table, the entries, the stylesheet, the

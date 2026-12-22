@@ -34,8 +34,8 @@ function expectedCsv(header: string, rows: string[][]): string {
 }
 
 const LOG_HEADER =
-  'logged_at,name,quantity_grams,carbs,fiber,sugars,polyols,protein,fat,kcal,net_carbs,meal,source,ai_estimated,curated_source';
-const FOOD_HEADER = 'name,brand,carbs,fiber,sugars,polyols,protein,fat,kcal,net_carbs,source,created_at';
+  'logged_at,name,quantity_grams,carbs,fiber,sugars,polyols,protein,fat,kcal,net_carbs,meal,source,ai_estimated,curated_source,carb_basis';
+const FOOD_HEADER = 'name,brand,carbs,fiber,sugars,polyols,protein,fat,kcal,net_carbs,source,created_at,carb_basis';
 const WEIGHT_HEADER = 'measured_at,weight_kg';
 
 function makeLog(overrides: Partial<ExportLogInput> = {}): ExportLogInput {
@@ -188,7 +188,7 @@ describe('buildLogsCsv', () => {
     const csv = buildLogsCsv([makeLog()]);
 
     // logged_at, name, quantity_grams, carbs, fiber, sugars, polyols, protein,
-    // fat, kcal, net_carbs, meal, source, ai_estimated, curated_source
+    // fat, kcal, net_carbs, meal, source, ai_estimated, curated_source, carb_basis
     const cells = [
       '2026-07-13T08:30:00.000Z',
       'Oatmeal',
@@ -205,13 +205,23 @@ describe('buildLogsCsv', () => {
       'manual',
       'false',
       '',
+      'total',
     ];
     assert.strictEqual(csv, expectedCsv(LOG_HEADER, [cells]));
   });
 
   it('leaves unknown macros as empty cells and net_carbs empty when carbs is unknown', () => {
     const csv = buildLogsCsv([
-      makeLog({ carbs: null, fiber: null, sugars: null, polyols: null, protein: null, fat: null, kcal: null }),
+      makeLog({
+        carbs: null,
+        fiber: null,
+        sugars: null,
+        polyols: null,
+        protein: null,
+        fat: null,
+        kcal: null,
+        carbBasis: undefined,
+      }),
     ]);
 
     const cells = [
@@ -229,6 +239,7 @@ describe('buildLogsCsv', () => {
       'breakfast',
       'manual',
       'false',
+      '',
       '',
     ];
     assert.strictEqual(csv, expectedCsv(LOG_HEADER, [cells]));
@@ -253,8 +264,15 @@ describe('buildLogsCsv', () => {
       'manual',
       'true',
       'lowcarbcheck:acerola',
+      'total',
     ];
     assert.strictEqual(csv.split(CRLF)[1], cells.join(','));
+  });
+
+  it('reports available carb_basis for EU/BLS rows in CSV output', () => {
+    const csv = buildLogsCsv([makeLog({ carbBasis: 'available', curatedSource: 'lowcarbcheck:haferflocken' })]);
+    const dataLine = csv.split(CRLF)[1];
+    assert.ok(dataLine !== undefined && dataLine.endsWith(',lowcarbcheck:haferflocken,available'));
   });
 
   it('hardens a malicious food name against formula injection', () => {
@@ -273,8 +291,22 @@ describe('buildFoodsCsv', () => {
   it('serializes a per-100g food row with computed net carbs and an empty brand', () => {
     const csv = buildFoodsCsv([makeFood()]);
 
-    // name, brand, carbs, fiber, sugars, polyols, protein, fat, kcal, net_carbs, source, created_at
-    const cells = ['Cheddar', '', '1.3', '0', '0.5', '', '25', '33', '402', '1.3', 'user', '2026-07-01T00:00:00.000Z'];
+    // name, brand, carbs, fiber, sugars, polyols, protein, fat, kcal, net_carbs, source, created_at, carb_basis
+    const cells = [
+      'Cheddar',
+      '',
+      '1.3',
+      '0',
+      '0.5',
+      '',
+      '25',
+      '33',
+      '402',
+      '1.3',
+      'user',
+      '2026-07-01T00:00:00.000Z',
+      'available',
+    ];
     assert.strictEqual(csv, expectedCsv(FOOD_HEADER, [cells]));
   });
 });

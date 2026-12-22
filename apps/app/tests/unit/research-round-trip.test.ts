@@ -203,10 +203,9 @@ test('the lane round-trips a contribution end to end, from the diary to the expo
     toDayKey: TO_DAY,
     strings: exportStrings,
   });
-  // `0.75` fat is emitted as `0.8`: the reduction rounds to one decimal place,
-  // because unrounded float noise is itself a fingerprint of the exact entries
-  // behind a total.
-  assert.match(csv, /,2026-08-24,80,0\.1,27\.5,0\.8,2\.5,1/);
+  // `0.75` fat is emitted as `0.8`: the reduction rounds to one decimal place.
+  // `carbsG` is normalized total carbs: 27.5 available + 2.5 fibre = 30.
+  assert.match(csv, /,2026-08-24,80,0\.1,30,0\.8,2\.5,1/);
   assert.match(csv, /research\.export\.pseudonymisedNotice/);
 });
 

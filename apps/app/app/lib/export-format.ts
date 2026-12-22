@@ -13,7 +13,7 @@
  */
 import { encodeCsv } from './csv';
 import type { CsvRow } from './csv';
-import { computeNetCarbsFromParts } from './net-carbs';
+import { computeNetCarbsFromParts, resolveCarbBasis } from './net-carbs';
 import type { CarbBasis } from './net-carbs';
 import type { Macros } from './macros';
 
@@ -156,6 +156,23 @@ export function computeExportNetCarbs({
   return computeNetCarbsFromParts({ explicit: row.carbBasis, macros: row, grams });
 }
 
+/**
+ * The carbohydrate label convention (`available` for EU/BLS or `total` for US/FDC)
+ * that `row.carbs` follows in CSV exports. Returns `null` when `carbs` is unknown
+ * and no explicit basis was stated, so the CSV never invents a convention for an
+ * empty cell.
+ */
+export function resolveExportCarbBasis({
+  row,
+  grams,
+}: {
+  row: Macros & { carbBasis: CarbBasis | undefined };
+  grams: number;
+}): CarbBasis | null {
+  if (row.carbs === null) return row.carbBasis ?? null;
+  return resolveCarbBasis({ explicit: row.carbBasis, macros: row, grams });
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // CSV builders (one entity per file)
 ////////////////////////////////////////////////////////////////////////////////
@@ -176,6 +193,7 @@ const LOG_CSV_HEADER = [
   'source',
   'ai_estimated',
   'curated_source',
+  'carb_basis',
 ] as const;
 
 /** Builds the food-log CSV (chronological rows in, one column per log field). */
@@ -196,6 +214,7 @@ export function buildLogsCsv(rows: readonly ExportLogInput[]): string {
     row.source,
     row.aiEstimated,
     row.curatedSource,
+    resolveExportCarbBasis({ row, grams: row.quantityGrams }),
   ]);
   return encodeCsv({ header: LOG_CSV_HEADER, rows: csvRows });
 }
@@ -213,6 +232,7 @@ const FOOD_CSV_HEADER = [
   'net_carbs',
   'source',
   'created_at',
+  'carb_basis',
 ] as const;
 
 /** Builds the personal-foods CSV (per-100g macros, one row per master food). */
@@ -230,6 +250,7 @@ export function buildFoodsCsv(rows: readonly ExportFoodInput[]): string {
     computeExportNetCarbs({ row, grams: 100 }),
     row.source,
     row.createdAt.toISOString(),
+    resolveExportCarbBasis({ row, grams: 100 }),
   ]);
   return encodeCsv({ header: FOOD_CSV_HEADER, rows: csvRows });
 }

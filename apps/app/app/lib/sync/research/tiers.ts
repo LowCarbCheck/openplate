@@ -46,6 +46,7 @@ export interface DailyIntakeV1Row {
   date: string;
   energyKcal: number;
   proteinG: number;
+  /** Total carbs in grams, fibre included, normalized across EU (available) and US (total) label conventions. */
   carbsG: number;
   fatG: number;
   fiberG: number;

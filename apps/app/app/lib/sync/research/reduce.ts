@@ -38,6 +38,7 @@
  * researcher how much was behind that total.
  */
 import type { LocalFoodLog, LocalStoreSnapshot } from '#app/lib/local-store';
+import { computeTotalCarbsFromParts } from '#app/lib/net-carbs';
 import { enumerateDates } from '#app/lib/user-days';
 import type { DailyIntakeV1Row } from './tiers';
 
@@ -109,11 +110,15 @@ function accumulateByDay({
   for (const log of logs) {
     if (log.dayKey < fromDayKey || log.dayKey > toDayKey) continue;
     const totals = byDay.get(log.dayKey) ?? emptyDay();
-    // `log.macros` is used as stored — already per-serving. See rule 3 in this
+    // `log.macros` is used as stored, already per-serving. See rule 3 in this
     // module's header before adding a `quantityGrams` factor here.
+    // `carbsG` normalizes across EU (`available`, fibre excluded) and US (`total`,
+    // fibre included) panels using the same rule `DaySummary.carbs` uses, so
+    // mixing BLS and FDC entries on one day never drops EU fibre from the sum.
     totals.energyKcal += log.macros.kcal ?? 0;
     totals.proteinG += log.macros.protein ?? 0;
-    totals.carbsG += log.macros.carbs ?? 0;
+    totals.carbsG +=
+      computeTotalCarbsFromParts({ explicit: log.carbBasis, macros: log.macros, grams: log.quantityGrams }) ?? 0;
     totals.fatG += log.macros.fat ?? 0;
     totals.fiberG += log.macros.fiber ?? 0;
     totals.loggedEntryCount += 1;

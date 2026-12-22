@@ -56,6 +56,8 @@ import {
 import { trackStudyEnrolled } from '#app/lib/matomo-events';
 import { describeErrorForUser } from '#app/lib/sync/error-text';
 import { enrolInStudyAction } from '#app/lib/sync/research-actions';
+import { resumeSyncSession } from '#app/lib/sync/session-cache';
+import { getSyncVault, updateSyncSession } from '#app/lib/sync/sync-session';
 
 export { RouteErrorBoundary as ErrorBoundary };
 
@@ -183,6 +185,25 @@ function JoinSection({ invite }: { invite: StudyInvite }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
 
+  // `/join-study` sits outside `_personal` so `SyncController` does not mount
+  // here. Resume the cached session when a signed-in participant opens a join
+  // link directly from mail or messaging, instead of asking them to sign in again.
+  useEffect(() => {
+    if (syncServerUrl === null) {
+      updateSyncSession({ isResuming: false });
+      return;
+    }
+    let cancelled = false;
+    const resume = async (): Promise<void> => {
+      if (getSyncVault() === null) await resumeSyncSession({ serverUrl: syncServerUrl });
+      if (!cancelled) updateSyncSession({ isResuming: false });
+    };
+    void resume();
+    return () => {
+      cancelled = true;
+    };
+  }, [syncServerUrl]);
+
   async function handleSubmit(draft: StudyEnrolmentDraft): Promise<void> {
     setIsSubmitting(true);
     setFailure(null);
@@ -205,6 +226,7 @@ function JoinSection({ invite }: { invite: StudyInvite }) {
   }
 
   if (syncServerUrl === null) return <NoSyncCard />;
+  if (session.account === null && session.isResuming) return <LoadingCard />;
   if (session.account === null) return <SignedOutCard />;
 
   // The ONLY branch on the ceremony's outcome, and it is a pure function

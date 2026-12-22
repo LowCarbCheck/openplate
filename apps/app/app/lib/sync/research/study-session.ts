@@ -242,7 +242,7 @@ export async function createStudyAccount({
     healthConsent: tickedConsent(healthConsent),
   });
 
-  vault = {
+  const initialVault: StudyVault = {
     authClient,
     http,
     dek: keys.dek,
@@ -263,6 +263,22 @@ export async function createStudyAccount({
     },
     region: EMPTY_STUDY_PRIVATE_REGION,
   };
+  vault = initialVault;
+
+  // Persist the newly created empty study compartment right away so closing or
+  // reloading `/study` before the first key mint never strands the account with
+  // no compartment on the server.
+  const initialPulled = await pullStudyBlob({ transport: http, accountId: created.account.id, dek: keys.dek });
+  if (initialPulled.sealed === null) {
+    await pushStudyBlob({
+      transport: http,
+      accountId: created.account.id,
+      dek: keys.dek,
+      deviceId: initialVault.deviceId,
+      pulled: initialPulled,
+      reseal: async () => sealStudyRegion({ session: initialVault.compartment, region: EMPTY_STUDY_PRIVATE_REGION }),
+    });
+  }
   return { status: 'ready' };
 }
 
@@ -430,7 +446,7 @@ async function finishInterruptedStudySetup({
     wrappedDek: await wrapDek({ dek, kek: await deriveRecoveryKek(recovery.raw) }),
   });
 
-  vault = {
+  const repairedVault: StudyVault = {
     authClient,
     http,
     dek,
@@ -448,6 +464,19 @@ async function finishInterruptedStudySetup({
     },
     region: EMPTY_STUDY_PRIVATE_REGION,
   };
+  vault = repairedVault;
+
+  const repairedPulled = await pullStudyBlob({ transport: http, accountId: account.id, dek });
+  if (repairedPulled.sealed === null) {
+    await pushStudyBlob({
+      transport: http,
+      accountId: account.id,
+      dek,
+      deviceId: repairedVault.deviceId,
+      pulled: repairedPulled,
+      reseal: async () => sealStudyRegion({ session: repairedVault.compartment, region: EMPTY_STUDY_PRIVATE_REGION }),
+    });
+  }
   return { status: 'setup-completed' };
 }
 
@@ -598,4 +627,32 @@ export async function pullCohort(): Promise<SurfaceRead<StudyCohort>> {
     });
   }
   return pullStudyCohort({ transport: open.http, keys: studyKeyPairsOf(open.region) });
+}
+
+/**
+ * Public join material for offline researcher CLI tooling (`scripts/study-link.ts`).
+ *
+ * The `/study` console itself never imports this (ADR-0008 and `study-cohort-view.test.ts`
+ * enforce that no console surface renders or transmits the raw public key). Offline
+ * tooling on the researcher's own machine uses it to assemble the `/join-study#...`
+ * fragment link and print the consent-sheet fingerprint separately.
+ */
+export interface StudyJoinMaterial {
+  accountId: number;
+  generationCount: number;
+  publicKeyBase64: string;
+  fingerprint: string;
+}
+
+/** Reads the newest study public key and fingerprint from the open study vault. */
+export async function readStudyJoinMaterial(): Promise<StudyJoinMaterial | null> {
+  const open = requireVault('readStudyJoinMaterial');
+  const publicKeyRaw = currentStudyPublicKey(open.region);
+  if (publicKeyRaw === null) return null;
+  return {
+    accountId: open.accountId,
+    generationCount: open.region.studyKeyring.length,
+    publicKeyBase64: bytesToBase64(publicKeyRaw),
+    fingerprint: shareFingerprintDisplay(await shareKeyFingerprint(publicKeyRaw)),
+  };
 }

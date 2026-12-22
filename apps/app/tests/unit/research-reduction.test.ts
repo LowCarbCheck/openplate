@@ -157,25 +157,26 @@ describe('the daily-intake:v1 reduction', () => {
 
     // POSITIVE: the reduction is real arithmetic over the fixture. The two
     // 2026-08-24 entries are SUMMED, and 0.1 + 0.2 is rounded to 0.3 rather
-    // than shipping 0.30000000000000004 — device float noise is itself a
-    // signal, so it does not travel.
+    // than shipping 0.30000000000000004. Unstated carbBasis resolves to EU
+    // (`available`), so `carbsG` normalizes to total carbs (carbs + fiber):
+    // (27.5 + 2.5) + (13.5 + 1.5) = 45.
     assert.deepEqual(rows[0], {
       date: '2026-08-24',
       energyKcal: 120,
       proteinG: 0.3,
-      carbsG: 41,
+      carbsG: 45,
       fatG: 1,
       fiberG: 4,
       loggedEntryCount: 2,
     });
 
-    // Macros are used AS STORED — already per-serving. `quantityGrams` is 250
+    // Macros are used AS STORED, already per-serving. `quantityGrams` is 250
     // in the fixture, so a reducer that rescaled would report 40 kcal here.
     assert.deepEqual(rows[3], {
       date: '2026-08-27',
       energyKcal: 16,
       proteinG: 0.2,
-      carbsG: 5.5,
+      carbsG: 6,
       fatG: 0.2,
       fiberG: 0.5,
       loggedEntryCount: 1,
@@ -234,5 +235,61 @@ describe('the daily-intake:v1 reduction', () => {
       empties.map((row) => row.loggedEntryCount),
       [0, 0, 0],
     );
+  });
+
+  it('normalizes EU available carbs and US total carbs onto one total-carbs basis', async () => {
+    const store = createPrimaryStore();
+    // BLS 4.0 / EU panel: carbs excludes fibre (58.7 g available + 10 g fibre = 68.7 g total).
+    await putLocalFoodLog(
+      {
+        id: 'log-bls',
+        name: 'Haferflocken',
+        quantityGrams: 100,
+        macros: { carbs: 58.7, fiber: 10, sugars: 0.7, polyols: null, protein: 13.5, fat: 7, kcal: 372 },
+        carbBasis: 'available',
+        mealType: 'breakfast',
+        source: 'manual',
+        aiEstimated: false,
+        curatedSource: 'lowcarbcheck:haferflocken',
+        foodId: null,
+        dayKey: '2026-08-24',
+        loggedAt: 1_756_000_000_000,
+        createdAt: 1_756_000_000_000,
+        logBatchId: null,
+      },
+      { store },
+    );
+    // USDA FDC / US panel: carbs already includes fibre (68.7 g total, 10 g fibre).
+    await putLocalFoodLog(
+      {
+        id: 'log-fdc',
+        name: 'Oats',
+        quantityGrams: 100,
+        macros: { carbs: 68.7, fiber: 10, sugars: 0.7, polyols: null, protein: 13.5, fat: 7, kcal: 372 },
+        carbBasis: 'total',
+        mealType: 'lunch',
+        source: 'manual',
+        aiEstimated: false,
+        curatedSource: 'lowcarbcheck:oats',
+        foodId: null,
+        dayKey: '2026-08-24',
+        loggedAt: 1_756_010_000_000,
+        createdAt: 1_756_010_000_000,
+        logBatchId: null,
+      },
+      { store },
+    );
+
+    const snapshot = (await exportBackup({ store })).data;
+    const rows = reduceDailyIntakeV1({ snapshot, fromDayKey: '2026-08-24', toDayKey: '2026-08-24' });
+    assert.deepEqual(rows[0], {
+      date: '2026-08-24',
+      energyKcal: 744,
+      proteinG: 27,
+      carbsG: 137.4,
+      fatG: 14,
+      fiberG: 20,
+      loggedEntryCount: 2,
+    });
   });
 });
