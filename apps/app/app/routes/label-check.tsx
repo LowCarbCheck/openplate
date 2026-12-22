@@ -23,10 +23,12 @@ import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
+import { Switch } from '#app/components/ui/switch';
 import {
   evaluateLabelText,
   SUGGESTED_LABEL_WATCH_TERMS,
 } from '#app/lib/label-check';
+import { readCachedHouseholdAllergies } from '#app/lib/sync/household-vault';
 import {
   getLocalAllergens,
   getLocalBodyMetrics,
@@ -58,10 +60,13 @@ export async function clientLoader() {
     getLocalBodyMetrics(),
     getLocalLabelWatchList(),
   ]);
+  const cachedHousehold = readCachedHouseholdAllergies();
   return {
     allergens,
     reproductiveStatus: bodyMetrics.reproductiveStatus ?? null,
     watchList,
+    householdName: cachedHousehold?.householdName ?? null,
+    householdProfiles: cachedHousehold?.profiles ?? [],
   };
 }
 clientLoader.hydrate = true as const;
@@ -78,10 +83,11 @@ export function HydrateFallback(): ReactElement {
 export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): ReactElement {
   const { t } = useTranslation();
   const revalidator = useRevalidator();
-  const { allergens, reproductiveStatus, watchList } = loaderData;
+  const { allergens, reproductiveStatus, watchList, householdName, householdProfiles } = loaderData;
 
   const [ingredientsText, setIngredientsText] = useState('');
   const [newTerm, setNewTerm] = useState('');
+  const [includeHousehold, setIncludeHousehold] = useState(true);
 
   const hasText = ingredientsText.trim().length > 0;
   const verdict = hasText
@@ -90,6 +96,7 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
         allergens,
         reproductiveStatus,
         watchList,
+        householdProfiles: includeHousehold ? householdProfiles : [],
       })
     : null;
 
@@ -170,7 +177,8 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
                 </p>
                 <ul className="list-disc space-y-1 pl-5 text-sm text-foreground">
                   {verdict.matches.map((match) => (
-                    <li key={`${match.source}-${match.rule}-${match.matchedTerm}`}>
+                    <li key={`${match.source}-${match.memberLabel ?? 'self'}-${match.rule}-${match.matchedTerm}`}>
+                      {match.memberLabel !== null ? `${match.memberLabel}: ` : ''}
                       {t('labelCheck.matchedRule', { rule: match.rule, term: match.matchedTerm })}
                     </li>
                   ))}
@@ -209,6 +217,33 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
               {t('labelCheck.editAllergensLink')}
             </Link>
           </div>
+
+          {householdProfiles.length > 0 && (
+            <div
+              data-slot="label-check-household-box"
+              className="flex flex-wrap items-center justify-between gap-3 border border-border bg-muted/30 px-3 py-2.5 text-sm"
+            >
+              <div className="space-y-0.5">
+                <Label htmlFor="label-check-include-household" className="text-sm font-medium">
+                  {t('labelCheck.householdToggleLabel', { name: householdName ?? t('household.title') })}
+                </Label>
+                <p className="text-xs text-muted-foreground">
+                  {householdProfiles.map((profile) => profile.label).join(', ')}
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <Link to="/household" className="text-xs font-medium text-primary underline-offset-4 hover:underline">
+                  {t('labelCheck.manageHouseholdLink')}
+                </Link>
+                <Switch
+                  id="label-check-include-household"
+                  data-slot="label-check-household-switch"
+                  checked={includeHousehold}
+                  onCheckedChange={setIncludeHousehold}
+                />
+              </div>
+            </div>
+          )}
 
           <form onSubmit={(event) => void handleAddCustomTerm(event)} className="flex gap-2">
             <Input

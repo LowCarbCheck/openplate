@@ -140,6 +140,28 @@ const pantryInboxPayloadSchema = z.object({
   items: z.array(z.object({ name: z.string().trim().min(1) })),
 });
 
+const bodyCheckinInboxPayloadSchema = z.object({
+  dayKey: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  bristolScale: z.union([
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5),
+    z.literal(6),
+    z.literal(7),
+  ]).nullable().optional(),
+  stoolEase: z.enum(['effortless', 'normal', 'straining', 'painful', 'none']).nullable().optional(),
+  urineColor: z.enum(['clear', 'pale', 'yellow', 'amber', 'dark']).nullable().optional(),
+  urineSmell: z.enum(['normal', 'strong', 'unusual']).nullable().optional(),
+  gutComfort: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]).nullable().optional(),
+  giTags: z.array(z.enum(['bloated', 'cramps', 'urgent', 'reflux'])).optional(),
+  symptoms: z
+    .array(z.enum(['joint_stiffness', 'skin_flare', 'brain_fog', 'headache', 'fatigue', 'low_energy', 'poor_sleep']))
+    .optional(),
+  note: z.string().max(400).nullable().optional(),
+});
+
 /**
  * Merges pending hosted MCP Write Inbox items into the local snapshot and
  * returns the exact added IDs so the user can undo an agent batch in one tap.
@@ -205,6 +227,25 @@ export function mergeMcpWriteInbox({
           updatedAt: nowMs,
         });
       }
+      appliedInboxIds.push(item.id);
+    } else if (item.kind === 'body_checkin') {
+      const parsed = bodyCheckinInboxPayloadSchema.safeParse(item.payload);
+      if (!parsed.success) continue;
+      addedCheckins.push({
+        id: randomUuid(),
+        dayKey: parsed.data.dayKey,
+        recordedAt: nowMs,
+        bristolScale: parsed.data.bristolScale ?? null,
+        stoolEase: parsed.data.stoolEase ?? null,
+        giTags: parsed.data.giTags ?? [],
+        urineColor: parsed.data.urineColor ?? null,
+        urineSmell: parsed.data.urineSmell ?? null,
+        gutComfort: parsed.data.gutComfort ?? null,
+        symptoms: parsed.data.symptoms ?? [],
+        note: parsed.data.note ?? null,
+        createdAt: nowMs,
+        updatedAt: nowMs,
+      });
       appliedInboxIds.push(item.id);
     }
   }

@@ -1475,7 +1475,9 @@
     "checkIn": "Check-in giornaliero · openplate",
     "labelCheck": "Controllo etichetta · openplate",
     "summary": "Riepilogo di 30 giorni · openplate",
-    "experiments": "Auto-esperimenti · openplate"
+    "experiments": "Auto-esperimenti · openplate",
+    "household": "Cassaforte di famiglia · openplate",
+    "mcp": "Connessioni IA e MCP · openplate"
   },
   "nav": {
     "add": "Aggiungi",
@@ -2413,6 +2415,14 @@
       "plan": {
         "title": "Piano",
         "status": "Il tuo piano e pagamento"
+      },
+      "household": {
+        "title": "Cassaforte di famiglia",
+        "status": "Dispensa condivisa, ricette, lista della spesa e allergie della famiglia"
+      },
+      "mcp": {
+        "title": "Connessioni IA e MCP",
+        "status": "Vista agente facoltativa, token con ambito e posta in arrivo in scrittura"
       }
     },
     "style": {
@@ -4331,7 +4341,9 @@
     "profileAllergensLabel": "Allergeni del profilo",
     "profileAllergensNone": "Nessuno impostato",
     "editAllergensLink": "Modifica nel profilo",
-    "disclaimer": "Corrispondenza deterministica del testo su questo dispositivo. Questa funzione non garantisce la sicurezza medica o relativa agli allergeni."
+    "disclaimer": "Corrispondenza deterministica del testo su questo dispositivo. Questa funzione non garantisce la sicurezza medica o relativa agli allergeni.",
+    "householdToggleLabel": "Includi i profili allergie di {{name}}",
+    "manageHouseholdLink": "Gestisci famiglia"
   },
   "summary": {
     "title": "Riepilogo 30 giorni",
@@ -4394,5 +4406,212 @@
     "copiedAi": "Riepilogo di 30 giorni copiato negli appunti.",
     "openSummary": "Riepilogo stampabile di 30 giorni",
     "openExperiments": "Esperimenti personali"
+  },
+  "household": {
+    "title": "Cassaforte di famiglia",
+    "intro": "Condividi elementi della dispensa, ricette di famiglia, una lista della spesa e i profili delle allergie con un massimo di 6 adulti.",
+    "needsSession": "Accedi con un account sincronizzato per creare una cassaforte di famiglia cifrata o unirti a una esistente.",
+    "needsSessionCta": "Vai alle impostazioni dell'account",
+    "unavailable": "Le casseforti di famiglia condivise non sono abilitate su questo server.",
+    "retry": "Riprova",
+    "cancel": "Annulla",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "refresh": "Aggiorna",
+    "removeItem": "Rimuovi {{name}}",
+    "memberCount": "{{count}} / {{max}} adulti",
+    "keyVersion": "Chiave v{{version}}",
+    "roles": {
+      "owner": "Proprietario",
+      "member": "Membro"
+    },
+    "privacy": {
+      "title": "Solo cucina condivisa. I diari personali rimangono privati.",
+      "body": "Questa cassaforte contiene gli elementi condivisi della dispensa, le ricette, le liste della spesa e i profili delle allergie della famiglia sotto una chiave del nucleo familiare separata. I tuoi pasti personali, il peso, i digiuni e i controlli giornalieri non entrano mai in questa cassaforte."
+    },
+    "create": {
+      "title": "Crea una cassaforte di famiglia",
+      "description": "Crea una nuova cassaforte cifrata per il nucleo familiare, protetta con la tua chiave. Puoi invitare fino ad altri 5 adulti.",
+      "nameLabel": "Nome del nucleo familiare",
+      "namePlaceholder": "Cucina di famiglia",
+      "submit": "Crea nucleo familiare cifrato"
+    },
+    "tabs": {
+      "pantry": "Dispensa",
+      "recipes": "Ricette",
+      "shopping": "Spesa",
+      "allergies": "Allergie"
+    },
+    "pantry": {
+      "title": "Dispensa condivisa",
+      "description": "Ingredienti visibili a tutti i membri del nucleo domestico.",
+      "namePlaceholder": "Yogurt greco, spinaci, uova...",
+      "amountPlaceholder": "Quantità (g)",
+      "add": "Aggiungi",
+      "importLocal": "Copia dalla mia dispensa",
+      "nothingToImport": "Nessun nuovo elemento da copiare dalla tua dispensa personale.",
+      "importedCount": "{{count}} elemento/i copiato/i nella dispensa condivisa.",
+      "empty": "Nessun elemento nella dispensa condivisa."
+    },
+    "recipes": {
+      "title": "Ricette di famiglia",
+      "description": "Idee per i pasti condivise da cui chiunque nel nucleo domestico può cucinare.",
+      "titleLabel": "Titolo della ricetta",
+      "titlePlaceholder": "Salmone e broccoli al forno",
+      "ingredientsLabel": "Ingredienti (separati da virgola o a capo)",
+      "ingredientsPlaceholder": "Salmone, broccoli, olio d'oliva, limone",
+      "notesLabel": "Note (facoltative)",
+      "notesPlaceholder": "200 °C per 18 minuti",
+      "add": "Salva ricetta",
+      "empty": "Nessuna ricetta condivisa."
+    },
+    "shopping": {
+      "title": "Lista della spesa condivisa",
+      "description": "Spunta gli elementi man mano che qualcuno nel nucleo domestico li acquista.",
+      "placeholder": "Aggiungi un elemento da comprare...",
+      "add": "Aggiungi",
+      "clearChecked": "Cancella spuntati",
+      "empty": "La lista della spesa condivisa è vuota."
+    },
+    "allergies": {
+      "title": "Allergie della famiglia e bambini",
+      "description": "Aggiungi membri adulti o profili di minori a carico gestiti dai genitori. I minori non ricevono mai account o indirizzi email.",
+      "nameLabel": "Nome o soprannome",
+      "namePlaceholder": "Leo (bambino)",
+      "dependentLabel": "Profilo di minore a carico",
+      "dependentHint": "Archiviato solo all'interno di questa cassaforte crittografata del nucleo familiare. Nessun account o email per i minori.",
+      "dependentBadge": "Minore a carico · nessun account",
+      "allergensLabel": "Allergeni",
+      "lifePhaseLabel": "Fase della vita (solo adulti)",
+      "lifePhaseNone": "Non impostata",
+      "lifePhasePregnant": "Gravidanza",
+      "lifePhaseLactating": "Allattamento",
+      "add": "Aggiungi profilo",
+      "empty": "Nessun profilo di allergie del nucleo familiare presente.",
+      "noAllergens": "Nessun allergene selezionato",
+      "openLabelCheck": "Confronta gli ingredienti confezionati con questi profili nel Controllo etichetta"
+    },
+    "members": {
+      "title": "Membri adulti e rotazione delle chiavi",
+      "description": "Fino a {{max}} account adulti. La rimozione di un adulto ruota immediatamente la chiave del nucleo familiare.",
+      "accountLabel": "Account #{{id}}",
+      "you": "tu",
+      "makeOwner": "Rendi proprietario",
+      "removeAndRotate": "Rimuovi e ruota la chiave",
+      "removeDialogTitle": "Rimuovere il membro e ruotare la chiave del nucleo familiare?",
+      "removeDialogBody": "L'account #{{id}} perderà l'accesso immediatamente e la cassaforte del nucleo familiare sarà nuovamente cifrata con la versione della chiave {{nextVersion}} solo per i membri rimanenti."
+    },
+    "invite": {
+      "title": "Aggiungi un membro adulto",
+      "description": "Chiedi all'adulto di condividere il suo ID account, la chiave pubblica e di leggere ad alta voce la sua impronta digitale di 12 caratteri.",
+      "accountIdLabel": "ID account",
+      "labelField": "Soprannome (solo locale)",
+      "labelPlaceholder": "Partner",
+      "publicKeyLabel": "Chiave pubblica (base64)",
+      "publicKeyPlaceholder": "Incolla la chiave pubblica P-256 di 65 byte",
+      "fingerprintLabel": "Verifica l'impronta di 12 caratteri",
+      "submit": "Verifica e aggiungi adulto"
+    },
+    "dissolve": {
+      "button": "Sciogli nucleo familiare",
+      "title": "Vuoi sciogliere questa cassaforte di famiglia?",
+      "body": "Elimina dal server la cassaforte condivisa del nucleo familiare e tutte le chiavi dei membri. I diari personali non vengono modificati.",
+      "confirm": "Sciogli nucleo familiare"
+    },
+    "identity": {
+      "title": "La tua chiave membro del nucleo familiare",
+      "description": "Condividi questi dettagli con un altro adulto in modo che possa aggiungerti alla sua cassaforte di famiglia.",
+      "generate": "Crea la mia chiave del nucleo familiare",
+      "accountId": "ID account",
+      "fingerprint": "Impronta da leggere a voce",
+      "publicKey": "Chiave pubblica"
+    },
+    "messages": {
+      "created": "Cassaforte di famiglia cifrata creata.",
+      "saved": "Salvato nella cassaforte di famiglia cifrata.",
+      "memberAdded": "Membro adulto verificato e aggiunto.",
+      "memberRemoved": "Membro rimosso e chiave del nucleo familiare ruotata alla v{{keyVersion}}.",
+      "ownerTransferred": "Proprietà del nucleo familiare trasferita.",
+      "dissolved": "Cassaforte di famiglia sciolta."
+    },
+    "errors": {
+      "conflict": "Un altro membro della famiglia ha aggiornato la cassaforte. Ricaricata l'ultima versione.",
+      "invalidAccountId": "Inserisci un ID account numerico valido.",
+      "invalidKey": "Quella chiave pubblica non è una chiave P-256 valida di 65 byte.",
+      "fingerprintMismatch": "L'impronta inserita non corrisponde a quella chiave pubblica. Non è stato condiviso nulla.",
+      "memberConflict": "Impossibile aggiornare l'appartenenza ({{reason}}).",
+      "missingMemberKeys": "Chiave pubblica associata mancante su questo dispositivo per gli account: {{ids}}.",
+      "memberFailed": "Impossibile aggiornare l'appartenenza al nucleo familiare."
+    }
+  },
+  "mcpSettings": {
+    "title": "Connessioni IA e MCP",
+    "intro": "Collega Claude, ChatGPT, Gemini o il tuo agente tramite MCP ospitato, mantenendo la chiave master del diario sul tuo dispositivo.",
+    "needsSession": "Accedi con un account sincronizzato per configurare i token MCP ospitati e la vista agente.",
+    "needsSessionCta": "Vai alle impostazioni dell'account",
+    "copyDigestLink": "Usa invece Copia per la mia IA offline",
+    "unavailable": "L'MCP hosted non è abilitato su questo server.",
+    "retry": "Riprova",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "refreshAll": "Aggiorna stato",
+    "disclosure": {
+      "title": "Informativa su Agent View in testo non cifrato",
+      "body": "L'MCP hosted legge solo la Agent View abilitata che pubblichi esplicitamente qui. La tua chiave master cifrata del diario non raggiunge mai il server MCP. I check-in su digestione, urina e sintomi rimangono disattivati per impostazione predefinita."
+    },
+    "endpoint": {
+      "title": "Endpoint MCP hosted",
+      "description": "Endpoint HTTP trasmissibile per Claude Connectors, ChatGPT Apps o qualsiasi client MCP che usa un token bearer con ambito."
+    },
+    "agentView": {
+      "title": "Agent View abilitata",
+      "description": "Pubblica gli ultimi 30 giorni di pasti, articoli della dispensa, esperimenti attivi e allergie del nucleo domestico per il tuo agente connesso.",
+      "statusLabel": "Stato attuale",
+      "notPublished": "Non pubblicata",
+      "publishedAt": "Pubblicata il {{date}} UTC",
+      "includeCheckinsLabel": "Includi check-in su digestione, urina e sintomi",
+      "includeCheckinsHint": "Disattivato per impostazione predefinita. Lascialo disattivato a meno che tu non voglia che l'IA connessa legga i check-in corporei giornalieri.",
+      "publish": "Pubblica Agent View",
+      "refresh": "Aggiorna Agent View",
+      "delete": "Elimina Agent View",
+      "publishedNotice": "Agent View pubblicata.",
+      "deletedNotice": "Agent View lato server eliminata immediatamente."
+    },
+    "tokens": {
+      "title": "Token MCP con ambito",
+      "description": "Crea token separati per l'accesso al diario personale o per l'accesso condiviso alla cucina del nucleo domestico.",
+      "labelField": "Etichetta del token",
+      "labelPlaceholder": "Il mio assistente Claude",
+      "familyLabel": "Limite di accesso",
+      "familyPersonal": "Token per il diario personale",
+      "familyHousehold": "Token per la cucina del nucleo domestico",
+      "familyBoundaryHint": "Gli ambiti personali e del nucleo domestico non possono mai essere combinati in un unico token, prevenendo prompt injection tra i membri.",
+      "householdField": "Nucleo domestico",
+      "scopesLabel": "Permessi",
+      "createButton": "Crea token con ambito",
+      "copyOnceWarning": "Copia questo token adesso. Viene mostrato una sola volta.",
+      "createdNotice": "Token MCP con ambito creato.",
+      "revokedNotice": "Token revocato immediatamente.",
+      "scopeMixError": "Gli ambiti personali e quelli del nucleo familiare non possono essere combinati nello stesso token.",
+      "empty": "Nessun token MCP ospitato ancora creato.",
+      "revoked": "Revocato",
+      "revoke": "Revoca"
+    },
+    "inbox": {
+      "title": "Posta in arrivo scritture agente",
+      "description": "Le voci inviate dal tuo agente IA restano qui in attesa finché non le unisci nell'archivio del tuo dispositivo.",
+      "empty": "Nessuna voce in sospeso nella posta in arrivo scritture.",
+      "dismiss": "Ignora",
+      "mergeAll": "Unisci {{count}} elemento/i nel mio dispositivo",
+      "mergedNotice": "Unito/i {{count}} elemento/i della posta in arrivo scritture nel tuo dispositivo.",
+      "undoPrompt": "Elementi del tuo agente IA uniti nell'archivio locale.",
+      "undoButton": "Annulla unione",
+      "undoneNotice": "Ultima unione della posta in arrivo scritture annullata."
+    },
+    "audit": {
+      "title": "Registro di controllo MCP recente",
+      "description": "Ogni chiamata agli strumenti MCP ospitati viene registrata qui senza memorizzare note riservate.",
+      "empty": "Nessuna chiamata agli strumenti MCP ancora registrata."
+    }
   }
 }

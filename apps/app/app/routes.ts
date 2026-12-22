@@ -260,6 +260,8 @@ export default [
     route('/summary', 'routes/summary.tsx'),
     // Generic N=1 self-experiments (M7 Spec 06).
     route('/experiments', 'routes/experiments.tsx'),
+    // Shared Family Vault (M7 Spec 03, ADR-0011). 404s unless CORE_URL is set.
+    route('/household', 'routes/household.tsx'),
     // The one-time consent to health data (2026-09-28). Where the consent gate
     // in this layout's loader sends an account that never agreed to the
     // wording its instance asks for. INSIDE the layout, so the header and the
@@ -324,6 +326,9 @@ export default [
     // renders one honest sentence instead: that tree answers the ordinary 404
     // to everybody, and the client reads it as "absent", never as an error.
     route('/settings/sharing', 'routes/settings.sharing.tsx'),
+    // Hosted MCP Agent View, Write Inbox, and scoped tokens (M7 Spec 04, ADR-0012).
+    // 404s unless CORE_URL is set.
+    route('/settings/mcp', 'routes/settings.mcp.tsx'),
     // Research contributions, the contributor's side (M161/05). Same sync
     // gate as the two rows above, for the same reason, a contribution is
     // pushed to the core server, so with no sync there is nothing here to be

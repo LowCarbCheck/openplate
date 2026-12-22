@@ -90,6 +90,7 @@ export const PATH_RULES: ReadonlyArray<PathRule> = [
   { pattern: /^app\/routes\/settings\.plan\.tsx$/, area: 'plans-and-paywall' },
   { pattern: /^app\/routes\/settings\.whats-new\.tsx$/, area: 'offline-and-updates' },
   { pattern: /^app\/routes\/settings\./, area: 'settings' },
+  { pattern: /^app\/routes\/household\.tsx$/, area: 'settings' },
   { pattern: /^app\/routes\/oauth\.openrouter\.callback\.tsx$/, area: 'settings' },
   { pattern: /^app\/routes\/admin[^/]*\.tsx$/, area: 'admin' },
   { pattern: /^app\/routes\/(trends|insights|summary|experiments)/, area: 'insights' },

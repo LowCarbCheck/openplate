@@ -1475,7 +1475,9 @@
     "checkIn": "Registro diario · openplate",
     "labelCheck": "Comprobación de etiquetas · openplate",
     "summary": "Resumen de 30 días · openplate",
-    "experiments": "Autoexperimentos · openplate"
+    "experiments": "Autoexperimentos · openplate",
+    "household": "Bóveda familiar · openplate",
+    "mcp": "Conexiones de IA y MCP · openplate"
   },
   "nav": {
     "add": "Añadir",
@@ -2413,6 +2415,14 @@
       "plan": {
         "title": "Plan",
         "status": "Tu plan y pago"
+      },
+      "household": {
+        "title": "Bóveda familiar",
+        "status": "Despensa compartida, recetas, lista de la compra y alergias familiares"
+      },
+      "mcp": {
+        "title": "Conexiones de IA y MCP",
+        "status": "Vista de agente autorizada, tokens con alcance limitado y bandeja de entrada de escritura"
       }
     },
     "style": {
@@ -4331,7 +4341,9 @@
     "profileAllergensLabel": "Alérgenos del perfil",
     "profileAllergensNone": "Ninguno configurado",
     "editAllergensLink": "Editar en el perfil",
-    "disclaimer": "Coincidencia determinista de texto en este dispositivo. Esto no es una garantía médica ni de seguridad frente a alérgenos."
+    "disclaimer": "Coincidencia determinista de texto en este dispositivo. Esto no es una garantía médica ni de seguridad frente a alérgenos.",
+    "householdToggleLabel": "Incluir perfiles de alergias de {{name}}",
+    "manageHouseholdLink": "Gestionar familia"
   },
   "summary": {
     "title": "Resumen de 30 días",
@@ -4394,5 +4406,212 @@
     "copiedAi": "Resumen de 30 días copiado al portapapeles.",
     "openSummary": "Resumen imprimible de 30 días",
     "openExperiments": "Autoexperimentos"
+  },
+  "household": {
+    "title": "Bóveda familiar",
+    "intro": "Comparte artículos de la despensa, recetas familiares, una lista de la compra y perfiles de alergias con hasta 6 adultos.",
+    "needsSession": "Inicia sesión con una cuenta sincronizada para crear una bóveda familiar cifrada o unirte a ella.",
+    "needsSessionCta": "Ir a los ajustes de la cuenta",
+    "unavailable": "Las bóvedas familiares compartidas no están habilitadas en este servidor.",
+    "retry": "Reintentar",
+    "cancel": "Cancelar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "refresh": "Actualizar",
+    "removeItem": "Eliminar a {{name}}",
+    "memberCount": "{{count}} / {{max}} adultos",
+    "keyVersion": "Clave v{{version}}",
+    "roles": {
+      "owner": "Propietario",
+      "member": "Miembro"
+    },
+    "privacy": {
+      "title": "Solo cocina compartida. Los diarios personales se mantienen privados.",
+      "body": "Esta bóveda guarda artículos compartidos de la despensa, recetas, listas de la compra y perfiles de alergias familiares bajo una clave independiente del hogar. Tus comidas personales, peso, ayunos y registros diarios nunca entran en esta bóveda."
+    },
+    "create": {
+      "title": "Crear una bóveda familiar",
+      "description": "Crea una nueva bóveda cifrada para el hogar vinculada a tu clave. Puedes invitar hasta a otros 5 adultos.",
+      "nameLabel": "Nombre del hogar",
+      "namePlaceholder": "Cocina familiar",
+      "submit": "Crear hogar cifrado"
+    },
+    "tabs": {
+      "pantry": "Despensa",
+      "recipes": "Recetas",
+      "shopping": "Compras",
+      "allergies": "Alergias"
+    },
+    "pantry": {
+      "title": "Despensa compartida",
+      "description": "Ingredientes visibles para todos en este hogar.",
+      "namePlaceholder": "Yogur griego, espinacas, huevos...",
+      "amountPlaceholder": "Cantidad (g)",
+      "add": "Añadir",
+      "importLocal": "Copiar de mi despensa",
+      "nothingToImport": "No hay elementos nuevos para copiar de tu despensa personal.",
+      "importedCount": "Se copiaron {{count}} elemento(s) a la despensa compartida.",
+      "empty": "Todavía no hay elementos en la despensa compartida."
+    },
+    "recipes": {
+      "title": "Recetas familiares",
+      "description": "Ideas de comidas compartidas que cualquiera en el hogar puede preparar.",
+      "titleLabel": "Título de la receta",
+      "titlePlaceholder": "Salmón y brócoli al horno",
+      "ingredientsLabel": "Ingredientes (separados por coma o salto de línea)",
+      "ingredientsPlaceholder": "Salmón, brócoli, aceite de oliva, limón",
+      "notesLabel": "Notas (opcional)",
+      "notesPlaceholder": "200 C durante 18 minutos",
+      "add": "Guardar receta",
+      "empty": "Todavía no hay recetas compartidas."
+    },
+    "shopping": {
+      "title": "Lista de compras compartida",
+      "description": "Tacha los elementos a medida que cualquiera en el hogar los compre.",
+      "placeholder": "Añade un elemento para comprar...",
+      "add": "Añadir",
+      "clearChecked": "Limpiar marcados",
+      "empty": "Tu lista de compras compartida está vacía."
+    },
+    "allergies": {
+      "title": "Alergias familiares y menores",
+      "description": "Añade miembros adultos o perfiles dependientes de menores gestionados por sus progenitores. Los menores nunca tienen cuentas ni direcciones de correo electrónico.",
+      "nameLabel": "Nombre o apodo",
+      "namePlaceholder": "Leo (menor)",
+      "dependentLabel": "Perfil de menor dependiente",
+      "dependentHint": "Guardado únicamente en esta cámara acorazada cifrada del hogar. Sin cuenta ni correo electrónico del menor.",
+      "dependentBadge": "Menor dependiente · sin cuenta",
+      "allergensLabel": "Alérgenos",
+      "lifePhaseLabel": "Etapa de vida (solo adultos)",
+      "lifePhaseNone": "Sin definir",
+      "lifePhasePregnant": "Embarazo",
+      "lifePhaseLactating": "Lactancia",
+      "add": "Añadir perfil",
+      "empty": "Aún no hay perfiles de alergias en el hogar.",
+      "noAllergens": "No se han seleccionado alérgenos",
+      "openLabelCheck": "Comprueba los ingredientes envasados comparándolos con estos perfiles en Revisión de etiqueta"
+    },
+    "members": {
+      "title": "Miembros adultos y rotación de claves",
+      "description": "Hasta {{max}} cuentas de adultos. Eliminar a un adulto rota de inmediato la clave del hogar.",
+      "accountLabel": "Cuenta n.º {{id}}",
+      "you": "tú",
+      "makeOwner": "Hacer propietario",
+      "removeAndRotate": "Eliminar y rotar clave",
+      "removeDialogTitle": "¿Eliminar miembro y rotar la clave del hogar?",
+      "removeDialogBody": "La cuenta n.º {{id}} perderá el acceso de inmediato y la cámara acorazada del hogar se volverá a cifrar con la versión de clave {{nextVersion}} solo para los miembros restantes."
+    },
+    "invite": {
+      "title": "Añadir un miembro adulto",
+      "description": "Pide al adulto que comparta su ID de cuenta, su clave pública y que lea su huella de 12 caracteres en voz alta.",
+      "accountIdLabel": "ID de cuenta",
+      "labelField": "Apodo (solo local)",
+      "labelPlaceholder": "Pareja",
+      "publicKeyLabel": "Clave pública (base64)",
+      "publicKeyPlaceholder": "Pega la clave pública P-256 de 65 bytes",
+      "fingerprintLabel": "Verificar huella de 12 caracteres",
+      "submit": "Verificar y añadir adulto"
+    },
+    "dissolve": {
+      "button": "Disolver grupo familiar",
+      "title": "¿Disolver esta caja fuerte familiar?",
+      "body": "Elimina del servidor la caja fuerte familiar compartida y todas las claves de los miembros. Los diarios personales no se ven afectados.",
+      "confirm": "Disolver grupo familiar"
+    },
+    "identity": {
+      "title": "Tu clave de miembro del grupo familiar",
+      "description": "Comparte estos datos con otro adulto para que pueda añadirte a su caja fuerte familiar.",
+      "generate": "Crear mi clave de grupo familiar",
+      "accountId": "ID de cuenta",
+      "fingerprint": "Huella para lectura en voz alta",
+      "publicKey": "Clave pública"
+    },
+    "messages": {
+      "created": "Caja fuerte familiar cifrada creada.",
+      "saved": "Guardado en la caja fuerte familiar cifrada.",
+      "memberAdded": "Miembro adulto verificado y añadido.",
+      "memberRemoved": "Miembro eliminado y clave del grupo familiar rotada a la v{{keyVersion}}.",
+      "ownerTransferred": "Propiedad del grupo familiar transferida.",
+      "dissolved": "Caja fuerte familiar disuelta."
+    },
+    "errors": {
+      "conflict": "Otro miembro de la familia actualizó la caja fuerte. Se recargó la versión más reciente.",
+      "invalidAccountId": "Introduce un ID de cuenta numérico válido.",
+      "invalidKey": "Esa clave pública no es una clave P-256 válida de 65 bytes.",
+      "fingerprintMismatch": "La huella escrita no coincide con esa clave pública. No se compartió nada.",
+      "memberConflict": "No se pudo actualizar la membresía ({{reason}}).",
+      "missingMemberKeys": "Falta la clave pública fijada en este dispositivo para la(s) cuenta(s): {{ids}}.",
+      "memberFailed": "No se pudo actualizar la membresía del grupo familiar."
+    }
+  },
+  "mcpSettings": {
+    "title": "Conexiones de IA y MCP",
+    "intro": "Conecta Claude, ChatGPT, Gemini o tu propio agente mediante MCP alojado mientras mantienes la clave maestra de tu diario en tu dispositivo.",
+    "needsSession": "Inicia sesión con una cuenta sincronizada para configurar los tokens de MCP alojado y Agent View.",
+    "needsSessionCta": "Ir a los ajustes de la cuenta",
+    "copyDigestLink": "Usar en su lugar Copiar para mi IA sin conexión",
+    "unavailable": "El MCP alojado no está habilitado en este servidor.",
+    "retry": "Reintentar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "refreshAll": "Actualizar estado",
+    "disclosure": {
+      "title": "Divulgación de Agent View en texto plano",
+      "body": "El MCP alojado solo lee la Agent View que decidas publicar explícitamente aquí. Tu clave maestra cifrada del diario nunca llega al servidor MCP. Los registros de digestión, orina y síntomas permanecen desactivados de forma predeterminada."
+    },
+    "endpoint": {
+      "title": "Punto de conexión del MCP alojado",
+      "description": "Punto de conexión HTTP transmisible para Claude Connectors, ChatGPT Apps o cualquier cliente MCP que use un token portador con ámbito delimitado."
+    },
+    "agentView": {
+      "title": "Agent View habilitada",
+      "description": "Publica los últimos 30 días de comidas, elementos de la despensa, experimentos activos y alergias del hogar para tu agente conectado.",
+      "statusLabel": "Estado actual",
+      "notPublished": "No publicado",
+      "publishedAt": "Publicado el {{date}} UTC",
+      "includeCheckinsLabel": "Incluir registros de digestión, orina y síntomas",
+      "includeCheckinsHint": "Desactivado de forma predeterminada. Déjalo desactivado a menos que quieras que tu IA conectada lea los registros corporales diarios.",
+      "publish": "Publicar Agent View",
+      "refresh": "Actualizar Agent View",
+      "delete": "Eliminar Agent View",
+      "publishedNotice": "Agent View publicada.",
+      "deletedNotice": "Agent View del lado del servidor eliminada de inmediato."
+    },
+    "tokens": {
+      "title": "Tokens MCP con ámbito delimitado",
+      "description": "Crea tokens independientes para el acceso al diario personal o para el acceso compartido a la cocina del hogar.",
+      "labelField": "Etiqueta del token",
+      "labelPlaceholder": "Mi asistente Claude",
+      "familyLabel": "Límite de acceso",
+      "familyPersonal": "Token del diario personal",
+      "familyHousehold": "Token de la cocina del hogar",
+      "familyBoundaryHint": "Los ámbitos personal y del hogar nunca pueden combinarse en un solo token, lo que evita la inyección de instrucciones entre miembros.",
+      "householdField": "Hogar",
+      "scopesLabel": "Permisos",
+      "createButton": "Crear token con alcance",
+      "copyOnceWarning": "Copia este token ahora. Solo se muestra una vez.",
+      "createdNotice": "Token MCP con alcance creado.",
+      "revokedNotice": "Token revocado de inmediato.",
+      "scopeMixError": "Los alcances personales y del hogar no se pueden combinar en el mismo token.",
+      "empty": "Aún no se han creado tokens MCP alojados.",
+      "revoked": "Revocado",
+      "revoke": "Revocar"
+    },
+    "inbox": {
+      "title": "Bandeja de entrada de escritura del agente",
+      "description": "Las entradas enviadas por tu agente de IA esperan aquí hasta que las fusiones en el almacenamiento de tu dispositivo.",
+      "empty": "No hay entradas pendientes en la bandeja de entrada de escritura.",
+      "dismiss": "Descartar",
+      "mergeAll": "Fusionar {{count}} elemento(s) en mi dispositivo",
+      "mergedNotice": "Se fusionaron {{count}} elemento(s) de la bandeja de entrada de escritura en tu dispositivo.",
+      "undoPrompt": "Se fusionaron los elementos de tu agente de IA en el almacenamiento local.",
+      "undoButton": "Deshacer fusión",
+      "undoneNotice": "Se deshizo la última fusión de la bandeja de entrada de escritura."
+    },
+    "audit": {
+      "title": "Registro de auditoría reciente de MCP",
+      "description": "Cada llamada a herramientas MCP alojadas se registra aquí sin guardar notas confidenciales.",
+      "empty": "Aún no se han registrado llamadas a herramientas MCP."
+    }
   }
 }

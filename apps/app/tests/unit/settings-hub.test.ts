@@ -108,6 +108,8 @@ describe('the settings hub groups', () => {
       '/settings/account',
       PLAN_PAGE_HREF,
       '/settings/sharing',
+      '/household',
+      '/settings/mcp',
       '/settings/research',
       '/admin',
     ]);

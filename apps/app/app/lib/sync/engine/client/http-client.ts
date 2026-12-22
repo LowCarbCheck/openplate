@@ -224,6 +224,135 @@ export interface StudyWithdrawal {
   withdrawnAt: string;
 }
 
+// ---------------------------------------------------------------------------
+// Shared Household Vaults (`/v1/households/*`, M7 Spec 03, ADR-0011)
+// ---------------------------------------------------------------------------
+
+export interface HouseholdMemberSummary {
+  accountId: number;
+  role: 'owner' | 'member';
+  recipientKeyFingerprint: string;
+  keyVersion: number;
+  joinedAt: string;
+}
+
+export interface HouseholdSummary {
+  id: number;
+  ownerAccountId: number;
+  name: string;
+  keyVersion: number;
+  maxMembers: number;
+  myRole: 'owner' | 'member';
+  myWrappedHouseholdDek: Uint8Array;
+  members: HouseholdMemberSummary[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PulledHouseholdBlob {
+  keyVersion: number;
+  myWrappedHouseholdDek: Uint8Array;
+  blob: {
+    version: number;
+    keyVersion: number;
+    envelopeVersion: number;
+    ciphertext: Uint8Array;
+    sizeBytes: number;
+    updatedAt: string;
+  } | null;
+}
+
+export type PushHouseholdBlobHttpResult =
+  | { status: 'accepted'; newVersion: number; keyVersion: number }
+  | { status: 'conflict'; currentVersion: number; currentKeyVersion: number }
+  | { status: 'key-rotation-required'; currentKeyVersion: number }
+  | { status: 'not-found' };
+
+export type AddHouseholdMemberHttpResult =
+  | {
+      status: 'added';
+      member: {
+        householdId: number;
+        accountId: number;
+        role: 'owner' | 'member';
+        keyVersion: number;
+        recipientKeyFingerprint: string;
+        joinedAt: string;
+      };
+    }
+  | { status: 'conflict'; reason: string }
+  | { status: 'forbidden' }
+  | { status: 'not-found' };
+
+export type RemoveHouseholdMemberHttpResult =
+  | { status: 'removed'; newKeyVersion: number; newBlobVersion: number | null }
+  | { status: 'conflict'; reason: string }
+  | { status: 'forbidden' }
+  | { status: 'not-found' };
+
+export type TransferHouseholdHttpResult =
+  | { status: 'transferred'; ownerAccountId: number }
+  | { status: 'conflict'; reason: string }
+  | { status: 'forbidden' }
+  | { status: 'not-found' };
+
+// ---------------------------------------------------------------------------
+// Hosted MCP (`/v1/mcp/*`, M7 Spec 04, ADR-0012)
+// ---------------------------------------------------------------------------
+
+export interface HostedMcpAgentViewSnapshot {
+  includesCheckins: boolean;
+  payload: object;
+  updatedAt: string;
+}
+
+export interface HostedMcpTokenSummary {
+  id: string;
+  label: string;
+  scopeFamily: 'personal' | 'household';
+  scopes: string[];
+  householdId: number | null;
+  revokedAt: string | null;
+  lastUsedAt: string | null;
+  createdAt: string;
+}
+
+export interface CreatedHostedMcpToken {
+  token: string;
+  id: string;
+  label: string;
+  scopeFamily: 'personal' | 'household';
+  scopes: string[];
+  householdId: number | null;
+  createdAt: string;
+}
+
+export type CreateHostedMcpTokenHttpResult =
+  | { status: 'created'; token: CreatedHostedMcpToken }
+  | { status: 'scope-mix-forbidden' }
+  | { status: 'invalid'; message: string }
+  | { status: 'unavailable' };
+
+export interface HostedMcpInboxWireItem {
+  id: string;
+  kind: 'meal' | 'body_checkin' | 'pantry' | 'experiment_day';
+  payload: object;
+  tokenId: string | null;
+  createdAt: string;
+}
+
+export interface HostedMcpAuditWireEntry {
+  id: string;
+  tokenId: string | null;
+  toolName: string;
+  scopeFamily: 'personal' | 'household';
+  outcome: 'ok' | 'denied' | 'error';
+  createdAt: string;
+}
+
+const HOUSEHOLDS_API_PREFIX = '/v1/households';
+const MCP_API_PREFIX = '/v1/mcp';
+
 export class SyncHttpClient {
   private readonly baseUrl: string;
   private readonly tokens: SyncTokenProvider;
@@ -661,6 +790,339 @@ export class SyncHttpClient {
   }
 
   // -------------------------------------------------------------------------
+  // Shared Household Vaults (`/v1/households/*`, ADR-0011)
+  // -------------------------------------------------------------------------
+
+  async listHouseholds(): Promise<SurfaceRead<HouseholdSummary[]>> {
+    const response = await this.send({ path: HOUSEHOLDS_API_PREFIX, method: 'GET' });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0011 defines the 200 body of GET /v1/households as `{ households: HouseholdSummaryWire[] }`.
+    const body = (await response.json()) as { households: HouseholdSummaryWire[] };
+    return { status: 'available', value: body.households.map(decodeHouseholdSummary) };
+  }
+
+  async createHousehold(input: {
+    name: string;
+    wrappedHouseholdDek: Uint8Array;
+    recipientKeyFingerprint: string;
+  }): Promise<SurfaceRead<HouseholdSummary>> {
+    const response = await this.send({
+      path: HOUSEHOLDS_API_PREFIX,
+      method: 'POST',
+      body: {
+        name: input.name,
+        wrappedHouseholdDek: bytesToBase64(input.wrappedHouseholdDek),
+        recipientKeyFingerprint: input.recipientKeyFingerprint,
+      },
+    });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0011 defines the 201 body of POST /v1/households as `HouseholdSummaryWire`.
+    const body = (await response.json()) as HouseholdSummaryWire;
+    return { status: 'available', value: decodeHouseholdSummary(body) };
+  }
+
+  async addHouseholdMember(input: {
+    householdId: number;
+    accountId: number;
+    wrappedHouseholdDek: Uint8Array;
+    recipientKeyFingerprint: string;
+  }): Promise<AddHouseholdMemberHttpResult> {
+    const response = await this.send({
+      path: `${HOUSEHOLDS_API_PREFIX}/${input.householdId}/members`,
+      method: 'POST',
+      body: {
+        accountId: input.accountId,
+        wrappedHouseholdDek: bytesToBase64(input.wrappedHouseholdDek),
+        recipientKeyFingerprint: input.recipientKeyFingerprint,
+      },
+    });
+    if (response.status === 404) return { status: 'not-found' };
+    if (response.status === 403) return { status: 'forbidden' };
+    if (response.status === 409) {
+      // SAFETY: ADR-0011 409 responses carry `{ error?: string }`.
+      const body = (await response.json()) as { error?: string };
+      return { status: 'conflict', reason: body.error ?? 'conflict' };
+    }
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0011 defines the 201 body of POST /v1/households/:id/members.
+    const member = (await response.json()) as {
+      householdId: number;
+      accountId: number;
+      role: 'owner' | 'member';
+      keyVersion: number;
+      recipientKeyFingerprint: string;
+      joinedAt: string;
+    };
+    return { status: 'added', member };
+  }
+
+  async removeHouseholdMember(input: {
+    householdId: number;
+    accountId: number;
+    rotatedWraps: ReadonlyArray<{
+      accountId: number;
+      wrappedHouseholdDek: Uint8Array;
+      recipientKeyFingerprint: string;
+    }>;
+    envelopeVersion: number;
+    rotatedCiphertext: Uint8Array | null;
+  }): Promise<RemoveHouseholdMemberHttpResult> {
+    const response = await this.send({
+      path: `${HOUSEHOLDS_API_PREFIX}/${input.householdId}/members/${input.accountId}`,
+      method: 'DELETE',
+      body: {
+        rotatedWraps: input.rotatedWraps.map((wrap) => ({
+          accountId: wrap.accountId,
+          wrappedHouseholdDek: bytesToBase64(wrap.wrappedHouseholdDek),
+          recipientKeyFingerprint: wrap.recipientKeyFingerprint,
+        })),
+        envelopeVersion: input.envelopeVersion,
+        rotatedCiphertext: input.rotatedCiphertext === null ? null : bytesToBase64(input.rotatedCiphertext),
+      },
+    });
+    if (response.status === 404) return { status: 'not-found' };
+    if (response.status === 403) return { status: 'forbidden' };
+    if (response.status === 409) {
+      // SAFETY: ADR-0011 409 responses carry `{ error?: string }`.
+      const body = (await response.json()) as { error?: string };
+      return { status: 'conflict', reason: body.error ?? 'conflict' };
+    }
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0011 defines the 200 body of DELETE /v1/households/:id/members/:accountId.
+    const body = (await response.json()) as { newKeyVersion: number; newBlobVersion: number | null };
+    return { status: 'removed', newKeyVersion: body.newKeyVersion, newBlobVersion: body.newBlobVersion };
+  }
+
+  async transferHouseholdOwnership(input: {
+    householdId: number;
+    newOwnerAccountId: number;
+  }): Promise<TransferHouseholdHttpResult> {
+    const response = await this.send({
+      path: `${HOUSEHOLDS_API_PREFIX}/${input.householdId}/transfer`,
+      method: 'POST',
+      body: { newOwnerAccountId: input.newOwnerAccountId },
+    });
+    if (response.status === 404) return { status: 'not-found' };
+    if (response.status === 403) return { status: 'forbidden' };
+    if (response.status === 409) {
+      // SAFETY: ADR-0011 409 responses carry `{ error?: string }`.
+      const body = (await response.json()) as { error?: string };
+      return { status: 'conflict', reason: body.error ?? 'conflict' };
+    }
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0011 defines the 200 body of POST /v1/households/:id/transfer.
+    const body = (await response.json()) as { ownerAccountId: number };
+    return { status: 'transferred', ownerAccountId: body.ownerAccountId };
+  }
+
+  async dissolveHousehold(householdId: number): Promise<boolean> {
+    const response = await this.send({
+      path: `${HOUSEHOLDS_API_PREFIX}/${householdId}`,
+      method: 'DELETE',
+    });
+    if (response.status === 404) return false;
+    if (!response.ok) throw await toRequestError(response);
+    return true;
+  }
+
+  async getHouseholdBlob(householdId: number): Promise<SurfaceRead<PulledHouseholdBlob>> {
+    const response = await this.send({
+      path: `${HOUSEHOLDS_API_PREFIX}/${householdId}/blob`,
+      method: 'GET',
+    });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0011 defines the 200 body of GET /v1/households/:id/blob.
+    const body = (await response.json()) as {
+      keyVersion: number;
+      myWrappedHouseholdDek: string;
+      blob: {
+        version: number;
+        keyVersion: number;
+        envelopeVersion: number;
+        ciphertext: string;
+        sizeBytes: number;
+        updatedAt: string;
+      } | null;
+    };
+    return {
+      status: 'available',
+      value: {
+        keyVersion: body.keyVersion,
+        myWrappedHouseholdDek: base64ToBytes(body.myWrappedHouseholdDek),
+        blob:
+          body.blob === null
+            ? null
+            : {
+                version: body.blob.version,
+                keyVersion: body.blob.keyVersion,
+                envelopeVersion: body.blob.envelopeVersion,
+                ciphertext: base64ToBytes(body.blob.ciphertext),
+                sizeBytes: body.blob.sizeBytes,
+                updatedAt: body.blob.updatedAt,
+              },
+      },
+    };
+  }
+
+  async pushHouseholdBlob(input: {
+    householdId: number;
+    baseVersion: number;
+    keyVersion: number;
+    envelopeVersion: number;
+    ciphertext: Uint8Array;
+  }): Promise<PushHouseholdBlobHttpResult> {
+    const response = await this.send({
+      path: `${HOUSEHOLDS_API_PREFIX}/${input.householdId}/blob`,
+      method: 'POST',
+      body: {
+        baseVersion: input.baseVersion,
+        keyVersion: input.keyVersion,
+        envelopeVersion: input.envelopeVersion,
+        ciphertext: bytesToBase64(input.ciphertext),
+      },
+    });
+    if (response.status === 404) return { status: 'not-found' };
+    if (response.status === 409) {
+      // SAFETY: ADR-0011 defines the 409 conflict/rotation body on POST /v1/households/:id/blob.
+      const body = (await response.json()) as {
+        error?: string;
+        currentVersion?: number;
+        currentKeyVersion?: number;
+      };
+      if (body.error === 'key-rotation-required') {
+        return { status: 'key-rotation-required', currentKeyVersion: body.currentKeyVersion ?? input.keyVersion + 1 };
+      }
+      return {
+        status: 'conflict',
+        currentVersion: body.currentVersion ?? input.baseVersion,
+        currentKeyVersion: body.currentKeyVersion ?? input.keyVersion,
+      };
+    }
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0011 defines the 200 accepted body on POST /v1/households/:id/blob.
+    const body = (await response.json()) as { newVersion: number; keyVersion: number };
+    return { status: 'accepted', newVersion: body.newVersion, keyVersion: body.keyVersion };
+  }
+
+  // -------------------------------------------------------------------------
+  // Hosted MCP (`/v1/mcp/*`, ADR-0012)
+  // -------------------------------------------------------------------------
+
+  async listMcpTokens(): Promise<SurfaceRead<HostedMcpTokenSummary[]>> {
+    const response = await this.send({ path: `${MCP_API_PREFIX}/tokens`, method: 'GET' });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0012 defines the 200 body of GET /v1/mcp/tokens.
+    const body = (await response.json()) as { tokens: HostedMcpTokenSummary[] };
+    return { status: 'available', value: body.tokens };
+  }
+
+  async createMcpToken(input: {
+    label: string;
+    scopes: readonly string[];
+    householdId?: number | null;
+  }): Promise<CreateHostedMcpTokenHttpResult> {
+    const response = await this.send({
+      path: `${MCP_API_PREFIX}/tokens`,
+      method: 'POST',
+      body: {
+        label: input.label,
+        scopes: [...input.scopes],
+        householdId: input.householdId ?? null,
+      },
+    });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (response.status === 400) {
+      // SAFETY: ADR-0012 400 responses carry `{ error?: string }`.
+      const body = (await response.json().catch(() => ({}))) as { error?: string };
+      if (body.error === 'scope-mix-forbidden') return { status: 'scope-mix-forbidden' };
+      return { status: 'invalid', message: body.error ?? 'invalid request' };
+    }
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0012 defines the 201 body of POST /v1/mcp/tokens.
+    const created = (await response.json()) as CreatedHostedMcpToken;
+    return { status: 'created', token: created };
+  }
+
+  async revokeMcpToken(tokenId: string): Promise<SurfaceRead<boolean>> {
+    const response = await this.send({
+      path: `${MCP_API_PREFIX}/tokens/${encodeURIComponent(tokenId)}`,
+      method: 'DELETE',
+    });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    return { status: 'available', value: true };
+  }
+
+  async getMcpAgentView(): Promise<SurfaceRead<HostedMcpAgentViewSnapshot | null>> {
+    const response = await this.send({ path: `${MCP_API_PREFIX}/agent-view`, method: 'GET' });
+    if (response.status === 404) {
+      // SAFETY: ADR-0012 404 distinguishes dark route from unpublished view via `{ error?: string }`.
+      const body = (await response.json().catch(() => ({}))) as { error?: string };
+      if (body.error === 'no agent view published') return { status: 'available', value: null };
+      return { status: 'unavailable' };
+    }
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0012 defines the 200 body of GET /v1/mcp/agent-view.
+    const view = (await response.json()) as HostedMcpAgentViewSnapshot;
+    return { status: 'available', value: view };
+  }
+
+  async putMcpAgentView(input: {
+    payload: object;
+    includesCheckins: boolean;
+  }): Promise<SurfaceRead<{ includesCheckins: boolean; updatedAt: string }>> {
+    const response = await this.send({
+      path: `${MCP_API_PREFIX}/agent-view`,
+      method: 'PUT',
+      body: input,
+    });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0012 defines the 200 body of PUT /v1/mcp/agent-view.
+    const saved = (await response.json()) as { includesCheckins: boolean; updatedAt: string };
+    return { status: 'available', value: saved };
+  }
+
+  async deleteMcpAgentView(): Promise<SurfaceRead<boolean>> {
+    const response = await this.send({ path: `${MCP_API_PREFIX}/agent-view`, method: 'DELETE' });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    return { status: 'available', value: true };
+  }
+
+  async listMcpInbox(): Promise<SurfaceRead<HostedMcpInboxWireItem[]>> {
+    const response = await this.send({ path: `${MCP_API_PREFIX}/inbox`, method: 'GET' });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0012 defines the 200 body of GET /v1/mcp/inbox.
+    const body = (await response.json()) as { items: HostedMcpInboxWireItem[] };
+    return { status: 'available', value: body.items };
+  }
+
+  async deleteMcpInboxItem(itemId: string): Promise<SurfaceRead<boolean>> {
+    const response = await this.send({
+      path: `${MCP_API_PREFIX}/inbox/${encodeURIComponent(itemId)}`,
+      method: 'DELETE',
+    });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    return { status: 'available', value: true };
+  }
+
+  async listMcpAuditLogs(): Promise<SurfaceRead<HostedMcpAuditWireEntry[]>> {
+    const response = await this.send({ path: `${MCP_API_PREFIX}/audit`, method: 'GET' });
+    if (response.status === 404) return { status: 'unavailable' };
+    if (!response.ok) throw await toRequestError(response);
+    // SAFETY: ADR-0012 defines the 200 body of GET /v1/mcp/audit.
+    const body = (await response.json()) as { entries: HostedMcpAuditWireEntry[] };
+    return { status: 'available', value: body.entries };
+  }
+
+  // -------------------------------------------------------------------------
   // Transport
   // -------------------------------------------------------------------------
 
@@ -751,6 +1213,34 @@ function decodeReceivedShare(wire: ReceivedShareWire): ReceivedShare {
     grantorAccountId: wire.grantorAccountId,
     wrappedDek: base64ToBytes(wire.wrappedDek),
     recipientKeyFingerprint: wire.recipientKeyFingerprint,
+    createdAt: wire.createdAt,
+    updatedAt: wire.updatedAt,
+  };
+}
+
+interface HouseholdSummaryWire {
+  id: number;
+  ownerAccountId: number;
+  name: string;
+  keyVersion: number;
+  maxMembers: number;
+  myRole: 'owner' | 'member';
+  myWrappedHouseholdDek: string;
+  members: HouseholdMemberSummary[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+function decodeHouseholdSummary(wire: HouseholdSummaryWire): HouseholdSummary {
+  return {
+    id: wire.id,
+    ownerAccountId: wire.ownerAccountId,
+    name: wire.name,
+    keyVersion: wire.keyVersion,
+    maxMembers: wire.maxMembers,
+    myRole: wire.myRole,
+    myWrappedHouseholdDek: base64ToBytes(wire.myWrappedHouseholdDek),
+    members: wire.members,
     createdAt: wire.createdAt,
     updatedAt: wire.updatedAt,
   };

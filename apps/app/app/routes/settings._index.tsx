@@ -28,6 +28,7 @@ import {
   FlaskConical,
   HeartPulse,
   Info,
+  Plug,
   Share2,
   ShieldCheck,
   SlidersHorizontal,
@@ -35,6 +36,7 @@ import {
   Timer,
   Target,
   UserRound,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -397,6 +399,20 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
           icon: Share2,
           title: t('settings.rows.sharing.title'),
           status: t('settings.rows.sharing.status'),
+          isVisible: facts.hasSyncServer,
+        },
+        {
+          to: '/household',
+          icon: Users,
+          title: t('settings.rows.household.title'),
+          status: t('settings.rows.household.status'),
+          isVisible: facts.hasSyncServer,
+        },
+        {
+          to: '/settings/mcp',
+          icon: Plug,
+          title: t('settings.rows.mcp.title'),
+          status: t('settings.rows.mcp.status'),
           isVisible: facts.hasSyncServer,
         },
         // Research contributions ride the same sync gate as sharing: a

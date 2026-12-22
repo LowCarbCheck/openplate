@@ -137,6 +137,8 @@ export const ROUTE_TREE: readonly RouteTreeEntry[] = [
   // Also a redirect route, kept for old bookmarks. Same note as `/settings/goals`.
   { pattern: '/settings/sync', parent: '/settings' },
   { pattern: '/settings/sharing', parent: '/settings' },
+  { pattern: '/household', parent: '/settings' },
+  { pattern: '/settings/mcp', parent: '/settings' },
   { pattern: '/settings/research', parent: '/settings' },
   { pattern: '/settings/about', parent: '/settings' },
   // Under ABOUT, not under the hub: the release notes are reached from the

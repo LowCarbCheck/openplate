@@ -129,6 +129,15 @@ export const HKDF_INFO = {
    */
   RESEARCH_KEK: new TextEncoder().encode('openplate-sync:research-kek:p256:v1'),
   /**
+   * The HOUSEHOLD KEK (`openplate-core` ADR-0011) — the AES-256-GCM key that
+   * wraps a household's shared DEK (`H_DEK`) for one adult member, derived from
+   * an ECDH P-256 shared secret against that member's share public key.
+   *
+   * Domain-separated from `SHARE_KEK` and `RESEARCH_KEK` so a household key
+   * wrap can never be replayed as a clinician diary share or vice versa.
+   */
+  HOUSEHOLD_KEK: new TextEncoder().encode('openplate-sync:household-kek:p256:v1'),
+  /**
    * The RECOVERY AUTHENTICATION branch (`openplate-core` M181) — the value a
    * client sends to the service to prove it holds the recovery code, so a
    * user who has lost their passphrase can set a new one.

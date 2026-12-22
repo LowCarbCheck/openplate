@@ -50,6 +50,7 @@ import { decodeTrialEndsAt, decodeTrialScans, withScansLeft, type TrialScans } f
 import { decodeHealthConsent, type HealthConsent } from '#app/lib/health-consent/health-consent';
 import { decodeCapabilities } from '#app/lib/plans/capabilities';
 import { decodeActivityMail } from '#app/lib/sync/activity-mail';
+import { clearCachedHouseholdAllergies } from '#app/lib/sync/household-vault';
 
 /**
  * The address this device last signed in with.
@@ -477,6 +478,7 @@ function noticeForAccount(notice: StorageHealNotice, accountId: number): Storage
 export function closeSyncSession(): void {
   vault?.dek.fill(0);
   vault = null;
+  clearCachedHouseholdAllergies();
   publish(SIGNED_OUT);
 }
 

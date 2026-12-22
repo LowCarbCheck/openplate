@@ -1475,7 +1475,9 @@
     "checkIn": "Bilan quotidien · openplate",
     "labelCheck": "Vérification d'étiquette · openplate",
     "summary": "Résumé sur 30 jours · openplate",
-    "experiments": "Auto-expérimentations · openplate"
+    "experiments": "Auto-expérimentations · openplate",
+    "household": "Coffre familial · openplate",
+    "mcp": "Connexions IA et MCP · openplate"
   },
   "nav": {
     "add": "Ajouter",
@@ -2413,6 +2415,14 @@
       "plan": {
         "title": "Formule",
         "status": "Ta formule et ton paiement"
+      },
+      "household": {
+        "title": "Coffre familial",
+        "status": "Garde-manger partagé, recettes, liste de courses et allergies de la famille"
+      },
+      "mcp": {
+        "title": "Connexions IA et MCP",
+        "status": "Vue Agent activée, jetons restreints et boîte de réception en écriture"
       }
     },
     "style": {
@@ -4331,7 +4341,9 @@
     "profileAllergensLabel": "Allergènes du profil",
     "profileAllergensNone": "Aucun défini",
     "editAllergensLink": "Modifier dans le profil",
-    "disclaimer": "Correspondance textuelle déterministe sur cet appareil. Ceci ne constitue pas une garantie médicale ou d'absence d'allergènes."
+    "disclaimer": "Correspondance textuelle déterministe sur cet appareil. Ceci ne constitue pas une garantie médicale ou d'absence d'allergènes.",
+    "householdToggleLabel": "Inclure les profils d'allergie de {{name}}",
+    "manageHouseholdLink": "Gérer la famille"
   },
   "summary": {
     "title": "Bilan sur 30 jours",
@@ -4394,5 +4406,212 @@
     "copiedAi": "Récapitulatif de 30 jours copié dans le presse-papiers.",
     "openSummary": "Résumé imprimable de 30 jours",
     "openExperiments": "Expériences personnelles"
+  },
+  "household": {
+    "title": "Coffre familial",
+    "intro": "Partage les articles du garde-manger, les recettes de famille, une liste de courses et les profils d'allergie avec jusqu'à 6 adultes.",
+    "needsSession": "Connecte-toi avec un compte synchronisé pour créer ou rejoindre un coffre familial chiffré.",
+    "needsSessionCta": "Accéder aux paramètres du compte",
+    "unavailable": "Les coffres familiaux partagés ne sont pas activés sur ce serveur.",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "copy": "Copier",
+    "copied": "Copié",
+    "refresh": "Actualiser",
+    "removeItem": "Retirer {{name}}",
+    "memberCount": "{{count}} / {{max}} adultes",
+    "keyVersion": "Clé v{{version}}",
+    "roles": {
+      "owner": "Propriétaire",
+      "member": "Membre"
+    },
+    "privacy": {
+      "title": "Cuisine partagée uniquement. Les journaux personnels restent privés.",
+      "body": "Ce coffre conserve les articles partagés du garde-manger, les recettes, les listes de courses et les profils d'allergie de la famille sous une clé de foyer distincte. Tes repas personnels, ton poids, tes jeûnes et tes bilans quotidiens n'entrent jamais dans ce coffre."
+    },
+    "create": {
+      "title": "Créer un coffre familial",
+      "description": "Crée un nouveau coffre de foyer chiffré protégé par ta clé. Tu peux inviter jusqu'à 5 adultes supplémentaires.",
+      "nameLabel": "Nom du foyer",
+      "namePlaceholder": "Cuisine familiale",
+      "submit": "Créer un foyer chiffré"
+    },
+    "tabs": {
+      "pantry": "Garde-manger",
+      "recipes": "Recettes",
+      "shopping": "Courses",
+      "allergies": "Allergies"
+    },
+    "pantry": {
+      "title": "Garde-manger partagé",
+      "description": "Ingrédients visibles par tous les membres de ce foyer.",
+      "namePlaceholder": "Yaourt grec, épinards, œufs...",
+      "amountPlaceholder": "Quantité (g)",
+      "add": "Ajouter",
+      "importLocal": "Copier depuis mon garde-manger",
+      "nothingToImport": "Aucun nouvel élément à copier depuis ton garde-manger personnel.",
+      "importedCount": "{{count}} élément(s) copié(s) dans le garde-manger partagé.",
+      "empty": "Aucun élément dans le garde-manger partagé pour l'instant."
+    },
+    "recipes": {
+      "title": "Recettes de famille",
+      "description": "Idées de repas partagées que chaque membre du foyer peut préparer.",
+      "titleLabel": "Titre de la recette",
+      "titlePlaceholder": "Saumon et brocolis au four",
+      "ingredientsLabel": "Ingrédients (séparés par une virgule ou un saut de ligne)",
+      "ingredientsPlaceholder": "Saumon, brocolis, huile d'olive, citron",
+      "notesLabel": "Notes (facultatif)",
+      "notesPlaceholder": "200 °C pendant 18 minutes",
+      "add": "Enregistrer la recette",
+      "empty": "Aucune recette partagée pour l'instant."
+    },
+    "shopping": {
+      "title": "Liste de courses partagée",
+      "description": "Coche les articles au fur et à mesure que les membres du foyer les achètent.",
+      "placeholder": "Ajouter un article à acheter...",
+      "add": "Ajouter",
+      "clearChecked": "Supprimer les articles cochés",
+      "empty": "Ta liste de courses partagée est vide."
+    },
+    "allergies": {
+      "title": "Allergies de la famille et enfants",
+      "description": "Ajoute des membres adultes ou des profils d'enfants à charge gérés par les parents. Les enfants n'ont jamais de compte ni d'adresse e-mail.",
+      "nameLabel": "Nom ou pseudonyme",
+      "namePlaceholder": "Léo (enfant)",
+      "dependentLabel": "Profil d'enfant à charge",
+      "dependentHint": "Stocké uniquement dans ce coffre de foyer chiffré. Aucun compte d'enfant ni e-mail.",
+      "dependentBadge": "Enfant à charge · aucun compte",
+      "allergensLabel": "Allergènes",
+      "lifePhaseLabel": "Étape de vie (adultes uniquement)",
+      "lifePhaseNone": "Non défini",
+      "lifePhasePregnant": "Enceinte",
+      "lifePhaseLactating": "Allaitement",
+      "add": "Ajouter un profil",
+      "empty": "Aucun profil d'allergie pour le foyer pour le moment.",
+      "noAllergens": "Aucun allergène sélectionné",
+      "openLabelCheck": "Compare les ingrédients emballés à ces profils dans Vérification d'étiquette"
+    },
+    "members": {
+      "title": "Membres adultes et rotation des clés",
+      "description": "Jusqu'à {{max}} comptes adultes. Supprimer un adulte déclenche immédiatement la rotation de la clé du foyer.",
+      "accountLabel": "Compte #{{id}}",
+      "you": "toi",
+      "makeOwner": "Désigner comme propriétaire",
+      "removeAndRotate": "Supprimer et renouveler la clé",
+      "removeDialogTitle": "Supprimer le membre et renouveler la clé du foyer ?",
+      "removeDialogBody": "Le compte #{{id}} perdra immédiatement l'accès et le coffre du foyer sera rechiffré avec la version de clé {{nextVersion}} pour les membres restants uniquement."
+    },
+    "invite": {
+      "title": "Ajouter un membre adulte",
+      "description": "Demande à l'adulte de partager son identifiant de compte, sa clé publique et de lire à voix haute son empreinte de 12 caractères.",
+      "accountIdLabel": "Identifiant de compte",
+      "labelField": "Pseudonyme (local uniquement)",
+      "labelPlaceholder": "Partenaire",
+      "publicKeyLabel": "Clé publique (base64)",
+      "publicKeyPlaceholder": "Colle la clé publique P-256 de 65 octets",
+      "fingerprintLabel": "Vérifier l'empreinte à 12 caractères",
+      "submit": "Vérifier et ajouter l'adulte"
+    },
+    "dissolve": {
+      "button": "Dissoudre le foyer",
+      "title": "Dissoudre ce coffre familial ?",
+      "body": "Supprime le coffre partagé du foyer et toutes les clés des membres sur le serveur. Les journaux personnels ne sont pas affectés.",
+      "confirm": "Dissoudre le foyer"
+    },
+    "identity": {
+      "title": "Ta clé de membre du foyer",
+      "description": "Partage ces informations avec un autre adulte pour qu'il puisse t'ajouter à son coffre familial.",
+      "generate": "Créer ma clé de foyer",
+      "accountId": "Identifiant de compte",
+      "fingerprint": "Empreinte à lire à voix haute",
+      "publicKey": "Clé publique"
+    },
+    "messages": {
+      "created": "Coffre familial chiffré créé.",
+      "saved": "Enregistré dans le coffre familial chiffré.",
+      "memberAdded": "Membre adulte vérifié et ajouté.",
+      "memberRemoved": "Membre retiré et clé du foyer renouvelée vers la v{{keyVersion}}.",
+      "ownerTransferred": "Propriété du foyer transférée.",
+      "dissolved": "Coffre familial dissous."
+    },
+    "errors": {
+      "conflict": "Un autre membre de la famille a mis à jour le coffre. La dernière version a été rechargée.",
+      "invalidAccountId": "Saisis un identifiant de compte numérique valide.",
+      "invalidKey": "Cette clé publique n'est pas une clé P-256 valide de 65 octets.",
+      "fingerprintMismatch": "L'empreinte saisie ne correspond pas à cette clé publique. Rien n'a été partagé.",
+      "memberConflict": "Impossible de mettre à jour l'adhésion ({{reason}}).",
+      "missingMemberKeys": "Clé publique épinglée manquante sur cet appareil pour le ou les comptes : {{ids}}.",
+      "memberFailed": "Impossible de mettre à jour les membres du foyer."
+    }
+  },
+  "mcpSettings": {
+    "title": "Connexions IA et MCP",
+    "intro": "Connecte Claude, ChatGPT, Gemini ou ton propre agent via un MCP hébergé tout en conservant ta clé principale de journal sur ton appareil.",
+    "needsSession": "Connecte-toi avec un compte synchronisé pour configurer les jetons MCP hébergés et Agent View.",
+    "needsSessionCta": "Aller aux paramètres du compte",
+    "copyDigestLink": "Utiliser plutôt la copie hors ligne pour mon IA",
+    "unavailable": "Le MCP hébergé n'est pas activé sur ce serveur.",
+    "retry": "Réessayer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "refreshAll": "Actualiser l'état",
+    "disclosure": {
+      "title": "Divulgation de la vue agent en texte clair",
+      "body": "Le MCP hébergé lit uniquement la vue agent explicitement partagée ici. La clé maîtresse de chiffrement de ton journal n'atteint jamais le serveur MCP. Les bilans de digestion, d'urine et de symptômes restent désactivés par défaut."
+    },
+    "endpoint": {
+      "title": "Point de terminaison MCP hébergé",
+      "description": "Point de terminaison HTTP avec streaming pour Claude Connectors, ChatGPT Apps ou tout client MCP utilisant un jeton porteur restreint."
+    },
+    "agentView": {
+      "title": "Vue agent activée",
+      "description": "Publie les 30 derniers jours de repas, les éléments du Garde-manger, les expérimentations en cours et les allergies du foyer pour ton agent connecté.",
+      "statusLabel": "État actuel",
+      "notPublished": "Non publié",
+      "publishedAt": "Publié le {{date}} UTC",
+      "includeCheckinsLabel": "Inclure les bilans de digestion, d'urine et de symptômes",
+      "includeCheckinsHint": "Désactivé par défaut. Laisse cette option désactivée sauf si tu souhaites que ton IA connectée lise tes bilans corporels quotidiens.",
+      "publish": "Publier la vue agent",
+      "refresh": "Actualiser la vue agent",
+      "delete": "Supprimer la vue agent",
+      "publishedNotice": "Vue agent publiée.",
+      "deletedNotice": "Vue agent côté serveur supprimée immédiatement."
+    },
+    "tokens": {
+      "title": "Jetons MCP restreints",
+      "description": "Crée des jetons distincts pour accéder au journal personnel ou à la cuisine partagée du foyer.",
+      "labelField": "Étiquette du jeton",
+      "labelPlaceholder": "Mon assistant Claude",
+      "familyLabel": "Limite d'accès",
+      "familyPersonal": "Jeton de journal personnel",
+      "familyHousehold": "Jeton de cuisine du foyer",
+      "familyBoundaryHint": "Les portées personnelle et du foyer ne peuvent jamais être combinées dans un seul jeton, ce qui empêche les injections d'instructions entre membres.",
+      "householdField": "Foyer",
+      "scopesLabel": "Permissions",
+      "createButton": "Créer un jeton restreint",
+      "copyOnceWarning": "Copie ce jeton maintenant. Il ne s'affiche qu'une seule fois.",
+      "createdNotice": "Jeton MCP restreint créé.",
+      "revokedNotice": "Jeton révoqué immédiatement.",
+      "scopeMixError": "Les portées personnelles et celles du foyer ne peuvent pas être combinées dans le même jeton.",
+      "empty": "Aucun jeton MCP hébergé n'a encore été créé.",
+      "revoked": "Révoqué",
+      "revoke": "Révoquer"
+    },
+    "inbox": {
+      "title": "Boîte de réception des écritures de l'agent",
+      "description": "Les entrées envoyées par ton agent d'IA attendent ici que tu les fusionnes dans le stockage de ton appareil.",
+      "empty": "Aucune entrée en attente dans la boîte de réception des écritures.",
+      "dismiss": "Ignorer",
+      "mergeAll": "Fusionner {{count}} élément(s) sur mon appareil",
+      "mergedNotice": "{{count}} élément(s) de la boîte de réception des écritures ont été fusionnés sur ton appareil.",
+      "undoPrompt": "Éléments de ton agent d'IA fusionnés dans le stockage local.",
+      "undoButton": "Annuler la fusion",
+      "undoneNotice": "Dernière fusion de la boîte de réception des écritures annulée."
+    },
+    "audit": {
+      "title": "Journal d'audit MCP récent",
+      "description": "Chaque appel d'outil MCP hébergé est consigné ici sans stocker de notes sensibles.",
+      "empty": "Aucun appel d'outil MCP n'a encore été enregistré."
+    }
   }
 }

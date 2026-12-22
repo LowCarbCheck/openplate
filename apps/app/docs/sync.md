@@ -189,8 +189,9 @@ sends.
 ## Sharing a kitchen with a household
 
 When the core server sets `SYNC_HOUSEHOLDS=true`, up to six adult accounts can share
-one household vault. The setting is **off by default**. The server side is in place,
-but the app has no screen for it yet. Today, you need your own client to use it.
+one household vault. The setting is **off by default**. Signed-in accounts create and manage
+their encrypted family vault at `/household` (reached from **Settings > Family vault**), and
+cached household allergy profiles are checked inside `/label-check`.
 
 ```mermaid
 %% alt: Two adults each keep their own encrypted diary, and both open one household vault with a separate key.

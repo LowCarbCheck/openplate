@@ -28,9 +28,8 @@ Digestion, urine, and personal symptom check-ins are OFF by default. Pass `--inc
 ## 3. Hosted MCP on a core server
 
 A web agent cannot run the local bridge. Instead, openplate-core answers it at `POST /mcp`. An
-operator enables this with `MCP_ENABLED=true`. The setting is **off by default**. The server
-side is in place, but the app has no screen for it yet. Nobody can publish a diary from the app
-today.
+operator enables this with `MCP_ENABLED=true`. The setting is **off by default**. Signed-in
+accounts configure their Agent View, scoped tokens, and Write Inbox merge/undo at `/settings/mcp`.
 
 ```mermaid
 %% alt: The device publishes a readable slice of the diary to openplate-core. An AI agent reads that slice with a scoped token, and what the agent writes waits until the device collects it.

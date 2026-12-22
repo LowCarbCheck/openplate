@@ -1461,6 +1461,506 @@ export async function startFakeSyncService(options: { port?: number } = {}): Pro
     });
   });
 
+  // -------------------------------------------------------------------------
+  // M7 Wave 2 Shared Household Vaults (`/v1/households/*`, ADR-0011)
+  // -------------------------------------------------------------------------
+  interface FakeHouseholdMember {
+    accountId: number;
+    role: 'owner' | 'member';
+    wrappedHouseholdDek: string;
+    recipientKeyFingerprint: string;
+    keyVersion: number;
+    joinedAt: string;
+  }
+  interface FakeHousehold {
+    id: number;
+    ownerAccountId: number;
+    name: string;
+    keyVersion: number;
+    maxMembers: number;
+    members: FakeHouseholdMember[];
+    blob: {
+      version: number;
+      keyVersion: number;
+      envelopeVersion: number;
+      ciphertext: string;
+      sizeBytes: number;
+      updatedAt: string;
+    } | null;
+    createdAt: string;
+    updatedAt: string;
+  }
+  const householdsList: FakeHousehold[] = [];
+  let nextHouseholdId = 1;
+
+  function serializeHouseholdFor(h: FakeHousehold, accountId: number) {
+    if (!householdsList.includes(h)) return null;
+    const me = h.members.find((m) => m.accountId === accountId);
+    if (!me) return null;
+    return {
+      id: h.id,
+      ownerAccountId: h.ownerAccountId,
+      name: h.name,
+      keyVersion: h.keyVersion,
+      maxMembers: h.maxMembers,
+      myRole: me.role,
+      myWrappedHouseholdDek: me.wrappedHouseholdDek,
+      members: h.members.map((m) => ({
+        accountId: m.accountId,
+        role: m.role,
+        recipientKeyFingerprint: m.recipientKeyFingerprint,
+        keyVersion: m.keyVersion,
+        joinedAt: m.joinedAt,
+      })),
+      createdAt: h.createdAt,
+      updatedAt: h.updatedAt,
+    };
+  }
+
+  const createHouseholdBodySchema = z.object({
+    name: z.string().trim().min(1),
+    wrappedHouseholdDek: z.string().min(1),
+    recipientKeyFingerprint: z.string().min(1),
+  });
+  const pushHouseholdBlobBodySchema = z.object({
+    baseVersion: z.number().int().min(0),
+    keyVersion: z.number().int().positive(),
+    envelopeVersion: z.number().int().positive().optional(),
+    ciphertext: z.string().min(1),
+  });
+  const addHouseholdMemberBodySchema = z.object({
+    accountId: z.number().int().positive(),
+    wrappedHouseholdDek: z.string().min(1),
+    recipientKeyFingerprint: z.string().min(1),
+  });
+  const removeHouseholdMemberBodySchema = z.object({
+    rotatedWraps: z
+      .array(
+        z.object({
+          accountId: z.number().int().positive(),
+          wrappedHouseholdDek: z.string().min(1),
+          recipientKeyFingerprint: z.string().min(1),
+        }),
+      )
+      .optional(),
+    rotatedCiphertext: z.string().nullable().optional(),
+    envelopeVersion: z.number().int().positive().optional(),
+  });
+  const putMcpAgentViewBodySchema = z.object({
+    payload: jsonObjectSchema.optional(),
+    includesCheckins: z.boolean().optional(),
+  });
+  const createMcpTokenBodySchema = z.object({
+    label: z.string().optional(),
+    scopes: z.array(z.string()).optional(),
+    householdId: z.number().int().positive().nullable().optional(),
+  });
+  const mcpRpcBodySchema = z.object({
+    id: z.union([z.string(), z.number(), z.null()]).optional(),
+    method: z.string().optional(),
+    params: z
+      .object({
+        name: z.string().optional(),
+        arguments: jsonObjectSchema.optional(),
+      })
+      .optional(),
+  });
+
+  app.post('/v1/households', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const parsed = createHouseholdBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'invalid request body' });
+      return;
+    }
+    const body = parsed.data;
+    const now = new Date().toISOString();
+    const h: FakeHousehold = {
+      id: nextHouseholdId++,
+      ownerAccountId: account.id,
+      name: body.name,
+      keyVersion: 1,
+      maxMembers: 6,
+      members: [
+        {
+          accountId: account.id,
+          role: 'owner',
+          wrappedHouseholdDek: body.wrappedHouseholdDek,
+          recipientKeyFingerprint: body.recipientKeyFingerprint,
+          keyVersion: 1,
+          joinedAt: now,
+        },
+      ],
+      blob: null,
+      createdAt: now,
+      updatedAt: now,
+    };
+    householdsList.push(h);
+    res.status(201).json(serializeHouseholdFor(h, account.id));
+  });
+
+  app.get('/v1/households', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    res.status(200).json({
+      households: householdsList
+        .map((h) => serializeHouseholdFor(h, account.id))
+        .filter((item): item is NonNullable<typeof item> => item !== null),
+    });
+  });
+
+  app.get('/v1/households/:id/blob', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const id = Number(req.params.id);
+    const h = householdsList.find((item) => item.id === id);
+    const me = h?.members.find((m) => m.accountId === account.id);
+    if (!h || !me) {
+      res.status(404).json({ error: 'no such household' });
+      return;
+    }
+    res.status(200).json({
+      keyVersion: h.keyVersion,
+      myWrappedHouseholdDek: me.wrappedHouseholdDek,
+      blob: h.blob,
+    });
+  });
+
+  app.post('/v1/households/:id/blob', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const id = Number(req.params.id);
+    const h = householdsList.find((item) => item.id === id);
+    const me = h?.members.find((m) => m.accountId === account.id);
+    if (!h || !me) {
+      res.status(404).json({ error: 'no such household' });
+      return;
+    }
+    const parsed = pushHouseholdBlobBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'invalid request body' });
+      return;
+    }
+    const body = parsed.data;
+    const currentVersion = h.blob?.version ?? 0;
+    if (body.keyVersion !== h.keyVersion) {
+      res.status(409).json({ error: 'key-rotation-required', currentKeyVersion: h.keyVersion });
+      return;
+    }
+    if (body.baseVersion !== currentVersion) {
+      res.status(409).json({ error: 'conflict', currentVersion, currentKeyVersion: h.keyVersion });
+      return;
+    }
+    const nextVersion = currentVersion + 1;
+    const now = new Date().toISOString();
+    h.blob = {
+      version: nextVersion,
+      keyVersion: h.keyVersion,
+      envelopeVersion: body.envelopeVersion ?? ENVELOPE_VERSION,
+      ciphertext: body.ciphertext,
+      sizeBytes: Buffer.from(body.ciphertext, 'base64').byteLength,
+      updatedAt: now,
+    };
+    h.updatedAt = now;
+    res.status(200).json({ newVersion: nextVersion, keyVersion: h.keyVersion });
+  });
+
+  app.post('/v1/households/:id/members', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const id = Number(req.params.id);
+    const h = householdsList.find((item) => item.id === id);
+    if (!h) {
+      res.status(404).json({ error: 'no such household' });
+      return;
+    }
+    if (h.ownerAccountId !== account.id) {
+      res.status(403).json({ error: 'only the household owner may add members' });
+      return;
+    }
+    if (h.members.length >= h.maxMembers) {
+      res.status(409).json({ error: 'member-cap-reached' });
+      return;
+    }
+    const parsed = addHouseholdMemberBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'invalid request body' });
+      return;
+    }
+    const body = parsed.data;
+    const now = new Date().toISOString();
+    const member: FakeHouseholdMember = {
+      accountId: body.accountId,
+      role: 'member',
+      wrappedHouseholdDek: body.wrappedHouseholdDek,
+      recipientKeyFingerprint: body.recipientKeyFingerprint,
+      keyVersion: h.keyVersion,
+      joinedAt: now,
+    };
+    h.members.push(member);
+    res.status(201).json({ householdId: h.id, ...member });
+  });
+
+  app.delete('/v1/households/:id/members/:accountId', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const id = Number(req.params.id);
+    const targetId = Number(req.params.accountId);
+    const h = householdsList.find((item) => item.id === id);
+    if (!h) {
+      res.status(404).json({ error: 'no such household' });
+      return;
+    }
+    if (h.ownerAccountId !== account.id) {
+      res.status(403).json({ error: 'forbidden' });
+      return;
+    }
+    const parsed = removeHouseholdMemberBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'invalid request body' });
+      return;
+    }
+    const body = parsed.data;
+    h.keyVersion += 1;
+    const keptMembers = h.members.filter((m) => m.accountId !== targetId);
+    for (const member of keptMembers) {
+      const w = body.rotatedWraps?.find((item) => item.accountId === member.accountId);
+      if (w !== undefined) {
+        member.wrappedHouseholdDek = w.wrappedHouseholdDek;
+        member.recipientKeyFingerprint = w.recipientKeyFingerprint;
+      }
+      member.keyVersion = h.keyVersion;
+    }
+    h.members = keptMembers;
+    const now = new Date().toISOString();
+    let newBlobVersion: number | null = h.blob?.version ?? null;
+    if (body.rotatedCiphertext) {
+      newBlobVersion = (h.blob?.version ?? 0) + 1;
+      h.blob = {
+        version: newBlobVersion,
+        keyVersion: h.keyVersion,
+        envelopeVersion: body.envelopeVersion ?? ENVELOPE_VERSION,
+        ciphertext: body.rotatedCiphertext,
+        sizeBytes: Buffer.from(body.rotatedCiphertext, 'base64').byteLength,
+        updatedAt: now,
+      };
+    }
+    res.status(200).json({ newKeyVersion: h.keyVersion, newBlobVersion });
+  });
+
+  app.delete('/v1/households/:id', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const id = Number(req.params.id);
+    const idx = householdsList.findIndex((item) => item.id === id && item.ownerAccountId === account.id);
+    if (idx === -1) {
+      res.status(404).json({ error: 'no such household' });
+      return;
+    }
+    householdsList.splice(idx, 1);
+    res.status(204).end();
+  });
+
+  // -------------------------------------------------------------------------
+  // M7 Wave 2 Hosted MCP (`/v1/mcp/*` & `/mcp`, ADR-0012)
+  // -------------------------------------------------------------------------
+  const mcpAgentViews = new Map<number, { includesCheckins: boolean; payload: KdfDescriptor; updatedAt: string }>();
+  const mcpTokens: Array<{
+    id: string;
+    rawToken: string;
+    accountId: number;
+    householdId: number | null;
+    label: string;
+    scopeFamily: 'personal' | 'household';
+    scopes: string[];
+    revokedAt: string | null;
+    lastUsedAt: string | null;
+    createdAt: string;
+  }> = [];
+  const mcpInbox: Array<{
+    id: string;
+    accountId: number;
+    tokenId: string | null;
+    kind: 'meal' | 'body_checkin' | 'pantry' | 'experiment_day';
+    payload: KdfDescriptor;
+    createdAt: string;
+  }> = [];
+  const mcpAudit: Array<{
+    id: string;
+    accountId: number;
+    tokenId: string | null;
+    toolName: string;
+    scopeFamily: 'personal' | 'household';
+    outcome: 'ok' | 'denied' | 'error';
+    createdAt: string;
+  }> = [];
+
+  const PERSONAL_SET = new Set([
+    'diary:read',
+    'diary:write',
+    'checkins:read',
+    'checkins:write',
+    'experiments:read',
+    'experiments:write',
+  ]);
+  const HOUSEHOLD_SET = new Set(['pantry:read', 'pantry:write', 'recipes:read', 'household:read']);
+
+  app.put('/v1/mcp/agent-view', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const parsed = putMcpAgentViewBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'invalid request body' });
+      return;
+    }
+    const includesCheckins = parsed.data.includesCheckins === true;
+    const rawPayload: KdfDescriptor = { ...parsed.data.payload };
+    if (!includesCheckins) delete rawPayload.bodyCheckins;
+    const updatedAt = new Date().toISOString();
+    mcpAgentViews.set(account.id, { includesCheckins, payload: rawPayload, updatedAt });
+    res.status(200).json({ includesCheckins, updatedAt });
+  });
+
+  app.get('/v1/mcp/agent-view', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const view = mcpAgentViews.get(account.id);
+    if (!view) {
+      res.status(404).json({ error: 'no agent view published' });
+      return;
+    }
+    res.status(200).json(view);
+  });
+
+  app.delete('/v1/mcp/agent-view', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    mcpAgentViews.delete(account.id);
+    res.status(204).end();
+  });
+
+  app.get('/v1/mcp/tokens', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    res.status(200).json({
+      tokens: mcpTokens
+        .filter((t) => t.accountId === account.id)
+        .map(({ rawToken: _raw, ...rest }) => rest),
+    });
+  });
+
+  app.post('/v1/mcp/tokens', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const parsed = createMcpTokenBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'invalid request body' });
+      return;
+    }
+    const body = parsed.data;
+    const scopes = body.scopes ?? [];
+    const hasPersonal = scopes.some((s) => PERSONAL_SET.has(s));
+    const hasHousehold = scopes.some((s) => HOUSEHOLD_SET.has(s));
+    if (scopes.length === 0 || (hasPersonal && hasHousehold) || (!hasPersonal && !hasHousehold)) {
+      res.status(400).json({ error: hasPersonal && hasHousehold ? 'scope-mix-forbidden' : 'invalid scopes' });
+      return;
+    }
+    const scopeFamily: 'personal' | 'household' = hasHousehold ? 'household' : 'personal';
+    const id = randomUUID();
+    const rawToken = `op_mcp_${randomUUID().replaceAll('-', '')}`;
+    const createdAt = new Date().toISOString();
+    const row = {
+      id,
+      rawToken,
+      accountId: account.id,
+      householdId: scopeFamily === 'household' ? (body.householdId ?? null) : null,
+      label: (body.label ?? '').trim(),
+      scopeFamily,
+      scopes,
+      revokedAt: null,
+      lastUsedAt: null,
+      createdAt,
+    };
+    mcpTokens.push(row);
+    res.status(201).json({
+      token: rawToken,
+      id: row.id,
+      label: row.label,
+      scopeFamily: row.scopeFamily,
+      scopes: row.scopes,
+      householdId: row.householdId,
+      createdAt: row.createdAt,
+    });
+  });
+
+  app.delete('/v1/mcp/tokens/:id', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const tok = mcpTokens.find((t) => t.accountId === account.id && t.id === req.params.id);
+    if (!tok) {
+      res.status(404).json({ error: 'token not found' });
+      return;
+    }
+    tok.revokedAt = new Date().toISOString();
+    res.status(204).end();
+  });
+
+  app.get('/v1/mcp/inbox', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    res.status(200).json({ items: mcpInbox.filter((i) => i.accountId === account.id) });
+  });
+
+  app.delete('/v1/mcp/inbox/:id', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    const idx = mcpInbox.findIndex((i) => i.accountId === account.id && i.id === req.params.id);
+    if (idx === -1) {
+      res.status(404).json({ error: 'inbox item not found' });
+      return;
+    }
+    mcpInbox.splice(idx, 1);
+    res.status(204).end();
+  });
+
+  app.get('/v1/mcp/audit', (req, res) => {
+    const account = requireAccount(req, res);
+    if (account === null) return;
+    res.status(200).json({ entries: mcpAudit.filter((e) => e.accountId === account.id) });
+  });
+
+  app.post('/mcp', (req, res) => {
+    const auth = req.headers.authorization ?? '';
+    const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+    const tok = mcpTokens.find((t) => t.rawToken === bearer && t.revokedAt === null);
+    if (!tok) {
+      res.status(401).json({ error: 'invalid or revoked mcp token' });
+      return;
+    }
+    const parsedRpc = mcpRpcBodySchema.safeParse(req.body);
+    const rpc = parsedRpc.success ? parsedRpc.data : {};
+    const toolName = rpc.params?.name ?? '';
+    const now = new Date().toISOString();
+    tok.lastUsedAt = now;
+    if (rpc.method === 'tools/call' && toolName === 'log_meal' && tok.scopes.includes('diary:write')) {
+      const id = randomUUID();
+      mcpInbox.push({
+        id,
+        accountId: tok.accountId,
+        tokenId: tok.id,
+        kind: 'meal',
+        payload: rpc.params?.arguments ?? {},
+        createdAt: now,
+      });
+      mcpAudit.push({ id: randomUUID(), accountId: tok.accountId, tokenId: tok.id, toolName, scopeFamily: tok.scopeFamily, outcome: 'ok', createdAt: now });
+      res.status(200).json({ jsonrpc: '2.0', id: rpc.id ?? null, result: { content: [{ type: 'text', text: `Queued meal (${id})` }] } });
+      return;
+    }
+    mcpAudit.push({ id: randomUUID(), accountId: tok.accountId, tokenId: tok.id, toolName, scopeFamily: tok.scopeFamily, outcome: 'denied', createdAt: now });
+    res.status(200).json({ jsonrpc: '2.0', id: rpc.id ?? null, result: { isError: true, content: [{ type: 'text', text: 'Scope denied' }] } });
+  });
+
   const server: Server = createServer(app);
   // NO IDLE TIMEOUT ON A KEPT-ALIVE SOCKET. Node closes an idle one about six
   // seconds after its last answer (five, plus a one-second buffer), and

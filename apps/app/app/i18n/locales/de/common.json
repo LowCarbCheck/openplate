@@ -1475,7 +1475,9 @@
     "checkIn": "Täglicher Check-in · openplate",
     "labelCheck": "Etikettenprüfung · openplate",
     "summary": "30-Tage-Zusammenfassung · openplate",
-    "experiments": "Selbstexperimente · openplate"
+    "experiments": "Selbstexperimente · openplate",
+    "household": "Familientresor · openplate",
+    "mcp": "KI- und MCP-Verbindungen · openplate"
   },
   "nav": {
     "add": "Hinzufügen",
@@ -2413,6 +2415,14 @@
       "plan": {
         "title": "Tarif",
         "status": "Dein Tarif und deine Zahlung"
+      },
+      "household": {
+        "title": "Familientresor",
+        "status": "Gemeinsame Vorratskammer, Rezepte, Einkaufsliste und Familienallergien"
+      },
+      "mcp": {
+        "title": "KI- und MCP-Verbindungen",
+        "status": "Aktivierte Agentenansicht, berechtigungseingeschränkte Token und Schreib-Posteingang"
       }
     },
     "style": {
@@ -4331,7 +4341,9 @@
     "profileAllergensLabel": "Allergene im Profil",
     "profileAllergensNone": "Keine festgelegt",
     "editAllergensLink": "Im Profil bearbeiten",
-    "disclaimer": "Deterministischer Textabgleich auf diesem Gerät. Dies ist keine Garantie für medizinische Sicherheit oder Allergenfreiheit."
+    "disclaimer": "Deterministischer Textabgleich auf diesem Gerät. Dies ist keine Garantie für medizinische Sicherheit oder Allergenfreiheit.",
+    "householdToggleLabel": "Allergieprofile von {{name}} einbeziehen",
+    "manageHouseholdLink": "Familie verwalten"
   },
   "summary": {
     "title": "30-Tage-Übersicht",
@@ -4394,5 +4406,212 @@
     "copiedAi": "30-Tage-Übersicht in die Zwischenablage kopiert.",
     "openSummary": "Druckbare 30-Tage-Zusammenfassung",
     "openExperiments": "Selbstexperimente"
+  },
+  "household": {
+    "title": "Familientresor",
+    "intro": "Teile Vorräte, Familienrezepte, eine Einkaufsliste und Allergieprofile mit bis zu 6 Erwachsenen.",
+    "needsSession": "Melde dich mit einem synchronisierten Konto an, um einen verschlüsselten Familientresor zu erstellen oder ihm beizutreten.",
+    "needsSessionCta": "Zu den Kontoeinstellungen",
+    "unavailable": "Geteilte Familientresore sind auf diesem Server nicht aktiviert.",
+    "retry": "Erneut versuchen",
+    "cancel": "Abbrechen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "refresh": "Aktualisieren",
+    "removeItem": "{{name}} entfernen",
+    "memberCount": "{{count}} / {{max}} Erwachsene",
+    "keyVersion": "Schlüssel v{{version}}",
+    "roles": {
+      "owner": "Eigentümer",
+      "member": "Mitglied"
+    },
+    "privacy": {
+      "title": "Nur die gemeinsame Küche. Persönliche Tagebücher bleiben privat.",
+      "body": "Dieser Tresor speichert gemeinsame Vorräte, Rezepte, Einkaufslisten und Familienallergieprofile unter einem separaten Haushaltsschlüssel. Deine persönlichen Mahlzeiten, Gewichtsdaten, Fastenzeiten und täglichen Check-ins gelangen niemals in diesen Tresor."
+    },
+    "create": {
+      "title": "Familientresor erstellen",
+      "description": "Erstellt einen neuen verschlüsselten Haushaltstresor, der mit deinem Schlüssel geschützt ist. Du kannst bis zu 5 weitere Erwachsene einladen.",
+      "nameLabel": "Name des Haushalts",
+      "namePlaceholder": "Familienküche",
+      "submit": "Verschlüsselten Haushalt erstellen"
+    },
+    "tabs": {
+      "pantry": "Vorratskammer",
+      "recipes": "Rezepte",
+      "shopping": "Einkaufen",
+      "allergies": "Allergien"
+    },
+    "pantry": {
+      "title": "Gemeinsame Vorratskammer",
+      "description": "Zutaten, die für alle in diesem Haushalt sichtbar sind.",
+      "namePlaceholder": "Griechischer Joghurt, Spinat, Eier...",
+      "amountPlaceholder": "Menge (g)",
+      "add": "Hinzufügen",
+      "importLocal": "Aus meiner Vorratskammer kopieren",
+      "nothingToImport": "Keine neuen Einträge zum Kopieren aus deiner persönlichen Vorratskammer.",
+      "importedCount": "{{count}} Eintrag/Einträge in die gemeinsame Vorratskammer kopiert.",
+      "empty": "Noch keine Einträge in der gemeinsamen Vorratskammer."
+    },
+    "recipes": {
+      "title": "Familienrezepte",
+      "description": "Gemeinsame Rezeptideen, nach denen jeder im Haushalt kochen kann.",
+      "titleLabel": "Rezepttitel",
+      "titlePlaceholder": "Ofenlachs mit Brokkoli",
+      "ingredientsLabel": "Zutaten (durch Komma oder Zeilenumbruch getrennt)",
+      "ingredientsPlaceholder": "Lachs, Brokkoli, Olivenöl, Zitrone",
+      "notesLabel": "Notizen (optional)",
+      "notesPlaceholder": "200 °C für 18 Minuten",
+      "add": "Rezept speichern",
+      "empty": "Noch keine gemeinsamen Rezepte."
+    },
+    "shopping": {
+      "title": "Gemeinsame Einkaufsliste",
+      "description": "Hake Einträge ab, sobald jemand aus dem Haushalt sie besorgt.",
+      "placeholder": "Zu kaufenden Artikel hinzufügen...",
+      "add": "Hinzufügen",
+      "clearChecked": "Abgehakte entfernen",
+      "empty": "Deine gemeinsame Einkaufsliste ist leer."
+    },
+    "allergies": {
+      "title": "Familienallergien und Kinder",
+      "description": "Füge erwachsene Mitglieder oder elterlich verwaltete Kinderprofile hinzu. Kinder erhalten niemals Konten oder E-Mail-Adressen.",
+      "nameLabel": "Name oder Spitzname",
+      "namePlaceholder": "Leo (Kind)",
+      "dependentLabel": "Profil für abhängiges Kind",
+      "dependentHint": "Wird nur in diesem verschlüsselten Haushaltstresor gespeichert. Kein Kinderkonto und keine E-Mail.",
+      "dependentBadge": "Abhängiges Kind · kein Konto",
+      "allergensLabel": "Allergene",
+      "lifePhaseLabel": "Lebensphase (nur Erwachsene)",
+      "lifePhaseNone": "Nicht festgelegt",
+      "lifePhasePregnant": "Schwanger",
+      "lifePhaseLactating": "Stillend",
+      "add": "Profil hinzufügen",
+      "empty": "Noch keine Haushalts-Allergieprofile vorhanden.",
+      "noAllergens": "Keine Allergene ausgewählt",
+      "openLabelCheck": "Gleiche verpackte Zutaten bei der Etikettenprüfung mit diesen Profilen ab"
+    },
+    "members": {
+      "title": "Erwachsene Mitglieder und Schlüsselrotation",
+      "description": "Bis zu {{max}} Konten für Erwachsene. Das Entfernen eines Erwachsenen rotiert den Haushaltsschlüssel sofort.",
+      "accountLabel": "Konto #{{id}}",
+      "you": "du",
+      "makeOwner": "Zum Eigentümer machen",
+      "removeAndRotate": "Entfernen und Schlüssel rotieren",
+      "removeDialogTitle": "Mitglied entfernen und Haushaltsschlüssel rotieren?",
+      "removeDialogBody": "Konto #{{id}} verliert sofort den Zugriff, und der Haushaltstresor wird unter der Schlüsselversion {{nextVersion}} nur für verbleibende Mitglieder neu verschlüsselt."
+    },
+    "invite": {
+      "title": "Erwachsenes Mitglied hinzufügen",
+      "description": "Bitte den Erwachsenen darum, seine Konto-ID und seinen öffentlichen Schlüssel zu teilen sowie seinen 12-stelligen Fingerabdruck laut vorzulesen.",
+      "accountIdLabel": "Konto-ID",
+      "labelField": "Spitzname (nur lokal)",
+      "labelPlaceholder": "Partner",
+      "publicKeyLabel": "Öffentlicher Schlüssel (Base64)",
+      "publicKeyPlaceholder": "Öffentlichen 65-Byte-P-256-Schlüssel einfügen",
+      "fingerprintLabel": "12-stelligen Fingerabdruck prüfen",
+      "submit": "Erwachsene Person prüfen und hinzufügen"
+    },
+    "dissolve": {
+      "button": "Haushalt auflösen",
+      "title": "Diesen Familientresor auflösen?",
+      "body": "Löscht den geteilten Haushaltstresor und alle Mitgliederschlüssel vom Server. Persönliche Tagebücher bleiben erhalten.",
+      "confirm": "Haushalt auflösen"
+    },
+    "identity": {
+      "title": "Dein Haushaltsmitgliedsschlüssel",
+      "description": "Teile diese Details mit einer anderen erwachsenen Person, damit sie dich zu ihrem Familientresor hinzufügen kann.",
+      "generate": "Meinen Haushaltsschlüssel erstellen",
+      "accountId": "Konto-ID",
+      "fingerprint": "Vorlese-Fingerabdruck",
+      "publicKey": "Öffentlicher Schlüssel"
+    },
+    "messages": {
+      "created": "Verschlüsselter Familientresor erstellt.",
+      "saved": "Im verschlüsselten Familientresor gespeichert.",
+      "memberAdded": "Erwachsenes Mitglied geprüft und hinzugefügt.",
+      "memberRemoved": "Mitglied entfernt und Haushaltsschlüssel auf v{{keyVersion}} rotiert.",
+      "ownerTransferred": "Haushaltseigentum übertragen.",
+      "dissolved": "Familientresor aufgelöst."
+    },
+    "errors": {
+      "conflict": "Ein anderes Familienmitglied hat den Tresor aktualisiert. Neueste Version neu geladen.",
+      "invalidAccountId": "Gib eine gültige numerische Konto-ID ein.",
+      "invalidKey": "Dieser öffentliche Schlüssel ist kein gültiger 65-Byte-P-256-Schlüssel.",
+      "fingerprintMismatch": "Der eingegebene Fingerabdruck passt nicht zu diesem öffentlichen Schlüssel. Es wurde nichts geteilt.",
+      "memberConflict": "Mitgliedschaft konnte nicht aktualisiert werden ({{reason}}).",
+      "missingMemberKeys": "Gepinnter öffentlicher Schlüssel fehlt auf diesem Gerät für folgende(s) Konto/Konten: {{ids}}.",
+      "memberFailed": "Haushaltsmitgliedschaft konnte nicht aktualisiert werden."
+    }
+  },
+  "mcpSettings": {
+    "title": "KI- und MCP-Verbindungen",
+    "intro": "Verbinde Claude, ChatGPT, Gemini oder deinen eigenen Agenten über gehostetes MCP, während dein Tagebuch-Hauptschlüssel auf deinem Gerät bleibt.",
+    "needsSession": "Melde dich mit einem synchronisierten Konto an, um gehostete MCP-Token und die Agentenansicht zu konfigurieren.",
+    "needsSessionCta": "Zu den Kontoeinstellungen",
+    "copyDigestLink": "Stattdessen Offline-Kopie für meine KI verwenden",
+    "unavailable": "Gehostetes MCP ist auf diesem Server nicht aktiviert.",
+    "retry": "Erneut versuchen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "refreshAll": "Status aktualisieren",
+    "disclosure": {
+      "title": "Offenlegung der Klartext-Agent-Ansicht",
+      "body": "Gehostetes MCP liest nur die freigegebene Agent-Ansicht, die du hier explizit veröffentlichst. Dein primärer Schlüssel für das verschlüsselte Tagebuch erreicht den MCP-Server nie. Verdauungs-, Urin- und Symptom-Einträge bleiben standardmäßig deaktiviert."
+    },
+    "endpoint": {
+      "title": "Endpunkt für gehostetes MCP",
+      "description": "Streamingfähiger HTTP-Endpunkt für Claude Connectors, ChatGPT Apps oder beliebige MCP-Clients über ein bereichsbezogenes Bearer-Token."
+    },
+    "agentView": {
+      "title": "Freigegebene Agent-Ansicht",
+      "description": "Veröffentlicht die Mahlzeiten der letzten 30 Tage, Vorratskammer-Einträge, aktive Experimente und Haushaltsallergien für deinen verbundenen Agenten.",
+      "statusLabel": "Aktueller Status",
+      "notPublished": "Nicht veröffentlicht",
+      "publishedAt": "Veröffentlicht am {{date}} UTC",
+      "includeCheckinsLabel": "Verdauungs-, Urin- und Symptom-Einträge einbeziehen",
+      "includeCheckinsHint": "Standardmäßig deaktiviert. Deaktiviert lassen, außer du möchtest, dass deine verbundene KI tägliche Körper-Check-ins liest.",
+      "publish": "Agent-Ansicht veröffentlichen",
+      "refresh": "Agent-Ansicht aktualisieren",
+      "delete": "Agent-Ansicht löschen",
+      "publishedNotice": "Agent-Ansicht veröffentlicht.",
+      "deletedNotice": "Serverseitige Agent-Ansicht sofort gelöscht."
+    },
+    "tokens": {
+      "title": "Bereichsbezogene MCP-Tokens",
+      "description": "Erstelle separate Tokens für persönlichen Tagebuch-Zugriff oder geteilten Haushaltsküchen-Zugriff.",
+      "labelField": "Token-Bezeichnung",
+      "labelPlaceholder": "Mein Claude-Assistent",
+      "familyLabel": "Zugriffsgrenze",
+      "familyPersonal": "Persönliches Tagebuch-Token",
+      "familyHousehold": "Haushaltsküchen-Token",
+      "familyBoundaryHint": "Persönliche und Haushalts-Geltungsbereiche können niemals in einem Token kombiniert werden, was Prompt-Injection zwischen Haushaltsmitgliedern verhindert.",
+      "householdField": "Haushalt",
+      "scopesLabel": "Berechtigungen",
+      "createButton": "Berechtigungsspezifischen Token erstellen",
+      "copyOnceWarning": "Kopiere diesen Token jetzt. Er wird nur einmal angezeigt.",
+      "createdNotice": "Berechtigungsspezifischer MCP-Token erstellt.",
+      "revokedNotice": "Token sofort widerrufen.",
+      "scopeMixError": "Berechtigungen für Personen und Haushalte können nicht im selben Token kombiniert werden.",
+      "empty": "Noch keine gehosteten MCP-Token erstellt.",
+      "revoked": "Widerrufen",
+      "revoke": "Widerrufen"
+    },
+    "inbox": {
+      "title": "Agent-Schreibpostfach",
+      "description": "Einträge deines KI-Agenten warten hier, bis du sie in deinen Gerätespeicher übernimmst.",
+      "empty": "Keine ausstehenden Einträge im Schreibpostfach.",
+      "dismiss": "Verwerfen",
+      "mergeAll": "{{count}} Eintrag/Einträge auf mein Gerät übernehmen",
+      "mergedNotice": "{{count}} Eintrag/Einträge aus dem Schreibpostfach auf dein Gerät übernommen.",
+      "undoPrompt": "Einträge deines KI-Agenten in den lokalen Speicher übernommen.",
+      "undoButton": "Übernahme rückgängig machen",
+      "undoneNotice": "Letzte Übernahme aus dem Schreibpostfach rückgängig gemacht."
+    },
+    "audit": {
+      "title": "Aktuelles MCP-Audit-Protokoll",
+      "description": "Jeder gehostete MCP-Tool-Aufruf wird hier protokolliert, ohne vertrauliche Notizen zu speichern.",
+      "empty": "Noch keine MCP-Tool-Aufrufe aufgezeichnet."
+    }
   }
 }

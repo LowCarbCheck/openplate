@@ -11,6 +11,14 @@ renames that heading to `## [x.y.z] - YYYY-MM-DD`, appends the commit links, and
 
 ## [Unreleased]
 
+### Added
+
+- **You can manage a shared family vault and hosted MCP access directly in the app.** The app adds `/household` for encrypted shared pantry, recipes, shopping list, parent-owned dependent child allergy profiles, typed-fingerprint adult invites, and atomic `H_DEK` rotation on member removal; adds `/settings/mcp` for opt-in Agent View publishing (with digestion and body check-ins off by default), separate personal and household bearer tokens, Write Inbox merge with one-tap undo, and audit logs; and wires cached household allergy profiles into `/label-check` so ingredient matches name the affected family member or child.
+
+### Fixed
+
+- **Research exports include carb basis and study join links work cleanly.** Normalized `daily-intake:v1` research carbs, added `carb_basis` to exports, and fixed `/study` join flows.
+
 ## [0.73.0] - 2026-12-21
 
 ### Added

@@ -172,13 +172,13 @@ each one.
 - **Household vaults** (`SYNC_HOUSEHOLDS=true`). Up to six adult accounts share another encrypted
   blob for pantry items, recipes, a shopping list, and allergy rules. The vault uses its own key,
   wrapped for each member. No one shares their diary key. The server stores ciphertext and wrapped
-  keys. It sees the household name, members, and join dates. The app has no screen for it yet.
-  [Sync](sync.md#sharing-a-kitchen-with-a-household) has the details.
+  keys. It sees the household name, members, and join dates. Signed-in accounts manage it at
+  `/household`. [Sync](sync.md#sharing-a-kitchen-with-a-household) has the details.
 - **Hosted MCP** (`MCP_ENABLED=true`). A web AI agent reads a diary slice and proposes entries.
   The device publishes this slice, the Agent View. The server stores it **readable**, because an
   agent cannot read ciphertext. Digestion, urine, and symptom check-ins stay out unless added by
-  the person. Agent writes sit readable on the server until the app fetches them. The app has no
-  screen for it yet. [MCP server](mcp.md#3-hosted-mcp-on-a-core-server) has the details.
+  the person. Agent writes sit readable on the server until the app merges them with undo at
+  `/settings/mcp`. [MCP server](mcp.md#3-hosted-mcp-on-a-core-server) has the details.
 - **Reported estimates** (`SYNC_FEEDBACK=true`). "Report a wrong estimate" sends the photo, the
   numbers and a consent record to the server, where an administrator reviews them at `/admin`.
   Unlike a scan, that photo is stored.

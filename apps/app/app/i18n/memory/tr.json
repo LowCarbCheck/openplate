@@ -160,6 +160,13 @@
     "at": "2026-09-14",
     "tr": "Önceden görüntüledikleri her şey cihazlarında kalabilir."
   },
+  "02428f4bed4d31c2": {
+    "en": "Life phase (adults only)",
+    "path": "common:household.allergies.lifePhaseLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yaşam evresi (yalnızca yetişkinler)"
+  },
   "024643199b3d535d": {
     "en": "Log again today",
     "path": "common:entry.action.logAgain",
@@ -398,6 +405,13 @@
     "at": "2026-10-29",
     "tr": "Net karbonhidrat (yukarıda) = Karbonhidrat eksi Lif, eksi şeker alkolleri."
   },
+  "048c28c811ca2224": {
+    "en": "No MCP tool calls recorded yet.",
+    "path": "common:mcpSettings.audit.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Henüz kaydedilmiş bir MCP araç çağrısı yok."
+  },
   "048c83e1be822386": {
     "en": "{{value}} g net carbs / 100 g",
     "path": "common:entry.hero.per100gBadge",
@@ -411,6 +425,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Yiyeceklerin"
+  },
+  "048fd7dd48ffbf61": {
+    "en": "Account ID",
+    "path": "common:household.invite.accountIdLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hesap Kimliği"
   },
   "04c053aa7fe718a7": {
     "en": "The code that handles the photo is public: <proxy>read the proxy</proxy>.",
@@ -488,6 +509,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Hesap"
+  },
+  "05654ad50be05d33": {
+    "en": "Allergies",
+    "path": "common:household.tabs.allergies",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Alerjiler"
   },
   "057c23a6d15cab39": {
     "en": "today",
@@ -860,6 +888,13 @@
     "at": "2026-09-14",
     "tr": "Daha fazla"
   },
+  "09918e7dd41f152a": {
+    "en": "Your shared shopping list is empty.",
+    "path": "common:household.shopping.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ortak alışveriş listen boş."
+  },
   "0998e1ab62ffc344": {
     "en": "Delete now",
     "path": "common:admin.feedback.deleteCta",
@@ -880,6 +915,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "OpenRouter'ın kendi onay ekranı, devam etmeden önce bir harcama limiti belirlemene olanak tanır, kullanmaya değer."
+  },
+  "09ca58a6b3b0fa58": {
+    "en": "Add an adult member",
+    "path": "common:household.invite.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yetişkin bir üye ekle"
   },
   "09cf07f6b5bad549": {
     "en": "Self-hosted / local endpoint (Ollama, vLLM, LM Studio...), localhost only on the hosted instance",
@@ -1154,6 +1196,20 @@
     "at": "2026-09-30",
     "tr": "iPhone (Safari): Paylaş'a, ardından Ana Ekrana Ekle'ye dokun."
   },
+  "0b937bda873b9f99": {
+    "en": "you",
+    "path": "common:household.members.you",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "sen"
+  },
+  "0b98f2f8cbc464dd": {
+    "en": "Verify 12-character fingerprint",
+    "path": "common:household.invite.fingerprintLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "12 karakterli parmak izini doğrula"
+  },
   "0baae17f2155e8fc": {
     "en": "recipes",
     "path": "common:settingsAi.capabilities.task.recipes",
@@ -1209,6 +1265,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-29",
     "tr": "Yönetilen bir örneğin ön sayfası, bir hesaba açılan kapıdır."
+  },
+  "0c79139983df5dac": {
+    "en": "Permissions",
+    "path": "common:mcpSettings.tokens.scopesLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "İzinler"
   },
   "0c93e15fbea8efef": {
     "en": "The fingerprint they read out",
@@ -1651,6 +1714,13 @@
     "at": "2026-09-24",
     "tr": "Açıkla"
   },
+  "11047c30945c2964": {
+    "en": "No pending entries in the Write Inbox.",
+    "path": "common:mcpSettings.inbox.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yazma Gelen Kutusunda bekleyen girdi yok."
+  },
   "112366af51611141": {
     "en": "This server has limits.",
     "path": "common:settingsAi.capabilities.lead",
@@ -1896,6 +1966,13 @@
     "at": "2026-09-18",
     "tr": "Bir kilo kaydettin."
   },
+  "1344d066dc9ad720": {
+    "en": "Salmon, broccoli, olive oil, lemon",
+    "path": "common:household.recipes.ingredientsPlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Somon, brokoli, zeytinyağı, limon"
+  },
   "1350eeb26ba40fae": {
     "en": "Days covered",
     "path": "common:settings.data.yazio.preview.days",
@@ -1951,6 +2028,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Orta ({{grams}} g)"
+  },
+  "13a94416901ff74c": {
+    "en": "Remove and rotate key",
+    "path": "common:household.members.removeAndRotate",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kaldır ve anahtarı döndür"
   },
   "13ba8d31d1af389a": {
     "en": "No targets to hit, just log what you eat, and your streak shows up in Trends.",
@@ -2694,6 +2778,13 @@
     "at": "2026-10-04",
     "tr": "Gizlilik bildirimini oku"
   },
+  "1b20796886718884": {
+    "en": "Partner",
+    "path": "common:household.invite.labelPlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Eş"
+  },
   "1b323deb885f7df6": {
     "en": "Saved, couldn't verify the key right now (often the content-security policy blocking a non-localhost endpoint, or the endpoint not allowing browser CORS requests, see the base URL help text above).",
     "path": "common:settingsAi.toast.unverifiedOpenaiCompatible",
@@ -2785,6 +2876,13 @@
     "at": "2026-09-14",
     "tr": "Bugün senin için kaç fotoğrafın okunduğu."
   },
+  "1ba76f3af24e2fc7": {
+    "en": "Ingredients (comma or line separated)",
+    "path": "common:household.recipes.ingredientsLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Malzemeler (virgülle veya satırla ayrılmış)"
+  },
   "1bae64cd8d8f0b41": {
     "en": "Sent: {{sent}}, came back: {{cameBack}}",
     "path": "common:admin.activityMail.stats.kind",
@@ -2862,6 +2960,13 @@
     "at": "2026-09-14",
     "tr": "Çalışmaya katıl · openplate"
   },
+  "1c6f1be4e62342f3": {
+    "en": "{{count}} / {{max}} adults",
+    "path": "common:household.memberCount",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "{{count}} / {{max}} yetişkin"
+  },
   "1c6fa2eb776cf1a8": {
     "en": "Join a gateway · openplate",
     "path": "common:meta.connectGateway",
@@ -2917,6 +3022,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Geri getir"
+  },
+  "1ce8cc7ef78de391": {
+    "en": "Adult members and key rotation",
+    "path": "common:household.members.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yetişkin üyeler ve anahtar döndürme"
+  },
+  "1cf2fcaa83835724": {
+    "en": "Include digestion, urine, and symptom check-ins",
+    "path": "common:mcpSettings.agentView.includeCheckinsLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Sindirim, idrar ve belirti kayıtlarını dahil et"
   },
   "1cfb8a09f6a63a8f": {
     "en": "Search",
@@ -3029,6 +3148,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Üst düzey seçenek"
+  },
+  "1dcfb4b36e9cd005": {
+    "en": "No shared pantry items yet.",
+    "path": "common:household.pantry.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Henüz ortak kiler ögesi yok."
   },
   "1de91a2029ed77fb": {
     "en": "Add",
@@ -3863,6 +3989,20 @@
     "at": "2026-10-10",
     "tr": "Buradaki herkesin bir etiketi var."
   },
+  "26836297f433f062": {
+    "en": "Check off items as anyone in the household picks them up.",
+    "path": "common:household.shopping.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Evden biri aldıkça ögelerin üzerini çiz."
+  },
+  "26a8e53ba8cada79": {
+    "en": "Revoked",
+    "path": "common:mcpSettings.tokens.revoked",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "İptal edildi"
+  },
   "26d93db9047b3f39": {
     "en": "This invite is not valid or has expired",
     "path": "common:connectGateway.inviteInvalid.title",
@@ -4107,6 +4247,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-10",
     "tr": "{{count}} girdi"
+  },
+  "294ff3e1e6a17667": {
+    "en": "Another family member updated the vault. Reloaded the latest version.",
+    "path": "common:household.errors.conflict",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kasayı başka bir aile üyesi güncelledi. En son sürüm yeniden yüklendi."
   },
   "2950778ac02eca76": {
     "en": "Your usual fast. The timer preselects it, and a usual start time gives you a one-tap start at that hour.",
@@ -4381,6 +4528,13 @@
     "at": "2026-09-14",
     "tr": "Bağlantıyı yazabilen herkes bu adı da yazabilir. Çalışmanın o olduğunu kanıtlayan şey aşağıdaki parmak izidir."
   },
+  "2c8695de84210a8f": {
+    "en": "Publish Agent View",
+    "path": "common:mcpSettings.agentView.publish",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ajan Görünümünü Yayınla"
+  },
   "2ca78ce196194271": {
     "en": "Your AI provider is out of credit",
     "path": "common:scan.errors.titles.credit",
@@ -4527,6 +4681,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-18",
     "tr": "Fotoğraftan bir tabak tanımlattın."
+  },
+  "2f6327430ded51cb": {
+    "en": "Save recipe",
+    "path": "common:household.recipes.add",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Tarifi kaydet"
   },
   "2f64e23487112d1d": {
     "en": "No check-ins logged in the last 14 days.",
@@ -4675,6 +4836,13 @@
     "at": "2026-10-04",
     "tr": "Günde {{count}} yapay zeka taraması"
   },
+  "3107766762ccb472": {
+    "en": "Merge {{count}} item(s) into my device",
+    "path": "common:mcpSettings.inbox.mergeAll",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "{{count}} ögeyi cihazıma aktar"
+  },
   "313f128c61221578": {
     "en": "Clear",
     "path": "common:checkIn.urineColor.clear",
@@ -4703,6 +4871,20 @@
     "at": "2026-09-23",
     "tr": "Sipariş vermek için her iki kutuyu da işaretle."
   },
+  "317bbacfc0ffc619": {
+    "en": "Shared meal ideas everyone in the household can cook from.",
+    "path": "common:household.recipes.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Evdeki herkesin pişirebileceği ortak yemek fikirleri."
+  },
+  "318295ec27a5932e": {
+    "en": "Family allergies and children",
+    "path": "common:household.allergies.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aile alerjileri ve çocuklar"
+  },
   "31d3af82e7bf77bb": {
     "en": "Dismiss this message",
     "path": "common:chrome.status.dismiss",
@@ -4716,6 +4898,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Bu kayıtta fotoğraf yok, bu yüzden hiçbir fotoğraf gönderilmez. Bu kayıttaki değerleri gönderirsin, günlüğünden başka hiçbir şey gitmez. Bu sunucunun bir yöneticisi bunları okuyabilir."
+  },
+  "31df141a21a3a6d7": {
+    "en": "Off by default. Leave off unless you want your connected AI to read daily body check-ins.",
+    "path": "common:mcpSettings.agentView.includeCheckinsHint",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Varsayılan olarak kapalıdır. Bağlı yapay zekanın günlük vücut kayıtlarını okumasını istemiyorsan kapalı bırak."
   },
   "3207b01d12d28013": {
     "en": "The What's new card no longer jumps when the pulse tile loads.",
@@ -4737,6 +4926,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-01",
     "tr": "openplate hiçbir analiz aracı, reklam ya da takip pikseli içermez. Uygulamada yaptığın hiçbir şey sayılmaz veya hiçbir yere gönderilmez. Sunucu yalnızca en yeni sürümü denetlemek için openplate.de adresine istek gönderir, bunu da kapatabilirsin."
+  },
+  "326df85dfb0cffff": {
+    "en": "No shared recipes yet.",
+    "path": "common:household.recipes.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Henüz paylaşılan tarif yok."
   },
   "32777e4d76dc89d7": {
     "en": "Speak",
@@ -5368,6 +5564,13 @@
     "at": "2026-09-14",
     "tr": "← Bunun yerine {{provider}} kullan (önerilen)"
   },
+  "39d1ad07e371bc8d": {
+    "en": "Creates a new encrypted household vault wrapped to your key. You can invite up to 5 more adults.",
+    "path": "common:household.create.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Anahtarına sarılmış, şifrelenmiş yeni bir hane kasası oluşturur. En fazla 5 yetişkin daha davet edebilirsin."
+  },
   "39d5ca76ff6164a7": {
     "en": "Dark",
     "path": "common:preferences.theme.dark",
@@ -5472,6 +5675,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Hedef kilo belirle"
+  },
+  "3b1e3ae76a59414a": {
+    "en": "Dissolve household",
+    "path": "common:household.dissolve.button",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Haneyi dağıt"
   },
   "3b2c96a70fc6aa8e": {
     "en": "pieces",
@@ -5634,6 +5844,13 @@
     "at": "2026-12-21",
     "tr": "Kendi yapay zeka sohbetin için 30 günlük markdown özetini kopyala veya 30 günlük açıklayıcı bir döküm yazdır."
   },
+  "3cde5ad3aea14280": {
+    "en": "Entries submitted by your AI agent wait here until you merge them into your device store.",
+    "path": "common:mcpSettings.inbox.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yapay zeka ajanının gönderdiği girdiler, sen onları cihaz depolama alanına aktarana kadar burada bekler."
+  },
   "3cf86f13c5ce0b34": {
     "en": "Your daily catch-up · openplate",
     "path": "common:meta.catchUp",
@@ -5780,6 +5997,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "{{name}} olarak giriş yap"
+  },
+  "3e98f1da1f46a055": {
+    "en": "Check packaged ingredients against these profiles in Label check",
+    "path": "common:household.allergies.openLabelCheck",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Etiket denetiminde paketli içerikleri bu profillere göre kontrol et"
   },
   "3e9f282155c91524": {
     "en": "{{appName}} by <lcc>lowcarbcheck.org</lcc>, a food tracker that encrypts your diary on your device",
@@ -6012,6 +6236,13 @@
     "at": "2026-09-14",
     "tr": "Bu uygulamanın söz konusu ağ geçidiyle iletişim kurmasına izin verilmiyor"
   },
+  "413cd5b45fd0358b": {
+    "en": "Remove {{name}}",
+    "path": "common:household.removeItem",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "{{name}} kişisini kaldır"
+  },
   "41480e14a8d5feda": {
     "en": "Leave blank to decide later. You can set it in Settings anytime.",
     "path": "common:onboarding.kcal.hint",
@@ -6046,6 +6277,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Fena değil. Birkaç sözcük daha eklersen tahmin edilmesi çok daha zor olur."
+  },
+  "41b6ec33dac02ce9": {
+    "en": "Member removed and household key rotated to v{{keyVersion}}.",
+    "path": "common:household.messages.memberRemoved",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Üye kaldırıldı ve hane anahtarı v{{keyVersion}} sürümüne döndürüldü."
   },
   "41cb119a93c9595e": {
     "en": "The desktop sidebar no longer jumps when an administrator's role loads.",
@@ -6172,6 +6410,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Kaydediliyor…"
+  },
+  "43960c78e98e0b2f": {
+    "en": "Ingredients visible to everyone in this household.",
+    "path": "common:household.pantry.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bu evdeki herkesin görebildiği malzemeler."
+  },
+  "439edf5c265a3f30": {
+    "en": "Pantry",
+    "path": "common:household.tabs.pantry",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kiler"
   },
   "43a1263f69e7bbb9": {
     "en": "This link does not look right",
@@ -6530,6 +6782,13 @@
     "at": "2026-09-29",
     "tr": "Ücretsiz katman artık ücretsiz taramalar veya belirlenen gün sayısı dolduğunda, hangisi önce gelirse biter."
   },
+  "46d12a98995b8153": {
+    "en": "AI & MCP connections · openplate",
+    "path": "common:meta.mcp",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yapay zeka ve MCP bağlantıları · openplate"
+  },
   "46e6021cf7e859bb": {
     "en": "Forgot your password?",
     "path": "common:forgot.title",
@@ -6579,6 +6838,13 @@
     "at": "2026-09-14",
     "tr": "Fotoğrafın, bu openplate örneğini işleten kişinin çalıştırdığı bir sunucu olan {{host}} adresine gider."
   },
+  "47b56b4f3a2eeada": {
+    "en": "Read-aloud fingerprint",
+    "path": "common:household.identity.fingerprint",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Sesli okuma parmak izi"
+  },
   "47d99e97837d3b81": {
     "en": "Enter a valid time",
     "path": "common:entry.errors.invalidTime",
@@ -6600,6 +6866,13 @@
     "at": "2026-09-14",
     "tr": "Zaman"
   },
+  "4818cbe113af89ca": {
+    "en": "Pregnant",
+    "path": "common:household.allergies.lifePhasePregnant",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hamile"
+  },
   "482d7823a0c47bbb": {
     "en": "Mistral",
     "path": "common:settingsAi.provider.mistral",
@@ -6613,6 +6886,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Bu çalışma için senin belirlediğin ad"
+  },
+  "487c515e40957473": {
+    "en": "Account ID",
+    "path": "common:household.identity.accountId",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hesap kimliği"
   },
   "4887d6fcc4974910": {
     "en": "This invitation is no longer valid",
@@ -6662,6 +6942,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Yazdıkların okunuyor"
+  },
+  "49245f0d2787b169": {
+    "en": "Streamable HTTP endpoint for Claude Connectors, ChatGPT Apps, or any MCP client using a scoped bearer token.",
+    "path": "common:mcpSettings.endpoint.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kapsamı belirlenmiş bir taşıyıcı belirteç kullanan Claude Connectors, ChatGPT Apps veya herhangi bir MCP istemcisi için akış yapılabilir HTTP uç noktası."
   },
   "49248175a93efd01": {
     "en": "Calories tracked",
@@ -6831,6 +7118,13 @@
     "at": "2026-09-14",
     "tr": "Neler kaydettiğini görmek için bir güne dokun."
   },
+  "4aab6fb942b31788": {
+    "en": "Public key (base64)",
+    "path": "common:household.invite.publicKeyLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Açık anahtar (base64)"
+  },
   "4ac84f95fc123678": {
     "en": "Sugars",
     "path": "common:entry.macro.sugars",
@@ -6964,6 +7258,13 @@
     "at": "2026-10-05",
     "tr": "Değişiklik iptal edilemedi. Birazdan tekrar dene."
   },
+  "4be7bb92d93a8805": {
+    "en": "Merged {{count}} Write Inbox item(s) into your device.",
+    "path": "common:mcpSettings.inbox.mergedNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "{{count}} Yazma Gelen Kutusu ögesi cihazına aktarıldı."
+  },
   "4c1b2d0c5a5f6ee0": {
     "en": "Cancel",
     "path": "common:research.withdrawal.cancel",
@@ -6977,6 +7278,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-23",
     "tr": "Devam etmek için bir plan seç."
+  },
+  "4c2746d08188554d": {
+    "en": "Clear checked",
+    "path": "common:household.shopping.clearChecked",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "İşaretlileri temizle"
   },
   "4c5d49bbf214788f": {
     "en": "The AI allowance can count per week, and the app says when it comes back.",
@@ -7286,6 +7594,13 @@
     "at": "2026-09-23",
     "tr": "Yıllık planın {{date}} tarihinde başlıyor."
   },
+  "4f59876e4e6526e5": {
+    "en": "Copied",
+    "path": "common:household.copied",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kopyalandı"
+  },
   "4f5c602cd4d5a56e": {
     "en": "You are signed out",
     "path": "common:account.signedOut.title",
@@ -7418,6 +7733,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-19",
     "tr": "Kaydetmeye devam et. Bunun bir anlam ifade etmesi için iki haftalık veri gerekir."
+  },
+  "5058bbb2c3f4ab0e": {
+    "en": "No household allergy profiles yet.",
+    "path": "common:household.allergies.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Henüz hane alerji profili yok."
   },
   "5066efdf1aed23dc": {
     "en": "openplate {{version}} is available",
@@ -7713,6 +8035,13 @@
     "at": "2026-10-01",
     "tr": "Her pay, o makronun üç makronun toplam gramajı içindeki gram miktarını belirtir."
   },
+  "5372a927569a0698": {
+    "en": "Opted-in Agent View",
+    "path": "common:mcpSettings.agentView.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Katılınan Ajan Görünümü"
+  },
   "537cbd20fa63c46b": {
     "en": "Sending",
     "path": "common:admin.invite.sending",
@@ -7782,6 +8111,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "tr": "Kişisel deneyler"
+  },
+  "54215b33901e5412": {
+    "en": "Cancel",
+    "path": "common:household.cancel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "İptal"
   },
   "5439d27065101b27": {
     "en": "The link does not say which study this is.",
@@ -7972,6 +8308,20 @@
     "at": "2026-09-24",
     "tr": "Yiyecekleri ara"
   },
+  "55eb678e8cdb3a84": {
+    "en": "Not published",
+    "path": "common:mcpSettings.agentView.notPublished",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yayınlanmadı"
+  },
+  "55f191dd428e7fb0": {
+    "en": "Copy from my pantry",
+    "path": "common:household.pantry.importLocal",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kilerimden kopyala"
+  },
   "56267cd6123822c2": {
     "en": "Sign in",
     "path": "common:landing.cta.tryItFreeManaged",
@@ -8090,6 +8440,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Seçilen tabak fotoğrafı"
+  },
+  "56c93f612443f50e": {
+    "en": "Token label",
+    "path": "common:mcpSettings.tokens.labelField",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Belirteç etiketi"
   },
   "56cbaac39e56911b": {
     "en": "{{used}} of {{count}} AI scan used this week",
@@ -8301,6 +8658,13 @@
     "at": "2026-09-14",
     "tr": "Ücretli bir yapay zeka sağlayıcısı bağlansın mı?"
   },
+  "58e78258a4840731": {
+    "en": "Owner",
+    "path": "common:household.roles.owner",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Sahip"
+  },
   "58f5c9b5a73e45e9": {
     "en": "Progress · openplate",
     "path": "common:meta.trends",
@@ -8321,6 +8685,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "İlerlemen yükleniyor…"
+  },
+  "590be2dc8344df23": {
+    "en": "Shared kitchen only. Personal diaries stay private.",
+    "path": "common:household.privacy.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yalnızca paylaşılan mutfak. Kişisel günlük kayıtları gizli kalır."
   },
   "591b04b4999c4271": {
     "en": "Schema tier: {{tier}}",
@@ -8461,6 +8832,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Burada henüz kimsenin hesabı yok."
+  },
+  "5aac74eeec58ce15": {
+    "en": "Breastfeeding",
+    "path": "common:household.allergies.lifePhaseLactating",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Emziriyor"
   },
   "5aad417a0cbb1ff6": {
     "en": "High protein",
@@ -8749,6 +9127,13 @@
     "at": "2026-09-14",
     "tr": "Bildirimler · openplate"
   },
+  "5e1ce3a92a0d1248": {
+    "en": "Access boundary",
+    "path": "common:mcpSettings.tokens.familyLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Erişim sınırı"
+  },
   "5e1ee8188c8ab562": {
     "en": "Loading the photo",
     "path": "common:admin.feedback.photoLoading",
@@ -8826,6 +9211,13 @@
     "at": "2026-09-21",
     "tr": "Acı bakla"
   },
+  "5eaae319ae610dd2": {
+    "en": "Add profile",
+    "path": "common:household.allergies.add",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Profil ekle"
+  },
   "5eb65ed9e97f58cb": {
     "en": "Sign in",
     "path": "common:sync.signIn.submit",
@@ -8874,6 +9266,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Günün yükleniyor…"
+  },
+  "5ef250ea66452f6c": {
+    "en": "Dissolve household",
+    "path": "common:household.dissolve.confirm",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Haneyi dağıt"
   },
   "5f00e41a2aec6e2c": {
     "en": "Soybeans",
@@ -9610,6 +10009,13 @@
     "at": "2026-10-11",
     "tr": "{{count}} davet, en yeniden eskiye"
   },
+  "66f0e0f84535ba4a": {
+    "en": "Hosted MCP is not enabled on this server.",
+    "path": "common:mcpSettings.unavailable",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Barındırılan MCP bu sunucuda etkin değil."
+  },
   "66f3699e471215b1": {
     "en": "The name openplate no longer sits on top of the page title on a phone.",
     "path": "releases:v0_39_0.fixed.01",
@@ -9687,12 +10093,26 @@
     "at": "2026-10-04",
     "tr": "Planın {{date}} tarihinde değişecek. O zamana kadar mevcut planını kullanmaya devam edersin."
   },
+  "68584c9f6adaf134": {
+    "en": "Deletes the shared household vault and all member keys from the server. Personal diaries are not affected.",
+    "path": "common:household.dissolve.body",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Paylaşılan hane kasasını ve tüm üye anahtarlarını sunucudan siler. Kişisel günlükler etkilenmez."
+  },
   "6882f22907058d79": {
     "en": "You have read the note for fasts of 24 hours or more.",
     "path": "common:settings.fasting.care.acknowledged",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "24 saat veya daha uzun süren oruçlara ilişkin notu okudun."
+  },
+  "68831f05f3195846": {
+    "en": "No new items to copy from your personal pantry.",
+    "path": "common:household.pantry.nothingToImport",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kişisel kilerinden kopyalanacak yeni öge yok."
   },
   "689512a86d45c30e": {
     "en": "The diary stops offering plans once you have paid.",
@@ -9791,6 +10211,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-23",
     "tr": "Yeni bir sayfa, web sitesinin kendi gizlilik metnini taşır."
+  },
+  "695cd18f3c8eabb0": {
+    "en": "Create separate tokens for personal diary access or shared household kitchen access.",
+    "path": "common:mcpSettings.tokens.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kişisel günlük erişimi veya paylaşılan ev mutfağı erişimi için ayrı belirteçler oluştur."
   },
   "6976809a3c636423": {
     "en": "Signed in as {{handle}}.",
@@ -10016,6 +10443,13 @@
     "at": "2026-09-14",
     "tr": "{{days}} gün boyunca medyan yeme aralığı ~{{duration}}"
   },
+  "6be4e1f8d6a89bc0": {
+    "en": "No hosted MCP tokens created yet.",
+    "path": "common:mcpSettings.tokens.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Henüz barındırılan bir MCP belirteci oluşturulmadı."
+  },
   "6beb74aefd01646b": {
     "en": "That did not go through.",
     "path": "common:admin.invites.failed",
@@ -10086,12 +10520,26 @@
     "at": "2026-09-30",
     "tr": "Her hafta sıfırlanır"
   },
+  "6c9e7f1c1b4f67be": {
+    "en": "Copy",
+    "path": "common:household.copy",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kopyala"
+  },
   "6ca1ad408e3e136b": {
     "en": "Saved meals now tells you where the next one comes from.",
     "path": "releases:v0_39_0.fixed.06",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-22",
     "tr": "Kaydedilen öğünler artık bir sonrakinin nereden geldiğini sana bildirir."
+  },
+  "6cb53ae6332892dc": {
+    "en": "Family vault",
+    "path": "common:settings.rows.household.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aile kasası"
   },
   "6cb60b4780f4c0f2": {
     "en": "Account created",
@@ -10114,6 +10562,13 @@
     "at": "2026-09-14",
     "tr": "Potasyum"
   },
+  "6ce36073c7f4d387": {
+    "en": "AI & MCP connections",
+    "path": "common:settings.rows.mcp.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yapay zeka ve MCP bağlantıları"
+  },
   "6cea082c62b29234": {
     "en": "openplate contains no advertising. This instance counts page visits with its own cookie-free Matomo. It does not record which features you use. It is never told what you eat, weigh, or log. Your diary is encrypted on this device before a copy reaches the server. When you run openplate yourself, the only thing counted is that your server asked for the newest version. You can turn that off.",
     "path": "common:landing.features.noTracking.bodyPageviewsManaged",
@@ -10127,6 +10582,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Günlüğün, giriş yaptığın tüm cihazlar arasında eşitlenir."
+  },
+  "6d25d1381454180d": {
+    "en": "Paste 65-byte P-256 public key",
+    "path": "common:household.invite.publicKeyPlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "65 baytlık P-256 açık anahtarını yapıştır"
   },
   "6d410932ea421fe6": {
     "en": "Neither",
@@ -10527,6 +10989,13 @@
     "at": "2026-09-14",
     "tr": "{{value}} g net karbonhidrat"
   },
+  "71840470521c867d": {
+    "en": "No allergens selected",
+    "path": "common:household.allergies.noAllergens",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Alerjen seçilmedi"
+  },
   "718dbe2f4ef03c46": {
     "en": "This connection doesn't match the one this device started. Try connecting again.",
     "path": "common:oauth.callback.error.stateMismatch.body",
@@ -10631,6 +11100,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Nasıl besleniyorsun?"
+  },
+  "723eac7661bd3d47": {
+    "en": "Share pantry items, family recipes, a shopping list, and allergy profiles with up to 6 adults.",
+    "path": "common:household.intro",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kiler öğelerini, aile tariflerini, alışveriş listesini ve alerji profillerini en fazla 6 yetişkinle paylaş."
   },
   "72450d93a0071c98": {
     "en": "almonds",
@@ -10779,6 +11255,13 @@
     "at": "2026-09-14",
     "tr": "openplate içinde analiz aracı, reklam ve takip pikseli yoktur. Uygulamada yaptığın hiçbir şey sayılmaz ve buna dair hiçbir bilgi bir yere gönderilmez."
   },
+  "73cfeb3a459de4b6": {
+    "en": "Could not update household membership.",
+    "path": "common:household.errors.memberFailed",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hane üyeliği güncellenemedi."
+  },
   "73e117fb9d711ab6": {
     "en": "Revoked",
     "path": "common:admin.invites.status.revoked",
@@ -10884,6 +11367,13 @@
     "at": "2026-09-14",
     "tr": "{{date}} tarihli tartımı sil"
   },
+  "74abdf29aea8bb0a": {
+    "en": "Refresh Agent View",
+    "path": "common:mcpSettings.agentView.refresh",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ajan Görünümünü Yenile"
+  },
   "74b376210342d762": {
     "en": "Send this to someone who wants to share their diary with you, or let them scan it off your screen.",
     "path": "common:clinicianLink.description",
@@ -10932,6 +11422,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Şekerler"
+  },
+  "755a83e184210dc3": {
+    "en": "Could not update membership ({{reason}}).",
+    "path": "common:household.errors.memberConflict",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Üyelik güncellenemedi ({{reason}})."
   },
   "7560d6eca0254d20": {
     "en": "No account with that number on this server. Nothing was shared.",
@@ -11129,6 +11626,20 @@
     "at": "2026-09-21",
     "tr": "openplate, lowcarbcheck.org görünümüne bürünür."
   },
+  "77243c287f0486ac": {
+    "en": "Agent Write Inbox",
+    "path": "common:mcpSettings.inbox.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ajan Yazma Gelen Kutusu"
+  },
+  "773b331186af74b5": {
+    "en": "Shared pantry",
+    "path": "common:household.pantry.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ortak kiler"
+  },
   "773b927672944e9c": {
     "en": "Write it",
     "path": "common:onboarding.waysToLog.type.title",
@@ -11199,6 +11710,13 @@
     "at": "2026-09-14",
     "tr": "{{count}} muz"
   },
+  "779036fb1a16aa5f": {
+    "en": "Hosted MCP endpoint",
+    "path": "common:mcpSettings.endpoint.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Barındırılan MCP uç noktası"
+  },
   "77bbd5c377afc3e9": {
     "en": "Where your grams come from",
     "path": "common:trends.split.titleGrams",
@@ -11254,6 +11772,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "En son"
+  },
+  "784259bfb2d75bb3": {
+    "en": "Dependent child · no account",
+    "path": "common:household.allergies.dependentBadge",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bağlı çocuk · hesap yok"
   },
   "7860b0a5f9853e78": {
     "en": "Save start time",
@@ -11366,6 +11891,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-28",
     "tr": "Günlüğümü dışa aktar"
+  },
+  "7997647b7dedd413": {
+    "en": "Household kitchen token",
+    "path": "common:mcpSettings.tokens.familyHousehold",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ev mutfağı belirteci"
   },
   "79b80614a98e3603": {
     "en": "Paste the whole link, exactly as you received it.",
@@ -11808,6 +12340,13 @@
     "at": "2026-09-14",
     "tr": "{{name}} kaydedildi, {{count}} yiyecek."
   },
+  "7de1731f084cea89": {
+    "en": "Revoke",
+    "path": "common:mcpSettings.tokens.revoke",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "İptal et"
+  },
   "7de293a4478bfd29": {
     "en": "No matches for \"{{query}}\". Add it manually below.",
     "path": "common:add.search.empty.noMatches",
@@ -11926,6 +12465,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-11-02",
     "tr": "Önerilen"
+  },
+  "7ec6ded58f5fb857": {
+    "en": "Copy",
+    "path": "common:mcpSettings.copy",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kopyala"
   },
   "7ec82d7251c64924": {
     "en": "Some saved meals have not reached the server yet. If you erase, you may lose them.",
@@ -12143,6 +12689,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-17",
     "tr": "Kiler"
+  },
+  "8136329db30a845a": {
+    "en": "Try again",
+    "path": "common:mcpSettings.retry",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yeniden dene"
   },
   "815364ceca0637e5": {
     "en": "Logged {{count}} times",
@@ -12459,6 +13012,13 @@
     "at": "2026-09-14",
     "tr": "Konsolu aç"
   },
+  "841e7b40c4041b03": {
+    "en": "Connect Claude, ChatGPT, Gemini, or your own agent over hosted MCP while keeping your master diary key on your device.",
+    "path": "common:mcpSettings.intro",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ana günlük anahtarını cihazında tutarak Claude, ChatGPT, Gemini veya kendi aracını barındırılan MCP üzerinden bağla."
+  },
   "8425b9a8ea0b9e96": {
     "en": "Saved meals · openplate",
     "path": "common:meta.meals",
@@ -12571,6 +13131,13 @@
     "at": "2026-09-14",
     "tr": "Şu anda {{count}} kişi daha oruç tutuyor"
   },
+  "850717d5fb28234d": {
+    "en": "Household",
+    "path": "common:mcpSettings.tokens.householdField",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ev halkı"
+  },
   "8543c0d00152e06f": {
     "en": "Typing it is the check. If someone swapped their key on the way to you, what you hear will not match, and nothing is shared.",
     "path": "common:sharing.grant.fingerprintWhy",
@@ -12654,6 +13221,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "OpenRouter ile bağlantı tamamlanırken bir sorun oluştu. Birazdan tekrar dene."
+  },
+  "863978dfb5e3e62d": {
+    "en": "Family recipes",
+    "path": "common:household.recipes.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aile tarifleri"
   },
   "8641dba4c32ef6bd": {
     "en": "Try again",
@@ -12837,6 +13411,13 @@
     "at": "2026-09-14",
     "tr": "Boy, kilo, doğum yılı"
   },
+  "87d0c67b64afbab7": {
+    "en": "Missing pinned public key on this device for account(s): {{ids}}.",
+    "path": "common:household.errors.missingMemberKeys",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bu cihazda şu hesap(lar) için sabitlenmiş genel anahtar eksik: {{ids}}."
+  },
   "87d1a906081548c0": {
     "en": "Optional. Shown to them, and to you in the list.",
     "path": "common:admin.invite.nameHint",
@@ -12871,6 +13452,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Aramaya dön"
+  },
+  "881b742bee11625a": {
+    "en": "The typed fingerprint does not match that public key. Nothing was shared.",
+    "path": "common:household.errors.fingerprintMismatch",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yazılan parmak izi bu genel anahtarla eşleşmiyor. Hiçbir şey paylaşılmadı."
   },
   "88244b8c446a2b33": {
     "en": "Your diary lives on <strong>this device</strong>, and your account keeps an encrypted copy on the server. Whoever runs that server keeps a backup key so you can reset a forgotten password, and that key lets them read your diary.",
@@ -13145,6 +13733,20 @@
     "at": "2026-09-14",
     "tr": "tavuk göğsü"
   },
+  "8b455fc52443e093": {
+    "en": "Your household member key",
+    "path": "common:household.identity.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hane üyesi anahtarın"
+  },
+  "8b6555c5d92ff421": {
+    "en": "Name or nickname",
+    "path": "common:household.allergies.nameLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ad veya takma ad"
+  },
   "8b6704c1e717ce16": {
     "en": "You reached your target weight.",
     "path": "common:diary.celebration.targetWeight",
@@ -13158,6 +13760,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Listeye dön"
+  },
+  "8bb399b3a4ba2026": {
+    "en": "Personal diary token",
+    "path": "common:mcpSettings.tokens.familyPersonal",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kişisel günlük belirteci"
   },
   "8bb83afc68a4057f": {
     "en": "You ran a fast with the timer.",
@@ -13333,6 +13942,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Kurtarma kodunu güvenli bir yerde tut. Kendi erişiminin yanı sıra hastalarının erişimini de korur. Onu ve şifreni kaybedersen, seninle paylaşılan her günlük açılmaz hale gelir."
+  },
+  "8cd4943141f479e9": {
+    "en": "This vault holds shared pantry items, recipes, shopping lists, and family allergy profiles under a separate household key. Your personal meals, weight, fasts, and daily check-ins never enter this vault.",
+    "path": "common:household.privacy.body",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bu kasa; paylaşılan kiler öğelerini, tarifleri, alışveriş listelerini ve aile alerji profillerini ayrı bir hane anahtarı altında tutar. Kişisel öğünlerin, kilon, oruçların ve günlük kontrollerin asla bu kasaya girmez."
   },
   "8cd7b2dd78e01426": {
     "en": "The German line for a food logged on a past day ends on one period.",
@@ -13579,6 +14195,13 @@
     "at": "2026-12-21",
     "tr": "Kramplar"
   },
+  "8f10267bb8e77579": {
+    "en": "Add",
+    "path": "common:household.pantry.add",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ekle"
+  },
   "8f26276c8ac1e9c9": {
     "en": "{{count}} quick entry skipped: quick entries aren't imported.",
     "path": "common:settings.data.yazio.skipped.quickEntry_one",
@@ -13824,6 +14447,13 @@
     "at": "2026-09-14",
     "tr": "Ayrıştırılan fotoğraf"
   },
+  "91bf35279ef04171": {
+    "en": "Personal and household scopes can never be combined in one token, preventing cross-member prompt injection.",
+    "path": "common:mcpSettings.tokens.familyBoundaryHint",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kişisel ve ev kapsamları tek bir belirteçte asla birleştirilemez, bu da üyeler arası komut enjeksiyonunu önler."
+  },
   "91c88d600bd44838": {
     "en": "You're already viewing today",
     "path": "common:diary.nav.alreadyToday",
@@ -13914,6 +14544,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "tr": "Kopyalandı"
+  },
+  "924881a0cc517cbb": {
+    "en": "Copy this token now. It is shown only once.",
+    "path": "common:mcpSettings.tokens.copyOnceWarning",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bu belirteci şimdi kopyala. Yalnızca bir kez gösterilir."
   },
   "925452a625de68a6": {
     "en": "Diary · openplate",
@@ -14139,6 +14776,13 @@
     "at": "2026-11-02",
     "tr": "{{name}} seç"
   },
+  "951ec3d7255881bc": {
+    "en": "Member",
+    "path": "common:household.roles.member",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Üye"
+  },
   "955718f01d1279ec": {
     "en": "The Settings sign-out button no longer claims it signs you out everywhere.",
     "path": "releases:v0_63_0.fixed.05",
@@ -14152,6 +14796,13 @@
     "model": "hand-written",
     "at": "2026-09-20",
     "tr": "Oruç geçmişi, İçgörüler grafikleri ve bunların filtreleri telefona sığar."
+  },
+  "957f58e314f1e7b5": {
+    "en": "Recipe title",
+    "path": "common:household.recipes.titleLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Tarif başlığı"
   },
   "95978cc3316501c0": {
     "en": "met",
@@ -14180,6 +14831,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "100 g başına: {{summary}}"
+  },
+  "95f680922e366ad2": {
+    "en": "Server-side Agent View deleted immediately.",
+    "path": "common:mcpSettings.agentView.deletedNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Sunucu tarafındaki Ajan Görünümü hemen silindi."
+  },
+  "9605164dfb36deb3": {
+    "en": "Use offline Copy for my AI instead",
+    "path": "common:mcpSettings.copyDigestLink",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bunun yerine yapay zekam için çevrimdışı Kopyala seçeneğini kullan"
   },
   "96088eb24f835a2f": {
     "en": "This core server does not offer sharing. Nothing here is switched on, and nothing was sent.",
@@ -14300,6 +14965,13 @@
     "at": "2026-09-24",
     "tr": "{{count}} tartı kaydı atlandı: değerleri 20 ile 350 kg arasında ağırlıklar değil."
   },
+  "96f0cf4ef3b7e417": {
+    "en": "Key v{{version}}",
+    "path": "common:household.keyVersion",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Anahtar v{{version}}"
+  },
   "96f2a13fc09147c6": {
     "en": "Breastfeeding, {{count}} months",
     "path": "common:lifePhase.summary.lactating_other",
@@ -14405,6 +15077,13 @@
     "at": "2026-09-19",
     "tr": "İçgörüler"
   },
+  "97c562d0e2b0503d": {
+    "en": "Agent View published.",
+    "path": "common:mcpSettings.agentView.publishedNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ajan Görünümü yayınlandı."
+  },
   "97d179afb7d7a781": {
     "en": "Everything you have logged is sealed again with a new key, and everyone you still share with gets a fresh sealed copy. You will get a new recovery code, and the old one stops working.",
     "path": "common:sharing.rotate.confirmBody",
@@ -14418,6 +15097,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-04",
     "tr": "Başka bir sekme denetimi askıda bıraktığında, silme kutusu artık devre dışı kalmıyor."
+  },
+  "97fabfc47171172e": {
+    "en": "Undid the last Write Inbox merge.",
+    "path": "common:mcpSettings.inbox.undoneNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Son Yazma Gelen Kutusu aktarması geri alındı."
   },
   "9800869ab55b451f": {
     "en": "Data & backup",
@@ -14488,6 +15174,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Hedef {{goal}} kcal"
+  },
+  "98b889cf5c3acdb6": {
+    "en": "Add an item to buy...",
+    "path": "common:household.shopping.placeholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Alınacak bir öge ekle..."
   },
   "98c08146ba7772f3": {
     "en": "{{count}} failed",
@@ -14615,6 +15308,13 @@
     "at": "2026-12-21",
     "tr": "Yerel bir kontrol çalıştırmak için yukarıya içindekileri yapıştır veya yaz."
   },
+  "99b2f12be775d0d5": {
+    "en": "Create a family vault",
+    "path": "common:household.create.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aile kasası oluştur"
+  },
   "99c29c4dacecb181": {
     "en": "That does not look like an invite code. They start with {{prefix}}.",
     "path": "common:sync.create.inviteMalformed",
@@ -14727,6 +15427,13 @@
     "at": "2026-09-14",
     "tr": "Anahtar, adresin sunuculara gönderilen kısmında geldi, bu yüzden ikinizin arasında kalmadı. Bu genelde bir e-posta veya sohbet uygulamasının yoldayken bağlantıyı değiştirdiği anlamına gelir."
   },
+  "9a9772c33cafd567": {
+    "en": "Shared family vaults are not enabled on this server.",
+    "path": "common:household.unavailable",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Paylaşılan aile kasaları bu sunucuda etkinleştirilmemiş."
+  },
   "9aacb7dacc6407f6": {
     "en": "on the scale",
     "path": "common:trends.weight.point.raw",
@@ -14769,12 +15476,26 @@
     "at": "2026-09-14",
     "tr": "İlerleme"
   },
+  "9aed735c396e5208": {
+    "en": "Family vault · openplate",
+    "path": "common:meta.household",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aile kasası · openplate"
+  },
   "9af101127e5b6e39": {
     "en": "An organization runs this instance for you. Whoever administers it can open your account and see all of this:",
     "path": "common:account.operatorSees.intro",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Bu örneği senin için bir kuruluş çalıştırıyor. Burayı yöneten kişi hesabını açabilir ve şunların tümünü görebilir:"
+  },
+  "9af18dea6deaa049": {
+    "en": "Nickname (local only)",
+    "path": "common:household.invite.labelField",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Takma ad (yalnızca yerel)"
   },
   "9af993f96b6d5736": {
     "en": "{{date}}: logged, but calories couldn't be worked out",
@@ -15427,6 +16148,20 @@
     "at": "2026-09-14",
     "tr": "Onam belgesindeki parmak izi"
   },
+  "a1ab0c153c5e4067": {
+    "en": "Go to account settings",
+    "path": "common:household.needsSessionCta",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hesap ayarlarına git"
+  },
+  "a1c226bb2f01ab88": {
+    "en": "AI & MCP connections",
+    "path": "common:mcpSettings.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yapay zeka ve MCP bağlantıları"
+  },
   "a1c7e2f8f14ba3b9": {
     "en": "You logged food on {{logged}} of the last {{days}} days.",
     "path": "common:nutrients.hero.loggedDays",
@@ -15483,6 +16218,13 @@
     "at": "2026-10-13",
     "tr": "Sınırın üstünde"
   },
+  "a2a9467f2633091f": {
+    "en": "Scoped MCP token created.",
+    "path": "common:mcpSettings.tokens.createdNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kapsamlı MCP belirteci oluşturuldu."
+  },
   "a2b628d9b9e9f8b2": {
     "en": "Personal record only. Descriptive counts from your own diary, not medical advice or diagnosis.",
     "path": "common:summary.disclaimer",
@@ -15524,6 +16266,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-25",
     "tr": "Ekleme paneli büyük bir fotoğraf butonuyla başlar."
+  },
+  "a2ff2390db55e4a3": {
+    "en": "Publishes the last 30 days of meals, pantry items, active experiments, and household allergies for your connected agent.",
+    "path": "common:mcpSettings.agentView.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bağlı ajanın için son 30 günün öğünlerini, kilerdeki ürünleri, aktif deneyleri ve evdeki alerjileri yayınlar."
+  },
+  "a309421720a41385": {
+    "en": "Allergens",
+    "path": "common:household.allergies.allergensLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Alerjenler"
   },
   "a30ed878a36a3e5a": {
     "en": "Meal name",
@@ -15567,6 +16323,13 @@
     "at": "2026-09-14",
     "tr": "Kapat"
   },
+  "a359d0cba36ec854": {
+    "en": "Sign in with a synced account to create or join an encrypted family vault.",
+    "path": "common:household.needsSession",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Şifrelenmiş bir aile kasası oluşturmak veya bir kasaya katılmak için eşitlenmiş bir hesapla giriş yap."
+  },
   "a36a74b3fd33456e": {
     "en": "Schedule",
     "path": "common:experiments.modeLabel",
@@ -15594,6 +16357,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "tr": "Claude, ChatGPT, Gemini veya yerel bir modele yapıştırmak için 30 günlük bir markdown özetini kopyala."
+  },
+  "a390473596bcb89d": {
+    "en": "Leo (child)",
+    "path": "common:household.allergies.namePlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Leo (çocuk)"
   },
   "a3959ef5ab0edb02": {
     "en": "Grams must be greater than 0",
@@ -15860,6 +16630,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-11-02",
     "tr": "Bu ayın güvenlik düzeltmeleri uygulamanın kütüphanelerinde yer alıyor."
+  },
+  "a5db4db8b1e3b7fd": {
+    "en": "That public key is not a valid 65-byte P-256 key.",
+    "path": "common:household.errors.invalidKey",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bu genel anahtar geçerli bir 65 baytlık P-256 anahtarı değil."
   },
   "a5dd910f397d27fc": {
     "en": "Cancel after a failed erase now takes you out of the diary.",
@@ -16183,6 +16960,13 @@
     "at": "2026-09-14",
     "tr": "Çıkış yap veya hesabı sil"
   },
+  "a92a35087aee6514": {
+    "en": "Share these details with another adult so they can add you to their family vault.",
+    "path": "common:household.identity.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Seni kendi aile kasalarına ekleyebilmeleri için bu bilgileri başka bir yetişkinle paylaş."
+  },
   "a946b47b491b0201": {
     "en": "Open invitations",
     "path": "common:admin.invites.title",
@@ -16210,6 +16994,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-21",
     "tr": "Güncelleme bildirimi, sürümü kesmek yerine alt satıra kaydırır."
+  },
+  "a98f08991d4842ae": {
+    "en": "Account #{{id}}",
+    "path": "common:household.members.accountLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hesap #{{id}}"
   },
   "a9acaefebcdc6607": {
     "en": "Read the source, MIT licensed",
@@ -16400,6 +17191,13 @@
     "at": "2026-09-21",
     "tr": "İçgörüler, Genel bakış ve Oruç bölümlerindeki kartlar artık belirgin bir sırada okunuyor."
   },
+  "ab6ad544e3d0fbdc": {
+    "en": "Up to {{max}} adult accounts. Removing an adult immediately rotates the household key.",
+    "path": "common:household.members.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "En fazla {{max}} yetişkin hesabı. Bir yetişkini kaldırmak hane anahtarını hemen döndürür."
+  },
   "abaf5af95034fc78": {
     "en": "The page you're looking for doesn't exist.",
     "path": "common:errors.notFoundDetails",
@@ -16449,6 +17247,13 @@
     "at": "2026-09-14",
     "tr": "Sana verilen tarih. Haftayı bu tarihten hesaplarız, böylece tekrar gelip değiştirmene gerek kalmadan doğru kalır."
   },
+  "ac47dc10742607c6": {
+    "en": "Undo merge",
+    "path": "common:mcpSettings.inbox.undoButton",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aktarmayı geri al"
+  },
   "ac630c527fe34bd4": {
     "en": "The push gate now runs a scoped browser tier, and the full tier runs on a release tag and every night.",
     "path": "releases:v0_63_0.changed.03",
@@ -16462,6 +17267,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Bildirimler açık."
+  },
+  "aca03d902c717619": {
+    "en": "Refresh status",
+    "path": "common:mcpSettings.refreshAll",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Durumu yenile"
   },
   "aca6dfee8707f958": {
     "en": "Fast starts in {{duration}}, open the timer",
@@ -16757,6 +17569,13 @@
     "at": "2026-09-14",
     "tr": "Kilo {{first}} → {{last}} kg ({{delta}})"
   },
+  "af9ba25ebaa57733": {
+    "en": "Shopping",
+    "path": "common:household.tabs.shopping",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Alışveriş"
+  },
   "afa09d5c9d0f8501": {
     "en": "Signed-in people are no longer told their diary stays on this device.",
     "path": "releases:v0_51_0.fixed.05",
@@ -16847,6 +17666,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Bir günü okumak için grafik üzerinde gezin."
+  },
+  "b0ce868ce97498a9": {
+    "en": "Create encrypted household",
+    "path": "common:household.create.submit",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Şifrelenmiş hane oluştur"
   },
   "b0d0a078cf18fb29": {
     "en": "Cancel",
@@ -16980,6 +17806,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-04",
     "tr": "Yapay zeka taraması yok"
+  },
+  "b1bbc8ad107f6638": {
+    "en": "Opted-in Agent View, scoped tokens, and Write Inbox",
+    "path": "common:settings.rows.mcp.status",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Katılım sağlanan Ajan Görünümü, kapsamlı belirteçler ve Yazma Gelen Kutusu"
   },
   "b1be0f072c74cfc2": {
     "en": "Protein {{value}} g",
@@ -17135,6 +17968,13 @@
     "at": "2026-09-14",
     "tr": "Şimdi denetle"
   },
+  "b300ecc1c1d82aa8": {
+    "en": "Copied {{count}} item(s) into the shared pantry.",
+    "path": "common:household.pantry.importedCount",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ortak kilere {{count}} öge kopyalandı."
+  },
   "b30995a69e61a3c6": {
     "en": "Sign in · openplate",
     "path": "common:meta.signIn",
@@ -17267,6 +18107,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Bundan sonra günlüğünü yepyeni bir anahtarla yeniden mühürler."
+  },
+  "b48d570ddde1d608": {
+    "en": "Dependent child profile",
+    "path": "common:household.allergies.dependentLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bağlı çocuk profili"
   },
   "b49034600b361cc6": {
     "en": "Start typing to search your foods.",
@@ -17639,6 +18486,13 @@
     "at": "2026-09-14",
     "tr": "Giriş yap"
   },
+  "b85147d588d919b7": {
+    "en": "Notes (optional)",
+    "path": "common:household.recipes.notesLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Notlar (isteğe bağlı)"
+  },
   "b85742686f7eef84": {
     "en": "Gaps need a reference amount, and that depends on your year of birth and biological sex.",
     "path": "common:nutrients.snapshot.noBodyMetrics",
@@ -17659,6 +18513,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-01",
     "tr": "Kendi barındırdığın yapay zeka sunucuları uygulama dilini alır."
+  },
+  "b890a3453acd505f": {
+    "en": "Refresh",
+    "path": "common:household.refresh",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yenile"
   },
   "b8b3313370c51cc3": {
     "en": "2 weeks",
@@ -17709,12 +18570,26 @@
     "at": "2026-09-14",
     "tr": "Bir telefondaki besin ekleme ekranı, son besinleri net karbonhidrat değerleriyle listeliyor."
   },
+  "b8edff70e90db3e0": {
+    "en": "Plaintext Agent View disclosure",
+    "path": "common:mcpSettings.disclosure.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Düz metin Ajan Görünümü açıklaması"
+  },
   "b937f1d78882dfeb": {
     "en": "Enter a whole number of hours between {{min}} and {{max}}.",
     "path": "common:fasting.errors.customHours",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "{{min}} ile {{max}} arasında tam sayı olarak bir saat gir."
+  },
+  "b999627364bcf35a": {
+    "en": "Family vault",
+    "path": "common:household.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aile kasası"
   },
   "b99a020b598ba289": {
     "en": "voice entry",
@@ -17758,6 +18633,13 @@
     "at": "2026-09-14",
     "tr": "Kontrolün süresi doldu. Bir kez daha dene."
   },
+  "ba21c08f1872cd98": {
+    "en": "200 C for 18 minutes",
+    "path": "common:household.recipes.notesPlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "18 dakika boyunca 200 C"
+  },
   "ba228c0a81b69c52": {
     "en": "Add food · openplate",
     "path": "common:meta.add",
@@ -17778,6 +18660,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-23",
     "tr": "Plan"
+  },
+  "ba69b0d5bd39b8be": {
+    "en": "Recipes",
+    "path": "common:household.tabs.recipes",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Tarifler"
   },
   "ba9b138ad999f394": {
     "en": "Still interested? Here's the deal: openplate doesn't run its own AI, so it can't offer free photo scans. Instead you bring <strong>your own key</strong> from an AI company, and openplate uses it to read your plate photos: your key, your provider, your data. The key lives only on this device: openplate never sends it anywhere but the provider you choose below, and never stores or sees it on its own server.",
@@ -17975,6 +18864,13 @@
     "at": "2026-09-14",
     "tr": "Kaydediliyor…"
   },
+  "bc7c232053f4f906": {
+    "en": "Every hosted MCP tool call is logged here without storing sensitive notes.",
+    "path": "common:mcpSettings.audit.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Barındırılan her MCP araç çağrısı, hassas notlar saklanmadan burada günlüğe kaydedilir."
+  },
   "bcb0d229c24eacb1": {
     "en": "The key could not be minted. Nothing was changed.",
     "path": "common:research.console.identity.failed",
@@ -18031,6 +18927,13 @@
     "at": "2026-09-14",
     "tr": "Yeni bir parola belirle"
   },
+  "bd64cc00d39c815a": {
+    "en": "Hosted MCP reads only the opted-in Agent View you explicitly publish here. Your master encrypted diary key never reaches the MCP server. Digestion, urine, and symptom check-ins stay off by default.",
+    "path": "common:mcpSettings.disclosure.body",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Barındırılan MCP, yalnızca burada açıkça yayınlamayı seçtiğin Ajan Görünümünü okur. Ana şifreli günlük anahtarın MCP sunucusuna asla ulaşmaz. Sindirim, idrar ve belirti kayıtları varsayılan olarak kapalı kalır."
+  },
   "bd78da4bcd56ad7a": {
     "en": "Short note (optional)",
     "path": "common:checkIn.noteLabel",
@@ -18051,6 +18954,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Bu çalışmanın açabileceği veriler, geri çekilenlerin tümü önceden temizlenmiş halde."
+  },
+  "bdc5bef13238b568": {
+    "en": "Claude Desktop (personal)",
+    "path": "common:mcpSettings.tokens.labelPlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Claude Desktop (kişisel)"
   },
   "bdcf1fd0f4bdc0ba": {
     "en": "You have used your {{count}} AI scan this week.",
@@ -18472,6 +19382,13 @@
     "at": "2026-09-20",
     "tr": "Beslenme sekmesi artık protein, yağ ve lifi de grafiklendiriyor."
   },
+  "c25c6a511bdd1dab": {
+    "en": "Scoped MCP tokens",
+    "path": "common:mcpSettings.tokens.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kapsamlı MCP belirteçleri"
+  },
   "c2603c5704f21b71": {
     "en": "No invitation is waiting.",
     "path": "common:admin.invites.empty",
@@ -18499,6 +19416,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-17",
     "tr": "Evde neyin var. Bir rafın fotoğrafını çek veya listeyi yaz."
+  },
+  "c2742466d2c1bf66": {
+    "en": "Add",
+    "path": "common:household.shopping.add",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ekle"
   },
   "c290e25810fd8c19": {
     "en": "A tap on Plate photo right after a reload opens the camera.",
@@ -18534,6 +19458,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "tr": "Temizle"
+  },
+  "c2f70d425d55399a": {
+    "en": "Include {{name}} allergy profiles",
+    "path": "common:labelCheck.householdToggleLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "{{name}} alerji profillerini dahil et"
   },
   "c30fbd59ab3db18f": {
     "en": "Install {{appName}}",
@@ -18829,6 +19760,13 @@
     "at": "2026-09-14",
     "tr": "Bunların hiçbirine ihtiyacın yok: bu openplate, yukarıdaki tek dokunuşla kendi yapay zekasını sunar. Bu sayfanın geri kalanı, bunun yerine kendi sağlayıcını eklemen içindir."
   },
+  "c65e5f99d86c4e6c": {
+    "en": "Published {{date}} UTC",
+    "path": "common:mcpSettings.agentView.publishedAt",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "{{date}} UTC tarihinde yayınlandı"
+  },
   "c65f6d3530cf4453": {
     "en": "The AI comes with this instance, so you bring no key and pay no provider. Your administrator sets how many photos may be read for you each day. Searching for a food never counts against that number, because only a photo has to be read.",
     "path": "common:landing.setup.steps.connectManaged.body",
@@ -18849,6 +19787,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Bir hedef belirle, ardından kayıtların oluşmasını izle"
+  },
+  "c6a5a4ee0fc0ac91": {
+    "en": "Family vault dissolved.",
+    "path": "common:household.messages.dissolved",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aile kasası dağıtıldı."
   },
   "c6b9bff0dfcbdc86": {
     "en": "{{price}} a month",
@@ -18969,6 +19914,13 @@
     "at": "2026-11-06",
     "tr": "Hatırlatma e-postaları"
   },
+  "c8328ad593a96ed6": {
+    "en": "Merged items from your AI agent into local storage.",
+    "path": "common:mcpSettings.inbox.undoPrompt",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yapay zeka ajanından gelen ögeler yerel depolama alanına aktarıldı."
+  },
   "c84c5ff421cc4eb6": {
     "en": "chia seeds",
     "path": "common:catchUp.foods.chiaSeeds",
@@ -19025,12 +19977,26 @@
     "at": "2026-09-14",
     "tr": "Günün ilk öğünüyle başla"
   },
+  "c8c712e4e26e22ea": {
+    "en": "Make owner",
+    "path": "common:household.members.makeOwner",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Sahip yap"
+  },
   "c8eec08f9367212e": {
     "en": "{{count}} recipe portion skipped: its recipe has no ingredient weights.",
     "path": "common:settings.data.yazio.skipped.recipeWithoutWeight_one",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-24",
     "tr": "{{count}} tarif porsiyonu atlandı: tarifinde malzeme ağırlıkları yer almıyor."
+  },
+  "c8fc2657511829aa": {
+    "en": "Not set",
+    "path": "common:household.allergies.lifePhaseNone",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ayarlanmadı"
   },
   "c9319308baac6899": {
     "en": "Withdrawn and purged before this export: {{withdrawn}}. Their rows are not in this file and must not be recovered from an earlier one.",
@@ -19221,6 +20187,13 @@
     "at": "2026-10-02",
     "tr": "Bu cihaz başka bir hesabın günlüğünü tutuyor"
   },
+  "cb464b4e0ae1d897": {
+    "en": "Sign in with a synced account to configure hosted MCP tokens and Agent View.",
+    "path": "common:mcpSettings.needsSession",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Barındırılan MCP belirteçlerini ve Agent View görünümünü yapılandırmak için eşitlenmiş bir hesapla giriş yap."
+  },
   "cb6478022de7aadd": {
     "en": "jetzt kündigen",
     "path": "common:declarations.cancel.submit",
@@ -19325,6 +20298,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-21",
     "tr": "Hardal"
+  },
+  "ccb571af16b779c9": {
+    "en": "Family Kitchen",
+    "path": "common:household.create.namePlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aile Mutfağı"
   },
   "ccb9da0029898bd4": {
     "en": "Eating style",
@@ -19781,6 +20761,13 @@
     "at": "2026-09-30",
     "tr": "Bugün harcanan {{today}}, bu ay {{month}}"
   },
+  "d16e498485e7cf0b": {
+    "en": "Create scoped token",
+    "path": "common:mcpSettings.tokens.createButton",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kapsamlı belirteç oluştur"
+  },
   "d1776a5e9c94e59f": {
     "en": "Yesterday had no entries. Today starts fresh.",
     "path": "common:catchUp.yesterdayEmpty",
@@ -19815,6 +20802,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "tr": "Giriş yapılan günler"
+  },
+  "d1b8a92064d1a7d3": {
+    "en": "Amount (g)",
+    "path": "common:household.pantry.amountPlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Miktar (g)"
   },
   "d1bb98a66f04842d": {
     "en": "Goal days",
@@ -20194,6 +21188,13 @@
     "at": "2026-09-23",
     "tr": "Bu sunucuda şu anda bir yapay zekâ modeli yok, bu yüzden öğün oluşturulamıyor. Daha sonra tekrar dene."
   },
+  "d4a00a07c03dd678": {
+    "en": "Dissolve this family vault?",
+    "path": "common:household.dissolve.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Bu aile kasası dağıtılsın mı?"
+  },
   "d4a1bcfa9a0301a0": {
     "en": "This device is signed in as {{signedInAs}}, and the invitation is for {{invitedEmail}}. Sign out first to use it.",
     "path": "common:join.signedInElsewhere.body",
@@ -20319,6 +21320,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Yapay zeka sağlayıcısının bağlantısı kesildi."
+  },
+  "d58498d5dcafbf6f": {
+    "en": "Go to account settings",
+    "path": "common:mcpSettings.needsSessionCta",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hesap ayarlarına git"
   },
   "d58642e868deb84f": {
     "en": "Clear filters",
@@ -20810,6 +21818,13 @@
     "at": "2026-10-29",
     "tr": "Net karbonhidrat, AB etiketindeki lifi artık iki kez düşmüyor."
   },
+  "db09d75cfb0b9965": {
+    "en": "Shared pantry, recipes, shopping list, and family allergies",
+    "path": "common:settings.rows.household.status",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Paylaşılan kiler, tarifler, alışveriş listesi ve aile alerjileri"
+  },
   "db1929f477af67a2": {
     "en": "skyr",
     "path": "common:catchUp.foods.skyr",
@@ -20837,6 +21852,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "tofu"
+  },
+  "db506767074d8961": {
+    "en": "Public key",
+    "path": "common:household.identity.publicKey",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Genel anahtar"
   },
   "db532ffd6e386b6a": {
     "en": "pounds",
@@ -21181,6 +22203,13 @@
     "at": "2026-09-22",
     "tr": "Hangi sayı en çok önem taşıyor?"
   },
+  "dec9230a3acf67b5": {
+    "en": "Add adult members or parent-owned dependent child profiles. Children never get accounts or email addresses.",
+    "path": "common:household.allergies.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yetişkin üyeler veya ebeveyne bağlı çocuk profilleri ekle. Çocuklar asla hesap veya e-posta adresi almaz."
+  },
   "deed50468b2de4b2": {
     "en": "The instance can hold a food database key, and says so when the database refuses.",
     "path": "releases:v0_34_0.added.06",
@@ -21482,12 +22511,26 @@
     "at": "2026-09-14",
     "tr": "Hesabın askıya alındı"
   },
+  "e180f034a7f3a64d": {
+    "en": "Token revoked immediately.",
+    "path": "common:mcpSettings.tokens.revokedNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Belirteç derhal iptal edildi."
+  },
   "e18df9c6446a2b35": {
     "en": "Complete",
     "path": "common:fasting.active.complete",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Tamamla"
+  },
+  "e191aa656ddb8fa4": {
+    "en": "Copied",
+    "path": "common:mcpSettings.copied",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kopyalandı"
   },
   "e19c466a23db41bb": {
     "en": "You stay signed out until you sign in again. Your diary stays on this device.",
@@ -21587,6 +22630,13 @@
     "at": "2026-11-06",
     "tr": "En fazla iki tür: biri tabak fotoğrafı denemediysen, diğeri ise bir süredir uzaktaysan. Bunları istediğin zaman kapatabilirsin."
   },
+  "e2b04cec7774c3a4": {
+    "en": "Personal and household scopes cannot be combined in the same token.",
+    "path": "common:mcpSettings.tokens.scopeMixError",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kişisel ve ev halkı kapsamları aynı belirteçte birleştirilemez."
+  },
   "e2b6556946f7850b": {
     "en": "Name",
     "path": "common:declarations.withdraw.nameLabel",
@@ -21642,6 +22692,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Yöneticinin görebildikleri"
+  },
+  "e3a27f40b574a38a": {
+    "en": "Enter a valid numeric account ID.",
+    "path": "common:household.errors.invalidAccountId",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Geçerli bir sayısal hesap kimliği gir."
   },
   "e3a70f29645dfab7": {
     "en": "That does not look like an email address.",
@@ -21979,6 +23036,13 @@
     "at": "2026-09-19",
     "tr": "Haftalık protein, günlük ortalama"
   },
+  "e69e731b73d6003f": {
+    "en": "My Claude assistant",
+    "path": "common:mcpSettings.tokens.labelPlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Claude asistanım"
+  },
   "e6a61880bd588cd6": {
     "en": "the model ID your endpoint serves",
     "path": "common:settingsAi.model.customPlaceholderGeneric",
@@ -22098,6 +23162,13 @@
     "at": "2026-09-21",
     "tr": "Hardal içerir"
   },
+  "e7b62ee4b86bcc65": {
+    "en": "Verify and add adult",
+    "path": "common:household.invite.submit",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yetişkini doğrula ve ekle"
+  },
   "e7b7a2fa2314a2a9": {
     "en": "No spending limit",
     "path": "common:admin.aiBudget.noLimit",
@@ -22210,6 +23281,13 @@
     "at": "2026-09-14",
     "tr": "Çevrimdışısın. Son günler okunabilir, yeni kayıtlar yeniden bağlandığında eşitlenir."
   },
+  "e8b1445c23865122": {
+    "en": "Stored inside this encrypted household vault only. No child account or email.",
+    "path": "common:household.allergies.dependentHint",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yalnızca bu şifreli hane kasasında saklanır. Çocuk hesabı veya e-posta bulunmaz."
+  },
   "e8b761baf58e38c2": {
     "en": "Coin flip (50/50)",
     "path": "common:experiments.modes.coin_flip",
@@ -22300,6 +23378,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Tercihler"
+  },
+  "e9645aef92fbce5a": {
+    "en": "Recent MCP audit log",
+    "path": "common:mcpSettings.audit.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Son MCP denetim kaydı"
   },
   "e9709243c54700f1": {
     "en": "{{minutes}} min",
@@ -22553,6 +23638,13 @@
     "at": "2026-09-14",
     "tr": "Bu çalışmaya katıl"
   },
+  "ebe3d9674ded4df4": {
+    "en": "Adult member verified and added.",
+    "path": "common:household.messages.memberAdded",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yetişkin üye doğrulandı ve eklendi."
+  },
   "ebe5f901df3ac9fa": {
     "en": "{{left}} of {{granted}} free AI scans left.",
     "path": "common:account.allowance.trialScans",
@@ -22580,6 +23672,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-01",
     "tr": "Gram cinsinden makro oranı: {{ratio}}"
+  },
+  "ebfc1355feb9314f": {
+    "en": "Try again",
+    "path": "common:household.retry",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yeniden dene"
   },
   "ec46d398afc5a324": {
     "en": "Nothing has been read in this window.",
@@ -23022,6 +24121,13 @@
     "at": "2026-09-14",
     "tr": "Üst üste {{count}} gün, böyle devam et."
   },
+  "f029d55d3638b90a": {
+    "en": "Encrypted family vault created.",
+    "path": "common:household.messages.created",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Şifrelenmiş aile kasası oluşturuldu."
+  },
   "f07c6e230c608d91": {
     "en": "You can pick a main goal, the number the diary shows first.",
     "path": "releases:v0_40_0.added.01",
@@ -23056,6 +24162,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-17",
     "tr": "Kaydediliyor..."
+  },
+  "f0b17b75836474d4": {
+    "en": "Shared shopping list",
+    "path": "common:household.shopping.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ortak alışveriş listesi"
   },
   "f0f0572c15e9221d": {
     "en": "Fourteen days running at or under your carb goal.",
@@ -23154,6 +24267,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Oruç"
+  },
+  "f233bfc82f7486a1": {
+    "en": "Remove member and rotate household key?",
+    "path": "common:household.members.removeDialogTitle",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Üye kaldırılsın ve hane anahtarı döndürülsün mü?"
   },
   "f23499e556d2b016": {
     "en": "Open preferences",
@@ -23288,6 +24408,20 @@
     "at": "2026-09-18",
     "tr": "Besin veritabanı kullanılamıyor, bu yüzden bu sayılar derlenmiş değerler yerine birer tahmindir."
   },
+  "f32337d6a6f94bb9": {
+    "en": "Household ownership transferred.",
+    "path": "common:household.messages.ownerTransferred",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hane sahipliği devredildi."
+  },
+  "f325f84156ea9ae9": {
+    "en": "Account #{{id}} will lose access immediately and the household vault will be re-encrypted under key version {{nextVersion}} for remaining members only.",
+    "path": "common:household.members.removeDialogBody",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hesap #{{id}} erişimini hemen kaybedecek ve hane kasası, yalnızca kalan üyeler için {{nextVersion}} anahtar sürümüyle yeniden şifrelenecek."
+  },
   "f3470b13d646d412": {
     "en": "Loading check-ins…",
     "path": "common:checkIn.loading",
@@ -23378,6 +24512,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Oturumun sona erdi. Eşitlemeyi sürdürmek için tekrar giriş yap. Hiçbir şey kaybolmadı."
+  },
+  "f435d2dd5877a4c2": {
+    "en": "Household name",
+    "path": "common:household.create.nameLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hane adı"
   },
   "f4585f499932b262": {
     "en": "A study sent you a link. Joining it needs the fingerprint printed in its consent materials.",
@@ -23617,6 +24758,13 @@
     "at": "2026-10-05",
     "tr": "Yükseltme sırasında reddedilen bir kart artık durumu açıkça belirtir."
   },
+  "f6dc72f2ad49a7c8": {
+    "en": "Ask the adult to share their Account ID, public key, and read their 12-character fingerprint aloud.",
+    "path": "common:household.invite.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Yetişkinden Hesap Kimliğini ve açık anahtarını paylaşmasını, 12 karakterlik parmak izini de sesli okumasını iste."
+  },
   "f6e1f15f60457de1": {
     "en": "At your target",
     "path": "common:trends.weight.stat.atTarget",
@@ -23666,12 +24814,26 @@
     "at": "2026-09-14",
     "tr": "Bir hekim bağla"
   },
+  "f77d06777bb42101": {
+    "en": "Dismiss",
+    "path": "common:mcpSettings.inbox.dismiss",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Kapat"
+  },
   "f78523a8dbb888b2": {
     "en": "{{elapsed}} in · {{overtime}} past goal",
     "path": "common:fasting.strip.overtimeLine",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "{{elapsed}} geçti · hedef {{overtime}} aşıldı"
+  },
+  "f792b19f4206ba27": {
+    "en": "Greek yoghurt, spinach, eggs...",
+    "path": "common:household.pantry.namePlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Süzme yoğurt, ıspanak, yumurta..."
   },
   "f7a0ea21fbafddad": {
     "en": "Replace your data key?",
@@ -23813,6 +24975,13 @@
     "at": "2026-09-19",
     "tr": "Haftalık kalorinin atıştırmalıklardan gelen payı."
   },
+  "f9016e2210c0cf45": {
+    "en": "Sheet-pan salmon and broccoli",
+    "path": "common:household.recipes.titlePlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Fırında somon ve brokoli"
+  },
   "f90502bbdbe96e11": {
     "en": "Today, still going.",
     "path": "common:trends.grid.cell.today",
@@ -23869,12 +25038,26 @@
     "at": "2026-09-14",
     "tr": "Çalışma hesabı açılamadı. Hiçbir şey değiştirilmedi."
   },
+  "f97f9e3e8a942821": {
+    "en": "Manage family",
+    "path": "common:labelCheck.manageHouseholdLink",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Aileyi yönet"
+  },
   "f9855847b135b30e": {
     "en": "openplate just counts the hours. It doesn't give medical advice.",
     "path": "common:fasting.plan.honesty",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "openplate yalnızca saatleri sayar. Tıbbi tavsiye vermez."
+  },
+  "f99411e3614e1664": {
+    "en": "Create my household key",
+    "path": "common:household.identity.generate",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Hane anahtarımı oluştur"
   },
   "f9ac5e0ecd582e6c": {
     "en": "Sharing a diary needs sync, and whoever runs this openplate has not set it up. Nothing here can be used.",
@@ -24296,6 +25479,13 @@
     "at": "2026-10-04",
     "tr": "{{name}} planına geç"
   },
+  "fd111a14697a4984": {
+    "en": "Current status",
+    "path": "common:mcpSettings.agentView.statusLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Mevcut durum"
+  },
   "fd14924653bf90f7": {
     "en": "Thirty days running at or under your carb goal.",
     "path": "common:awards.onplan.30.note",
@@ -24316,6 +25506,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Anthropic"
+  },
+  "fd2a64d209b38aad": {
+    "en": "Saved to encrypted family vault.",
+    "path": "common:household.messages.saved",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Şifrelenmiş aile kasasına kaydedildi."
   },
   "fd484c7d6b3a4bda": {
     "en": "Yesterday was a fasting day.",
@@ -24547,6 +25744,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Sağlayıcı şu anda istekleri hız sınırına takıyor. Biraz bekle ve tekrar dene."
+  },
+  "ffdd62cad985b70a": {
+    "en": "Delete Agent View",
+    "path": "common:mcpSettings.agentView.delete",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Ajan Görünümünü Sil"
   },
   "ffe7eaa729681f88": {
     "en": "A carb limit and a calorie goal",

@@ -1475,7 +1475,9 @@
     "checkIn": "Günlük kontrol · openplate",
     "labelCheck": "Etiket kontrolü · openplate",
     "summary": "30 günlük özet · openplate",
-    "experiments": "Kişisel deneyler · openplate"
+    "experiments": "Kişisel deneyler · openplate",
+    "household": "Aile kasası · openplate",
+    "mcp": "Yapay zeka ve MCP bağlantıları · openplate"
   },
   "nav": {
     "add": "Ekle",
@@ -2413,6 +2415,14 @@
       "plan": {
         "title": "Plan",
         "status": "Planın ve ödeme"
+      },
+      "household": {
+        "title": "Aile kasası",
+        "status": "Paylaşılan kiler, tarifler, alışveriş listesi ve aile alerjileri"
+      },
+      "mcp": {
+        "title": "Yapay zeka ve MCP bağlantıları",
+        "status": "Katılım sağlanan Ajan Görünümü, kapsamlı belirteçler ve Yazma Gelen Kutusu"
       }
     },
     "style": {
@@ -4331,7 +4341,9 @@
     "profileAllergensLabel": "Profil alerjenleri",
     "profileAllergensNone": "Ayarlanmadı",
     "editAllergensLink": "Profilden düzenle",
-    "disclaimer": "Bu cihazda kararlı metin eşleştirme yapılır. Bu, tıbbi bir güvence veya alerjen güvenliği garantisi değildir."
+    "disclaimer": "Bu cihazda kararlı metin eşleştirme yapılır. Bu, tıbbi bir güvence veya alerjen güvenliği garantisi değildir.",
+    "householdToggleLabel": "{{name}} alerji profillerini dahil et",
+    "manageHouseholdLink": "Aileyi yönet"
   },
   "summary": {
     "title": "30 günlük özet",
@@ -4394,5 +4406,212 @@
     "copiedAi": "30 günlük özet panoya kopyalandı.",
     "openSummary": "Yazdırılabilir 30 günlük özet",
     "openExperiments": "Kendi üzerinde deneyler"
+  },
+  "household": {
+    "title": "Aile kasası",
+    "intro": "Kiler öğelerini, aile tariflerini, alışveriş listesini ve alerji profillerini en fazla 6 yetişkinle paylaş.",
+    "needsSession": "Şifrelenmiş bir aile kasası oluşturmak veya bir kasaya katılmak için eşitlenmiş bir hesapla giriş yap.",
+    "needsSessionCta": "Hesap ayarlarına git",
+    "unavailable": "Paylaşılan aile kasaları bu sunucuda etkinleştirilmemiş.",
+    "retry": "Yeniden dene",
+    "cancel": "İptal",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "refresh": "Yenile",
+    "removeItem": "{{name}} kişisini kaldır",
+    "memberCount": "{{count}} / {{max}} yetişkin",
+    "keyVersion": "Anahtar v{{version}}",
+    "roles": {
+      "owner": "Sahip",
+      "member": "Üye"
+    },
+    "privacy": {
+      "title": "Yalnızca paylaşılan mutfak. Kişisel günlük kayıtları gizli kalır.",
+      "body": "Bu kasa; paylaşılan kiler öğelerini, tarifleri, alışveriş listelerini ve aile alerji profillerini ayrı bir hane anahtarı altında tutar. Kişisel öğünlerin, kilon, oruçların ve günlük kontrollerin asla bu kasaya girmez."
+    },
+    "create": {
+      "title": "Aile kasası oluştur",
+      "description": "Anahtarına sarılmış, şifrelenmiş yeni bir hane kasası oluşturur. En fazla 5 yetişkin daha davet edebilirsin.",
+      "nameLabel": "Hane adı",
+      "namePlaceholder": "Aile Mutfağı",
+      "submit": "Şifrelenmiş hane oluştur"
+    },
+    "tabs": {
+      "pantry": "Kiler",
+      "recipes": "Tarifler",
+      "shopping": "Alışveriş",
+      "allergies": "Alerjiler"
+    },
+    "pantry": {
+      "title": "Ortak kiler",
+      "description": "Bu evdeki herkesin görebildiği malzemeler.",
+      "namePlaceholder": "Süzme yoğurt, ıspanak, yumurta...",
+      "amountPlaceholder": "Miktar (g)",
+      "add": "Ekle",
+      "importLocal": "Kilerimden kopyala",
+      "nothingToImport": "Kişisel kilerinden kopyalanacak yeni öge yok.",
+      "importedCount": "Ortak kilere {{count}} öge kopyalandı.",
+      "empty": "Henüz ortak kiler ögesi yok."
+    },
+    "recipes": {
+      "title": "Aile tarifleri",
+      "description": "Evdeki herkesin pişirebileceği ortak yemek fikirleri.",
+      "titleLabel": "Tarif başlığı",
+      "titlePlaceholder": "Fırında somon ve brokoli",
+      "ingredientsLabel": "Malzemeler (virgülle veya satırla ayrılmış)",
+      "ingredientsPlaceholder": "Somon, brokoli, zeytinyağı, limon",
+      "notesLabel": "Notlar (isteğe bağlı)",
+      "notesPlaceholder": "18 dakika boyunca 200 C",
+      "add": "Tarifi kaydet",
+      "empty": "Henüz paylaşılan tarif yok."
+    },
+    "shopping": {
+      "title": "Ortak alışveriş listesi",
+      "description": "Evden biri aldıkça ögelerin üzerini çiz.",
+      "placeholder": "Alınacak bir öge ekle...",
+      "add": "Ekle",
+      "clearChecked": "İşaretlileri temizle",
+      "empty": "Ortak alışveriş listen boş."
+    },
+    "allergies": {
+      "title": "Aile alerjileri ve çocuklar",
+      "description": "Yetişkin üyeler veya ebeveyne bağlı çocuk profilleri ekle. Çocuklar asla hesap veya e-posta adresi almaz.",
+      "nameLabel": "Ad veya takma ad",
+      "namePlaceholder": "Leo (çocuk)",
+      "dependentLabel": "Bağlı çocuk profili",
+      "dependentHint": "Yalnızca bu şifreli hane kasasında saklanır. Çocuk hesabı veya e-posta bulunmaz.",
+      "dependentBadge": "Bağlı çocuk · hesap yok",
+      "allergensLabel": "Alerjenler",
+      "lifePhaseLabel": "Yaşam evresi (yalnızca yetişkinler)",
+      "lifePhaseNone": "Ayarlanmadı",
+      "lifePhasePregnant": "Hamile",
+      "lifePhaseLactating": "Emziriyor",
+      "add": "Profil ekle",
+      "empty": "Henüz hane alerji profili yok.",
+      "noAllergens": "Alerjen seçilmedi",
+      "openLabelCheck": "Etiket denetiminde paketli içerikleri bu profillere göre kontrol et"
+    },
+    "members": {
+      "title": "Yetişkin üyeler ve anahtar döndürme",
+      "description": "En fazla {{max}} yetişkin hesabı. Bir yetişkini kaldırmak hane anahtarını hemen döndürür.",
+      "accountLabel": "Hesap #{{id}}",
+      "you": "sen",
+      "makeOwner": "Sahip yap",
+      "removeAndRotate": "Kaldır ve anahtarı döndür",
+      "removeDialogTitle": "Üye kaldırılsın ve hane anahtarı döndürülsün mü?",
+      "removeDialogBody": "Hesap #{{id}} erişimini hemen kaybedecek ve hane kasası, yalnızca kalan üyeler için {{nextVersion}} anahtar sürümüyle yeniden şifrelenecek."
+    },
+    "invite": {
+      "title": "Yetişkin bir üye ekle",
+      "description": "Yetişkinden Hesap Kimliğini ve açık anahtarını paylaşmasını, 12 karakterlik parmak izini de sesli okumasını iste.",
+      "accountIdLabel": "Hesap Kimliği",
+      "labelField": "Takma ad (yalnızca yerel)",
+      "labelPlaceholder": "Eş",
+      "publicKeyLabel": "Açık anahtar (base64)",
+      "publicKeyPlaceholder": "65 baytlık P-256 açık anahtarını yapıştır",
+      "fingerprintLabel": "12 karakterli parmak izini doğrula",
+      "submit": "Yetişkini doğrula ve ekle"
+    },
+    "dissolve": {
+      "button": "Haneyi dağıt",
+      "title": "Bu aile kasası dağıtılsın mı?",
+      "body": "Paylaşılan hane kasasını ve tüm üye anahtarlarını sunucudan siler. Kişisel günlükler etkilenmez.",
+      "confirm": "Haneyi dağıt"
+    },
+    "identity": {
+      "title": "Hane üyesi anahtarın",
+      "description": "Seni kendi aile kasalarına ekleyebilmeleri için bu bilgileri başka bir yetişkinle paylaş.",
+      "generate": "Hane anahtarımı oluştur",
+      "accountId": "Hesap kimliği",
+      "fingerprint": "Sesli okuma parmak izi",
+      "publicKey": "Genel anahtar"
+    },
+    "messages": {
+      "created": "Şifrelenmiş aile kasası oluşturuldu.",
+      "saved": "Şifrelenmiş aile kasasına kaydedildi.",
+      "memberAdded": "Yetişkin üye doğrulandı ve eklendi.",
+      "memberRemoved": "Üye kaldırıldı ve hane anahtarı v{{keyVersion}} sürümüne döndürüldü.",
+      "ownerTransferred": "Hane sahipliği devredildi.",
+      "dissolved": "Aile kasası dağıtıldı."
+    },
+    "errors": {
+      "conflict": "Kasayı başka bir aile üyesi güncelledi. En son sürüm yeniden yüklendi.",
+      "invalidAccountId": "Geçerli bir sayısal hesap kimliği gir.",
+      "invalidKey": "Bu genel anahtar geçerli bir 65 baytlık P-256 anahtarı değil.",
+      "fingerprintMismatch": "Yazılan parmak izi bu genel anahtarla eşleşmiyor. Hiçbir şey paylaşılmadı.",
+      "memberConflict": "Üyelik güncellenemedi ({{reason}}).",
+      "missingMemberKeys": "Bu cihazda şu hesap(lar) için sabitlenmiş genel anahtar eksik: {{ids}}.",
+      "memberFailed": "Hane üyeliği güncellenemedi."
+    }
+  },
+  "mcpSettings": {
+    "title": "Yapay zeka ve MCP bağlantıları",
+    "intro": "Ana günlük anahtarını cihazında tutarak Claude, ChatGPT, Gemini veya kendi aracını barındırılan MCP üzerinden bağla.",
+    "needsSession": "Barındırılan MCP belirteçlerini ve Agent View görünümünü yapılandırmak için eşitlenmiş bir hesapla giriş yap.",
+    "needsSessionCta": "Hesap ayarlarına git",
+    "copyDigestLink": "Bunun yerine yapay zekam için çevrimdışı Kopyala seçeneğini kullan",
+    "unavailable": "Barındırılan MCP bu sunucuda etkin değil.",
+    "retry": "Yeniden dene",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "refreshAll": "Durumu yenile",
+    "disclosure": {
+      "title": "Düz metin Ajan Görünümü açıklaması",
+      "body": "Barındırılan MCP, yalnızca burada açıkça yayınlamayı seçtiğin Ajan Görünümünü okur. Ana şifreli günlük anahtarın MCP sunucusuna asla ulaşmaz. Sindirim, idrar ve belirti kayıtları varsayılan olarak kapalı kalır."
+    },
+    "endpoint": {
+      "title": "Barındırılan MCP uç noktası",
+      "description": "Kapsamı belirlenmiş bir taşıyıcı belirteç kullanan Claude Connectors, ChatGPT Apps veya herhangi bir MCP istemcisi için akış yapılabilir HTTP uç noktası."
+    },
+    "agentView": {
+      "title": "Katılınan Ajan Görünümü",
+      "description": "Bağlı ajanın için son 30 günün öğünlerini, kilerdeki ürünleri, aktif deneyleri ve evdeki alerjileri yayınlar.",
+      "statusLabel": "Mevcut durum",
+      "notPublished": "Yayınlanmadı",
+      "publishedAt": "{{date}} UTC tarihinde yayınlandı",
+      "includeCheckinsLabel": "Sindirim, idrar ve belirti kayıtlarını dahil et",
+      "includeCheckinsHint": "Varsayılan olarak kapalıdır. Bağlı yapay zekanın günlük vücut kayıtlarını okumasını istemiyorsan kapalı bırak.",
+      "publish": "Ajan Görünümünü Yayınla",
+      "refresh": "Ajan Görünümünü Yenile",
+      "delete": "Ajan Görünümünü Sil",
+      "publishedNotice": "Ajan Görünümü yayınlandı.",
+      "deletedNotice": "Sunucu tarafındaki Ajan Görünümü hemen silindi."
+    },
+    "tokens": {
+      "title": "Kapsamlı MCP belirteçleri",
+      "description": "Kişisel günlük erişimi veya paylaşılan ev mutfağı erişimi için ayrı belirteçler oluştur.",
+      "labelField": "Belirteç etiketi",
+      "labelPlaceholder": "Claude asistanım",
+      "familyLabel": "Erişim sınırı",
+      "familyPersonal": "Kişisel günlük belirteci",
+      "familyHousehold": "Ev mutfağı belirteci",
+      "familyBoundaryHint": "Kişisel ve ev kapsamları tek bir belirteçte asla birleştirilemez, bu da üyeler arası komut enjeksiyonunu önler.",
+      "householdField": "Ev halkı",
+      "scopesLabel": "İzinler",
+      "createButton": "Kapsamlı belirteç oluştur",
+      "copyOnceWarning": "Bu belirteci şimdi kopyala. Yalnızca bir kez gösterilir.",
+      "createdNotice": "Kapsamlı MCP belirteci oluşturuldu.",
+      "revokedNotice": "Belirteç derhal iptal edildi.",
+      "scopeMixError": "Kişisel ve ev halkı kapsamları aynı belirteçte birleştirilemez.",
+      "empty": "Henüz barındırılan bir MCP belirteci oluşturulmadı.",
+      "revoked": "İptal edildi",
+      "revoke": "İptal et"
+    },
+    "inbox": {
+      "title": "Ajan Yazma Gelen Kutusu",
+      "description": "Yapay zeka ajanının gönderdiği girdiler, sen onları cihaz depolama alanına aktarana kadar burada bekler.",
+      "empty": "Yazma Gelen Kutusunda bekleyen girdi yok.",
+      "dismiss": "Kapat",
+      "mergeAll": "{{count}} ögeyi cihazıma aktar",
+      "mergedNotice": "{{count}} Yazma Gelen Kutusu ögesi cihazına aktarıldı.",
+      "undoPrompt": "Yapay zeka ajanından gelen ögeler yerel depolama alanına aktarıldı.",
+      "undoButton": "Aktarmayı geri al",
+      "undoneNotice": "Son Yazma Gelen Kutusu aktarması geri alındı."
+    },
+    "audit": {
+      "title": "Son MCP denetim kaydı",
+      "description": "Barındırılan her MCP araç çağrısı, hassas notlar saklanmadan burada günlüğe kaydedilir.",
+      "empty": "Henüz kaydedilmiş bir MCP araç çağrısı yok."
+    }
   }
 }

@@ -1475,7 +1475,9 @@
     "checkIn": "Daily check-in · openplate",
     "labelCheck": "Label check · openplate",
     "summary": "30-day summary · openplate",
-    "experiments": "Self-experiments · openplate"
+    "experiments": "Self-experiments · openplate",
+    "household": "Family vault · openplate",
+    "mcp": "AI & MCP connections · openplate"
   },
   "nav": {
     "add": "Add",
@@ -2413,6 +2415,14 @@
       "plan": {
         "title": "Plan",
         "status": "Your plan and payment"
+      },
+      "household": {
+        "title": "Family vault",
+        "status": "Shared pantry, recipes, shopping list, and family allergies"
+      },
+      "mcp": {
+        "title": "AI & MCP connections",
+        "status": "Opted-in Agent View, scoped tokens, and Write Inbox"
       }
     },
     "style": {
@@ -4331,7 +4341,9 @@
     "profileAllergensLabel": "Profile allergens",
     "profileAllergensNone": "None set",
     "editAllergensLink": "Edit in profile",
-    "disclaimer": "Deterministic text matching on this device. This is not a medical or allergen safety guarantee."
+    "disclaimer": "Deterministic text matching on this device. This is not a medical or allergen safety guarantee.",
+    "householdToggleLabel": "Include {{name}} allergy profiles",
+    "manageHouseholdLink": "Manage family"
   },
   "summary": {
     "title": "30-day summary",
@@ -4394,5 +4406,212 @@
     "copiedAi": "30-day digest copied to clipboard.",
     "openSummary": "Printable 30-day summary",
     "openExperiments": "Self-experiments"
+  },
+  "household": {
+    "title": "Family vault",
+    "intro": "Share pantry items, family recipes, a shopping list, and allergy profiles with up to 6 adults.",
+    "needsSession": "Sign in with a synced account to create or join an encrypted family vault.",
+    "needsSessionCta": "Go to account settings",
+    "unavailable": "Shared family vaults are not enabled on this server.",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "copy": "Copy",
+    "copied": "Copied",
+    "refresh": "Refresh",
+    "removeItem": "Remove {{name}}",
+    "memberCount": "{{count}} / {{max}} adults",
+    "keyVersion": "Key v{{version}}",
+    "roles": {
+      "owner": "Owner",
+      "member": "Member"
+    },
+    "privacy": {
+      "title": "Shared kitchen only. Personal diaries stay private.",
+      "body": "This vault holds shared pantry items, recipes, shopping lists, and family allergy profiles under a separate household key. Your personal meals, weight, fasts, and daily check-ins never enter this vault."
+    },
+    "create": {
+      "title": "Create a family vault",
+      "description": "Creates a new encrypted household vault wrapped to your key. You can invite up to 5 more adults.",
+      "nameLabel": "Household name",
+      "namePlaceholder": "Family Kitchen",
+      "submit": "Create encrypted household"
+    },
+    "tabs": {
+      "pantry": "Pantry",
+      "recipes": "Recipes",
+      "shopping": "Shopping",
+      "allergies": "Allergies"
+    },
+    "pantry": {
+      "title": "Shared pantry",
+      "description": "Ingredients visible to everyone in this household.",
+      "namePlaceholder": "Greek yoghurt, spinach, eggs...",
+      "amountPlaceholder": "Amount (g)",
+      "add": "Add",
+      "importLocal": "Copy from my pantry",
+      "nothingToImport": "No new items to copy from your personal pantry.",
+      "importedCount": "Copied {{count}} item(s) into the shared pantry.",
+      "empty": "No shared pantry items yet."
+    },
+    "recipes": {
+      "title": "Family recipes",
+      "description": "Shared meal ideas everyone in the household can cook from.",
+      "titleLabel": "Recipe title",
+      "titlePlaceholder": "Sheet-pan salmon and broccoli",
+      "ingredientsLabel": "Ingredients (comma or line separated)",
+      "ingredientsPlaceholder": "Salmon, broccoli, olive oil, lemon",
+      "notesLabel": "Notes (optional)",
+      "notesPlaceholder": "200 C for 18 minutes",
+      "add": "Save recipe",
+      "empty": "No shared recipes yet."
+    },
+    "shopping": {
+      "title": "Shared shopping list",
+      "description": "Check off items as anyone in the household picks them up.",
+      "placeholder": "Add an item to buy...",
+      "add": "Add",
+      "clearChecked": "Clear checked",
+      "empty": "Your shared shopping list is empty."
+    },
+    "allergies": {
+      "title": "Family allergies and children",
+      "description": "Add adult members or parent-owned dependent child profiles. Children never get accounts or email addresses.",
+      "nameLabel": "Name or nickname",
+      "namePlaceholder": "Leo (child)",
+      "dependentLabel": "Dependent child profile",
+      "dependentHint": "Stored inside this encrypted household vault only. No child account or email.",
+      "dependentBadge": "Dependent child · no account",
+      "allergensLabel": "Allergens",
+      "lifePhaseLabel": "Life phase (adults only)",
+      "lifePhaseNone": "Not set",
+      "lifePhasePregnant": "Pregnant",
+      "lifePhaseLactating": "Breastfeeding",
+      "add": "Add profile",
+      "empty": "No household allergy profiles yet.",
+      "noAllergens": "No allergens selected",
+      "openLabelCheck": "Check packaged ingredients against these profiles in Label check"
+    },
+    "members": {
+      "title": "Adult members and key rotation",
+      "description": "Up to {{max}} adult accounts. Removing an adult immediately rotates the household key.",
+      "accountLabel": "Account #{{id}}",
+      "you": "you",
+      "makeOwner": "Make owner",
+      "removeAndRotate": "Remove and rotate key",
+      "removeDialogTitle": "Remove member and rotate household key?",
+      "removeDialogBody": "Account #{{id}} will lose access immediately and the household vault will be re-encrypted under key version {{nextVersion}} for remaining members only."
+    },
+    "invite": {
+      "title": "Add an adult member",
+      "description": "Ask the adult to share their Account ID, public key, and read their 12-character fingerprint aloud.",
+      "accountIdLabel": "Account ID",
+      "labelField": "Nickname (local only)",
+      "labelPlaceholder": "Partner",
+      "publicKeyLabel": "Public key (base64)",
+      "publicKeyPlaceholder": "Paste 65-byte P-256 public key",
+      "fingerprintLabel": "Verify 12-character fingerprint",
+      "submit": "Verify and add adult"
+    },
+    "dissolve": {
+      "button": "Dissolve household",
+      "title": "Dissolve this family vault?",
+      "body": "Deletes the shared household vault and all member keys from the server. Personal diaries are not affected.",
+      "confirm": "Dissolve household"
+    },
+    "identity": {
+      "title": "Your household member key",
+      "description": "Share these details with another adult so they can add you to their family vault.",
+      "generate": "Create my household key",
+      "accountId": "Account ID",
+      "fingerprint": "Read-aloud fingerprint",
+      "publicKey": "Public key"
+    },
+    "messages": {
+      "created": "Encrypted family vault created.",
+      "saved": "Saved to encrypted family vault.",
+      "memberAdded": "Adult member verified and added.",
+      "memberRemoved": "Member removed and household key rotated to v{{keyVersion}}.",
+      "ownerTransferred": "Household ownership transferred.",
+      "dissolved": "Family vault dissolved."
+    },
+    "errors": {
+      "conflict": "Another family member updated the vault. Reloaded the latest version.",
+      "invalidAccountId": "Enter a valid numeric account ID.",
+      "invalidKey": "That public key is not a valid 65-byte P-256 key.",
+      "fingerprintMismatch": "The typed fingerprint does not match that public key. Nothing was shared.",
+      "memberConflict": "Could not update membership ({{reason}}).",
+      "missingMemberKeys": "Missing pinned public key on this device for account(s): {{ids}}.",
+      "memberFailed": "Could not update household membership."
+    }
+  },
+  "mcpSettings": {
+    "title": "AI & MCP connections",
+    "intro": "Connect Claude, ChatGPT, Gemini, or your own agent over hosted MCP while keeping your master diary key on your device.",
+    "needsSession": "Sign in with a synced account to configure hosted MCP tokens and Agent View.",
+    "needsSessionCta": "Go to account settings",
+    "copyDigestLink": "Use offline Copy for my AI instead",
+    "unavailable": "Hosted MCP is not enabled on this server.",
+    "retry": "Try again",
+    "copy": "Copy",
+    "copied": "Copied",
+    "refreshAll": "Refresh status",
+    "disclosure": {
+      "title": "Plaintext Agent View disclosure",
+      "body": "Hosted MCP reads only the opted-in Agent View you explicitly publish here. Your master encrypted diary key never reaches the MCP server. Digestion, urine, and symptom check-ins stay off by default."
+    },
+    "endpoint": {
+      "title": "Hosted MCP endpoint",
+      "description": "Streamable HTTP endpoint for Claude Connectors, ChatGPT Apps, or any MCP client using a scoped bearer token."
+    },
+    "agentView": {
+      "title": "Opted-in Agent View",
+      "description": "Publishes the last 30 days of meals, pantry items, active experiments, and household allergies for your connected agent.",
+      "statusLabel": "Current status",
+      "notPublished": "Not published",
+      "publishedAt": "Published {{date}} UTC",
+      "includeCheckinsLabel": "Include digestion, urine, and symptom check-ins",
+      "includeCheckinsHint": "Off by default. Leave off unless you want your connected AI to read daily body check-ins.",
+      "publish": "Publish Agent View",
+      "refresh": "Refresh Agent View",
+      "delete": "Delete Agent View",
+      "publishedNotice": "Agent View published.",
+      "deletedNotice": "Server-side Agent View deleted immediately."
+    },
+    "tokens": {
+      "title": "Scoped MCP tokens",
+      "description": "Create separate tokens for personal diary access or shared household kitchen access.",
+      "labelField": "Token label",
+      "labelPlaceholder": "My Claude assistant",
+      "familyLabel": "Access boundary",
+      "familyPersonal": "Personal diary token",
+      "familyHousehold": "Household kitchen token",
+      "familyBoundaryHint": "Personal and household scopes can never be combined in one token, preventing cross-member prompt injection.",
+      "householdField": "Household",
+      "scopesLabel": "Permissions",
+      "createButton": "Create scoped token",
+      "copyOnceWarning": "Copy this token now. It is shown only once.",
+      "createdNotice": "Scoped MCP token created.",
+      "revokedNotice": "Token revoked immediately.",
+      "scopeMixError": "Personal and household scopes cannot be combined in the same token.",
+      "empty": "No hosted MCP tokens created yet.",
+      "revoked": "Revoked",
+      "revoke": "Revoke"
+    },
+    "inbox": {
+      "title": "Agent Write Inbox",
+      "description": "Entries submitted by your AI agent wait here until you merge them into your device store.",
+      "empty": "No pending entries in the Write Inbox.",
+      "dismiss": "Dismiss",
+      "mergeAll": "Merge {{count}} item(s) into my device",
+      "mergedNotice": "Merged {{count}} Write Inbox item(s) into your device.",
+      "undoPrompt": "Merged items from your AI agent into local storage.",
+      "undoButton": "Undo merge",
+      "undoneNotice": "Undid the last Write Inbox merge."
+    },
+    "audit": {
+      "title": "Recent MCP audit log",
+      "description": "Every hosted MCP tool call is logged here without storing sensitive notes.",
+      "empty": "No MCP tool calls recorded yet."
+    }
   }
 }
