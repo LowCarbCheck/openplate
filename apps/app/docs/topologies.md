@@ -160,9 +160,9 @@ so does the app before you finish setting sync up.
 
 **The server can also cover a shared AI bill, if you turn it on.** Set
 `INSTANCE_MODE=managed` and the instance becomes one an administrator runs for a household or
-an organization: administrators invite people from `/admin` (or with the admin API), set a daily
-allowance for each account, and every signed-in scan runs through the core server's own AI
-proxy: no separate service, no separate invite link. Mail is optional: `/admin` always shows the
+an organization: administrators invite people from `/admin` (or with the admin API), set an
+allowance for each account, per day or per week, and every signed-in scan runs through the core
+server's own AI proxy: no separate service, no separate invite link. Mail is optional: `/admin` always shows the
 invitation as a link an administrator can copy and send, mailed or not. See
 [configuration.md#managed-instances](configuration.md#managed-instances) and
 [family-setup.md](family-setup.md) for when this is worth turning on instead of provider
@@ -177,7 +177,7 @@ forwards the request to whatever the operator pointed it at.
 flowchart LR
   browser["Member's browser"] -->|"ciphertext"| sync["openplate-core, managed"]
   browser -->|"photo"| sync
-  sync --- quota["Daily allowance per account"]
+  sync --- quota["Allowance per account"]
   sync -->|"photo"| upstream["Cloud provider, or inference"]
 ```
 

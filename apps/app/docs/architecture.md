@@ -103,6 +103,9 @@ This is the one path the app server stands on, and it is narrow by construction:
   person on an instance shares that key and its allowance.
 - The server caches answers, and only a lookup that misses the cache counts against a
   per-address rate limit.
+- The public MCP endpoint, `/api/mcp`, uses this lookup and needs no account. An AI agent sends
+  food names and weights, or ingredient lists. Food names go to the database as above. The app
+  server checks the ingredient text and sends it nowhere else.
 - It fails open. If the database is unreachable, refuses the key, or runs out of allowance, the
   scan still completes with the model's own numbers, and the screen says so.
 - `FOOD_DB_API_URL=""` turns it off, and then no food name leaves your server.
@@ -166,6 +169,16 @@ each one.
 - **Research contributions** (`SYNC_RESEARCH=true`). A person enrols in a study from a link and
   sends daily totals under a pseudonym. The totals are sealed for the study, but the server
   learns which account contributes to which study.
+- **Household vaults** (`SYNC_HOUSEHOLDS=true`). Up to six adult accounts share another encrypted
+  blob for pantry items, recipes, a shopping list, and allergy rules. The vault uses its own key,
+  wrapped for each member. No one shares their diary key. The server stores ciphertext and wrapped
+  keys. It sees the household name, members, and join dates. The app has no screen for it yet.
+  [Sync](sync.md#sharing-a-kitchen-with-a-household) has the details.
+- **Hosted MCP** (`MCP_ENABLED=true`). A web AI agent reads a diary slice and proposes entries.
+  The device publishes this slice, the Agent View. The server stores it **readable**, because an
+  agent cannot read ciphertext. Digestion, urine, and symptom check-ins stay out unless added by
+  the person. Agent writes sit readable on the server until the app fetches them. The app has no
+  screen for it yet. [MCP server](mcp.md#3-hosted-mcp-on-a-core-server) has the details.
 - **Reported estimates** (`SYNC_FEEDBACK=true`). "Report a wrong estimate" sends the photo, the
   numbers and a consent record to the server, where an administrator reviews them at `/admin`.
   Unlike a scan, that photo is stored.
@@ -200,8 +213,8 @@ injected script exfiltrating a key that lives in the page. See
 | Component | What it stores | What it sees in transit |
 | --- | --- | --- |
 | **Your browser** | The whole diary, in the clear, in IndexedDB. Your AI key. Cached plate photos. | Everything. It is your device. |
-| **openplate app server** | No database, no accounts, no diary. At most one secret: the operator's key for the food database. | Page requests, and the names of the foods you look up or scan, which it forwards to the food database. Never a photo, never your AI key, never a diary entry, never a sync blob. |
-| **openplate-core** (optional) | An email address, an authentication verifier, KDF parameters, the diary as ciphertext, and the escrowed recovery code that can unwrap it. On a managed instance, also each account's allowance (per day or per week) and usage count. With the features above turned on, also what each of them lists. | Blob size, write timing, session metadata. On a managed instance, also the photo forwarded to the AI proxy, for as long as it takes to forward it, read once, not stored. |
+| **openplate app server** | No database, no accounts, no diary. At most one secret: the operator's key for the food database. | Page requests, and the names of the foods you look up or scan, which it forwards to the food database. What an AI agent sends to its public MCP endpoint. Never a photo, never your AI key, never a diary entry, never a sync blob. |
+| **openplate-core** (optional) | An email address, an authentication verifier, KDF parameters, the diary as ciphertext, and the escrowed recovery code that can unwrap it. On a managed instance, also each account's allowance (per day or per week) and usage count. With the features above turned on, also what each of them lists, and some of it is readable. | Blob size, write timing, session metadata. On a managed instance, also the photo forwarded to the AI proxy, for as long as it takes to forward it, read once, not stored. |
 | **openplate-inference** (optional) | Nothing per user: no accounts, no sessions, no cookies. Model weights and a food dataset. | The photo you sent it, for as long as the request takes. With the default food source it makes no outbound call except the one-time weight download. With `FOOD_SOURCE=lcc` or `off` it sends food names out, never the photo. |
 | **LowCarbCheck food database** (on unless turned off) | A usage count per key, or per network address for a caller without one. | Food names and a language, from the app server, with the instance's key. Never a photo, and never who you are. |
 | **Cloud AI provider** (BYOK path) | Whatever their policy says. | The photo, and your key. Their terms apply, not ours. |
