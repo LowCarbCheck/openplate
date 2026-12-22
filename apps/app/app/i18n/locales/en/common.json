@@ -4545,7 +4545,7 @@
     }
   },
   "mcpSettings": {
-    "title": "AI & MCP connections",
+    "title": "MCP connections",
     "intro": "Connect Claude, ChatGPT, Gemini, or your own agent over hosted MCP while keeping your master diary key on your device.",
     "needsSession": "Sign in with a synced account to configure hosted MCP tokens and Agent View.",
     "needsSessionCta": "Go to account settings",

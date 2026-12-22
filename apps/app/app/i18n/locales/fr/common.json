@@ -4545,7 +4545,7 @@
     }
   },
   "mcpSettings": {
-    "title": "Connexions IA et MCP",
+    "title": "Connexions MCP",
     "intro": "Connecte Claude, ChatGPT, Gemini ou ton propre agent via un MCP hébergé tout en conservant ta clé principale de journal sur ton appareil.",
     "needsSession": "Connecte-toi avec un compte synchronisé pour configurer les jetons MCP hébergés et Agent View.",
     "needsSessionCta": "Aller aux paramètres du compte",

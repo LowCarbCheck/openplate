@@ -4545,7 +4545,7 @@
     }
   },
   "mcpSettings": {
-    "title": "KI- und MCP-Verbindungen",
+    "title": "MCP-Verbindungen",
     "intro": "Verbinde Claude, ChatGPT, Gemini oder deinen eigenen Agenten über gehostetes MCP, während dein Tagebuch-Hauptschlüssel auf deinem Gerät bleibt.",
     "needsSession": "Melde dich mit einem synchronisierten Konto an, um gehostete MCP-Token und die Agentenansicht zu konfigurieren.",
     "needsSessionCta": "Zu den Kontoeinstellungen",

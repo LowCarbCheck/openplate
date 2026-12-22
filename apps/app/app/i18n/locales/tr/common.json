@@ -4545,7 +4545,7 @@
     }
   },
   "mcpSettings": {
-    "title": "Yapay zeka ve MCP bağlantıları",
+    "title": "MCP bağlantıları",
     "intro": "Ana günlük anahtarını cihazında tutarak Claude, ChatGPT, Gemini veya kendi aracını barındırılan MCP üzerinden bağla.",
     "needsSession": "Barındırılan MCP belirteçlerini ve Agent View görünümünü yapılandırmak için eşitlenmiş bir hesapla giriş yap.",
     "needsSessionCta": "Hesap ayarlarına git",

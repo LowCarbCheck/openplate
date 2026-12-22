@@ -657,6 +657,13 @@
     "at": "2026-09-14",
     "tr": "Yağ"
   },
+  "0773e697120cd91d": {
+    "en": "You can manage a shared family vault and hosted MCP access directly in the app.",
+    "path": "releases:v0_74_0.added.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Paylaşılan bir aile kasasını ve barındırılan MCP erişimini doğrudan uygulama içinden yönetebilirsin."
+  },
   "0781ba488622f21f": {
     "en": "Removed {{name}}.",
     "path": "common:meals.toast.deleted",
@@ -22889,6 +22896,13 @@
     "at": "2026-09-14",
     "tr": "Askıya alındı"
   },
+  "e54b540e28ab46ab": {
+    "en": "Research exports include carb basis and study join links work cleanly.",
+    "path": "releases:v0_74_0.fixed.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "Araştırma dışa aktarmaları karbonhidrat bazını içerir ve araştırmaya katılım bağlantıları sorunsuz çalışır."
+  },
   "e54bea40ac77ced3": {
     "en": "Describe a meal · openplate",
     "path": "common:meta.describe",
@@ -24484,6 +24498,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "tr": "Paylaşıldı. {{fingerprint}} değerini doğruladın."
+  },
+  "f4099140db1beada": {
+    "en": "MCP connections",
+    "path": "common:mcpSettings.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "tr": "MCP bağlantıları"
   },
   "f4101f231f7ac1d8": {
     "en": "{{count}} food that would close the protein gap",

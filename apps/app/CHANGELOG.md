@@ -11,13 +11,15 @@ renames that heading to `## [x.y.z] - YYYY-MM-DD`, appends the commit links, and
 
 ## [Unreleased]
 
+## [0.74.0] - 2026-12-23
+
 ### Added
 
-- **You can manage a shared family vault and hosted MCP access directly in the app.** The app adds `/household` for encrypted shared pantry, recipes, shopping list, parent-owned dependent child allergy profiles, typed-fingerprint adult invites, and atomic `H_DEK` rotation on member removal; adds `/settings/mcp` for opt-in Agent View publishing (with digestion and body check-ins off by default), separate personal and household bearer tokens, Write Inbox merge with one-tap undo, and audit logs; and wires cached household allergy profiles into `/label-check` so ingredient matches name the affected family member or child.
+- **You can manage a shared family vault and hosted MCP access directly in the app.** The app adds `/household` for encrypted shared pantry, recipes, shopping list, parent-owned dependent child allergy profiles, typed-fingerprint adult invites, and atomic `H_DEK` rotation on member removal; adds `/settings/mcp` for opt-in Agent View publishing (with digestion and body check-ins off by default), separate personal and household bearer tokens, Write Inbox merge with one-tap undo, and audit logs; and wires cached household allergy profiles into `/label-check` so ingredient matches name the affected family member or child. ([810ca8ba](https://github.com/LowCarbCheck/openplate/commit/810ca8ba))
 
 ### Fixed
 
-- **Research exports include carb basis and study join links work cleanly.** Normalized `daily-intake:v1` research carbs, added `carb_basis` to exports, and fixed `/study` join flows.
+- **Research exports include carb basis and study join links work cleanly.** Normalized `daily-intake:v1` research carbs, added `carb_basis` to exports, and fixed `/study` join flows. ([17d7847f](https://github.com/LowCarbCheck/openplate/commit/17d7847f))
 
 ## [0.73.0] - 2026-12-21
 

@@ -4408,7 +4408,7 @@
     "openExperiments": "Esperimenti personali"
   },
   "household": {
-    "title": "Cassaforte di famiglia",
+    "title": "Archivio famiglia",
     "intro": "Condividi elementi della dispensa, ricette di famiglia, una lista della spesa e i profili delle allergie con un massimo di 6 adulti.",
     "needsSession": "Accedi con un account sincronizzato per creare una cassaforte di famiglia cifrata o unirti a una esistente.",
     "needsSessionCta": "Vai alle impostazioni dell'account",
@@ -4545,7 +4545,7 @@
     }
   },
   "mcpSettings": {
-    "title": "Connessioni IA e MCP",
+    "title": "Connessioni MCP",
     "intro": "Collega Claude, ChatGPT, Gemini o il tuo agente tramite MCP ospitato, mantenendo la chiave master del diario sul tuo dispositivo.",
     "needsSession": "Accedi con un account sincronizzato per configurare i token MCP ospitati e la vista agente.",
     "needsSessionCta": "Vai alle impostazioni dell'account",

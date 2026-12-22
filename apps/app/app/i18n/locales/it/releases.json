@@ -1,4 +1,13 @@
 {
+  "v0_74_0": {
+    "date": "2026-12-23",
+    "added": {
+      "01": "Puoi gestire una cassaforte di famiglia condivisa e l'accesso MCP gestito direttamente nell'app."
+    },
+    "fixed": {
+      "01": "Le esportazioni per la ricerca includono la base dei carboidrati e i link di adesione agli studi funzionano senza problemi."
+    }
+  },
   "v0_73_0": {
     "date": "2026-12-21",
     "added": {
@@ -9,12 +18,6 @@
     "date": "2026-11-18",
     "fixed": {
       "01": "L'app include aggiornamenti di sicurezza per il suo framework web e per lo strumento di build."
-    }
-  },
-  "v0_72_1": {
-    "date": "2026-11-07",
-    "fixed": {
-      "01": "La scheda delle email di promemoria conta le persone correttamente in ogni lingua."
     }
   }
 }

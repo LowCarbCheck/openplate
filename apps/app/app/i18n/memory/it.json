@@ -657,6 +657,13 @@
     "at": "2026-09-14",
     "it": "Grassi"
   },
+  "0773e697120cd91d": {
+    "en": "You can manage a shared family vault and hosted MCP access directly in the app.",
+    "path": "releases:v0_74_0.added.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "it": "Puoi gestire una cassaforte di famiglia condivisa e l'accesso MCP gestito direttamente nell'app."
+  },
   "0781ba488622f21f": {
     "en": "Removed {{name}}.",
     "path": "common:meals.toast.deleted",
@@ -18589,7 +18596,8 @@
     "path": "common:household.title",
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-22",
-    "it": "Cassaforte di famiglia"
+    "it": "Cassaforte di famiglia",
+    "translation": "Archivio famiglia"
   },
   "b99a020b598ba289": {
     "en": "voice entry",
@@ -22889,6 +22897,13 @@
     "at": "2026-09-14",
     "it": "Sospeso"
   },
+  "e54b540e28ab46ab": {
+    "en": "Research exports include carb basis and study join links work cleanly.",
+    "path": "releases:v0_74_0.fixed.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "it": "Le esportazioni per la ricerca includono la base dei carboidrati e i link di adesione agli studi funzionano senza problemi."
+  },
   "e54bea40ac77ced3": {
     "en": "Describe a meal · openplate",
     "path": "common:meta.describe",
@@ -24484,6 +24499,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Condiviso. Hai verificato {{fingerprint}}."
+  },
+  "f4099140db1beada": {
+    "en": "MCP connections",
+    "path": "common:mcpSettings.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-22",
+    "it": "Connessioni MCP"
   },
   "f4101f231f7ac1d8": {
     "en": "{{count}} food that would close the protein gap",

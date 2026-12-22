@@ -1,4 +1,13 @@
 {
+  "v0_74_0": {
+    "date": "2026-12-23",
+    "added": {
+      "01": "Paylaşılan bir aile kasasını ve barındırılan MCP erişimini doğrudan uygulama içinden yönetebilirsin."
+    },
+    "fixed": {
+      "01": "Araştırma dışa aktarmaları karbonhidrat bazını içerir ve araştırmaya katılım bağlantıları sorunsuz çalışır."
+    }
+  },
   "v0_73_0": {
     "date": "2026-12-21",
     "added": {
@@ -9,12 +18,6 @@
     "date": "2026-11-18",
     "fixed": {
       "01": "Uygulamanın web çatısı ve derleme aracı için güvenlik güncellemeleri var."
-    }
-  },
-  "v0_72_1": {
-    "date": "2026-11-07",
-    "fixed": {
-      "01": "Hatırlatma e-postaları kartı, kişileri her dilde doğru sayar."
     }
   }
 }

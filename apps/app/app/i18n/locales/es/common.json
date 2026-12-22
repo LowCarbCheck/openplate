@@ -4545,7 +4545,7 @@
     }
   },
   "mcpSettings": {
-    "title": "Conexiones de IA y MCP",
+    "title": "Conexiones MCP",
     "intro": "Conecta Claude, ChatGPT, Gemini o tu propio agente mediante MCP alojado mientras mantienes la clave maestra de tu diario en tu dispositivo.",
     "needsSession": "Inicia sesión con una cuenta sincronizada para configurar los tokens de MCP alojado y Agent View.",
     "needsSessionCta": "Ir a los ajustes de la cuenta",
