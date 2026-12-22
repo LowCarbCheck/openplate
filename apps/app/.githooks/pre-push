@@ -38,13 +38,10 @@
 #     (scripts/e2e-sharded.sh, ADR-0017), over all specs or the scoped few.
 #
 # The browser smoke tier (added 2026-09-13) comes after the build because it needs
-# the build, and it is the one stage that does not run in the toolbox:
-# the ts-dev container has no Chromium and cannot be given one (eleven shared
-# libraries missing, no sudo). It therefore runs on the HOST, straight out of
-# node_modules, against `~/.cache/ms-playwright`. A push from inside the
-# toolbox fails here BY DESIGN, with the sentence that says so; it is never
-# skipped, because a stage that skips itself when the browser is missing is a
-# stage that is always missing.
+# the build. It runs straight out of node_modules, against
+# `~/.cache/ms-playwright`. Where Chromium cannot start, the push fails with the
+# sentence that says so; the stage is never skipped, because a stage that skips
+# itself when the browser is missing is a stage that is always missing.
 #
 # The integration project joined the gate 2026-08-28 (M163/04). It is the only
 # place a COMPOSITION ROOT is exercised, the real actions, over real HTTP,
@@ -75,45 +72,33 @@ if [ "$has_content" = "0" ]; then
   exit 0
 fi
 
-# Where the TS commands run. Inside a container they run bare. Where a toolbox
-# with a container named ts-dev exists they run in it, as they always have: the
-# maintainer's host lacks native build tools. A host with toolbox but no ts-dev
-# (a stock Fedora Silverblue, say) is a contributor's host like any other.
-# Anywhere else they run with the node and pnpm on PATH, so a contributor needs
-# only Node, pnpm and make to push (M269 spec 08). .githooks/test-no-toolbox.sh
-# at the repository root proves that path.
+# Where the TS commands run: with the node and pnpm on PATH, so a contributor
+# needs only Node, pnpm and make to push (M269 spec 08). `nix develop` puts both
+# on PATH from the root flake.nix. .githooks/test-bare-host.sh at the repository
+# root proves this.
+for tool in node pnpm; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "✖ pre-push: $tool is not on PATH. The gate needs Node 24 or newer and pnpm 11."
+    exit 1
+  fi
+done
 # RUN_PREFIX is the command words in front of a TS command. `run` uses it, and
 # so does the background build, which must be started as an external command
 # (a shell function cannot be put in its own process group).
-if [ -f /run/.containerenv ] || [ -f /.dockerenv ]; then
-  RUN_PREFIX="env CI=true"
-elif command -v toolbox >/dev/null 2>&1 \
-  && toolbox list -c 2>/dev/null | awk 'NR > 1 && $2 == "ts-dev" { found = 1 } END { exit !found }'; then
-  RUN_PREFIX="toolbox run -c ts-dev env CI=true"
-else
-  for tool in node pnpm; do
-    if ! command -v "$tool" >/dev/null 2>&1; then
-      echo "✖ pre-push: $tool is not on PATH. The gate needs Node 24 or newer and pnpm 11."
-      exit 1
-    fi
-  done
-  RUN_PREFIX="env CI=true"
-fi
+RUN_PREFIX="env CI=true"
 run() { $RUN_PREFIX "$@"; }
 
 # ── FIRST STAGE: can Chromium start at all? ────────────────────────────────
 # The browser smoke tier is the last stage and is REQUIRED, so a host that
 # cannot start a browser is known to fail before anything slow runs. Checking
-# here makes it fail in seconds. This is a REAL LAUNCH, not a path check: the
-# toolbox has the browser bytes on a shared cache and still cannot start them,
-# which is the case this has to catch. Deliberately NOT wrapped in `run`:
-# Chromium cannot start inside the ts-dev toolbox, so the check, like the tier,
-# executes on the host with `pnpm` and `node` from the host PATH.
+# here makes it fail in seconds. This is a REAL LAUNCH, not a path check: a
+# host can have the browser on disk and still lack the libraries to start it (a
+# NixOS shell outside `nix develop`), which is the case this has to catch.
 if ! pnpm exec node -e "const {chromium}=require('@playwright/test');chromium.launch().then((b)=>b.close()).then(()=>process.exit(0),()=>process.exit(1))" >/dev/null 2>&1; then
   echo "✖ pre-push: Chromium will not start here, and the browser tier is a REQUIRED gate."
   echo "  Install it in apps/app with: pnpm exec playwright install chromium"
   echo "  On Linux, 'pnpm exec playwright install --with-deps chromium' also installs its system libraries."
-  echo "  Inside the ts-dev toolbox it never starts: push from the host shell instead."
+  echo "  On NixOS, push from the flake shell: nix develop -c git push"
   exit 1
 fi
 
@@ -130,8 +115,8 @@ echo "▶ pre-push: the README Documentation table against docs/"
 # docker/quadlet/<scenario>/ is what podlet writes from the compose files.
 # This regenerates every scenario into a temp dir and diffs it against the
 # committed copy, so a compose edit without `scripts/quadlet.sh generate`, or a
-# unit somebody touched by hand, stops here. podlet is a HOST tool (Homebrew),
-# not a toolbox one, like the browser tier; the script says how to install it.
+# unit somebody touched by hand, stops here. podlet comes with the nix
+# shell or from Homebrew; the script says how to install it.
 # M231 spec 02.
 # Since M262 the units and compose files live in the repository root docker/,
 # not apps/app/docker/ (the self-host URLs on raw.githubusercontent point
@@ -233,9 +218,7 @@ echo "pre-push: the production build passed. The last lines of its log:"
 tail -n 15 "$build_log"
 
 # ── LAST TIER: the specs in a real browser, against the build above ─────────
-# Not wrapped in `run`: Chromium cannot start inside the ts-dev toolbox, so this
-# stage must execute on the host (the launch check at the top says so before
-# anything slow runs). It is sharded: `pnpm test:e2e:sharded` runs N Playwright
+# The launch check at the top already proved that Chromium starts. It is sharded: `pnpm test:e2e:sharded` runs N Playwright
 # processes at once, N = OPENPLATE_E2E_SHARDS, else min(4, cores / 4).
 #
 # TWO PEOPLE CAN PUSH AT ONCE. This stage used to bind three literal ports that

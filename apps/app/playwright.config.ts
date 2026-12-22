@@ -14,13 +14,6 @@
  * `build/server/index.js` and names the step; `.githooks/pre-push` runs the
  * build immediately before it.
  *
- * ── Why it runs on the host ──────────────────────────────────────────────
- *
- * The `ts-dev` toolbox has no Chromium and cannot get one (eleven shared
- * libraries missing, no sudo inside it). So `pnpm test:e2e` is the one command
- * in this repo that must be run from the host shell. The pre-push hook says so
- * when the browser cannot be launched rather than skipping the stage.
- *
  * ── The viewport is the assertion ────────────────────────────────────────
  *
  * 390 x 844 is an iPhone-class phone and is the width every layout budget in

@@ -4,7 +4,7 @@ Thanks for looking at openplate. This is a small, opinionated project. Issues an
 
 ## Setup
 
-You need Node 24 or newer, pnpm 11, git, and make. Nix and the toolbox are optional. The root [README](README.md#first-ten-minutes) explains both. Run this once after cloning:
+You need Node 24 or newer, pnpm 11, git, and make. Nix is optional. The root [README](README.md#first-ten-minutes) explains it. Run this once after cloning:
 
 ```bash
 make install

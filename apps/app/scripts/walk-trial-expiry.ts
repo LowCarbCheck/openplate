@@ -26,9 +26,9 @@
  *
  * ── THE EXACT COMMAND LINE ──────────────────────────────────────────────────
  *
- *   toolbox run -c ts-dev env CI=true CORE_URL=https://api.openplate.de \
+ *   nix develop -c env CI=true CORE_URL=https://api.openplate.de \
  *     ADMIN_TOKEN="$OPENPLATE_CONSUMER_ADMIN_TOKEN" WALK_SESSION_TOKEN="$WALK_SESSION_TOKEN" \
- *     pnpm -C openplate exec node --import tsx scripts/walk-trial-expiry.ts
+ *     pnpm -C apps/app exec node --import tsx scripts/walk-trial-expiry.ts
  *
  * `--account <id|handle>` is accepted and is only ever a CONFIRMATION: the
  * account walked is always the one the session token belongs to, because a

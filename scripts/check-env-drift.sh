@@ -4,7 +4,6 @@
 #
 # Node. The target is the nodejs_<N> attribute in flake.nix. Checked against it:
 #   - the .nvmrc major of every app that has one (equal),
-#   - the toolbox node major, `toolbox run -c ts-dev node --version` (equal),
 #   - the lower bound of every engines.node (at most the target),
 #   - every Dockerfile node image, read from `FROM node:<N>` or from an
 #     `ARG ...=node:<N>` default (equal), printed as an IMAGE line,
@@ -21,18 +20,14 @@
 # no pnpm drift `OK: pnpm <version>`; exit 0 when both are OK.
 #
 # Options:
-#   --root <dir>          read a scratch tree instead of this repo
-#   --toolbox-major <n>   use <n> as the toolbox node major instead of asking
-#                         the toolbox; `skip` behaves as if no toolbox exists
+#   --root <dir>   read a scratch tree instead of this repo
 set -uo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-toolbox_major=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --root) root=${2:?--root needs a directory}; shift 2 ;;
-    --toolbox-major) toolbox_major=${2:?--toolbox-major needs a number or skip}; shift 2 ;;
-    *) echo "usage: $0 [--root <dir>] [--toolbox-major <n>|skip]" >&2; exit 2 ;;
+    *) echo "usage: $0 [--root <dir>]" >&2; exit 2 ;;
   esac
 done
 [ -f "$root/flake.nix" ] || { echo "ERROR: $root/flake.nix not found, is --root the openplate root?" >&2; exit 2; }
@@ -71,20 +66,6 @@ for a in "${APPS[@]}"; do
   n=$(head -1 "$root/$f" | major)
   [ "$n" = "$target" ] || drift_node "$f says ${n:-nothing}, flake says $target"
 done
-
-if [ "$toolbox_major" = skip ] || { [ -z "$toolbox_major" ] && ! command -v toolbox >/dev/null 2>&1; }; then
-  echo "SKIP: toolbox node major not checked, no toolbox on this host"
-else
-  if [ -z "$toolbox_major" ]; then
-    v=$(toolbox run -c ts-dev node --version </dev/null 2>/dev/null | tail -1)
-    toolbox_major=$(printf '%s' "$v" | major)
-  fi
-  if [ -z "$toolbox_major" ]; then
-    echo "SKIP: toolbox node major not checked, toolbox ts-dev gave no node version"
-  elif [ "$toolbox_major" != "$target" ]; then
-    drift_node "toolbox ts-dev says $toolbox_major, flake says $target"
-  fi
-fi
 
 for a in "${APPS[@]}"; do
   f="apps/$a/package.json"

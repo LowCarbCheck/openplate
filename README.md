@@ -113,7 +113,7 @@ make dev APP=app
 
 ### Before you push
 
-The pre-push hook is the only test gate. There is no cloud test runner. `make check` runs the drift check, then this gate for all three apps, without pushing. The gate and its hooks run without nix and without the toolbox. Node, pnpm, and make suffice for most stages. Only one full gate runs at a time on a host: a push takes an exclusive `flock` on `/tmp/openplate-gate.lock`. A second push waits up to an hour and says who holds the lock. Without `flock`, the gate runs unguarded and says so.
+The pre-push hook is the only test gate. There is no cloud test runner. `make check` runs the drift check, then this gate for all three apps, without pushing. The gate and its hooks run without nix. Node, pnpm, and make suffice for most stages. Only one full gate runs at a time on a host: a push takes an exclusive `flock` on `/tmp/openplate-gate.lock`. A second push waits up to an hour and says who holds the lock. Without `flock`, the gate runs unguarded and says so.
 
 The gate has two tiers. The push gate runs lint, typecheck, unit tests, the build, and a scoped browser run: the smoke set, the specs for the touched area, and the specs the push changed. Shared code runs the full browser tier. A push of a tag `v*`, `core-v*` or `inference-v*` runs the gate of the app the tag names, with the full browser tier, before the tag leaves your machine. It does this even when origin already holds the tagged commit and the pushed range is empty. `OPENPLATE_E2E_FULL=1 git push` forces the full tier on any push. A nightly run on origin/main runs the full browser tier, then the photo path guard in `apps/core` (`pnpm test:guard`, on its own database). It writes one result line to `~/.local/state/openplate/nightly-e2e/latest.txt`, and a failed guard turns that line red. `make nightly` installs the timer (the unit points at the checkout you ran it in; on a nix host the script re-runs itself under `nix develop`), `make nightly-now` starts a run, and `make nightly-status` prints the last result. A red nightly does not block a push. See ADR-0022 in `apps/app/.adr/`.
 
@@ -127,14 +127,11 @@ Some stages need extra tools. Each stage stops the push and names any missing to
 - **Chromium** (app): runs browser tests. Run `pnpm exec playwright install chromium` in the app directory. On Linux, `pnpm exec playwright install --with-deps chromium` also installs system libraries.
 - **Postgres** (core): runs integration tests. In `apps/core`, run `docker compose -f docker/compose.dev.yml up -d`, or point `TEST_DATABASE_URL` to another Postgres instance. `SKIP_INTEGRATION=1 git push` skips these tests once.
 
-### Optional environments
+### Optional: the nix shell
 
-These environments are optional. They offer alternative ways to run Node and pnpm.
+Nix is optional. It is another way to get Node and pnpm. Run `nix develop` at the repository root to enter a shell with Node 24, pnpm 11, git, make, and podlet from the root `flake.nix`. On Linux, it provides the fonts that the browser tier renders with. On NixOS, it supplies the library path that Playwright's Chromium requires through nix-ld. It works on x86_64-linux, aarch64-linux, and aarch64-darwin.
 
-- **toolbox**: if the `toolbox` command exists, every hook runs its Node stages inside a container named `ts-dev`. Maintainers use this setup because their host lacks build tools. Browser tests always run on the host.
-- **nix**: Run `nix develop` at the repository root to enter a shell with Node 24, pnpm 11, git, make, and podlet from the root `flake.nix`. On Linux, it provides the fonts that the browser tier renders with. On NixOS, it supplies the library path that Playwright's Chromium requires through nix-ld. It works on x86_64-linux, aarch64-linux, and aarch64-darwin.
-
-The browser tier does not run in the toolbox. It runs on the host or in the nix shell, using the Chromium that Playwright downloads. The flake does not set `PLAYWRIGHT_BROWSERS_PATH`, because nixpkgs browsers belong to Playwright 1.63.0 while the apps pin 1.62.1. The flake can set it once the versions match.
+The browser tier uses the Chromium that Playwright downloads, with or without the nix shell. The flake does not set `PLAYWRIGHT_BROWSERS_PATH`, because nixpkgs browsers belong to Playwright 1.63.0 while the apps pin 1.62.1. The flake can set it once the versions match.
 
 `make drift` checks that the flake, `.nvmrc` files, `engines` and `packageManager` fields, Dockerfiles, and the release workflow agree on Node and pnpm.
 

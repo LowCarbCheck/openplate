@@ -11,10 +11,9 @@
 #
 # WHERE. A worktree of its own (op-nightly, next to the repository), so it never
 # touches a checkout somebody is working in. It is created on the first run,
-# then each run fetches and detaches onto origin/main. It runs on the HOST with
-# node from nvm and pnpm from ~/.local/share/pnpm (or node and pnpm from nix
-# develop, see NIX), because Chromium cannot start
-# in the ts-dev toolbox.
+# then each run fetches and detaches onto origin/main. Node and pnpm come
+# from nix develop (see NIX), or on a host without nix from nvm and
+# ~/.local/share/pnpm.
 #
 # AND THE PHOTO PATH GUARD. After the browser tier it runs one more stage, in
 # apps/core: `pnpm test:guard`, the end-to-end test that sends a photograph

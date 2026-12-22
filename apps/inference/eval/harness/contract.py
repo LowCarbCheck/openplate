@@ -22,7 +22,7 @@ from pathlib import Path
 
 DEFAULT_CONTRACT_PATH = "generated/vision-contract.json"
 SUPPORTED_CONTRACT_VERSIONS = (1,)
-REGENERATE_COMMAND = "cd apps/app && toolbox run -c ts-dev env CI=true pnpm vision:export-contract"
+REGENERATE_COMMAND = "cd apps/app && CI=true pnpm vision:export-contract"
 
 PHOTO_TASKS = ("plate_photo", "pantry_photo")
 TEXT_TASKS = ("plate_text", "pantry_text")

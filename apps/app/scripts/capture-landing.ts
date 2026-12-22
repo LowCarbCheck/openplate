@@ -30,10 +30,8 @@
  *  - `CAPTURE_CHROME_PREFIX`  a space separated command prefix for that launch
  *  - `CAPTURE_OUT_DIR`        output root (default `public/landing`)
  *
- * `CAPTURE_CHROME_PREFIX` exists because on the workstation this was written
- * on, the dev container has no browser and Chrome lives on the host, so the
- * launch has to be `flatpak-spawn --host <chrome> ...`. Anything that needs a
- * wrapper command in front of the binary goes here.
+ * `CAPTURE_CHROME_PREFIX` is for any wrapper command that must stand in front
+ * of the browser binary.
  */
 import { spawn } from 'node:child_process';
 import type { ChildProcess } from 'node:child_process';
@@ -193,7 +191,7 @@ async function waitForApp(appUrl: string): Promise<void> {
 
 type BrowserLaunch = {
   chromePath: string;
-  /** `CAPTURE_CHROME_PREFIX` split on spaces, e.g. `['flatpak-spawn', '--host']`. */
+  /** `CAPTURE_CHROME_PREFIX` split on spaces: the wrapper command and its arguments. */
   prefix: readonly string[];
   port: number;
   userDataDir: string;

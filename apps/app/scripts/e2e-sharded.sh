@@ -63,9 +63,7 @@
 # A SIGKILL of this script itself cannot be handled and leaves the shards to
 # finish alone.
 #
-# It runs on the HOST, like the browser stage of `.githooks/pre-push`: the
-# ts-dev toolbox has no Chromium. `scripts/test-e2e-sharded.sh` proves this
-# file's control flow (shard count, per-shard environment, exit codes, signals)
+# `scripts/test-e2e-sharded.sh` proves this file's control flow (shard count, per-shard environment, exit codes, signals)
 # against a stub `pnpm`, without a browser.
 set -u
 
@@ -171,7 +169,7 @@ if [ "$spec_files" -gt 0 ] && [ "$shards" -gt "$spec_files" ]; then
 fi
 
 if ! command -v pnpm >/dev/null 2>&1; then
-  echo "✖ e2e-sharded: pnpm is not on PATH. Run this from the host shell, the ts-dev toolbox has no Chromium."
+  echo "✖ e2e-sharded: pnpm is not on PATH. On NixOS, run this inside nix develop."
   exit 1
 fi
 

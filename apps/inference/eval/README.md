@@ -271,7 +271,7 @@ or schema is spelled anywhere in `harness/production.py`.
 Regenerate it after any change to the prompts, the schemas, the languages or the photo rules:
 
 ```bash
-cd apps/app && toolbox run -c ts-dev env CI=true pnpm vision:export-contract
+cd apps/app && CI=true pnpm vision:export-contract
 ```
 
 Two guards keep it honest:

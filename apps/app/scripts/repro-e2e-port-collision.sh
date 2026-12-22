@@ -9,8 +9,7 @@
 # run that printed nothing and never ended; a run over budget is killed and
 # reported as a failure, never waited on. It prints the three ports each tree
 # derived and the tail of each log, and it removes the scratch worktree and its
-# branch on every exit path. It runs on the HOST, like the browser stage of
-# `.githooks/pre-push`, because the ts-dev toolbox has no Chromium.
+# branch on every exit path.
 set -euo pipefail
 
 # ── Settings ───────────────────────────────────────────────────────────────
@@ -70,16 +69,16 @@ trap cleanup EXIT INT TERM
 # ── The host this has to run on ────────────────────────────────────────────
 
 if ! command -v pnpm >/dev/null 2>&1; then
-  echo "✖ repro: pnpm is not on PATH. Run this from the host shell, not inside the ts-dev toolbox."
+  echo "✖ repro: pnpm is not on PATH. On NixOS, run this inside nix develop."
   exit 1
 fi
 
-# A real launch, not a path check, exactly as the pre-push hook does it: the
-# toolbox has the browser bytes on a shared cache and still cannot start them.
+# A real launch, not a path check, exactly as the pre-push hook does it: a
+# host can have the browser on disk and still lack the libraries to start it.
 if ! (cd "$HERE" && pnpm exec node -e \
   "const {chromium}=require('@playwright/test');chromium.launch().then((b)=>b.close()).then(()=>process.exit(0),()=>process.exit(1))") \
   >/dev/null 2>&1; then
-  echo "✖ repro: Chromium will not start here. Run this from the host shell, the toolbox has no Chromium."
+  echo "✖ repro: Chromium will not start here. Run: pnpm exec playwright install chromium. On NixOS, run this inside nix develop."
   exit 1
 fi
 

@@ -57,7 +57,7 @@ PM_MAJOR=${PM%%.*}
 
 # ── the unbroken copy passes ────────────────────────────────────────────────
 base=$(fresh base)
-out=$("$check" --root "$base" --toolbox-major "$T" 2>&1)
+out=$("$check" --root "$base" 2>&1)
 rc=$?
 if [ "$rc" = 0 ] && printf '%s\n' "$out" | grep -qx "OK: node $T" && printf '%s\n' "$out" | grep -qx "OK: pnpm $PM"; then
   ok "baseline: the unbroken copy passes with OK: node $T and OK: pnpm $PM"
@@ -88,7 +88,7 @@ control() {
   fi
   rm -f "$t/$file.orig"
   local out rc=0 hit
-  out=$("$check" --root "$t" --toolbox-major "$T" "$@" 2>&1) || rc=$?
+  out=$("$check" --root "$t" "$@" 2>&1) || rc=$?
   hit=$(printf '%s\n' "$out" | grep -E "^DRIFT: $want" | head -1)
   if [ "$rc" = 1 ] && [ -n "$hit" ]; then
     ok "control $name: exit 1 and $hit"
@@ -106,20 +106,6 @@ control flake flake.nix "s/nodejs_$T/nodejs_$O/g" ".* says $T, flake says $O\$"
 control nvmrc "$nvmrc" "1s/.*/$O/" "${nvmrc//./\\.} says $O, flake says $T\$"
 control engines apps/core/package.json "s/(\"node\"[[:space:]]*:[[:space:]]*\")[^\"]*\"/\\1>=$((T + 1))\"/" "apps/core/package\\.json engines\\.node says >=$((T + 1)), flake says $T\$"
 
-# toolbox: the flag stands in for the toolbox, so this needs no file break.
-out=$("$check" --root "$base" --toolbox-major "$O" 2>&1)
-rc=$?
-hit=$(printf '%s\n' "$out" | grep -E "^DRIFT: toolbox ts-dev says $O, flake says $T\$")
-if [ "$rc" = 1 ] && [ -n "$hit" ]; then ok "control toolbox: exit 1 and $hit"; else not_ok "control toolbox: want exit 1 and a DRIFT line for the toolbox, got exit $rc"; printf '%s\n' "$out" | sed 's/^/    /'; fi
-out=$("$check" --root "$base" --toolbox-major skip 2>&1)
-rc=$?
-if [ "$rc" = 0 ] && printf '%s\n' "$out" | grep -qx 'SKIP: toolbox node major not checked, no toolbox on this host'; then
-  ok "no toolbox: the skip is loud and does not fail the run"
-else
-  not_ok "no toolbox: want exit 0 and the SKIP line, got exit $rc"
-  printf '%s\n' "$out" | sed 's/^/    /'
-fi
-
 # ── node: the images ────────────────────────────────────────────────────────
 control dockerfile apps/core/Dockerfile "s/node:$T/node:$O/g" "apps/core/Dockerfile says $O, flake says $T\$"
 control dockerfile-arg apps/inference/Dockerfile "s/^(ARG [A-Z_]*=node:)$T/\\1$O/" "apps/inference/Dockerfile says $O, flake says $T\$"
@@ -128,7 +114,7 @@ control release-workflow .github/workflows/release-app.yml "s/(node-version:[[:s
 # A comment that names another node image is history, not a pin.
 t=$(fresh comment)
 printf '# this image ran on node:%s before\n' "$O" >>"$t/apps/core/Dockerfile"
-out=$("$check" --root "$t" --toolbox-major "$T" 2>&1)
+out=$("$check" --root "$t" 2>&1)
 rc=$?
 if [ "$rc" = 0 ]; then ok "a comment naming node:$O in a Dockerfile is not drift"; else not_ok "a comment naming node:$O was read as a pin, exit $rc"; printf '%s\n' "$out" | sed 's/^/    /'; fi
 
