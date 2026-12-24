@@ -28,6 +28,7 @@ import { resolveGestation, resolveLactationMonths } from '#app/lib/reproductive-
 import type { BodyMetrics, BodyMetricsSubmission } from '#app/models/body-metrics';
 import type { ReproductiveStatus } from '#app/lib/local-store/schema';
 import { ReproductiveStatusFields } from '#app/components/reproductive-status-fields';
+import { Figures } from '#app/components/figures';
 import type { ReproductiveStatusValue } from '#app/components/reproductive-status-fields';
 import { AllergenFields } from '#app/components/allergen-fields';
 import { ALLERGENS_FIELD, readAllergensField } from '#app/models/allergens';
@@ -89,8 +90,8 @@ import type { WeightUnit } from '#app/lib/weight-units';
 import { WAYS_TO_LOG, WAYS_TO_LOG_SPEECH_PRIVACY_KEY } from '#app/lib/ways-to-log';
 import type { WayToLog } from '#app/lib/ways-to-log';
 import { FieldError } from '#app/components/field-error';
+import { CHOICE_IDLE_CLASS, CHOICE_PICKED_CLASS } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
-import { CHIP_NEUTRAL } from '#app/components/list-row';
 import { ProgressBar } from '#app/components/progress-bar';
 import { SubmitButton } from '#app/components/submit-button';
 import { Button } from '#app/components/ui/button';
@@ -104,7 +105,7 @@ import type { InstallAffordanceControls } from '#app/hooks/use-install-affordanc
 import type { InstallAffordance } from '#app/lib/pwa-install';
 import { APP_NAME } from '#app/lib/brand';
 import { Wordmark } from '#app/components/wordmark';
-import { Download, Key, ShieldCheck } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
 import {
   trackOnboardingCompleted,
@@ -593,7 +594,7 @@ function OnboardingHeader({ step }: { step: OnboardingStep }) {
         <img src="/icons/icon-192.png?v=2" alt="" className="h-8 w-8" />
         <Wordmark besideMark className="text-xl" />
       </span>
-      <p className="sr-only">{t('onboarding.stepOf', { current, total: ONBOARDING_STEPS.length })}</p>
+      <p className="sr-only"><Figures text={t('onboarding.stepOf', { current, total: ONBOARDING_STEPS.length })} /></p>
       <div className="flex items-center gap-2">
         {ONBOARDING_STEPS.map((stepId, index) => (
           <span
@@ -628,7 +629,7 @@ function LocalFirstExplainer({ diaryHasServerCopy }: { diaryHasServerCopy: boole
   return (
     <div className="mt-6 space-y-2 border bg-muted/30 p-4 text-sm">
       <p className="flex items-start gap-2">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+        <BrandIcon name="shield-check" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         <span>
           {/* <Trans> rather than a plain t(): the emphasis sits mid-sentence, and
               splitting the sentence into three keys around it would force every
@@ -904,7 +905,9 @@ function StyleOptionCard({
           badge keeps its shape and takes a second line. */}
       <span className="min-w-0 flex-1 space-y-0.5">
         <span className="block font-medium">{t(style.labelKey)}</span>
-        <span className="block text-sm text-muted-foreground">{t(style.detailKey)}</span>
+        <span className="block text-sm text-muted-foreground">
+          <Figures text={t(style.detailKey)} />
+        </span>
         {style.id === 'low-carb' && (
           <span className="block pt-1">
             <Badge variant="secondary" className="whitespace-normal text-left">
@@ -1229,18 +1232,12 @@ function MainGoalPicker({ selected, onSelect }: { selected: MainGoalId | null; o
 /**
  * Border/fill for a net-carb preset chip by selection state.
  *
- * The unchosen chips take the shared neutral recipe (M243 spec 06, decision
- * 3): three ceilings on offer are three quiet keys, and only the one in force
- * is teal. Their old hover edge was a raw palette green as well.
+ * The same two looks as every other choice in the app: three ceilings on offer
+ * are three quiet keys, and the one in force is ink. Colours and edge only,
+ * never a padding, or picking one would push its neighbours sideways.
  */
 function chipClass(isSelected: boolean): string {
-  // ORDER AT THE CALL SITE MATTERS: `CHIP_NEUTRAL` carries its own `px-2
-  // py-0.5`, so a caller's padding must come AFTER this in `cn(...)` or the
-  // unchosen chip is 8 px narrower than the chosen one, and picking one
-  // pushes its neighbours sideways (the kg/lb toggle did, by 8 px).
-
-  if (isSelected) return 'border-primary bg-primary text-primary-foreground';
-  return cn(CHIP_NEUTRAL, 'border-transparent hover:bg-muted/70');
+  return isSelected ? CHOICE_PICKED_CLASS : CHOICE_IDLE_CLASS;
 }
 
 /**
@@ -1811,7 +1808,7 @@ function FirstFoodKeyNote({ diaryHasServerCopy }: { diaryHasServerCopy: boolean 
     >
       <TimezoneField />
       <input type="hidden" name="_intent" value={INTENT.FINISH} />
-      <Key className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <BrandIcon name="key" className="mt-0.5 h-4 w-4 shrink-0" />
       {/* ON A MANAGED INSTANCE THE ESTIMATE IS INCLUDED (M192/05), so this is
           one sentence and no link: there is nothing to go and set up, and the
           old copy sent people to a settings page whose whole content is a
@@ -1947,7 +1944,7 @@ export function FirstFoodInstallFootnote({ affordance, promptInstall }: InstallA
   if (affordance === 'cannot-install') {
     return (
       <div className="mt-4 flex items-start gap-2 bg-muted/50 px-4 py-3 text-xs text-muted-foreground">
-        <Download className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <BrandIcon name="download" className="mt-0.5 h-4 w-4 shrink-0" />
         <p>{t('install.phoneNote', { appName: APP_NAME })}</p>
       </div>
     );
@@ -1955,7 +1952,7 @@ export function FirstFoodInstallFootnote({ affordance, promptInstall }: InstallA
 
   return (
     <div className="mt-4 flex items-start gap-2 bg-muted/50 px-4 py-3 text-xs text-muted-foreground">
-      <Download className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <BrandIcon name="download" className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="flex flex-col items-start gap-2">
         <p>
           <span className="font-medium text-foreground">{t('install.title', { appName: APP_NAME })}</span>{' '}

@@ -176,18 +176,17 @@ describe('the capture screen hides every photo control during a typed intake', (
   });
 
   it('wears a text icon on the card and the alert, never a camera', () => {
-    // lucide stamps its own name into the class list (`lucide-camera`,
-    // `lucide-type`), which is what makes this checkable at all: the two SVGs
-    // are otherwise identical boilerplate down to the xmlns.
+    // `BrandIcon` writes its own name into `data-icon`, which is what makes this
+    // checkable at all: the two SVGs are otherwise the same root.
     const withError = (typedText: string | null) => renderCaptureScreenWithError({ typedText });
 
-    assert.ok(!withError(TYPED_MEAL).includes('lucide-camera'), 'a typed meal still shows a camera icon');
-    assert.ok(withError(TYPED_MEAL).includes('lucide-type'), 'the typed meal lost its text icon');
+    assert.ok(!withError(TYPED_MEAL).includes('data-icon="camera"'), 'a typed meal still shows a camera icon');
+    assert.ok(withError(TYPED_MEAL).includes('data-icon="text"'), 'the typed meal lost its text icon');
     assert.ok(
-      withError(null).includes('lucide-camera'),
+      withError(null).includes('data-icon="camera"'),
       'the photo intake lost its camera icon, so the check above proves nothing',
     );
-    assert.ok(!withError(null).includes('lucide-type'));
+    assert.ok(!withError(null).includes('data-icon="text"'));
   });
 
   it('keeps the hidden capture inputs mounted either way', () => {

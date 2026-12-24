@@ -32,8 +32,9 @@
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Flame } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import { AdherenceGrid } from '#app/components/trends/adherence-grid';
 import { AdherenceLegend } from '#app/components/trends/adherence-legend';
@@ -78,9 +79,11 @@ export function StreakGridCard({
             </>
           : <>
               <CardTitle className="flex items-center gap-2">
-                <Flame className="h-5 w-5 text-muted-foreground" aria-hidden="true" /> {t('trends.streak.title')}
+                <BrandIcon name="flame" className="h-5 w-5 text-muted-foreground" /> {t('trends.streak.title')}
               </CardTitle>
-              <CardDescription>{describeStreak(streak, t)}</CardDescription>
+              <CardDescription>
+                <Figures text={describeStreak(streak, t)} />
+              </CardDescription>
             </>
           }
         </CardHeader>

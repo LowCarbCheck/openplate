@@ -2,8 +2,8 @@
  * Unit tests for `#app/components/ui/card`, the shared Card/CardTitle surface
  * used by every card-based screen (diary, add, trends, settings). Pins the
  * DESIGN.md-aligned defaults (square corners plus a `shadow-sm` resting
- * elevation, a real `text-lg` CardTitle size in the body face, never the
- * display serif) so a future edit can't silently revert Card to the flat,
+ * elevation, a real `text-lg` CardTitle size in the title role, never the
+ * wordmark's) so a future edit can't silently revert Card to the flat,
  * unsized state the design audit called out. A plain SSR render (no DOM needed)
  * is enough to assert on the emitted class list.
  *
@@ -76,8 +76,9 @@ describe('CardTitle', () => {
     assert.ok(!classes.includes('text-base'), 'the M243 text-base default must be gone');
   });
 
-  it('does NOT carry the brand role: card titles are in the body face', () => {
+  it('does NOT carry the brand role: card titles are in the title role', () => {
     const classes = classListOf(renderToStaticMarkup(createElement(CardTitle, {}, 'This week')));
+    assert.ok(classes.includes('font-title'), 'a card title asks for the title role');
     assert.ok(!classes.includes('font-display'), 'a card title in the brand role is the template signature M243 removed');
   });
 

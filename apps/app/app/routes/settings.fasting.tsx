@@ -45,7 +45,8 @@ import {
   protocolById,
 } from '#app/models/fasting';
 import type { FastProtocol, Translate } from '#app/models/fasting';
-import { settingsChipClass } from '#app/components/settings/chip-class';
+import { choiceChipClass } from '#app/lib/choice-class';
+import { Figures } from '#app/components/figures';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SubmitButton } from '#app/components/submit-button';
 import { FieldError } from '#app/components/field-error';
@@ -419,16 +420,16 @@ export function FastingRoutineCard({ settings }: { settings: LocalFastingSetting
                   eatingHours: protocol.eatingHours,
                 })}
                 onClick={() => setChoice(protocol.id)}
-                className={settingsChipClass(choice === protocol.id)}
+                className={choiceChipClass(choice === protocol.id)}
               >
-                {protocolLabel(protocol, t)}
+                <Figures text={protocolLabel(protocol, t)} />
               </button>
             ))}
             <button
               type="button"
               aria-pressed={choice === 'custom'}
               onClick={() => setChoice('custom')}
-              className={settingsChipClass(choice === 'custom')}
+              className={choiceChipClass(choice === 'custom')}
             >
               {t('fasting.plan.custom')}
             </button>
@@ -436,7 +437,7 @@ export function FastingRoutineCard({ settings }: { settings: LocalFastingSetting
               type="button"
               aria-pressed={choice === ROUTINE_NONE}
               onClick={() => setChoice(ROUTINE_NONE)}
-              className={settingsChipClass(choice === ROUTINE_NONE)}
+              className={choiceChipClass(choice === ROUTINE_NONE)}
             >
               {t('settings.fasting.routine.none')}
             </button>
@@ -453,7 +454,7 @@ export function FastingRoutineCard({ settings }: { settings: LocalFastingSetting
               className="h-11 sm:h-9"
             />
             <p className="text-xs text-muted-foreground">
-              {t('fasting.plan.customHint', { min: FAST_MIN_CUSTOM_HOURS, max: FAST_MAX_CUSTOM_HOURS })}
+              <Figures text={t('fasting.plan.customHint', { min: FAST_MIN_CUSTOM_HOURS, max: FAST_MAX_CUSTOM_HOURS })} />
             </p>
             <FieldError id={fields.routineCustomHours.errorId} errors={fields.routineCustomHours.errors} />
           </div>
@@ -494,7 +495,7 @@ export function FastingCareCard({ settings }: { settings: LocalFastingSettings }
   return (
     <SettingsSection label={t('settings.fasting.care.title')}>
       <p className="text-sm text-muted-foreground">
-        {hasAcknowledged ? t('settings.fasting.care.acknowledged') : t('settings.fasting.care.pending')}
+        {hasAcknowledged ? <Figures text={t('settings.fasting.care.acknowledged')} /> : <Figures text={t('settings.fasting.care.pending')} />}
       </p>
       {hasAcknowledged && (
         <fetcher.Form method="post">
@@ -512,7 +513,7 @@ export default function SettingsFasting({ loaderData }: Route.ComponentProps) {
   const { settings } = loaderData;
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       {/* KEYED off the stored record, for the same reason the life-phase card
           is: the chips are seeded once from the store, so only a remount can
           show what a save just wrote. */}

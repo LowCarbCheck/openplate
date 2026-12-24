@@ -389,7 +389,7 @@ test("signing out without an erase releases this device's push subscription and 
   // A plain sign-out: the erase box stays unticked.
   await page.goto('/settings/account');
   await expect(page.getByText(E2E_ACCOUNT_EMAIL).first()).toBeVisible();
-  await page.locator('button:has(svg.lucide-log-out)').first().click();
+  await page.locator('button:has(svg[data-icon="log-out"])').first().click();
   await expect(page.getByRole('alertdialog')).toBeVisible();
   await expect(page.getByRole('alertdialog').getByRole('checkbox')).not.toBeChecked();
 

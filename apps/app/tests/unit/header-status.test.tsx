@@ -17,7 +17,6 @@ import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { Undo2 } from 'lucide-react';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -229,14 +228,14 @@ describe('HeaderStatus', () => {
   });
 
   it('draws no close control beside an Undo, which clears itself, but keeps one beside an error (M265)', () => {
-    publishStatus({ text: 'Removed Greek yogurt', action: { label: 'Undo', onClick: () => {}, icon: Undo2 } });
+    publishStatus({ text: 'Removed Greek yogurt', action: { label: 'Undo', onClick: () => {}, icon: 'undo' } });
     assert.equal(countOf(render(), 'Dismiss this message'), 0, 'an Undo status drew a close control');
     // An error persists, so it keeps its way out even with an icon action.
     resetStatusChannel();
     publishStatus({
       text: 'Could not remove Greek yogurt',
       tone: 'error',
-      action: { label: 'Undo', onClick: () => {}, icon: Undo2 },
+      action: { label: 'Undo', onClick: () => {}, icon: 'undo' },
     });
     assert.equal(countOf(render(), 'Dismiss this message'), 1, 'an error lost its close control');
     // THE CONTROL: the next case, an action with no icon, keeps the close
@@ -283,14 +282,14 @@ describe('HeaderStatus', () => {
     // EVERY UNDO opts in with `icon`. The button sits beside the text column,
     // holds the icon and no words, and carries the label as its accessible
     // name; the sentence has no inline label.
-    publishStatus({ text: 'Removed Greek yogurt', action: { label: 'Undo', onClick: () => {}, icon: Undo2 } });
+    publishStatus({ text: 'Removed Greek yogurt', action: { label: 'Undo', onClick: () => {}, icon: 'undo' } });
     const markup = render();
     const columnClosesAt = markup.indexOf('</output></div>');
     const controlAt = markup.indexOf('<button data-slot="button"');
     const controlClosesAt = markup.indexOf('</button>', controlAt);
     const control = markup.slice(controlAt, controlClosesAt);
     assert.ok(columnClosesAt !== -1 && controlAt > columnClosesAt, 'the control is not beside the text column');
-    assert.ok(control.includes('lucide-undo2'), 'the control does not hold its icon');
+    assert.ok(control.includes('data-icon="undo"'), 'the control does not hold its icon');
     assert.match(control, /aria-label="Undo"/, 'the control is not named by its label');
     assert.equal(control.replace(/<[^>]*>/g, ''), '', 'the control draws words beside its icon');
     assert.match(control, /class="[^"]*\bborder\b[^"]*\bsize-11\b[^"]*\bmd:size-11\b/, 'the control is not a 44 px square');
@@ -302,7 +301,7 @@ describe('HeaderStatus', () => {
     publishStatus({ text: 'Removed Greek yogurt', action: { label: 'Undo', onClick: () => {} } });
     const inline = render();
     assert.equal(countOf(inline, 'data-slot="button"'), 0, 'an action with no icon grew a square button');
-    assert.equal(countOf(inline, 'lucide-undo2'), 0, 'an action with no icon grew an icon');
+    assert.equal(countOf(inline, 'data-icon="undo"'), 0, 'an action with no icon grew an icon');
     assert.equal(countOf(inline, 'aria-label="Undo"'), 0, 'an action with no icon is named by aria-label');
     assert.ok(inline.includes('>Undo</button>'), 'the inline label read matches nothing');
   });
@@ -315,12 +314,12 @@ describe('HeaderStatus', () => {
   it('gives the sentence the tone icon\'s width when it carries an action', () => {
     publishStatus({ text: 'Removed Greek yogurt', tone: 'success', action: { label: 'Undo', onClick: () => {} } });
     // The close control's X is the one icon left in the row.
-    assert.equal(countOf(render(), 'lucide-circle-check'), 0, 'a status with an action still drew its tone icon');
-    assert.equal(countOf(render(), 'lucide-x'), 1, 'the close control lost its icon');
+    assert.equal(countOf(render(), 'data-icon="check-circle"'), 0, 'a status with an action still drew its tone icon');
+    assert.equal(countOf(render(), 'data-icon="close"'), 1, 'the close control lost its icon');
     // CONTROL: the same tone with no action draws the icon, through the same read.
     resetStatusChannel();
     publishStatus({ text: 'Removed Greek yogurt', tone: 'success' });
-    assert.equal(countOf(render(), 'lucide-circle-check'), 1, 'the tone icon read matches nothing');
+    assert.equal(countOf(render(), 'data-icon="check-circle"'), 1, 'the tone icon read matches nothing');
   });
 
   it('carries the tone through to a palette class the app already paints with', () => {

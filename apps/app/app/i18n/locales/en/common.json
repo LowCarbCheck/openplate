@@ -1,7 +1,7 @@
 {
   "about": {
     "description": "openplate is open source. Here is the build you are running, and where its code lives.",
-    "licence": "Licence",
+    "licence": "License",
     "licenceValue": "MIT",
     "source": "Source code",
     "sourceValue": "{{appName}} on GitHub",
@@ -142,7 +142,7 @@
         "weak": "Rough match"
       },
       "netCarbs": "{{value}} g net carbs",
-      "per100g": "per 100g: {{summary}}",
+      "per100g": "per 100 g: {{summary}}",
       "provenance": {
         "custom": "Your food",
         "recent": "Recent"
@@ -180,7 +180,8 @@
         "greekYogurt": "Greek yogurt",
         "rice": "Rice"
       },
-      "throttled": "Search is taking a quick break. Try again {{when}}. Your recent and saved foods still work below."
+      "throttled": "Search is taking a quick break. Try again {{when}}. Your recent and saved foods still work below.",
+      "clear": "Clear search"
     },
     "title": "Add food",
     "aiIntake": {
@@ -394,8 +395,8 @@
     "footerTagline": "{{appName}} by <lcc>lowcarbcheck.org</lcc>, a food tracker that stays on your device",
     "footerTaglineManaged": "{{appName}} by <lcc>lowcarbcheck.org</lcc>, a food tracker that encrypts your diary on your device",
     "imprint": "Imprint",
-    "licence": "MIT licence",
-    "licenceShort": "Licence",
+    "licence": "MIT License",
+    "licenceShort": "License",
     "loading": "Loading…",
     "openTracker": "Open the tracker",
     "preferences": "Preferences",
@@ -619,7 +620,8 @@
     },
     "chips": {
       "favorites": "Favorites",
-      "quickAdd": "Quick add"
+      "quickAdd": "Quick add",
+      "dotKey": "net carbs per 100 g"
     },
     "copy": {
       "all": "All ({{total}})",
@@ -639,7 +641,7 @@
       "netCarbsMeaning": "Net carbs = carbs without fiber and sugar alcohols.",
       "fiberEnergyNote": "The calorie share counts fiber at 2 kcal per gram.",
       "noTarget": "No target set",
-      "derivedTag": "from your targets",
+      "derivedTag": "calculated",
       "referenceTag": "reference",
       "referenceTagDateMissing": "reference, add your due date",
       "referenceTagBirthDateMissing": "reference, add the birth date",
@@ -689,7 +691,7 @@
     "hero": {
       "absolute": "g net carbs",
       "calories": "calories",
-      "eyebrow": "Today so far",
+      "eyebrow": "Today",
       "kcalLeftOf": "left of {{target}}",
       "kcalOverToday": "over today",
       "leftOf": "g left of {{ceiling}}",
@@ -812,7 +814,7 @@
       "cancel": "Cancel",
       "date": "Date",
       "decreaseGrams": "Decrease grams",
-      "fineTune": "Fine-tune per 100g",
+      "fineTune": "Fine-tune per 100 g",
       "grams": "Grams",
       "increaseGrams": "Increase grams",
       "meal": "Meal (optional)",
@@ -1125,7 +1127,7 @@
       "label": "Daily calorie goal",
       "placeholder": "e.g. 2000",
       "suggested": "Use {{kcal}} kcal a day (lightly active)",
-      "suggestionUnavailable": "Add your height, year of birth and sex below, plus a weigh-in, and we can suggest a starting number."
+      "suggestionUnavailable": "Add your height, year of birth and sex, plus a weigh-in, and we can suggest a starting number."
     },
     "protein": {
       "basis": {
@@ -1137,7 +1139,7 @@
       "method": "This is an estimate, worked out from {{basis}}. Type your own amount if you have one.",
       "placeholder": "e.g. 100",
       "recommended": "Use this estimate ({{grams}} g)",
-      "suggestionUnavailable": "Add your height and sex below, or log a weight, and we can suggest an amount."
+      "suggestionUnavailable": "Add your height and sex, or log a weight, and we can suggest an amount."
     },
     "save": "Save goals",
     "saving": "Saving…",
@@ -1264,7 +1266,7 @@
         "title": "Self-host it in one container"
       },
       "source": {
-        "body": "Read every line before you trust it with a day of your eating. Fork it, change it, ship it in something of your own. The licence asks for the copyright notice and nothing else.",
+        "body": "Read every line before you trust it with a day of your eating. Fork it, change it, ship it in something of your own. The license asks for the copyright notice and nothing else.",
         "title": "Open source, under the MIT License"
       },
       "subtitle": "None of these is a roadmap item. Every one of them is in the repository today.",
@@ -1384,7 +1386,7 @@
     "photo": "Photo"
   },
   "nutrition": {
-    "title": "Eating and targets",
+    "title": "Goals",
     "loading": "Loading…"
   },
   "profile": {
@@ -1440,7 +1442,7 @@
     "landingManaged": "openplate, a food tracker that encrypts your diary on your device",
     "landingDescription": "Photograph your plate or search for what you ate. openplate shows you the carbs in seconds, and tracks them against the daily goal you set. Free, no account, and everything you log stays on your device.",
     "lifePhase": "Life phase · openplate",
-    "nutrition": "Eating and targets · openplate",
+    "nutrition": "Goals · openplate",
     "profile": "About you · openplate",
     "meals": "Saved meals · openplate",
     "notFound": "Page not found · openplate",
@@ -1477,7 +1479,7 @@
     "summary": "30-day summary · openplate",
     "experiments": "Self-experiments · openplate",
     "household": "Family vault · openplate",
-    "mcp": "AI & MCP connections · openplate"
+    "mcp": "AI agents (MCP) · openplate"
   },
   "nav": {
     "add": "Add",
@@ -1513,8 +1515,8 @@
     },
     "coverage": {
       "notEnoughData": "Not enough data",
-      "notEnoughDataDetail": "Only {{share}} of what you logged in this window carries a figure for this one, so there is no total worth showing.",
-      "why": "Only foods from the LowCarbCheck database carry vitamin and mineral figures. Plates estimated by AI and foods you typed in yourself don't, so they count towards what you ate but not towards what can be measured."
+      "why": "Only foods from the LowCarbCheck database carry vitamin and mineral figures. Plates estimated by AI and foods you typed in yourself don't, so they count towards what you ate but not towards what can be measured.",
+      "groupedDetail": "Too few logged foods include figures for these items. There is no meaningful total to show."
     },
     "hero": {
       "addDetails": "Add your year of birth and biological sex, and reference amounts matched to you appear here. Until then nothing is assumed.",
@@ -1702,12 +1704,12 @@
     },
     "kcal": {
       "hint": "Leave blank to decide later. You can set it in Settings anytime.",
-      "label": "Daily calorie target (optional)",
+      "label": "Daily calorie goal (optional)",
       "placeholder": "e.g. 2000",
       "errors": {
-        "required": "This style needs a daily calorie target."
+        "required": "This style needs a daily calorie goal."
       },
-      "requiredLabel": "Daily calorie target"
+      "requiredLabel": "Daily calorie goal"
     },
     "loading": "Loading…",
     "localFirst": "Your data lives on <strong>this device</strong>. We never see it. The diary you’re about to start stays local, always.",
@@ -2048,7 +2050,7 @@
       "analyze": "Analyze",
       "cancel": "Cancel",
       "chooseLibrary": "Choose from library",
-      "description": "Your photo is sent directly to your own AI provider to identify what's on your plate. Afterward it's kept only on this device (not on openplate's server) so you can see it again on the entry, turn that off or clear it anytime under Data & backup in settings.",
+      "description": "Your photo is sent directly to your own AI provider to identify what's on your plate. Afterward it's kept only on this device (not on openplate's server) so you can see it again on the entry. You can turn that off or clear it anytime under Data & backup in settings.",
       "emptyHint": "Analyzed by your own AI provider, then kept only on this device.",
       "emptyTitle": "Photograph your plate or choose an image",
       "photoLabel": "Plate photo",
@@ -2170,7 +2172,7 @@
         "fiber": "{{value}} g fiber",
         "foundIn": "Found in LowCarbCheck",
         "netCarbs": "{{value}} g net carbs",
-        "per100g": "per 100g: {{summary}}",
+        "per100g": "per 100 g: {{summary}}",
         "useThisData": "Use this data",
         "viewOnLcc": "View on lowcarbcheck.org"
       },
@@ -2340,8 +2342,8 @@
     },
     "groups": {
       "profile": "About you",
-      "nutrition": "Eating and targets",
-      "scanning": "Scanning and AI",
+      "nutrition": "Eating and fasting",
+      "scanning": "AI and scanning",
       "appearance": "Appearance and language",
       "account": "Account and plan",
       "lists": "My lists and data",
@@ -2361,7 +2363,7 @@
     },
     "rows": {
       "about": {
-        "status": "Version {{version}} · MIT licence",
+        "status": "Version {{version}} · MIT License",
         "title": "About openplate"
       },
       "ai": {
@@ -2388,7 +2390,7 @@
       },
       "sharing": {
         "title": "Sharing",
-        "status": "Share your diary with a dietician"
+        "status": "Share your diary with a dietitian"
       },
       "sync": {
         "notSetUp": "Not set up",
@@ -2410,7 +2412,7 @@
         "status": "Height, weight, birth year"
       },
       "nutrition": {
-        "status": "Eating style and targets"
+        "status": "Eating style and daily goals"
       },
       "plan": {
         "title": "Plan",
@@ -2418,11 +2420,11 @@
       },
       "household": {
         "title": "Family vault",
-        "status": "Shared pantry, recipes, shopping list, and family allergies"
+        "status": "Shared pantry, recipes, shopping list, and family profiles"
       },
       "mcp": {
-        "title": "AI & MCP connections",
-        "status": "Opted-in Agent View, scoped tokens, and Write Inbox"
+        "title": "AI agents (MCP)",
+        "status": "Connect Claude, ChatGPT, or Cursor to your food data"
       }
     },
     "style": {
@@ -2504,7 +2506,7 @@
     },
     "mainGoal": {
       "lead": "The number your diary shows first.",
-      "noTargetHint": "You have no calorie target yet. Set one below to see a bar.",
+      "noTargetHint": "You have no calorie goal yet. Set one below to see a bar.",
       "save": "Save main goal",
       "saved": "Main goal saved",
       "title": "Main goal"
@@ -2698,7 +2700,7 @@
       "label": "Share a pulse"
     },
     "title": "Sharing",
-    "intro": "Let a dietician or doctor read your diary. It stays encrypted on the way: they get a copy of your key sealed to theirs, and sharing gives the server nothing new to read.",
+    "intro": "Let a dietitian or doctor read your diary. It stays encrypted on the way: they get a copy of your key sealed to theirs, and sharing gives the server nothing new to read.",
     "unavailable": "This core server does not offer sharing. Nothing here is switched on, and nothing was sent.",
     "needsSession": "Sharing needs your account password. Sign in on this device first.",
     "needsSessionCta": "Go to account",
@@ -3149,7 +3151,7 @@
         "raw": "on the scale",
         "trend": "trend"
       },
-      "pointCaptionIdle": "Move across the chart to read a day.",
+      "pointCaptionIdle": "Touch or move across the chart to read a day.",
       "singleEntry": "One weigh-in so far, a trend needs a couple more.",
       "stat": {
         "atTarget": "At your target",
@@ -4032,7 +4034,7 @@
     },
     "hide": "Hide streaks and awards",
     "hideDescription": "The app keeps the record either way, it just stops showing it.",
-    "note": "{{title}}, that one is yours now.",
+    "note": "New in your record: {{title}}",
     "explorer": {
       "log": {
         "food": {
@@ -4320,11 +4322,15 @@
     "delete": "Delete check-in",
     "deleted": "Check-in removed.",
     "toPatterns": "Patterns worth testing",
-    "toExperiments": "Self-experiments"
+    "toExperiments": "Self-experiments",
+    "gutComfortLow": "Uncomfortable",
+    "gutComfortHigh": "Comfortable",
+    "recentStool": "Stool",
+    "recentUrine": "Urine"
   },
   "labelCheck": {
     "title": "Label check",
-    "subtitle": "Paste an ingredients list to scan against your allergens, life phase, and watch-list.",
+    "subtitle": "Paste an ingredients list to scan against your allergens, life phase, and watchlist.",
     "loading": "Loading label rules…",
     "inputLabel": "Ingredients list",
     "inputPlaceholder": "Paste or type the ingredients printed on the package",
@@ -4333,17 +4339,17 @@
     "foundHeading": "Matched items in what you pasted",
     "noneFoundNotice": "Nothing found in what I could read, this is not a safety check. Always check the package yourself.",
     "matchedRule": "{{rule}} (matched \"{{term}}\")",
-    "watchListHeading": "Your watch-list",
+    "watchListHeading": "Your watchlist",
     "watchListDescription": "Add extra ingredients you avoid, such as sugar alcohols or inulin.",
-    "watchListPlaceholder": "Add ingredient word (for example maltitol)",
+    "watchListPlaceholder": "For example: maltitol",
     "addTerm": "Add",
-    "suggestedHeading": "Common gut watch-list terms",
-    "profileAllergensLabel": "Profile allergens",
+    "suggestedHeading": "Common gut watchlist terms",
+    "profileAllergensLabel": "Your allergens",
     "profileAllergensNone": "None set",
-    "editAllergensLink": "Edit in profile",
+    "editAllergensLink": "Edit in About you",
     "disclaimer": "Deterministic text matching on this device. This is not a medical or allergen safety guarantee.",
-    "householdToggleLabel": "Include {{name}} allergy profiles",
-    "manageHouseholdLink": "Manage family"
+    "householdToggleLabel": "Include the family profiles of {{name}}",
+    "manageHouseholdLink": "Manage family vault"
   },
   "summary": {
     "title": "30-day summary",
@@ -4370,7 +4376,7 @@
     "loading": "Loading self-experiments…",
     "newHeading": "Start a personal test",
     "subjectLabel": "What do you want to test?",
-    "subjectPlaceholder": "For example: evening dairy, sorbitol gums, late coffee",
+    "subjectPlaceholder": "For example: evening dairy",
     "modeLabel": "Schedule",
     "modes": {
       "coin_flip": "Coin flip (50/50)",
@@ -4389,11 +4395,28 @@
     "markComplete": "Complete",
     "delete": "Delete experiment",
     "copyResult": "Copy summary",
-    "copied": "Copied"
+    "copied": "Copied",
+    "durationDays_one": "{{count}} day",
+    "durationDays_other": "{{count}} days"
   },
   "patterns": {
     "heading": "Patterns worth testing",
+    "description": "Compares your check-ins with what you ate before them. This is record keeping, not medical advice.",
     "worthTestingBadge": "Worth a personal test",
+    "counts": "Logged before {{badExposed}} of {{badTotal}} uncomfortable days, and before {{normalExposed}} of {{normalTotal}} normal days. A coin-flip self-experiment shows you whether it holds.",
+    "notCause": "This shows what happened together, not what caused it. Speak with a clinician if symptoms persist.",
+    "signals": {
+      "polyols": "Sugar alcohols (polyols)",
+      "dairy": "Dairy",
+      "wheat": "Wheat or gluten",
+      "alcohol": "Alcohol",
+      "caffeine": "Caffeine in the afternoon or evening",
+      "fiber": "Little fiber or fluid"
+    },
+    "windows": {
+      "short": "0 to 12 hours before",
+      "long": "12 to 48 hours before"
+    },
     "insufficient": "Log food and daily check-ins for at least 14 days to compare windows (currently {{count}} days).",
     "noneStandingOut": "No single food signal stood out strongly enough to suggest a test right now.",
     "partialCoverage": "Some meals in this window were missing full fiber or polyol details, so coverage is partial.",
@@ -4409,7 +4432,7 @@
   },
   "household": {
     "title": "Family vault",
-    "intro": "Share pantry items, family recipes, a shopping list, and allergy profiles with up to 6 adults.",
+    "intro": "Share pantry items, family recipes, a shopping list, and family profiles with up to 6 adults.",
     "needsSession": "Sign in with a synced account to create or join an encrypted family vault.",
     "needsSessionCta": "Go to account settings",
     "unavailable": "Shared family vaults are not enabled on this server.",
@@ -4426,25 +4449,25 @@
       "member": "Member"
     },
     "privacy": {
-      "title": "Shared kitchen only. Personal diaries stay private.",
-      "body": "This vault holds shared pantry items, recipes, shopping lists, and family allergy profiles under a separate household key. Your personal meals, weight, fasts, and daily check-ins never enter this vault."
+      "title": "Only the family vault is shared. Your diary stays private.",
+      "body": "This vault holds shared pantry items, recipes, shopping lists, and family profiles under a key of its own. Your personal meals, weight, fasts, and daily check-ins never enter this vault. Any adult in it can choose to include its pantry, recipes, and profiles in a copy for their own AI agents. The server can read that copy."
     },
     "create": {
       "title": "Create a family vault",
-      "description": "Creates a new encrypted household vault wrapped to your key. You can invite up to 5 more adults.",
-      "nameLabel": "Household name",
-      "namePlaceholder": "Family Kitchen",
-      "submit": "Create encrypted household"
+      "description": "Creates a new encrypted family vault wrapped to your key. You can invite up to 5 more adults.",
+      "nameLabel": "Name of the family vault",
+      "namePlaceholder": "Our family",
+      "submit": "Create family vault"
     },
     "tabs": {
       "pantry": "Pantry",
       "recipes": "Recipes",
       "shopping": "Shopping",
-      "allergies": "Allergies"
+      "allergies": "Profiles"
     },
     "pantry": {
       "title": "Shared pantry",
-      "description": "Ingredients visible to everyone in this household.",
+      "description": "Ingredients visible to everyone in this family vault.",
       "namePlaceholder": "Greek yoghurt, spinach, eggs...",
       "amountPlaceholder": "Amount (g)",
       "add": "Add",
@@ -4455,7 +4478,7 @@
     },
     "recipes": {
       "title": "Family recipes",
-      "description": "Shared meal ideas everyone in the household can cook from.",
+      "description": "Shared meal ideas everyone in the family can cook from.",
       "titleLabel": "Recipe title",
       "titlePlaceholder": "Sheet-pan salmon and broccoli",
       "ingredientsLabel": "Ingredients (comma or line separated)",
@@ -4467,19 +4490,19 @@
     },
     "shopping": {
       "title": "Shared shopping list",
-      "description": "Check off items as anyone in the household picks them up.",
+      "description": "Check off items as anyone in the family picks them up.",
       "placeholder": "Add an item to buy...",
       "add": "Add",
       "clearChecked": "Clear checked",
       "empty": "Your shared shopping list is empty."
     },
     "allergies": {
-      "title": "Family allergies and children",
-      "description": "Add adult members or parent-owned dependent child profiles. Children never get accounts or email addresses.",
+      "title": "Family profiles",
+      "description": "Add the allergies of adults and children. Children never get accounts or email addresses.",
       "nameLabel": "Name or nickname",
       "namePlaceholder": "Leo (child)",
       "dependentLabel": "Dependent child profile",
-      "dependentHint": "Stored inside this encrypted household vault only. No child account or email.",
+      "dependentHint": "Stored in this encrypted family vault, without an account or email. AI agents see it only if an adult includes family profiles in their agent view.",
       "dependentBadge": "Dependent child · no account",
       "allergensLabel": "Allergens",
       "lifePhaseLabel": "Life phase (adults only)",
@@ -4487,19 +4510,19 @@
       "lifePhasePregnant": "Pregnant",
       "lifePhaseLactating": "Breastfeeding",
       "add": "Add profile",
-      "empty": "No household allergy profiles yet.",
+      "empty": "No family profiles yet.",
       "noAllergens": "No allergens selected",
       "openLabelCheck": "Check packaged ingredients against these profiles in Label check"
     },
     "members": {
       "title": "Adult members and key rotation",
-      "description": "Up to {{max}} adult accounts. Removing an adult immediately rotates the household key.",
+      "description": "Up to {{max}} adult accounts. Removing an adult immediately rotates the key of the family vault.",
       "accountLabel": "Account #{{id}}",
       "you": "you",
       "makeOwner": "Make owner",
       "removeAndRotate": "Remove and rotate key",
-      "removeDialogTitle": "Remove member and rotate household key?",
-      "removeDialogBody": "Account #{{id}} will lose access immediately and the household vault will be re-encrypted under key version {{nextVersion}} for remaining members only."
+      "removeDialogTitle": "Remove member and rotate the key of the family vault?",
+      "removeDialogBody": "Account #{{id}} will lose access immediately and the family vault will be re-encrypted under key version {{nextVersion}} for remaining members only."
     },
     "invite": {
       "title": "Add an adult member",
@@ -4513,15 +4536,15 @@
       "submit": "Verify and add adult"
     },
     "dissolve": {
-      "button": "Dissolve household",
+      "button": "Dissolve family vault",
       "title": "Dissolve this family vault?",
-      "body": "Deletes the shared household vault and all member keys from the server. Personal diaries are not affected.",
-      "confirm": "Dissolve household"
+      "body": "Deletes the shared family vault and all member keys from the server. Personal diaries are not affected.",
+      "confirm": "Dissolve family vault"
     },
     "identity": {
-      "title": "Your household member key",
+      "title": "Your member key for the family vault",
       "description": "Share these details with another adult so they can add you to their family vault.",
-      "generate": "Create my household key",
+      "generate": "Create my member key",
       "accountId": "Account ID",
       "fingerprint": "Read-aloud fingerprint",
       "publicKey": "Public key"
@@ -4530,88 +4553,219 @@
       "created": "Encrypted family vault created.",
       "saved": "Saved to encrypted family vault.",
       "memberAdded": "Adult member verified and added.",
-      "memberRemoved": "Member removed and household key rotated to v{{keyVersion}}.",
-      "ownerTransferred": "Household ownership transferred.",
+      "memberRemoved": "Member removed. The key of the family vault is now v{{keyVersion}}.",
+      "ownerTransferred": "Family vault ownership transferred.",
       "dissolved": "Family vault dissolved."
     },
     "errors": {
-      "conflict": "Another family member updated the vault. Reloaded the latest version.",
+      "conflict": "Another family member updated the family vault. Reloaded the latest version.",
       "invalidAccountId": "Enter a valid numeric account ID.",
       "invalidKey": "That public key is not a valid 65-byte P-256 key.",
       "fingerprintMismatch": "The typed fingerprint does not match that public key. Nothing was shared.",
       "memberConflict": "Could not update membership ({{reason}}).",
       "missingMemberKeys": "Missing pinned public key on this device for account(s): {{ids}}.",
-      "memberFailed": "Could not update household membership."
+      "memberFailed": "Could not update the members of the family vault."
     }
   },
   "mcpSettings": {
-    "title": "MCP connections",
-    "intro": "Connect Claude, ChatGPT, Gemini, or your own agent over hosted MCP while keeping your master diary key on your device.",
-    "needsSession": "Sign in with a synced account to configure hosted MCP tokens and Agent View.",
+    "title": "AI agents (MCP)",
+    "intro": "Let Claude, ChatGPT, Cursor, or your own agent look up foods, read shared data, and draft meals. MCP is the open standard these apps use to connect.",
+    "needsSession": "Sign in with a synced account to create a token for your data.",
     "needsSessionCta": "Go to account settings",
     "copyDigestLink": "Use offline Copy for my AI instead",
-    "unavailable": "Hosted MCP is not enabled on this server.",
+    "unavailable": "This server has hosted MCP turned off. Public and offline access still work.",
     "retry": "Try again",
     "copy": "Copy",
     "copied": "Copied",
     "refreshAll": "Refresh status",
-    "disclosure": {
-      "title": "Plaintext Agent View disclosure",
-      "body": "Hosted MCP reads only the opted-in Agent View you explicitly publish here. Your master encrypted diary key never reaches the MCP server. Digestion, urine, and symptom check-ins stay off by default."
+    "guide": {
+      "title": "Connect your AI agent",
+      "sourceQuestion": "What may the agent access?",
+      "clientQuestion": "Which app do you use?",
+      "sources": {
+        "public": {
+          "title": "Food lookup",
+          "tag": "No account",
+          "body": "Looks up foods, totals meals, and checks ingredient lists. It never sees your diary."
+        },
+        "vault": {
+          "title": "My openplate data",
+          "tag": "Needs a token",
+          "body": "Reads the diary data you share below and drafts meal logs for your approval."
+        },
+        "local": {
+          "title": "Offline on my computer",
+          "tag": "Runs locally",
+          "body": "A local program reads your backup file and can add entries to it. No openplate server is used."
+        }
+      },
+      "vault": {
+        "publishView": "Publish the agent view",
+        "createToken": "Create a token",
+        "done": "Done",
+        "todo": "To do"
+      },
+      "fillToken": "Insert my new token into the text below",
+      "steps": {
+        "inAppChoose": "In <name>{{app}}</name>, open <name>{{place}}</name> and select <name>{{action}}</name>.",
+        "openThenChoose": "Open <name>{{place}}</name> and choose <name>{{action}}</name>.",
+        "pasteServerUrl": "Paste the server URL and select <name>{{action}}</name>.",
+        "confirmNoSignIn": "Leave sign-in at <name>{{option}}</name> and select <name>{{action}}</name>.",
+        "addHeader": "Under <name>{{section}}</name>, select <name>{{header}}</name> and paste the header value. Then select <name>{{action}}</name>.",
+        "nameAndUrl": "Enter the name <name>{{name}}</name> and paste the server URL.",
+        "noAuthCreate": "Set authentication to <name>{{option}}</name>, accept the warning, and select <name>{{action}}</name>.",
+        "openFile": "Open <file>{{file}}</file> on your computer. Create the file if it does not exist.",
+        "pasteBlock": "Paste the text below. If the file lists other servers, add only the <name>{{name}}</name> section.",
+        "saveRestart": "Save the file and restart <name>{{app}}</name>.",
+        "openTerminal": "Open a terminal on the computer running <name>{{app}}</name>.",
+        "runCommand": "Run the command below. It saves and tests the connection.",
+        "exportBackup": "Save a backup file under <backup>Data & backup</backup>.",
+        "getCode": "Download the program once using the first block. It requires Node.js <figure>24</figure> and pnpm.",
+        "pasteWithPaths": "Open <file>{{place}}</file> and paste the second block into the file. If the file lists other servers, add only the <name>{{name}}</name> section. Replace both <file>/path/to/</file> parts with your own paths, then restart <name>{{app}}</name>.",
+        "pasteFromMenu": "In <name>{{app}}</name>, open <name>{{place}}</name> and paste the second block into the file it shows. If the file lists other servers, add only the <name>{{name}}</name> section. Replace both <file>/path/to/</file> parts with your own paths, then restart <name>{{app}}</name>.",
+        "runWithPaths": "In the second block, replace both <file>/path/to/</file> parts with your own paths and run it. For another stdio agent, replace them in the third block and enter it as the server command."
+      },
+      "replaceToken": "The text below has a placeholder. Replace <token>the placeholder</token> with your own token before you save or run it.",
+      "blocks": {
+        "serverUrl": "Server URL",
+        "authHeader": "Header value",
+        "terminal": "Terminal",
+        "config": "Settings file",
+        "anyAgent": "Any other stdio agent"
+      },
+      "callsFromTheCloud": "{{app}} calls the address from its own servers. The address must be reachable from the internet.",
+      "tryIt": {
+        "lead": "Then ask your agent:",
+        "public": "\"What are the macros of 200 g of cooked lentils?\"",
+        "vault": "\"What did I eat yesterday, and how much protein was in it?\"",
+        "local": "\"What did I eat yesterday?\""
+      },
+      "unsupported": {
+        "chatgptVault": "ChatGPT cannot send tokens yet and cannot open your data. Use it for food lookups, or pick another app for your data.",
+        "chatgptLocal": "ChatGPT cannot run local programs. Use it for food lookups, or pick another app for offline access."
+      },
+      "providerReads": "The company that runs your agent receives all data the agent reads.",
+      "addressIsLocal": "{{app}} cannot reach openplate at this address. It calls over the internet, but the address is local or lacks https. Use Cursor, Goose or OpenClaw on your computer instead.",
+      "offlineInstead": "You can also choose \"{{choice}}\" above. It works with {{app}}.",
+      "headerFieldMissing": "Claude does not offer \"{{section}}\" to every account yet. If you lack it, use Cursor, Goose or OpenClaw for your data.",
+      "copyHasToken": "Copy includes your real token, even while it is hidden.",
+      "textHoldsToken": "The text below contains your token.",
+      "tokenIsSecret": "Treat it like a password: never share it or commit it to a repository.",
+      "serverReadsView": "The server can read the agent view you publish. No agent can read the rest of your diary.",
+      "showStepsAnyway": "Show the steps anyway"
     },
-    "endpoint": {
-      "title": "Hosted MCP endpoint",
-      "description": "Streamable HTTP endpoint for Claude Connectors, ChatGPT Apps, or any MCP client using a scoped bearer token."
+    "facts": {
+      "title": "What an agent can and cannot do",
+      "key": "An agent never gets the key to your diary.",
+      "recovery": "Your synced diary is encrypted. The operator of the server keeps a backup key for password resets, and that key lets the operator read your diary.",
+      "lookup": "The food lookup receives only the words your agent sends. It cannot open your diary.",
+      "bridge": "The program reads your backup file and adds entries only to that file. The diary in this app does not change.",
+      "bridgeLookup": "A food lookup sends the food's name to lowcarbcheck.org. Nothing goes to openplate.",
+      "bridgeCheckins": "The program cannot read digestion, urine, and symptom check-ins until you add --include-checkins to the command. It can still add new ones to the file.",
+      "agentView": "An agent reads only the agent view you publish. The server can read that view too, because agents cannot read encrypted data.",
+      "checkins": "Digestion, urine, and symptom check-ins stay private by default. They require your consent below and a token with the checkins:read permission.",
+      "tokens": "A token opens either your diary or the family vault, never both.",
+      "writes": "Drafted entries wait in the write inbox. You review and add them, and you can undo additions with one tap.",
+      "provider": "The AI company that runs your agent receives everything the agent reads. Its privacy rules cover that data."
     },
     "agentView": {
-      "title": "Opted-in Agent View",
-      "description": "Publishes the last 30 days of meals, pantry items, active experiments, and household allergies for your connected agent.",
+      "title": "Agent view",
+      "description": "A copy that the server can read, so your agents can read it too. It updates only when you publish it again.",
+      "contents": {
+        "title": "Always in the copy",
+        "meals": "Meals of the last 30 days: names, amounts, and macros",
+        "pantry": "One pantry, your own: item names and amounts",
+        "experiments": "Experiments: titles, type, and status",
+        "readers": "A token for \"{{diary}}\" can read meals, experiments, and included check-ins. A token for \"{{family}}\" can read the pantry, and included family profiles and recipes. The permissions you pick set the limit.",
+        "sharedPantry": "One pantry, the shared one: item names and amounts"
+      },
       "statusLabel": "Current status",
       "notPublished": "Not published",
-      "publishedAt": "Published {{date}} UTC",
+      "publishedAt": "Published {{date}}",
       "includeCheckinsLabel": "Include digestion, urine, and symptom check-ins",
-      "includeCheckinsHint": "Off by default. Leave off unless you want your connected AI to read daily body check-ins.",
-      "publish": "Publish Agent View",
-      "refresh": "Refresh Agent View",
-      "delete": "Delete Agent View",
-      "publishedNotice": "Agent View published.",
-      "deletedNotice": "Server-side Agent View deleted immediately."
+      "includeCheckinsHint": "Off by default. Adds your daily check-ins of the last 30 days.",
+      "publish": "Publish agent view",
+      "refresh": "Publish again",
+      "delete": "Delete agent view",
+      "publishedNotice": "Agent view published.",
+      "deletedNotice": "Agent view deleted from the server.",
+      "optionsTitle": "Only if you turn it on",
+      "includeProfilesLabel": "Include family profiles",
+      "includeProfilesHint": "Off by default. Adds the names, allergies, child status, and pregnancy or breastfeeding of everyone with a profile in the family vault.",
+      "includeSharedLabel": "Include the shared pantry and recipes",
+      "includeSharedHint": "Off by default. Adds pantry items with amounts, and recipes with ingredients and notes. Other adults may have added to them too. The shared pantry then replaces your own in the copy.",
+      "householdField": "Family vault in the copy",
+      "householdHint": "The copy holds one family vault. Every family vault token reads this one.",
+      "copyDiffers": "The published copy still has other choices. Publish again to apply yours.",
+      "householdUnavailable": "openplate could not open the family vault. Nothing was published."
     },
     "tokens": {
-      "title": "Scoped MCP tokens",
-      "description": "Create separate tokens for personal diary access or shared household kitchen access.",
-      "labelField": "Token label",
+      "title": "Tokens",
+      "description": "Create a separate token for each app so you can revoke them individually.",
+      "labelField": "Name",
       "labelPlaceholder": "My Claude assistant",
-      "familyLabel": "Access boundary",
-      "familyPersonal": "Personal diary token",
-      "familyHousehold": "Household kitchen token",
-      "familyBoundaryHint": "Personal and household scopes can never be combined in one token, preventing cross-member prompt injection.",
-      "householdField": "Household",
+      "familyLabel": "What it opens",
+      "familyPersonal": "My diary",
+      "familyHousehold": "Family vault",
+      "familyBoundaryHint": "A token never opens both. A family vault token reads the pantry in the copy, even your own. It cannot read your diary.",
       "scopesLabel": "Permissions",
-      "createButton": "Create scoped token",
-      "copyOnceWarning": "Copy this token now. It is shown only once.",
-      "createdNotice": "Scoped MCP token created.",
-      "revokedNotice": "Token revoked immediately.",
-      "scopeMixError": "Personal and household scopes cannot be combined in the same token.",
-      "empty": "No hosted MCP tokens created yet.",
+      "createButton": "Create token",
+      "copyOnceWarning": "Treat this like a password and copy it now. You cannot see it again after you leave this page.",
+      "createdNotice": "Token created.",
+      "revokedNotice": "Token revoked.",
+      "scopeMixError": "A single token cannot access both the diary and the family vault.",
+      "empty": "No tokens yet.",
       "revoked": "Revoked",
-      "revoke": "Revoke"
+      "revoke": "Revoke",
+      "lastUsed": "Last used {{date}}",
+      "neverUsed": "Not used yet",
+      "show": "Show",
+      "hide": "Hide",
+      "openGuide": "Go to setup steps",
+      "createNeeds": "Enter a name and pick at least one permission.",
+      "scopeWords": {
+        "diaryRead": "Read your meals",
+        "diaryWrite": "Draft meals for your approval",
+        "checkinsRead": "Read your check-ins",
+        "checkinsWrite": "Draft check-ins for your approval",
+        "experimentsRead": "Read your experiments",
+        "experimentsWrite": "Draft experiment days for your approval",
+        "pantryRead": "Read the pantry in the copy",
+        "pantryWrite": "Draft changes to your own pantry for your approval",
+        "recipesRead": "Read shared recipes",
+        "householdRead": "Read the included family profiles"
+      }
     },
     "inbox": {
-      "title": "Agent Write Inbox",
-      "description": "Entries submitted by your AI agent wait here until you merge them into your device store.",
-      "empty": "No pending entries in the Write Inbox.",
+      "title": "Write inbox",
+      "description": "Entries drafted by your agent wait here until you add them to this device. Pantry changes go into your own pantry, never into the shared one.",
+      "empty": "Nothing is waiting.",
       "dismiss": "Dismiss",
-      "mergeAll": "Merge {{count}} item(s) into my device",
-      "mergedNotice": "Merged {{count}} Write Inbox item(s) into your device.",
-      "undoPrompt": "Merged items from your AI agent into local storage.",
-      "undoButton": "Undo merge",
-      "undoneNotice": "Undid the last Write Inbox merge."
+      "mergeAll_one": "Add {{count}} entry to my device",
+      "mergeAll_other": "Add {{count}} entries to my device",
+      "mergedNotice_one": "Added {{count}} entry to this device.",
+      "mergedNotice_other": "Added {{count}} entries to this device.",
+      "undoPrompt": "Agent entries are now in your diary.",
+      "undoButton": "Undo",
+      "undoneNotice": "Undone. Entries removed from this device.",
+      "kinds": {
+        "meal": "Meal",
+        "pantry": "Pantry",
+        "body_checkin": "Check-in",
+        "experiment_day": "Experiment day"
+      },
+      "unreadable": "openplate cannot read this entry. You can dismiss it."
     },
     "audit": {
-      "title": "Recent MCP audit log",
-      "description": "Every hosted MCP tool call is logged here without storing sensitive notes.",
-      "empty": "No MCP tool calls recorded yet."
-    }
+      "title": "Activity log",
+      "description": "Every call from an agent, excluding content.",
+      "empty": "No agent activity yet.",
+      "outcomes": {
+        "ok": "Done",
+        "denied": "Denied",
+        "error": "Failed"
+      }
+    },
+    "vaultAccess": "Manage agent access"
   }
 }

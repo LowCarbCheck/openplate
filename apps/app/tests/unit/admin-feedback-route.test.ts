@@ -27,7 +27,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement, type ReactElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 import { MemoryRouter } from 'react-router';
 
 import { withI18n } from './trends-i18n-harness';
@@ -48,7 +48,7 @@ import type { AuthorizedBytes } from '../../app/lib/sync/engine/client/auth-clie
 import type { JsonValue } from '../../app/lib/sync/engine/protocol';
 
 function render(element: ReactElement): string {
-  return renderToStaticMarkup(createElement(MemoryRouter, null, withI18n(element)));
+  return renderUnwrapped(createElement(MemoryRouter, null, withI18n(element)));
 }
 
 /** The window every screen below is drawn against. The number a person was promised, not a local default. */

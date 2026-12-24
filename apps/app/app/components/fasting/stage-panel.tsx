@@ -26,6 +26,7 @@ import {
   stageAt,
   stageEnteredAtMs,
 } from '#app/models/fasting-stages';
+import { Figures } from '#app/components/figures';
 
 export interface StageLinesProps {
   /** ms fasted so far, the one input that picks the stage. */
@@ -68,7 +69,7 @@ export function StageLines({ elapsedMs, startAtMs, timezone, language }: StageLi
           card never promises a stage that does not exist. */}
       {next !== null && (
         <p className="text-xs text-muted-foreground">
-          {t('fasting.stages.next', { name: t(next.nameKey), hours: next.startsAtHours })}
+          <Figures text={t('fasting.stages.next', { name: t(next.nameKey), hours: next.startsAtHours })} />
         </p>
       )}
     </div>
@@ -108,8 +109,8 @@ export function StageList({ elapsedMs }: StageListProps): ReactElement {
             aria-current={stage.id === current.id ? 'true' : undefined}
             className="space-y-0.5"
           >
-            <p className="text-xs tabular-nums text-muted-foreground">
-              {t('fasting.stages.fromHours', { hours: stage.startsAtHours })}
+            <p className="text-xs text-muted-foreground">
+              <Figures text={t('fasting.stages.fromHours', { hours: stage.startsAtHours })} />
             </p>
             <p className={cn('text-sm font-medium', stage.id === current.id && 'text-primary')}>{t(stage.nameKey)}</p>
             <p className="text-xs text-muted-foreground">{t(stage.sentenceKey)}</p>

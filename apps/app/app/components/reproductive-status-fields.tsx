@@ -41,6 +41,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Figures } from '#app/components/figures';
 import { FieldError } from '#app/components/field-error';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
@@ -276,7 +277,13 @@ export function ReproductiveStatusFields({
           <span className={cn('col-start-1 row-start-1', derivedLine === notSetLine ? undefined : 'invisible')}>
             {notSetLine}
           </span>
-          {derivedLine !== notSetLine && <span className="col-start-1 row-start-1">{derivedLine}</span>}
+          {/* A new line per text, so a digit typed above swaps the line for another
+              one. Kept, the full stop after the number would move with its width. */}
+          {derivedLine !== notSetLine && (
+            <span key={derivedLine} className="col-start-1 row-start-1">
+              <Figures text={derivedLine} />
+            </span>
+          )}
         </p>
       )}
     </fieldset>

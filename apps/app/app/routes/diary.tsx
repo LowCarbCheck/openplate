@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, ReactElement } from 'react';
 import type { Route } from './+types/diary';
 import { Trans, useTranslation } from 'react-i18next';
 import i18next from '#app/i18n/i18n';
 import { formatClockTime } from '#app/lib/format-clock-time';
 import { DEFAULT_LANGUAGE } from '#app/i18n/language-prefs';
 import { redirect, useFetcher, useRevalidator } from 'react-router';
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import { WhatsNewCard } from '#app/components/whats-new-card';
 import { z } from 'zod';
@@ -67,7 +68,12 @@ import { FoodCautionChips } from '#app/components/food-caution-chip';
 import { toStoredAttribution } from '#app/lib/attribution';
 import { formatMacroNumberIn, formatMeasureIn } from '#app/lib/format-macro-number';
 import { redirectWithLocalToast } from '#app/lib/client-toast';
-import { carbStatusDotClass } from '#app/utils/carb-status';
+import {
+  carbStatusDotClass,
+  LOW_CARB_MAX_PER_100G,
+  MODERATE_CARB_MAX_PER_100G,
+  type CarbStatus,
+} from '#app/utils/carb-status';
 import { cn } from '#app/lib/utils';
 import { CHIP_NEUTRAL } from '#app/components/list-row';
 import {
@@ -125,7 +131,7 @@ import { selectCalendarDayLevels } from '#app/lib/calendar-day-levels';
 import type { CalendarDayLevel } from '#app/lib/calendar-day-levels';
 import { CALENDAR_DAY_MODIFIER_CLASSNAMES, calendarDayModifierFor } from '#app/lib/adherence-cell-fill';
 import type { CalendarDayModifier } from '#app/lib/adherence-cell-fill';
-import { BookMarked, ChevronDown, ChevronLeft, ChevronRight, ChevronsRight, Copy, Undo2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { publishStatus } from '#app/lib/status';
 import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
 
@@ -1716,7 +1722,7 @@ function DateNav({
         className={DATE_NAV_ARROW_CLASS}
       >
         <Link to={`/diary?date=${shiftDate(date, -1)}`}>
-          <ChevronLeft className="h-4 w-4" />
+          <BrandIcon name="chevron-left" className="h-4 w-4" />
         </Link>
       </Button>
 
@@ -1727,12 +1733,12 @@ function DateNav({
               variant="ghost"
               aria-label={t('diary.nav.openCalendar', { day: formatDayLabel(date, i18n.language) })}
               className={cn(
-                'h-11 gap-1.5 px-2 text-lg font-semibold tabular-nums min-[400px]:px-4 md:h-9',
+                'h-11 gap-1.5 px-2 text-lg font-semibold font-mono tabular-nums min-[400px]:px-4 md:h-9',
                 !isToday && 'text-accent-amber',
               )}
             >
               {formatDayLabel(date, i18n.language)}
-              <ChevronDown className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              <BrandIcon name="chevron-down" className="h-4 w-4 text-muted-foreground" />
             </Button>
           </PopoverTrigger>
           {/* `collisionPadding` keeps the panel a gutter's width off both
@@ -1782,7 +1788,7 @@ function DateNav({
             className="h-11 w-11 shrink-0 p-0 min-[400px]:h-8 min-[400px]:w-auto min-[400px]:px-2 min-[400px]:text-xs"
           >
             <Link to="/diary">
-              <ChevronsRight className="h-4 w-4 min-[400px]:hidden" aria-hidden="true" />
+              <BrandIcon name="chevrons-right" className="h-4 w-4 min-[400px]:hidden" />
               {/* One short word on screen ("Today"), the full sentence in the
                   label and the tooltip. The sentence spelled out ran past the
                   next-day arrow at 411 px (operator, 2026-09-23). */}
@@ -1802,7 +1808,7 @@ function DateNav({
           className={DATE_NAV_ARROW_CLASS}
         >
           <Link to={`/diary?date=${shiftDate(date, 1)}`}>
-            <ChevronRight className="h-4 w-4" />
+            <BrandIcon name="chevron-right" className="h-4 w-4" />
           </Link>
         </Button>
       : <Button
@@ -1814,7 +1820,7 @@ function DateNav({
           title={t('diary.nav.alreadyToday')}
           className={DATE_NAV_ARROW_CLASS}
         >
-          <ChevronRight className="h-4 w-4" />
+          <BrandIcon name="chevron-right" className="h-4 w-4" />
         </Button>
       }
     </div>
@@ -2009,8 +2015,8 @@ function DaySummaryCard({
   // already carries the same number, framed as an answer.
   const kcalLine =
     caloriesRow !== null ? null : (
-      <p className="text-sm text-muted-foreground tabular-nums">
-        {t('diary.kcal.absolute', { value: Math.round(summary.kcal) })}
+      <p className="text-sm text-muted-foreground">
+        <Figures text={t('diary.kcal.absolute', { value: Math.round(summary.kcal) })} />
       </p>
     );
 
@@ -2104,6 +2110,10 @@ function ProvenanceBadge({ log }: { log: LocalFoodLog }) {
   return null;
 }
 
+/** One fact of an entry row, with the dot that separates it from the fact before it. */
+const ENTRY_FACT_CLASS =
+  "relative whitespace-nowrap pl-4 before:absolute before:left-1.5 before:font-body before:content-['·']";
+
 /**
  * A day's log entry, a whole-row link to its detail receipt (where editing,
  * re-logging, and deleting live). The row is a single interactive element — no
@@ -2164,36 +2174,41 @@ function LogEntryCard({
               ONE SPAN PER FACT, each `whitespace-nowrap`. The row used to be a
               single run of text, so a narrow screen broke it wherever a space
               happened to fall and left "protein" ending one line with "17.5 g"
-              starting the next. The separators are their own spans so a break
-              can still happen BETWEEN two facts, which is the only place a
-              break reads correctly.
+              starting the next. The dot belongs to the fact AFTER it and sits
+              in that fact's left padding. The row is pulled left by the same
+              amount and clipped, so the first fact of every line shows no dot,
+              and no line can end on one.
             */}
             <div
               data-slot="entry-facts"
-              className="mt-1 flex flex-wrap gap-x-1 text-sm text-muted-foreground tabular-nums"
+              className="mt-1 overflow-x-clip text-sm text-muted-foreground"
             >
-              <span className="whitespace-nowrap">{time}</span>
-              <span aria-hidden="true">·</span>
-              <span className="whitespace-nowrap">{formatEntryPortion(log, i18n.language)}</span>
-              <span aria-hidden="true">·</span>
-              <span className="whitespace-nowrap">{formatEntryNetCarbs(log, t, i18n.language)}</span>
-              <span aria-hidden="true">·</span>
-              <span className="whitespace-nowrap">
-                {t('diary.entry.protein')} {formatMacroOrUnknown(log.macros.protein, 'g', t, i18n.language)}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="whitespace-nowrap">
-                {t('diary.entry.fat')} {formatMacroOrUnknown(log.macros.fat, 'g', t, i18n.language)}
-              </span>
-              <span aria-hidden="true">·</span>
-              {/* "calories" already says what the number is — appending the
-                  jargon unit "kcal" on top said it twice (defect). */}
-              <span className="whitespace-nowrap">
-                {t('diary.entry.calories')} {formatMacroOrUnknown(log.macros.kcal, '', t, i18n.language)}
-              </span>
+              <div className="-ml-4 flex flex-wrap gap-y-0.5">
+                <span className={cn(ENTRY_FACT_CLASS, 'font-mono tabular-nums')}>{time}</span>
+                <span className={ENTRY_FACT_CLASS}>
+                  <Figures text={formatEntryPortion(log, i18n.language)} />
+                </span>
+                <span className={ENTRY_FACT_CLASS}>
+                  <Figures text={formatEntryNetCarbs(log, t, i18n.language)} />
+                </span>
+                <span className={ENTRY_FACT_CLASS}>
+                  {t('diary.entry.protein')}{' '}
+                  <Figures text={formatMacroOrUnknown(log.macros.protein, 'g', t, i18n.language)} />
+                </span>
+                <span className={ENTRY_FACT_CLASS}>
+                  {t('diary.entry.fat')}{' '}
+                  <Figures text={formatMacroOrUnknown(log.macros.fat, 'g', t, i18n.language)} />
+                </span>
+                {/* "calories" already says what the number is, so appending the
+                    jargon unit "kcal" on top said it twice (defect). */}
+                <span className={ENTRY_FACT_CLASS}>
+                  {t('diary.entry.calories')}{' '}
+                  <Figures text={formatMacroOrUnknown(log.macros.kcal, '', t, i18n.language)} />
+                </span>
+              </div>
             </div>
           </div>
-          <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+          <BrandIcon name="chevron-right" className="h-5 w-5 shrink-0 text-muted-foreground" />
         </CardContent>
       </Link>
     </Card>
@@ -2252,7 +2267,7 @@ function MealGroupSection({
         <span className="h-px flex-1 bg-primary/20" aria-hidden="true" />
         <span
           data-slot="meal-subtotal"
-          className={cn(CHIP_NEUTRAL, 'text-xs font-medium whitespace-nowrap tabular-nums')}
+          className={cn(CHIP_NEUTRAL, 'text-xs font-medium whitespace-nowrap font-mono tabular-nums')}
         >
           {formatGroupNetCarbs(group, t, i18n.language)}
         </span>
@@ -2394,7 +2409,7 @@ function SaveMealButton({
         aria-label={t('diary.saveMeal.trigger')}
         className="relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors after:absolute after:-inset-y-2 after:-left-4 after:right-0 after:content-[''] hover:bg-primary/10 hover:text-primary"
       >
-        <BookMarked className="h-3.5 w-3.5" />
+        <BrandIcon name="saved" className="h-3.5 w-3.5" />
       </button>
     );
   }
@@ -2484,7 +2499,7 @@ export function QuickAddChipButton({ chip, date }: { chip: LocalFrequentChip; da
         label: t('diary.actions.undo'),
         onClick: () => undoFetcher.submit({ _intent: 'log-recent-undo', logId }, { method: 'post' }),
         // Every Undo is the same icon button, named by this label (M265/07).
-        icon: Undo2,
+        icon: 'undo',
       },
     });
   }, [logFetcher.data, undoFetcher, t, i18n.language]);
@@ -2539,6 +2554,7 @@ export function QuickAddChipButton({ chip, date }: { chip: LocalFrequentChip; da
           isLogging && 'pulse-soft',
         )}
       >
+        <BrandIcon name="add" className="size-4 text-muted-foreground" />
         {chip.carbStatus && (
           <span className={cn('h-2 w-2 shrink-0 rounded-full', carbStatusDotClass[chip.carbStatus])} />
         )}
@@ -2549,9 +2565,37 @@ export function QuickAddChipButton({ chip, date }: { chip: LocalFrequentChip; da
             lines tall; a food nobody can read is worse. `break-words` only
             breaks inside a word when the word alone cannot fit a line, so an
             ordinary name still breaks at its spaces. */}
-        <span className="min-w-0 break-words text-left">+ {displayFoodName(chip, i18n.language)}</span>
+        <span className="min-w-0 break-words text-left">{displayFoodName(chip, i18n.language)}</span>
       </button>
     </logFetcher.Form>
+  );
+}
+
+/** What each dot stands for, in grams of net carbs per 100 g. The figures are the tiers' own bounds. */
+const CARB_DOT_KEY = [
+  { status: 'low', bound: `≤ ${LOW_CARB_MAX_PER_100G} g` },
+  { status: 'moderate', bound: `≤ ${MODERATE_CARB_MAX_PER_100G} g` },
+  { status: 'high', bound: `> ${MODERATE_CARB_MAX_PER_100G} g` },
+] as const satisfies readonly { status: CarbStatus; bound: string }[];
+
+/** The key to the dots on the chips above it. A colour with no words beside it told nobody anything. */
+function CarbDotKey(): ReactElement {
+  const { t } = useTranslation();
+  return (
+    <p
+      data-slot="carb-dot-key"
+      className="!mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground"
+    >
+      {CARB_DOT_KEY.map(({ status, bound }) => (
+        <span key={status} className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono tabular-nums">
+          <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', carbStatusDotClass[status])} />
+          {bound}
+        </span>
+      ))}
+      <span>
+        <Figures text={t('diary.chips.dotKey')} />
+      </span>
+    </p>
   );
 }
 
@@ -2609,12 +2653,12 @@ function CopyFromYesterdayChip({
         /* Same treatment as the quick-add chip above — the label already swaps
            to "Copying…", the pulse is what keeps it from looking stuck. */
         className={cn(
-          'inline-flex min-h-11 max-w-full items-center gap-1.5 border border-dashed border-border bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground disabled:opacity-60',
+          'inline-flex min-h-11 max-w-full items-center gap-1.5 border border-dashed border-muted-foreground/45 bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground disabled:opacity-60',
           isCopying && 'pulse-soft',
         )}
       >
-        <Copy className="h-3.5 w-3.5 shrink-0" />
-        <span className="truncate">{isCopying ? t('diary.copy.copying') : label}</span>
+        <BrandIcon name="copy" className="h-3.5 w-3.5 shrink-0" />
+        <span className="truncate">{isCopying ? t('diary.copy.copying') : <Figures text={label} />}</span>
       </button>
     </copyFetcher.Form>
   );
@@ -2667,7 +2711,7 @@ function CopyFromYesterday({
             type="button"
             onClick={() => setIsPicking(true)}
             data-slot="copy-choose-entries"
-            className="inline-flex min-h-11 max-w-full items-center gap-1.5 border border-dashed border-border bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground"
+            className="inline-flex min-h-11 max-w-full items-center gap-1.5 border border-dashed border-muted-foreground/45 bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground"
           >
             {t('diary.copy.chooseEntries')}
           </button>
@@ -2773,7 +2817,7 @@ function CopyEntryPicker({
               {t('diary.copy.cancel')}
             </Button>
             <Button type="submit" size="sm" disabled={selectedIds.size === 0 || isCopying}>
-              {isCopying ? t('diary.copy.copying') : t('diary.copy.copySelected', { count: selectedIds.size })}
+              {isCopying ? t('diary.copy.copying') : <Figures text={t('diary.copy.copySelected', { count: selectedIds.size })} />}
             </Button>
           </div>
         </form>
@@ -3027,6 +3071,7 @@ export default function Diary({ loaderData }: Route.ComponentProps) {
 
       {showFavoriteChips && <QuickAddChips title={t('diary.chips.favorites')} chips={favoriteChips} date={date} />}
       {showFrequentChips && <QuickAddChips title={t('diary.chips.quickAdd')} chips={frequentChips} date={date} />}
+      {[...favoriteChips, ...frequentChips].some((chip) => chip.carbStatus !== null) && <CarbDotKey />}
 
       {canCopyYesterday && (
         <CopyFromYesterday

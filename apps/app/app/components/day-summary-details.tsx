@@ -29,7 +29,8 @@ import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
-import { ChevronDown, Plus } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 import type { DaySummary } from '#app/models/food-log-summary';
 import type {
   CarbImpact,
@@ -81,10 +82,13 @@ type VerdictTone = 'muted' | 'primary' | 'amber';
  * the tier says so in words. Because two carb tiers therefore share a hue AND
  * the same fixed wash, colour is never the discriminator: the three-bar meter
  * beside the label carries the level, and the label states it in words.
+ *
+ * The chip stands on the hero's graph paper, so its wash lies on a solid card
+ * colour: a see-through one let the grid lines run through the words.
  */
 const VERDICT_CHIP_CLASS = {
-  muted: 'border-border bg-muted/50 text-muted-foreground',
-  primary: 'border-primary/35 bg-primary/10 text-primary',
+  muted: 'border-border bg-card bg-linear-to-r from-muted/50 to-muted/50 text-muted-foreground',
+  primary: 'border-primary/35 bg-card bg-linear-to-r from-primary/10 to-primary/10 text-primary',
   amber: 'border-accent-amber-border bg-accent-amber-surface text-accent-amber',
 } satisfies Record<VerdictTone, string>;
 
@@ -292,11 +296,11 @@ function SuggestionRow({
       className="group flex items-center gap-3 border border-border bg-card px-3 py-2.5 transition-colors hover:border-primary/50 hover:bg-primary/5"
     >
       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
-        <Plus className="h-4 w-4" aria-hidden="true" />
+        <BrandIcon name="add" className="h-4 w-4" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium text-foreground">{suggestion.food.name}</span>
-        <span className="block text-xs text-muted-foreground tabular-nums">
+        <span className="block text-xs text-muted-foreground font-mono tabular-nums">
           {Math.round(suggestion.servingGrams)} g · {describeSuggestion(suggestion, nutrient, (value) => formatMacroNumberIn(i18n.language, value), t)}
         </span>
       </span>
@@ -423,16 +427,14 @@ export function SuggestionsDisclosure({
         aria-controls={panelId}
         className="flex min-h-11 w-full items-center justify-between gap-2 border border-primary/25 bg-card/60 px-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-card"
       >
-        <span>{t(SUGGESTION_DISCLOSURE_KEY[dominant.nutrient], { count: suggestions.length })}</span>
+        <Figures text={t(SUGGESTION_DISCLOSURE_KEY[dominant.nutrient], { count: suggestions.length })} />
         {/* The chevron's rotation is `motion-safe:`-gated, so a reduced-motion
             visitor gets the state change without the spin. */}
-        <ChevronDown
+        <BrandIcon name="chevron-down"
           className={cn(
             'h-4 w-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200',
             isOpen && 'rotate-180',
-          )}
-          aria-hidden="true"
-        />
+          )} />
       </button>
       {isOpen && (
         <div id={panelId} className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1">
@@ -547,10 +549,10 @@ export function MacroBreakdown({ grams, basis }: { grams: MacroRatioGrams; basis
             key={key}
             data-slot="macro-share-cell"
             data-macro={key}
-            className={cn(DATA_ROW_CLASS, 'min-w-0 flex-wrap gap-x-1.5 gap-y-0 p-2', isReserved && 'invisible')}
+            className={cn(DATA_ROW_CLASS, 'min-w-0 flex-wrap gap-x-1.5 gap-y-0 p-2', key === 'fiber' && 'order-last', isReserved && 'invisible')}
           >
             <span className={cn(DATA_ROW_DOT_CLASS, 'size-2.5', MACRO_DOT_CLASS[key])} aria-hidden="true" />
-            <dt className={cn(DATA_ROW_LABEL_CLASS, 'min-w-0 break-words text-[11px] uppercase tracking-[0.08em]')}>
+            <dt className={cn(DATA_ROW_LABEL_CLASS, 'min-w-0 break-words font-label text-[11px] uppercase tracking-[0.08em]')}>
               {t(labelKey)}
             </dt>
             <dd data-slot="macro-share" className={cn(DATA_ROW_VALUE_CLASS, 'text-foreground')}>
@@ -616,7 +618,7 @@ export function WhatYouAte({
       <div className="space-y-1">
         {kcalLine}
         <p className="text-xs text-muted-foreground">{t('diary.drilldown.netCarbsMeaning')}</p>
-        <p className="text-xs text-muted-foreground">{t('diary.drilldown.fiberEnergyNote')}</p>
+        <p className="text-xs text-muted-foreground"><Figures text={t('diary.drilldown.fiberEnergyNote')} /></p>
         {caveat && <p className="text-xs text-muted-foreground">{caveat}</p>}
       </div>
       {/*

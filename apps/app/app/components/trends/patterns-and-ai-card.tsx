@@ -9,15 +9,35 @@
  */
 import { useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Copy, FileText, FlaskConical } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 
 import { Link } from '#app/components/link';
 import { SectionEyebrow } from '#app/components/typography';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { Switch } from '#app/components/ui/switch';
 import type { LocalStoreSnapshot } from '#app/lib/local-store';
 import { buildCopyForMyAiDigest } from '#app/lib/ai-digest';
-import type { PatternFinderResult } from '#app/lib/pattern-finder';
+import type { LagBucket, PatternFinderResult, PatternSuggestion } from '#app/lib/pattern-finder';
+
+/** Days with a check-in the finder needs before its "nothing stood out" means something. */
+const DAYS_TO_COMPARE = 14;
+
+/** What each signal is called on the card. The finder's own sentence is English, for the digest and the agents. */
+const SIGNAL_LABEL_KEYS = {
+  polyols_sugar_alcohols: 'patterns.signals.polyols',
+  dairy: 'patterns.signals.dairy',
+  wheat_gluten: 'patterns.signals.wheat',
+  alcohol: 'patterns.signals.alcohol',
+  late_caffeine: 'patterns.signals.caffeine',
+  low_fiber_or_hydration_day: 'patterns.signals.fiber',
+} as const satisfies Record<PatternSuggestion['signal'], string>;
+
+const WINDOW_LABEL_KEYS = {
+  '0_12h': 'patterns.windows.short',
+  '12_48h': 'patterns.windows.long',
+} as const satisfies Record<LagBucket, string>;
 
 export interface PatternsAndAiCardsProps {
   patternResult: PatternFinderResult;
@@ -53,13 +73,29 @@ export function PatternsAndAiCards({
       <Card data-slot="patterns-worth-testing-card">
         <CardHeader>
           <CardTitle>{t('patterns.heading')}</CardTitle>
-          <CardDescription>{patternResult.note}</CardDescription>
+          <CardDescription>{t('patterns.description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {patternResult.suggestion !== null ? (
             <div className="space-y-3 border border-border bg-muted/40 p-3">
               <SectionEyebrow>{t('patterns.worthTestingBadge')}</SectionEyebrow>
-              <p className="text-sm text-foreground">{patternResult.suggestion.prompt}</p>
+              <div className="space-y-1">
+                <p className="text-sm font-medium text-foreground">{t(SIGNAL_LABEL_KEYS[patternResult.suggestion.signal])}</p>
+                <p className="text-sm text-muted-foreground">
+                  <Figures text={t(WINDOW_LABEL_KEYS[patternResult.suggestion.bucket])} />
+                </p>
+              </div>
+              <p className="text-sm text-foreground">
+                <Figures
+                  text={t('patterns.counts', {
+                    badExposed: patternResult.suggestion.badDaysExposed,
+                    badTotal: patternResult.suggestion.badDaysTotal,
+                    normalExposed: patternResult.suggestion.normalDaysExposed,
+                    normalTotal: patternResult.suggestion.normalDaysTotal,
+                  })}
+                />
+              </p>
+              <p className="text-xs text-muted-foreground">{t('patterns.notCause')}</p>
               {patternResult.coverage === 'partial' && (
                 <p className="text-xs text-muted-foreground">{t('patterns.partialCoverage')}</p>
               )}
@@ -67,15 +103,15 @@ export function PatternsAndAiCards({
                 <Link
                   to={`/experiments?subject=${encodeURIComponent(patternResult.suggestion.signal)}&signal=${encodeURIComponent(patternResult.suggestion.signal)}`}
                 >
-                  <FlaskConical className="h-4 w-4" aria-hidden="true" />
+                  <BrandIcon name="experiments" className="h-4 w-4" />
                   {t('patterns.startExperiment')}
                 </Link>
               </Button>
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">
-              {patternResult.checkedDays < 14
-                ? t('patterns.insufficient', { count: patternResult.checkedDays })
+              {patternResult.checkedDays < DAYS_TO_COMPARE
+                ? <Figures text={t('patterns.insufficient', { count: patternResult.checkedDays })} />
                 : t('patterns.noneStandingOut')}
             </p>
           )}
@@ -84,12 +120,12 @@ export function PatternsAndAiCards({
             <Button asChild variant="outline" className="min-h-11">
               <Link to="/check-in">
                 {t('checkIn.title')}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <BrandIcon name="arrow-right" className="h-3.5 w-3.5" />
               </Link>
             </Button>
             <Button asChild variant="outline" className="min-h-11">
               <Link to="/experiments">
-                <FlaskConical className="h-4 w-4" aria-hidden="true" />
+                <BrandIcon name="experiments" className="h-4 w-4" />
                 {t('patterns.openExperiments')}
               </Link>
             </Button>
@@ -100,59 +136,29 @@ export function PatternsAndAiCards({
       <Card data-slot="copy-for-ai-card">
         <CardHeader>
           <CardTitle>{t('patterns.copyAiHeading')}</CardTitle>
-          <CardDescription>{t('patterns.copyAiDescription')}</CardDescription>
+          <CardDescription><Figures text={t('patterns.copyAiDescription')} /></CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <button
-              type="button"
-              role="switch"
-              aria-checked={includeCheckins}
-              onClick={() => setIncludeCheckins((prev) => !prev)}
-              className="flex min-h-11 w-full items-center justify-between gap-3 border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted/50"
-            >
-              <span>{t('patterns.includeCheckins')}</span>
-              <span
-                aria-hidden="true"
-                className={
-                  includeCheckins
-                    ? 'inline-flex h-5 w-9 shrink-0 items-center justify-end rounded-full bg-foreground p-0.5 transition-colors'
-                    : 'inline-flex h-5 w-9 shrink-0 items-center justify-start rounded-full bg-input p-0.5 transition-colors'
-                }
-              >
-                <span className="h-4 w-4 rounded-full bg-background" />
-              </span>
-            </button>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={includePantry}
-              onClick={() => setIncludePantry((prev) => !prev)}
-              className="flex min-h-11 w-full items-center justify-between gap-3 border border-border px-3 py-2 text-left text-sm transition-colors hover:bg-muted/50"
-            >
-              <span>{t('patterns.includePantry')}</span>
-              <span
-                aria-hidden="true"
-                className={
-                  includePantry
-                    ? 'inline-flex h-5 w-9 shrink-0 items-center justify-end rounded-full bg-foreground p-0.5 transition-colors'
-                    : 'inline-flex h-5 w-9 shrink-0 items-center justify-start rounded-full bg-input p-0.5 transition-colors'
-                }
-              >
-                <span className="h-4 w-4 rounded-full bg-background" />
-              </span>
-            </button>
+            <label className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 border border-border px-3 py-2 text-sm transition-colors hover:bg-muted/50">
+              {t('patterns.includeCheckins')}
+              <Switch checked={includeCheckins} onCheckedChange={setIncludeCheckins} />
+            </label>
+            <label className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 border border-border px-3 py-2 text-sm transition-colors hover:bg-muted/50">
+              {t('patterns.includePantry')}
+              <Switch checked={includePantry} onCheckedChange={setIncludePantry} />
+            </label>
           </div>
 
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" className="min-h-11" onClick={() => void handleCopyForAi()}>
-              <Copy className="h-4 w-4" aria-hidden="true" />
-              {t('patterns.copyAiButton')}
+              <BrandIcon name="copy" className="h-4 w-4" />
+              <Figures text={t('patterns.copyAiButton')} />
             </Button>
             <Button asChild variant="outline" className="min-h-11">
               <Link to="/summary">
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                {t('patterns.openSummary')}
+                <BrandIcon name="clinician-brief" className="h-4 w-4" />
+                <Figures text={t('patterns.openSummary')} />
               </Link>
             </Button>
           </div>

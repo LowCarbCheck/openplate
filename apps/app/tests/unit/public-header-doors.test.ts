@@ -93,7 +93,7 @@ describe('the open instance header is unchanged', () => {
 describe('the source icon left the header, and the footer link stayed', () => {
   it('carries no GitHub icon at all', () => {
     assert.ok(!HEADER.includes('Github'), 'the icon and its import are gone');
-    assert.ok(!HEADER.includes('lucide-react'), 'and so is the icon package it came from');
+    assert.ok(!HEADER.includes('open-source'), 'and so is the brand icon that stands for it');
   });
 
   it('keeps the footer Source link, which was always the labelled copy', () => {

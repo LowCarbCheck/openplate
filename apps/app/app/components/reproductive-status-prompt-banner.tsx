@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarDays, X } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
 import { shouldPromptStatusUpdate } from '#app/lib/reproductive-status-nudge';
@@ -62,7 +62,7 @@ export function ReproductiveStatusPromptBanner({
         className,
       )}
     >
-      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <BrandIcon name="calendar" className="mt-0.5 h-4 w-4 shrink-0" />
       <span className="flex-1">
         {message}{' '}
         <Link to="/settings/life-phase" className="underline underline-offset-2 hover:no-underline">
@@ -75,7 +75,7 @@ export function ReproductiveStatusPromptBanner({
         onClick={() => setIsDismissed(true)}
         className="shrink-0 p-0.5 text-accent-amber/70 hover:text-accent-amber"
       >
-        <X className="h-4 w-4" />
+        <BrandIcon name="close" className="h-4 w-4" />
       </button>
     </output>
   );

@@ -23,7 +23,7 @@
  * `EatingStyleCautionNote`.
  */
 import { useTranslation } from 'react-i18next';
-import { Baby, TriangleAlert } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { cn } from '#app/lib/utils';
 import type { FoodCaution } from '#app/lib/food-cautions';
 
@@ -47,7 +47,7 @@ export function FoodCautionChip({ caution, className }: { caution: FoodCaution; 
   const { t } = useTranslation();
   // Two icons, one per kind (D5a): the pregnancy chip and the allergen chip
   // sit in the same row and must be told apart without reading.
-  const Icon = caution.kind === 'allergen' ? TriangleAlert : Baby;
+  const icon = caution.kind === 'allergen' ? 'alert' : 'child';
   return (
     <span
       data-slot={FOOD_CAUTION_CHIP_SLOT}
@@ -61,7 +61,7 @@ export function FoodCautionChip({ caution, className }: { caution: FoodCaution; 
         className,
       )}
     >
-      <Icon aria-hidden="true" className="mt-0.5 size-3 shrink-0" />
+      <BrandIcon name={icon} className="mt-0.5 size-3 shrink-0" />
       <span>{t(cautionTextKey(caution))}</span>
     </span>
   );

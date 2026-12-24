@@ -102,7 +102,7 @@ describe('motion is opt-in, exactly as the house pattern already is', () => {
 describe('each keyframe returns to the frame it started on', () => {
   // `wtl-scan` went with the label card's panel drawing on 2026-09-08, when
   // the two photo tasks merged (amends ADR-0005). The speak card that replaced
-  // it borrows lucide's microphone and animates nothing, which is a complete
+  // it borrows the brand set's microphone and animates nothing, which is a complete
   // drawing at rest exactly like the other two.
   const KEYFRAMES = ['wtl-shutter', 'wtl-focus'];
 

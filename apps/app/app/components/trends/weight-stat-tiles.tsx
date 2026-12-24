@@ -14,14 +14,14 @@
  *   row says why. It used to be a tile whose figure slot held that sentence,
  *   five lines of it in a third of the card, stretching its neighbours.
  *
- * Every figure is `tabular-nums` in the page's own body face, and never the
- * brand role. The comment here used to name `font-sans` and to allow the serif
- * on a hero number; both went in M243. The body role is one face now
- * (`--font-body`), and the `Wordmark` component is the only thing in the app
- * that may ask for the brand role. The tile itself is `StatTile`.
+ * Every figure is `font-mono tabular-nums` and its label is Inter (DESIGN.md
+ * section 4). Never the brand role: the `Wordmark` component is the only thing
+ * in the app that may ask for it. The tile itself is `StatTile`.
  */
+import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Link } from '#app/components/link';
 import {
   STAT_FIGURE_CLASS,
@@ -67,7 +67,7 @@ export function WeightStatTiles({
             </p>
             {progress.latestDate !== null && (
               <p className={STAT_NOTE_CLASS}>
-                {t('trends.weight.stat.latestOn', { date: formatDayLabel(progress.latestDate, language) })}
+                <Figures text={t('trends.weight.stat.latestOn', { date: formatDayLabel(progress.latestDate, language) })} />
               </p>
             )}
           </StatTile>
@@ -75,7 +75,7 @@ export function WeightStatTiles({
 
         {progress.changeKg !== null && (
           <StatTile label={t('trends.weight.stat.change')}>
-            <p className={STAT_FIGURE_CLASS}>{formatSignedDelta({ kg: progress.changeKg, unit, language, t })}</p>
+            <ChangeFigure kg={progress.changeKg} unit={unit} language={language} />
           </StatTile>
         )}
 
@@ -83,7 +83,7 @@ export function WeightStatTiles({
           <StatTile label={t('trends.weight.stat.toTarget')}>
             {progress.hasReachedTarget || progress.toTargetKg === null ?
               <p className="flex items-center gap-1.5 text-base font-semibold">
-                <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <BrandIcon name="check" className="h-4 w-4 shrink-0" />
                 {t('trends.weight.stat.atTarget')}
               </p>
             : <p className={STAT_FIGURE_CLASS}>
@@ -110,20 +110,17 @@ export function WeightStatTiles({
 /**
  * A signed delta in the reader's unit, `−1.8` / `+0.4` / "no change". Uses the
  * app's existing U+2212 minus convention (see `weekly-recap-card.tsx`) rather
- * than a hyphen, so the sign lines up with the digits.
+ * than a hyphen, so the sign lines up with the digits. The unit is drawn as
+ * light as the units in the two tiles beside it.
  */
-function formatSignedDelta({
-  kg,
-  unit,
-  language,
-  t,
-}: {
-  kg: number;
-  unit: WeightUnit;
-  language: string;
-  t: (key: string) => string;
-}): string {
+function ChangeFigure({ kg, unit, language }: { kg: number; unit: WeightUnit; language: string }): ReactElement {
+  const { t } = useTranslation();
   const value = roundWeightForDisplay(fromKg(kg, unit));
-  if (value === 0) return t('trends.recap.noChange');
-  return `${value > 0 ? '+' : '−'}${formatMacroNumberIn(language, Math.abs(value))} ${unit}`;
+  if (value === 0) return <p className={STAT_FIGURE_CLASS}>{t('trends.recap.noChange')}</p>;
+  return (
+    <p className={STAT_FIGURE_CLASS}>
+      {value > 0 ? '+' : '−'}
+      {formatMacroNumberIn(language, Math.abs(value))} <span className={STAT_UNIT_CLASS}>{unit}</span>
+    </p>
+  );
 }

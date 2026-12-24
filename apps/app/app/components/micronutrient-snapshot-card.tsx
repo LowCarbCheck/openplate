@@ -53,6 +53,7 @@
 import { useId, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
+import { Figures } from '#app/components/figures';
 import {
   CHIP_NEUTRAL,
   DATA_ROW_CLASS,
@@ -249,8 +250,8 @@ function ReadyBody({
   const shown = detailLayerOf({ snapshot, isLoading });
   return (
     <>
-      <p className="text-sm font-medium tabular-nums">
-        {t('nutrients.hero.covered', { covered: snapshot.coveredCount, total: snapshot.totalCount })}
+      <p className="text-sm font-medium">
+        <Figures text={t('nutrients.hero.covered', { covered: snapshot.coveredCount, total: snapshot.totalCount })} />
       </p>
       <div data-slot="micronutrient-snapshot-detail" data-layer={shown} className="grid *:col-start-1 *:row-start-1">
         {/* Without body metrics the answer is known from the first paint and
@@ -270,9 +271,9 @@ function ReadyBody({
           <div className="space-y-2">
             <Reason>
               <p>
-                {t('nutrients.snapshot.noGaps', {
+                <Figures text={t('nutrients.snapshot.noGaps', {
                   share: formatSharePercent(SUGGESTION_SHARE_CEILING, { language: i18next.language }),
-                })}
+                })} />
               </p>
             </Reason>
             {snapshot.overLimits.length > 0 && (
@@ -302,7 +303,7 @@ function ReadyBody({
         </Layer>
         <Layer isShown={shown === 'age-out-of-bands'}>
           <Reason>
-            <p>{t('nutrients.reference.ageOutOfBands')}</p>
+            <p><Figures text={t('nutrients.reference.ageOutOfBands')} /></p>
           </Reason>
         </Layer>
       </div>
@@ -422,7 +423,7 @@ export function MicronutrientSnapshotCard({
       >
         {scope.kind === 'day' ?
           t('nutrients.snapshot.linkDay')
-        : t('nutrients.snapshot.linkRange', { days: scope.days })}
+        : <Figures text={t('nutrients.snapshot.linkRange', { days: scope.days })} />}
       </Link>
     </section>
   );

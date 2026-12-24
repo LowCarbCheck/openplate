@@ -20,7 +20,8 @@ import { useFetcher } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { publishStatus } from '#app/lib/status';
 import i18n from '#app/i18n/i18n';
-import { BookMarked, Trash2, Utensils } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 import { randomUuid } from '#app/lib/uuid';
 import { mealTypeForTime } from '#app/lib/meal-time';
 import { todayInTimezone } from '#app/lib/user-days';
@@ -184,7 +185,7 @@ function SavedMealRow({ meal }: { meal: LocalSavedMeal }) {
           <p data-slot="saved-meal-name" className="line-clamp-2 text-sm font-medium">
             {meal.name}
           </p>
-          <p className="text-xs text-muted-foreground">{t('meals.itemCount', { count: meal.items.length })}</p>
+          <p className="text-xs text-muted-foreground"><Figures text={t('meals.itemCount', { count: meal.items.length })} /></p>
         </div>
         {/* A thumb's width apart, and a thumb each; `md` puts the compact
             pair back for a pointer. */}
@@ -193,7 +194,7 @@ function SavedMealRow({ meal }: { meal: LocalSavedMeal }) {
             <input type="hidden" name="_intent" value="log-meal" />
             <input type="hidden" name="mealId" value={meal.id} />
             <Button type="submit" variant="outline" size="sm" className="h-11 md:h-8" disabled={isLogging}>
-              <Utensils className="h-4 w-4" />
+              <BrandIcon name="meal" className="h-4 w-4" />
               {isLogging ? t('meals.logging') : t('meals.logNow')}
             </Button>
           </logFetcher.Form>
@@ -206,7 +207,7 @@ function SavedMealRow({ meal }: { meal: LocalSavedMeal }) {
                 className="size-11 md:size-8"
                 aria-label={t('meals.removeAria', { name: meal.name })}
               >
-                <Trash2 className="h-4 w-4" />
+                <BrandIcon name="trash" className="size-4 text-muted-foreground" />
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
@@ -257,13 +258,13 @@ export default function Meals({ loaderData }: Route.ComponentProps) {
      * and already reserves the bottom bar's height in its own padding. A
      * viewport-sized child would run that reservation over twice.
      */
-    <div data-slot="meals-page" className="mx-auto flex min-h-full max-w-xl flex-col gap-4">
+    <div data-slot="meals-page" className="mx-auto flex min-h-full max-w-2xl flex-col gap-4">
       {/* No own heading: the app chrome already renders this route's title
           from `handle.title` — see `settings.data.tsx` for the same pattern. */}
       <p className="text-sm text-muted-foreground">{t('meals.description')}</p>
       {meals.length === 0 && (
         <div className="flex flex-col items-center gap-2 border border-dashed p-8 text-center">
-          <BookMarked className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
+          <BrandIcon name="saved" className="h-6 w-6 text-muted-foreground" />
           {/* The two halves of what used to be one sentence. Split so the
               second one can be said on its own below, where the first one
               ("you haven't saved a meal yet") would simply be untrue. */}

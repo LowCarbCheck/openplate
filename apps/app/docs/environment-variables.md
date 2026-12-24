@@ -233,7 +233,7 @@ The core server container, `ghcr.io/lowcarbcheck/openplate-core`. It needs two v
 | `SYNC_SHARING` | `false` | `true` turns on sharing a diary with a clinician. | |
 | `SYNC_RESEARCH` | `false` | `true` turns on research contributions and the study console. | [Sync](sync.md) |
 | `SYNC_HOUSEHOLDS` | `false` | `true` turns on encrypted shared household vaults (`/v1/households/*`, `/household`, up to 6 adult members). | [Sync](sync.md#sharing-a-kitchen-with-a-household) |
-| `MCP_ENABLED` | `false` | `true` turns on hosted MCP Agent View, Write Inbox, scoped tokens, `/settings/mcp`, and `POST /mcp`. | [MCP server](mcp.md#3-hosted-mcp-on-a-core-server) |
+| `MCP_ENABLED` | `false` | `true` turns on hosted MCP: `POST /mcp` on the core server, and the agent view, scoped tokens and write inbox on `/settings/mcp`. The connection guide on that page shows either way. | [MCP server](mcp.md#3-hosted-mcp-on-a-core-server) |
 
 ### Logging and other
 

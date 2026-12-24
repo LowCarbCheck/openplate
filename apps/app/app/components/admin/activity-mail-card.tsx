@@ -25,7 +25,8 @@
  */
 import { useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import type { InstanceSettingsState } from '#app/components/admin/instance-settings-card';
 import { Button } from '#app/components/ui/button';
@@ -158,7 +159,7 @@ export function ActivityMailCard({
                     isDaysValid ? 'invisible min-h-5 text-sm' : 'min-h-5 text-sm text-red-600 dark:text-red-400'
                   }
                 >
-                  {t('admin.activityMail.daysRange', { min: bounds.min, max: bounds.max })}
+                  <Figures text={t('admin.activityMail.daysRange', { min: bounds.min, max: bounds.max })} />
                 </p>
               </div>
 
@@ -186,7 +187,7 @@ export function ActivityMailCard({
             {failure !== null && <span className="text-red-600 dark:text-red-400">{failure}</span>}
           </output>
           <Button type="button" className="h-11" disabled={state === 'working'} onClick={save}>
-            {state === 'working' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {state === 'working' && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
             {state === 'working' ? t('admin.activityMail.saving') : t('admin.activityMail.save')}
           </Button>
         </div>

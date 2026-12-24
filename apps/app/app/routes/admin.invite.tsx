@@ -41,13 +41,15 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getCollectionProps, getFormProps, getInputProps, getSelectProps, useForm } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
-import { Loader2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { NotAnAdministratorCard } from '#app/components/admin/not-an-administrator';
 import { InviteResult } from '#app/components/admin/invite-result';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
 import { Input } from '#app/components/ui/input';
+import { NativeSelect } from '#app/components/ui/native-select';
 import { Label } from '#app/components/ui/label';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import {
@@ -81,7 +83,7 @@ export default function AdminInvite() {
           <CardTitle>{t('admin.invite.title')}</CardTitle>
         </CardHeader>
         <CardContent className="flex justify-center py-4" aria-busy="true">
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-hidden="true" />
+          <BrandIcon name="loader" className="h-5 w-5 animate-spin text-muted-foreground" />
           <span className="sr-only">{t('chrome.loading')}</span>
         </CardContent>
       </Card>
@@ -228,13 +230,13 @@ function AdminInviteForm({ trialScans, mail }: AdminInviteFormProps) {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor={fields.role.id}>{t('admin.role.label')}</Label>
-              <select
+              <NativeSelect
                 {...getSelectProps(fields.role)}
-                className="h-11 w-full border border-input bg-background px-3 text-sm"
+                className="md:h-11"
               >
                 <option value="member">{t('admin.role.standard')}</option>
                 <option value="admin">{t('admin.role.admin')}</option>
-              </select>
+              </NativeSelect>
             </div>
 
             {/* The picked grant reveals its own field: a standing allowance is
@@ -243,7 +245,7 @@ function AdminInviteForm({ trialScans, mail }: AdminInviteFormProps) {
               <div className="space-y-2">
                 <Label htmlFor={fields.dailyAiLimit.id}>{t('admin.invite.allowanceLabel')}</Label>
                 <Input {...getInputProps(fields.dailyAiLimit, { type: 'number' })} min={0} step={1} className="h-11" />
-                <p className="text-xs text-muted-foreground">{t('admin.invite.allowanceHint')}</p>
+                <p className="text-xs text-muted-foreground"><Figures text={t('admin.invite.allowanceHint')} /></p>
               </div>
             )}
           </div>
@@ -257,7 +259,7 @@ function AdminInviteForm({ trialScans, mail }: AdminInviteFormProps) {
               step={1}
               className="h-11 sm:max-w-[10rem]"
             />
-            <p className="text-xs text-muted-foreground">{t('admin.invite.expiryHint')}</p>
+            <p className="text-xs text-muted-foreground"><Figures text={t('admin.invite.expiryHint')} /></p>
             {fields.expiresInDays.errors !== undefined && (
               <p className="text-sm text-red-600 dark:text-red-400">{fields.expiresInDays.errors}</p>
             )}
@@ -267,7 +269,7 @@ function AdminInviteForm({ trialScans, mail }: AdminInviteFormProps) {
 
           <div className="flex flex-col gap-2 sm:flex-row">
             <Button type="submit" className="h-11" disabled={state.kind === 'working'}>
-              {state.kind === 'working' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              {state.kind === 'working' && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
               {state.kind === 'working' ? t('admin.invite.sending') : t('admin.invite.submit')}
             </Button>
             <Button type="button" variant="ghost" className="h-11" onClick={() => void navigate('/admin')}>

@@ -168,8 +168,8 @@ describe('BottomNav', () => {
     assert.ok(html.includes('rounded-full'), 'the flagship action is a circle');
     assert.ok(html.includes('bg-primary text-primary-foreground'), 'filled with the brand, not an outline');
     assert.ok(html.includes('ring-background'), 'ringed so it reads as lifted off the bar');
-    assert.ok(html.includes('lucide-plus'), 'the glyph is a plus, not a camera');
-    assert.ok(!html.includes('lucide-camera'), 'no camera glyph is left in the bar');
+    assert.ok(html.includes('data-icon="add"'), 'the glyph is a plus, not a camera');
+    assert.ok(!html.includes('data-icon="camera"'), 'no camera glyph is left in the bar');
   });
 
   it("lifts the plus on the add screens, motion-safe, and nowhere else", () => {

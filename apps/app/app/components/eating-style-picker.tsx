@@ -12,14 +12,14 @@
  * number renders no input for it, so the submission carries no stale answer
  * that `applyEatingStyle` would then have to ignore.
  */
-import { useTranslation, Trans } from 'react-i18next';
+import { Figures } from '#app/components/figures';import { useTranslation, Trans } from 'react-i18next';
 import { EATING_STYLES, eatingStyle, STYLE_CAUTION_SOURCE_URL, type EatingStyleId } from '#app/lib/eating-style';
 import { CARB_SUB_PRESETS } from '#app/lib/eating-style-form';
 import { FieldError } from '#app/components/field-error';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
+import { choiceChipClass } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
-import { CHIP_NEUTRAL } from '#app/components/list-row';
 
 /** The Conform metadata a sub question needs, passed as plain values so this file never imports Conform. */
 export interface StyleFieldMeta {
@@ -51,20 +51,6 @@ function styleRowClass(isSelected: boolean): string {
   return cn(
     'block cursor-pointer border p-3 transition-colors',
     isSelected ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40',
-  );
-}
-
-/**
- * The 20/50/100 chip recipe, matching the goals card's one-tap chips.
- *
- * Unchosen chips take `CHIP_NEUTRAL` (M243 spec 05b, decision 3), so the three
- * ceilings on offer are three quiet keys and only the one in force is teal.
- */
-function carbChipClass(isSelected: boolean): string {
-  return cn(
-    CHIP_NEUTRAL,
-    'inline-flex min-h-11 cursor-pointer items-center justify-center border border-transparent px-4 py-2 text-xs font-medium transition-colors hover:bg-muted/70',
-    isSelected && 'border-primary bg-primary text-primary-foreground',
   );
 }
 
@@ -101,7 +87,9 @@ export function EatingStylePicker({
                   className="sr-only"
                 />
                 <span className="block text-sm font-medium">{t(style.labelKey)}</span>
-                <span className="block text-xs text-muted-foreground">{t(style.detailKey)}</span>
+                <span className="block text-xs text-muted-foreground">
+                  <Figures text={t(style.detailKey)} />
+                </span>
               </label>
             );
           })}
@@ -118,7 +106,7 @@ export function EatingStylePicker({
               const value = String(preset.ceiling);
               const isSelected = carbPresetCeiling === value;
               return (
-                <label key={preset.id} className={carbChipClass(isSelected)}>
+                <label key={preset.id} className={cn('cursor-pointer', choiceChipClass(isSelected))}>
                   <input
                     type="radio"
                     name={carbField.name}
@@ -127,7 +115,12 @@ export function EatingStylePicker({
                     onChange={() => onCarbPresetCeilingChange(value)}
                     className="sr-only"
                   />
-                  {t('onboarding.carbPreset.chipWithCeiling', { label: t(preset.labelKey), ceiling: preset.ceiling })}
+                  <Figures
+                    text={t('onboarding.carbPreset.chipWithCeiling', {
+                      label: t(preset.labelKey),
+                      ceiling: preset.ceiling,
+                    })}
+                  />
                 </label>
               );
             })}

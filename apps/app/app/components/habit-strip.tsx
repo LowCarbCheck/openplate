@@ -8,10 +8,12 @@
  * week tile can render THE strip rather than a second copy of the same dots
  * (and a second, drifting `HABIT_DOT_CLASS` map).
  */
-import type { ReactElement } from 'react';
+import { useMemo, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import type { HabitStripDay, HabitStripStatus } from '#app/models/habit-strip';
+import { dateLabelLocale } from '#app/i18n/date-locale';
 import { cn } from '#app/lib/utils';
 
 /**
@@ -21,12 +23,16 @@ import { cn } from '#app/lib/utils';
  */
 type Translate = (key: string, params?: Readonly<Record<string, string | number | boolean | Date>>) => string;
 
-/** Dot fill per state — teal for met/logged, amber (never red) for over, hollow for none. */
+/**
+ * The mark per state: a teal dot for met/logged, an amber SQUARE (never red) for
+ * over, a hollow dot for none. The shape says "over" to an eye that does not
+ * tell amber from teal.
+ */
 const HABIT_DOT_CLASS = {
-  met: 'bg-primary',
-  logged: 'bg-primary',
+  met: 'rounded-full bg-primary',
+  logged: 'rounded-full bg-primary',
   over: 'bg-accent-amber',
-  none: 'border border-muted-foreground/30',
+  none: 'rounded-full border border-muted-foreground/60',
 } satisfies Record<HabitStripStatus, string>;
 
 /** Screen-reader suffix describing a day's dot state. */
@@ -82,7 +88,11 @@ export function HabitStrip({
    */
   dense?: boolean;
 }): ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const weekday = useMemo(
+    () => new Intl.DateTimeFormat(dateLabelLocale(i18n.language), { timeZone: 'UTC', weekday: 'short' }),
+    [i18n.language],
+  );
   return (
     <div className="space-y-1.5">
       <div className={cn('flex flex-col gap-1.5', !dense && 'md:flex-row md:items-center md:gap-3')}>
@@ -95,13 +105,22 @@ export function HabitStrip({
               title={day.date}
               aria-label={habitDayLabel(day, t)}
               className={cn(
-                'flex min-h-11 grow items-center justify-center px-0.5 py-1',
-                !dense && 'md:min-h-0 md:grow-0 md:p-1',
+                'flex min-h-11 grow basis-0 flex-col items-center justify-center gap-1.5 px-0.5 py-1',
+                !dense && 'md:min-h-0 md:min-w-9 md:grow-0 md:p-1',
               )}
             >
               <span
+                aria-hidden="true"
                 className={cn(
-                  'h-2.5 w-2.5 rounded-full transition-colors',
+                  'font-label text-[11px] leading-none',
+                  day.isToday ? 'font-bold text-foreground' : 'text-muted-foreground',
+                )}
+              >
+                {weekday.format(new Date(`${day.date}T00:00:00Z`))}
+              </span>
+              <span
+                className={cn(
+                  'h-2.5 w-2.5 transition-colors',
                   HABIT_DOT_CLASS[day.status],
                   day.isToday && 'ring-2 ring-primary/40 ring-offset-1 ring-offset-background',
                 )}
@@ -112,7 +131,7 @@ export function HabitStrip({
         <span className="text-xs text-muted-foreground">
           {loggedCount === 0 && emptyLabel !== undefined ?
             emptyLabel
-          : t('diary.habit.summary', { logged: loggedCount, total: days.length })}
+          : <Figures text={t('diary.habit.summary', { logged: loggedCount, total: days.length })} />}
         </span>
       </div>
       {showLegend && hasCeiling && (
@@ -121,7 +140,7 @@ export function HabitStrip({
             <span className="h-2 w-2 rounded-full bg-primary" /> {t('diary.habit.underGoal')}
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-accent-amber" /> {t('diary.habit.overGoal')}
+            <span className="h-2 w-2 bg-accent-amber" /> {t('diary.habit.overGoal')}
           </span>
         </div>
       )}

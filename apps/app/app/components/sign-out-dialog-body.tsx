@@ -103,7 +103,7 @@
  */
 import { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { EraseNoticeText } from '#app/components/erase-notice-text';
 import {
@@ -430,7 +430,7 @@ export default function SignOutDialogBody({ readDeadlineMs = UNSENT_READ_DEADLIN
                 <p
                   data-slot="sign-out-error"
                   role="alert"
-                  className="[grid-area:1/1] text-sm leading-relaxed text-destructive"
+                  className="[grid-area:1/1] text-sm leading-relaxed text-destructive-ink"
                 >
                   {hasEraseFailed ? t('signOut.eraseFailed') : null}
                 </p>
@@ -447,7 +447,7 @@ export default function SignOutDialogBody({ readDeadlineMs = UNSENT_READ_DEADLIN
           <Button type="button" onClick={() => void handleSignOut()} disabled={isBusy}>
             {/* ALWAYS DRAWN, `invisible` when idle, so the button keeps its
                 width when the sign-out starts. */}
-            <Loader2 className={cn('animate-spin', isBusy ? 'visible' : 'invisible')} />
+            <BrandIcon name="loader" className={cn('animate-spin', isBusy ? 'visible' : 'invisible')} />
             {t('signOut.confirm')}
           </Button>
         </AlertDialogFooter>

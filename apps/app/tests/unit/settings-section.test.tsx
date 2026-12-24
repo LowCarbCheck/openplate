@@ -23,13 +23,13 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { renderToStaticMarkup } from 'react-dom/server';
 
 import { SETTINGS_INSET_CLASS, SettingsGroup, SettingsSection } from '../../app/components/settings/settings-section';
+import { renderUnwrapped } from './unwrap-figures';
 
 /** The section, with whatever props the assertion is about. */
 function renderSection(props: { label: string; description?: string; contentClassName?: string }): string {
-  return renderToStaticMarkup(
+  return renderUnwrapped(
     <SettingsSection {...props}>
       <span>the control</span>
     </SettingsSection>,
@@ -74,7 +74,7 @@ describe('SettingsSection', () => {
 });
 
 describe('SettingsGroup', () => {
-  const markup = renderToStaticMarkup(
+  const markup = renderUnwrapped(
     <SettingsGroup label="Account and plan">
       <span>a row</span>
     </SettingsGroup>,

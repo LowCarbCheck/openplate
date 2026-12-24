@@ -13,7 +13,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 
 import { withI18n } from './trends-i18n-harness';
 import { PulseFastingLine } from '../../app/components/pulse-fasting-line';
@@ -24,7 +24,7 @@ function today(fastingNow: number): PulseToday {
 }
 
 function render(value: PulseToday | null): string {
-  return renderToStaticMarkup(withI18n(createElement(PulseFastingLine, { today: value })));
+  return renderUnwrapped(withI18n(createElement(PulseFastingLine, { today: value })));
 }
 
 describe('othersFastingLine', () => {

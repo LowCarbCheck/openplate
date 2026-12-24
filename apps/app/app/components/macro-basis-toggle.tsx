@@ -5,13 +5,13 @@
  * for the no-layout-shift rule: both buttons have the SAME fixed width, so
  * switching the choice never changes the control's size or what sits beside it.
  *
- * THE ACTIVE OPTION IS NEUTRAL, NOT TEAL: foreground text in a 2 px foreground
- * border. `WeightUnitToggle` fills its active option with `bg-primary`, and one
- * more teal element took `/trends` from its frozen ceiling of 6 to 7
+ * THE ACTIVE OPTION IS INK, NOT TEAL: the page colour on a foreground fill, the
+ * one look every two or three way switch in this app has (operator, 2026-12-23).
+ * It was a 2 px outline, which read as a focus ring. Teal was never an option:
+ * one more teal element took `/trends` from its frozen ceiling of 6 to 7
  * (`tests/e2e/lcc-lineage-teal-budget.spec.ts`; DESIGN.md section 6, "The teal
- * budget"). The inactive option wears a transparent border of the same width,
- * so the active mark never changes a button's size, and the state never rests
- * on hue alone either.
+ * budget"). Both options wear a border of the same width, so the active mark
+ * never changes a button's size.
  *
  * The choice itself lives in `#app/lib/macro-share-basis`. This component only
  * draws it and reports a tap, so the caller owns the state.
@@ -55,7 +55,7 @@ export function MacroBasisToggle({
           className={cn(
             'min-h-11 min-w-11 w-12 border-2 py-1 transition-colors',
             basis === option ?
-              'border-foreground text-foreground'
+              'border-foreground bg-foreground text-background'
             : 'border-transparent text-muted-foreground hover:text-foreground',
           )}
         >

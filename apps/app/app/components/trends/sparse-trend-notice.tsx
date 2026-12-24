@@ -23,6 +23,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import { PlateGlyph } from '#app/components/plate-glyph';
+import { Figures } from '#app/components/figures';
 
 /** Logged days needed before a chart is worth drawing — two points is a line, three is a hint of a pattern. */
 export const MIN_TREND_DAYS = 3;
@@ -41,8 +42,8 @@ export function SparseTrendNotice({ loggedDays }: { loggedDays: number }) {
     <div className="surface-brand-soft flex items-center gap-3 border border-dashed border-border p-4">
       <PlateGlyph className="h-10 w-10 shrink-0 text-primary/40" />
       <div className="min-w-0 space-y-0.5">
-        <p className="text-sm font-medium">{t('trends.sparse.headline', { logged })}</p>
-        <p className="text-xs text-muted-foreground">{t('trends.sparse.body', { days: MIN_TREND_DAYS })}</p>
+        <p className="text-sm font-medium"><Figures text={t('trends.sparse.headline', { logged })} /></p>
+        <p className="text-xs text-muted-foreground"><Figures text={t('trends.sparse.body', { days: MIN_TREND_DAYS })} /></p>
       </div>
     </div>
   );

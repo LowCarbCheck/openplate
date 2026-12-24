@@ -11,4 +11,6 @@ export type BaseHandle = {
    */
   titleKey?: string;
   backTo?: string;
+  /** The page's column is `max-w-3xl`, not the standard `max-w-2xl`. The Back link stands over the same column. */
+  isWideColumn?: boolean;
 };

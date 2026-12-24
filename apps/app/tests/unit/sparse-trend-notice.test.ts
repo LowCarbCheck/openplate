@@ -8,13 +8,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 
 import { withI18n } from './trends-i18n-harness';
 import { MIN_TREND_DAYS, SparseTrendNotice } from '../../app/components/trends/sparse-trend-notice';
 
 function render(loggedDays: number): string {
-  return renderToStaticMarkup(withI18n(createElement(SparseTrendNotice, { loggedDays })));
+  return renderUnwrapped(withI18n(createElement(SparseTrendNotice, { loggedDays })));
 }
 
 /**

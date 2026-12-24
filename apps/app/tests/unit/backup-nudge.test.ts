@@ -16,7 +16,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 
 import { withI18n } from './trends-i18n-harness';
@@ -29,6 +28,7 @@ import { computeDaysSinceFirstData } from '../../app/lib/local-store/backup';
 import { BackupNudgeBanner } from '../../app/components/backup-nudge-banner';
 import enCommon from '../../app/i18n/locales/en/common.json';
 import type { PublicConfig } from '../../app/config/public-config';
+import { renderUnwrapped } from './unwrap-figures';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -270,7 +270,7 @@ function renderBanner(managed: boolean): string {
     ],
     { initialEntries: ['/'], hydrationData: { loaderData: { root: { publicConfig: config } } } },
   );
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 describe('BackupNudgeBanner', () => {

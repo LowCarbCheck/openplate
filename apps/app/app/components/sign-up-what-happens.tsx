@@ -29,6 +29,7 @@
  */
 import { Trans, useTranslation } from 'react-i18next';
 
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import { useHasLegalPages, useInstancePolicy } from '#app/hooks/use-public-config';
 import { PHOTO_PROXY_SOURCE_URL, showsSignUpDataBox } from '#app/lib/sign-up-data-box';
@@ -51,7 +52,7 @@ export function SignUpWhatHappens() {
       </h2>
       <p data-slot="sign-up-what-happens-photo">{t('signUp.whatHappens.photo')}</p>
       <p>{t('signUp.whatHappens.providers')}</p>
-      <p>{t('signUp.whatHappens.report')}</p>
+      <p><Figures text={t('signUp.whatHappens.report')} /></p>
       <p>{t('signUp.whatHappens.diary')}</p>
       <p>{t('signUp.whatHappens.deletion')}</p>
       <p>

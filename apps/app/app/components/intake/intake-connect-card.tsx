@@ -25,7 +25,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRevalidator } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Camera } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
@@ -294,7 +295,7 @@ export function ConnectCardView({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Camera className="h-5 w-5" /> {t('scan.setup.title')}
+          <BrandIcon name="camera" className="h-5 w-5" /> {t('scan.setup.title')}
         </CardTitle>
         <CardDescription>
           {isManaged ? t('scan.setup.managed.description') : t('scan.setup.description')}
@@ -340,9 +341,9 @@ export function ConnectCardView({
             {allowanceDoor.kind === 'ask-admin' && <p>{t('scan.setup.managedMissing.askAdmin')}</p>}
             {allowanceDoor.kind === 'allowance-ended' && (
               <p>
-                {t('scan.setup.managedMissing.expired', {
+                <Figures text={t('scan.setup.managedMissing.expired', {
                   date: formatNumericDate(allowanceDoor.endedAt, i18n.language),
-                })}
+                })} />
               </p>
             )}
           </div>

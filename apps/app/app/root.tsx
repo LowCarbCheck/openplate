@@ -18,6 +18,7 @@ import { getToast } from '#app/utils/toast.server';
 import { hasLegalPages } from '#app/lib/content/content-route.server';
 import { isPotentiallyTrustworthyUrl } from '#app/lib/secure-context';
 import stylesheet from './app.css?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import victorMonoLatin from '@fontsource-variable/victor-mono/files/victor-mono-latin-wght-normal.woff2?url';
 import { combineHeaders } from '#app/utils/misc';
 import { useToast } from '#app/hooks/use-toast';
@@ -37,12 +38,13 @@ import type { PublicConfig } from '#app/config/public-config';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'stylesheet', href: stylesheet },
-  // The one font file every page needs, fetched with the stylesheet instead of after the first
-  // layout has found a Latin letter, so the swap from `Victor Mono Fallback` comes sooner (M256
-  // spec 03). The same URL the stylesheet's `@font-face` names, so the browser fetches it once;
+  // The two font files every page needs (Inter to read, Victor Mono for titles, labels and figures),
+  // fetched with the stylesheet instead of after the first layout has found a Latin letter, so the
+  // swap from the two local fallback faces comes sooner (M256 spec 03). The same URLs the stylesheet's `@font-face` names, so the browser fetches it once;
   // `crossOrigin` because a font is always fetched in CORS mode, and a preload in another mode is
-  // a second download. The other five subsets stay lazy: a page asks for them only when it holds
+  // a second download. The other subsets stay lazy: a page asks for them only when it holds
   // a character in their range.
+  { rel: 'preload', href: interLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
   { rel: 'preload', href: victorMonoLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
   { rel: 'manifest', href: '/site.webmanifest' },
   // Cache-busted (?v=2): the icon files were replaced in-place and browsers
@@ -191,12 +193,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
       </head>
       {/* The body asks for the `body` font role (`--font-body` in app.css), which is
-          Victor Mono with Inter behind it, the way lowcarbcheck.org sets its body.
-          Long-form reading asks for the `prose` role instead: `.prose` and the four
-          legal pages, because a monospace paragraph in a phone column runs to about
-          35 characters per line and the German terms page grows by a quarter. Live
-          figures keep `tabular-nums` even though the body face is already tabular,
-          so that a rollback to Inter stays safe. */}
+          Inter. Titles, labels and figures ask for Victor Mono through the `title`,
+          `label` and `mono` roles, and nothing else does (DESIGN.md section 4). */}
       <body className="font-body">
         <I18nProvider language={language}>{children}</I18nProvider>
         <Scripts />

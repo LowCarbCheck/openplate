@@ -115,10 +115,10 @@ describe('the launcher sheet renders the composer strip', () => {
   });
 
   it('draws no camera in that strip, where the default strip draws one', () => {
-    assert.doesNotMatch(render(sheetStrip(null)), /lucide-camera/, 'the strip in the sheet draws a camera');
+    assert.doesNotMatch(render(sheetStrip(null)), /data-icon="camera"/, 'the strip in the sheet draws a camera');
     // THE CONTROL: the same reader finds the camera in the strip `/diary` draws,
     // its large photo button since M260.
-    assert.match(render(createElement(IntakeComposer, { describeTo: ADD_DESCRIBE_PATH })), /lucide-camera/);
+    assert.match(render(createElement(IntakeComposer, { describeTo: ADD_DESCRIBE_PATH })), /data-icon="camera"/);
   });
 
   it('has no hand-rolled row list left', () => {
@@ -183,8 +183,8 @@ describe('the photo door', () => {
     // One door, drawn once, and no glyph of the sheet's own beside it; the
     // strip is words only (checked above), so nothing else shows a camera.
     assert.equal((LAUNCHER.match(/<PhotoDoor\b/g) ?? []).length, 1);
-    assert.doesNotMatch(LAUNCHER, /<Camera\b/, 'the sheet draws a camera glyph of its own');
-    assert.equal((PHOTO_DOOR.match(/<Camera\b/g) ?? []).length, 1, 'the door draws its camera glyph once');
+    assert.doesNotMatch(LAUNCHER, /<BrandIcon name="camera"/, 'the sheet draws a camera glyph of its own');
+    assert.equal((PHOTO_DOOR.match(/<BrandIcon name="camera"/g) ?? []).length, 1, 'the door draws its camera glyph once');
   });
 
   it('is named in words, with the key the catalog already translates', () => {

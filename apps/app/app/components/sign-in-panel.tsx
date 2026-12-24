@@ -35,7 +35,7 @@ import { getFormProps, getInputProps, useForm } from '@conform-to/react';
 import type { Submission } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountSwitchCard } from '#app/components/account-switch-card';
 import { CredentialSubmitButton } from '#app/components/credential-submit-button';
@@ -310,7 +310,7 @@ export function SignInPanel({
             passphrase into a `?passphrase=…` in the address bar. See
             `credential-submit-button.tsx`. */}
         <CredentialSubmitButton className="h-11 w-full" disabled={isBusy}>
-          {isBusy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+          {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
           {isBusy ? t('sync.signIn.working') : t('sync.signIn.submit')}
         </CredentialSubmitButton>
         <button

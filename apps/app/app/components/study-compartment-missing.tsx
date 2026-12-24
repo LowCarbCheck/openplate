@@ -17,7 +17,7 @@
  * is assertable: a route-local card cannot be rendered by a test.
  */
 import { useTranslation } from 'react-i18next';
-import { ShieldQuestion } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { Alert, AlertDescription, AlertTitle } from '#app/components/ui/alert';
@@ -28,7 +28,7 @@ export function StudyCompartmentMissing() {
   return (
     <div className="space-y-4">
       <Alert variant="warning">
-        <ShieldQuestion className="h-4 w-4" aria-hidden="true" />
+        <BrandIcon name="shield-question" className="h-4 w-4" />
         <AlertTitle>{t('research.join.compartmentMissing.title')}</AlertTitle>
         <AlertDescription>{t('research.join.compartmentMissing.body')}</AlertDescription>
       </Alert>

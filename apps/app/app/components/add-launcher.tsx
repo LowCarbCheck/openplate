@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Plus, Search } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Link } from '#app/components/link';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '#app/components/ui/sheet';
 import { cn } from '#app/lib/utils';
@@ -145,7 +145,7 @@ export function AddLauncher() {
                 isOnAddHub && 'motion-safe:scale-105',
               )}
             >
-              <Plus className="h-6 w-6" aria-hidden="true" />
+              <BrandIcon name="add" className="h-6 w-6" />
             </span>
             <span>{t('nav.add')}</span>
           </button>
@@ -192,9 +192,9 @@ export function AddLauncher() {
           <Link
             to={searchTo}
             data-slot="add-sheet-search"
-            className="flex h-11 w-full min-w-0 items-center gap-2.5 border border-input bg-transparent px-3 text-sm text-muted-foreground shadow-xs transition-colors hover:bg-muted dark:bg-input/30"
+            className="flex h-11 w-full min-w-0 items-center gap-2.5 border border-input bg-transparent px-3 text-sm text-muted-foreground shadow-xs transition-colors hover:bg-muted dark:bg-muted/40"
           >
-            <Search className="size-4 shrink-0" aria-hidden="true" />
+            <BrandIcon name="search" className="size-4 shrink-0" />
             <span className="truncate">{t('launcher.searchFoods')}</span>
           </Link>
           {/* THE SAME STRIP `/dashboard` AND `/diary` DRAW, words only: type

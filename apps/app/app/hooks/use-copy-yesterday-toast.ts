@@ -13,7 +13,6 @@
  * over is that fetcher's data; the Undo fetcher, the de-duplication and the
  * toast are here.
  */
-import { Undo2 } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useFetcher } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -87,7 +86,7 @@ export function useCopyYesterdayToast({ data, onCopied }: { data: CopyFetcherDat
         // wrong route (or none at all).
         onClick: () => undoFetcher.submit({ _intent: 'copy-undo', batchId }, { method: 'post', action: '/diary' }),
         // Every Undo is the same icon button, named by this label (M265/07).
-        icon: Undo2,
+        icon: 'undo',
       },
     });
     onCopied?.();

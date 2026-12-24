@@ -4,7 +4,7 @@
  * Three claims, none of them "the JSX was typed":
  *
  *  1. SEVEN GROUPS, IN ONE ORDER. The hub is grouped around the person now,
- *     so "About you" and "Eating and targets" come first and the account
+ *     so "About you" and "Eating and fasting" come first and the account
  *     features stopped sharing a group with two device-local lists. The order
  *     is the whole point of the regroup, so it is pinned as a sequence rather
  *     than as a set.
@@ -109,7 +109,6 @@ describe('the settings hub groups', () => {
       PLAN_PAGE_HREF,
       '/settings/sharing',
       '/household',
-      '/settings/mcp',
       '/settings/research',
       '/admin',
     ]);
@@ -136,6 +135,17 @@ const NOTHING_SET: LocalProfileGoals = {
 function goalsWith(stored: Partial<LocalProfileGoals>): LocalProfileGoals {
   return { ...NOTHING_SET, ...stored };
 }
+
+describe('the AI agents row', () => {
+  it('sits beside the AI provider, and needs neither a core server nor a provider row', () => {
+    const paths = (facts: SettingsHubFacts) =>
+      rowsOf(facts, enCommon.settings.groups.scanning).map((row) => row.to);
+    assert.deepEqual(paths(RICHEST), ['/settings/ai', '/settings/mcp']);
+    assert.deepEqual(paths({ ...RICHEST, hasSyncServer: false }), ['/settings/ai', '/settings/mcp']);
+    // A managed instance has no provider to pick, and an agent to connect all the same.
+    assert.deepEqual(paths({ ...RICHEST, aiComesFromTheInstance: true }), ['/settings/mcp']);
+  });
+});
 
 describe('the nutrition row status line', () => {
   it('reads the ceiling the person set, not a description of the page', () => {
@@ -269,23 +279,21 @@ describe('the hub reads as one inset grouped list, not a stack of cards', () => 
     }
   });
 
-  it('keeps a grey icon on every row, and never a teal tile', () => {
-    // The icon survived the de-tealising (M243 spec 03) because fifteen rows in
-    // six languages are scanned by shape before they are read. What went is the
-    // `bg-muted text-primary` tile it sat on.
-    const iconBoxes = [...markup.matchAll(/<span class="(flex size-9[^"]*)"/g)].map((found) => found[1] ?? '');
-    assert.ok(iconBoxes.length > 0, 'expected an icon box on the rows');
-    for (const classList of iconBoxes) {
+  it('puts every row icon on one neutral tile, and never spends teal on it', () => {
+    // The tile came back on 2026-12-23 with the brand's own icon set, and what
+    // M243 spec 03 was against did not: fifteen rows still spend no brand moment
+    // on decoration.
+    const tiles = [...markup.matchAll(/<span data-slot="icon-tile" class="([^"]*)"/g)].map((found) => found[1] ?? '');
+    assert.equal(tiles.length, anchorClassLists(markup).length, 'expected one icon tile per row link');
+    for (const classList of tiles) {
       const tokens = classList.split(/\s+/);
-      assert.ok(tokens.includes('text-muted-foreground'), `a row icon is not grey: "${classList}"`);
-      assert.ok(!tokens.includes('text-primary'), `a row icon is still teal: "${classList}"`);
-      assert.ok(!tokens.includes('bg-muted'), `a row icon still sits on a tile: "${classList}"`);
+      assert.ok(tokens.includes('text-foreground'), `a row icon is not in the text colour: "${classList}"`);
+      assert.ok(!tokens.some((token) => token.includes('primary')), `a row icon is teal: "${classList}"`);
+      assert.ok(!tokens.some((token) => token.startsWith('rounded')), `a row tile is not square: "${classList}"`);
     }
-    // CONTROL: the same reader DOES see a fill and a teal ink when they are
-    // there, so the three absences above are not a reader that sees nothing.
-    const sample = 'flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-primary';
-    const sampleTokens = sample.split(/\s+/);
-    assert.ok(sampleTokens.includes('bg-muted') && sampleTokens.includes('text-primary'));
+    // CONTROL: the same reader DOES see a teal ink when it is there, so the
+    // absence above is not a reader that sees nothing.
+    assert.ok('flex size-9 bg-muted text-primary'.split(/\s+/).some((token) => token.includes('primary')));
   });
 });
 

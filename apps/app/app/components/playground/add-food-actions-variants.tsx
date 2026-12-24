@@ -17,7 +17,7 @@
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Camera, Keyboard, Mic } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { useCameraCapture } from '#app/components/intake/use-camera-capture';
@@ -52,19 +52,19 @@ export function AddFoodActionsSegmented({ describeTo, scanTo = ADD_PHOTO_PATH, c
       <div className="flex w-full divide-x divide-border overflow-hidden border border-primary/25 bg-card shadow-md shadow-black/20">
         <button ref={triggerRef} type="button" onClick={capture} className={SEGMENT_CLASS}>
           <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <Camera className="size-4" aria-hidden="true" />
+            <BrandIcon name="camera" className="size-4" />
           </span>
           {t('launcher.photo')}
         </button>
         <Link to={describeTo} className={SEGMENT_CLASS}>
           <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Keyboard className="size-4" aria-hidden="true" />
+            <BrandIcon name="manual-entry" className="size-4" />
           </span>
           {t('launcher.type')}
         </Link>
         <Link to={buildIntakeHref(describeTo, { speak: true })} className={SEGMENT_CLASS}>
           <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Mic className="size-4" aria-hidden="true" />
+            <BrandIcon name="mic" className="size-4" />
           </span>
           {t('launcher.speak')}
         </Link>

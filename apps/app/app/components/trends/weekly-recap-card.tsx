@@ -15,6 +15,7 @@ import { useMacroShareBasis } from '#app/lib/macro-share-basis';
 import type { MacroShareBasis } from '#app/lib/macro-share-basis';
 import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { MacroBasisToggle } from '#app/components/macro-basis-toggle';
+import { FIGURE_CLASS, Figures } from '#app/components/figures';
 import { MacroRatioBar, MACRO_SWATCH_CLASS } from '#app/components/macro-ratio-bar';
 import { SectionEyebrow } from '#app/components/typography';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
@@ -83,14 +84,14 @@ function AverageLine({ current, previous }: { current: WeeklyRecap; previous: We
       <Trans
         i18nKey="trends.recap.averaged"
         values={{ value: formatGrams(current.avgNetCarbs) }}
-        components={{ strong: <span className="font-semibold tabular-nums" /> }}
+        components={{ strong: <span className={cn(FIGURE_CLASS, 'font-semibold')} /> }}
       />
       {hasComparison && (
         <span className="text-muted-foreground">
           {' '}
-          {t('trends.recap.vsLastWeek', {
+          <Figures text={t('trends.recap.vsLastWeek', {
             delta: formatGramsDelta(current.avgNetCarbs - (previous.avgNetCarbs ?? 0), t),
-          })}
+          })} />
         </span>
       )}
       .
@@ -154,10 +155,10 @@ export function AverageDayComposition({
               key={macro.key}
               data-slot="average-day-figure"
               data-macro={macro.key}
-              className={cn('inline-flex items-center gap-1.5 tabular-nums', isReserved && 'invisible')}
+              className={cn('inline-flex items-center gap-1.5', isReserved && 'order-last invisible')}
             >
               <span className={`h-2 w-2 rounded-full ${MACRO_SWATCH_CLASS[macro.key]}`} aria-hidden="true" />
-              {figure}
+              <Figures text={figure} />
             </span>
           );
         })}
@@ -215,32 +216,32 @@ export function WeeklyRecapCard({
         {current.avgMacroGrams !== null && <AverageDay grams={current.avgMacroGrams} />}
 
         {ceiling !== null && current.daysUnderCeiling !== null && current.loggedDays > 0 && (
-          <p className="text-sm text-muted-foreground tabular-nums">
-            {t('trends.recap.underGoal', {
+          <p className="text-sm text-muted-foreground">
+            <Figures text={t('trends.recap.underGoal', {
               days: current.daysUnderCeiling,
               total: current.loggedDays,
               goal: formatMacroNumberIn(i18n.language, ceiling),
-            })}
+            })} />
           </p>
         )}
 
         {proteinFloor !== null && current.daysHitProteinFloor !== null && current.loggedDays > 0 && (
-          <p className="text-sm text-muted-foreground tabular-nums">
-            {t('trends.recap.metProtein', {
+          <p className="text-sm text-muted-foreground">
+            <Figures text={t('trends.recap.metProtein', {
               days: current.daysHitProteinFloor,
               total: current.loggedDays,
               goal: formatMacroNumberIn(i18n.language, proteinFloor),
-            })}
+            })} />
           </p>
         )}
 
         {weight !== null && (
-          <p className="text-sm text-muted-foreground tabular-nums">
-            {t('trends.recap.weight', {
+          <p className="text-sm text-muted-foreground">
+            <Figures text={t('trends.recap.weight', {
               first: formatMacroNumberIn(i18n.language, weight.firstKg),
               last: formatMacroNumberIn(i18n.language, weight.lastKg),
               delta: formatKgDelta(weight.deltaKg, t, i18n.language),
-            })}
+            })} />
             {/* Its own line. Inline, the 12px caveat changed size mid-sentence,
                 and the space this component inserted before it landed in front
                 of the comma the catalog value used to start with. */}
@@ -258,17 +259,17 @@ export function WeeklyRecapCard({
           is something to actually report: some AI-estimated share this week.
         */}
         {current.estimateShare !== null && current.estimateShare > 0 && (
-          <p className="text-sm text-muted-foreground tabular-nums">
-            {t('trends.recap.estimateShare', { percent: Math.round(current.estimateShare * 100) })}
+          <p className="text-sm text-muted-foreground">
+            <Figures text={t('trends.recap.estimateShare', { percent: Math.round(current.estimateShare * 100) })} />
           </p>
         )}
 
         {eatingWindow !== null && (
-          <p className="text-sm text-muted-foreground tabular-nums">
-            {t('trends.recap.eatingWindow', {
+          <p className="text-sm text-muted-foreground">
+            <Figures text={t('trends.recap.eatingWindow', {
               duration: formatDuration(eatingWindow.medianSpanMinutes),
               days: eatingWindow.loggedDayCount,
-            })}
+            })} />
           </p>
         )}
       </CardContent>

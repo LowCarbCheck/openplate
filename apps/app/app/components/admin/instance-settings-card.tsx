@@ -27,7 +27,7 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getFormProps, useForm } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
@@ -108,7 +108,7 @@ export function InstanceSettingsCard({ basis, state, failure, onSubmit }: Instan
             {failure !== null && <p className="text-sm text-red-600 dark:text-red-400">{failure}</p>}
 
             <Button type="submit" className="h-11" disabled={state === 'working'}>
-              {state === 'working' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              {state === 'working' && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
               {state === 'working' ? t('admin.settings.saving') : t('admin.settings.submit')}
             </Button>
           </form>

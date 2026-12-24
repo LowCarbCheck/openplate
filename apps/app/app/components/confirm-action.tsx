@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -92,7 +92,7 @@ export function ConfirmAction({
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isSubmitting}>{cancelText ?? t('confirm.cancel')}</AlertDialogCancel>
           <Button variant={confirmVariant} onClick={handleConfirm} disabled={isSubmitting}>
-            {isSubmitting && <Loader2 className="animate-spin" />}
+            {isSubmitting && <BrandIcon name="loader" className="animate-spin" />}
             {confirmText ?? t('confirm.continue')}
           </Button>
         </AlertDialogFooter>

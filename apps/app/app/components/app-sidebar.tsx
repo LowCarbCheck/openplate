@@ -1,19 +1,5 @@
 import * as React from 'react';
-import {
-  Camera,
-  CreditCard,
-  LayoutGrid,
-  Plus,
-  Refrigerator,
-  Settings,
-  ShieldCheck,
-  Sprout,
-  Target,
-  Timer,
-  TrendingUp,
-  UtensilsCrossed,
-  type LucideIcon,
-} from 'lucide-react';
+import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 import { cn } from '#app/lib/utils';
 import {
   Sidebar,
@@ -34,8 +20,7 @@ import { Link } from '#app/components/link';
 import { Wordmark } from '#app/components/wordmark';
 import { useSyncSession } from '#app/components/sync-status';
 import { AppBuildStamp } from '#app/components/build-stamp';
-import { XMark } from '#app/components/x-mark';
-import { X_PROFILE_HANDLE, X_PROFILE_URL } from '#app/lib/brand';
+import { useProjectLinks } from '#app/hooks/use-project-links';
 import { PLAN_PAGE_HREF } from '#app/lib/plans/plans-door';
 import { useTranslation } from 'react-i18next';
 
@@ -50,7 +35,7 @@ export type NavigationItem = {
   /** Catalog key, not a literal label — see the catalog comment for why. */
   labelKey: string;
   to: string;
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>> | LucideIcon;
+  icon: BrandIconName;
   group: NavigationGroup;
   /**
    * Where a `primary` destination lives on a phone (M258). The desktop sidebar
@@ -105,15 +90,15 @@ export type NavigationItem = {
 export const personalNavigationItems: NavigationItem[] = [
   // The app home (M134). A More tile, and the one nearest the thumb: the
   // sheet reverses this order, so the first entry here lands bottom right.
-  { labelKey: 'nav.dashboard', to: '/dashboard', icon: LayoutGrid, group: 'primary' },
+  { labelKey: 'nav.dashboard', to: '/dashboard', icon: 'overview', group: 'primary' },
   // The bar's one flat tab: the day is what a person opens the app for.
-  { labelKey: 'nav.diary', to: '/diary', icon: UtensilsCrossed, group: 'primary', phone: 'tab' },
+  { labelKey: 'nav.diary', to: '/diary', icon: 'diary', group: 'primary', phone: 'tab' },
   // `/add/search` specifically (ADR-0019), not bare `/add`: `activeNavigationHref`
   // matches this exactly or one level under it, so the row lights up on the
   // database search and stays dark on `/add/photo`, a sibling rather than a
   // child of it. On a phone, the plus reaches it and `/add/photo` below.
-  { labelKey: 'nav.add', to: '/add/search', icon: Plus, group: 'primary', phone: 'plus' },
-  { labelKey: 'nav.scan', to: '/add/photo', icon: Camera, group: 'primary', phone: 'plus' },
+  { labelKey: 'nav.add', to: '/add/search', icon: 'add', group: 'primary', phone: 'plus' },
+  { labelKey: 'nav.scan', to: '/add/photo', icon: 'camera', group: 'primary', phone: 'plus' },
   // The pantry (M233/02), placed directly after Scan because it is the second
   // thing the camera is for: the same composer, pointed at a shelf instead of
   // a plate.
@@ -122,21 +107,21 @@ export const personalNavigationItems: NavigationItem[] = [
   // watch, not a several-times-a-day tap. The catalog reads as the
   // doing-surfaces (Overview, Diary, Add, Scan, Pantry, Fasting) then the
   // reviewing and target-setting ones (Insights, Nutrients, Goals).
-  { labelKey: 'nav.pantry', to: '/pantry', icon: Refrigerator, group: 'primary' },
-  { labelKey: 'nav.fasting', to: '/fasting', icon: Timer, group: 'primary' },
+  { labelKey: 'nav.pantry', to: '/pantry', icon: 'pantry', group: 'primary' },
+  { labelKey: 'nav.fasting', to: '/fasting', icon: 'fasting', group: 'primary' },
   // Insights. It was the bar's second slot for one release (0.46.0); with three
   // slots it is a More tile, one tap further away, which is the cost the
   // operator accepted for a calmer bar.
-  { labelKey: 'nav.trends', to: '/trends', icon: TrendingUp, group: 'primary' },
+  { labelKey: 'nav.trends', to: '/trends', icon: 'trends', group: 'primary' },
   // The nutrient screen (M135/06), a reviewing surface beside Insights, which
   // is what it is a sibling of.
-  { labelKey: 'nav.nutrients', to: '/nutrients', icon: Sprout, group: 'primary' },
-  { labelKey: 'nav.goals', to: '/settings/nutrition', icon: Target, group: 'primary' },
+  { labelKey: 'nav.nutrients', to: '/nutrients', icon: 'nutrients', group: 'primary' },
+  { labelKey: 'nav.goals', to: '/settings/nutrition', icon: 'goals', group: 'primary' },
   // The settings HUB, not one setting: this row used to point straight at
   // Preferences, which made theme/language look like the only settings the
   // app has and left AI, sync and backups reachable only from the retired
   // profile page. The hub lists all of them with their current values.
-  { labelKey: 'nav.settings', to: '/settings', icon: Settings, group: 'footer' },
+  { labelKey: 'nav.settings', to: '/settings', icon: 'settings', group: 'footer' },
 ];
 
 /**
@@ -151,7 +136,7 @@ export const personalNavigationItems: NavigationItem[] = [
 export const adminNavigationItem: NavigationItem = {
   labelKey: 'nav.admin',
   to: '/admin',
-  icon: ShieldCheck,
+  icon: 'shield-check',
   group: 'footer',
 };
 
@@ -166,7 +151,7 @@ export const adminNavigationItem: NavigationItem = {
 export const planNavigationItem: NavigationItem = {
   labelKey: 'nav.plan',
   to: PLAN_PAGE_HREF,
-  icon: CreditCard,
+  icon: 'plan',
   group: 'footer',
 };
 
@@ -212,8 +197,32 @@ export const moreSheetNavigationItems: NavigationItem[] = primaryNavigationItems
   .toReversed();
 
 /**
- * Which nav item (if any) the current URL belongs to — the LONGEST matching
- * href wins.
+ * Pages with no row of their own, and the row each one is reached from. Without
+ * this, `/check-in` lit nothing at all, and a person on a phone saw a bar that
+ * did not know where they were.
+ */
+const PAGE_OWNERS = new Map([
+  ['/check-in', '/dashboard'],
+  ['/label-check', '/dashboard'],
+  ['/experiments', '/dashboard'],
+  ['/catch-up', '/dashboard'],
+  ['/summary', '/trends'],
+  ['/awards', '/trends'],
+  ['/household', '/settings'],
+  ['/foods', '/settings'],
+  ['/meals', '/settings'],
+  ['/shared', '/settings'],
+]);
+
+/** The address to match against the rows: the page itself, or the row that owns it. */
+function owningPath(pathname: string): string {
+  const firstSegment = `/${pathname.split('/')[1] ?? ''}`;
+  return PAGE_OWNERS.get(firstSegment) ?? pathname;
+}
+
+/**
+ * Which nav item (if any) the current URL belongs to: the LONGEST matching
+ * href wins, and a page without a row counts as the page it is reached from.
  *
  * A plain `startsWith` per item breaks now that the catalog carries both
  * `/settings` (the hub) and `/settings/nutrition`: on the targets page both rows
@@ -228,8 +237,9 @@ export function activeNavigationHref(
   pathname: string,
   items: readonly NavigationItem[] = personalNavigationItems,
 ): string | null {
+  const path = owningPath(pathname);
   return items.reduce<string | null>((best, item) => {
-    const isMatch = pathname === item.to || pathname.startsWith(item.to + '/');
+    const isMatch = path === item.to || path.startsWith(item.to + '/');
     if (!isMatch) return best;
     return best === null || item.to.length > best.length ? item.to : best;
   }, null);
@@ -268,7 +278,7 @@ function NavigationRow({ item, isActive }: { item: NavigationItem; isActive: boo
     <SidebarMenuItem>
       <SidebarMenuButton asChild isActive={isActive}>
         <Link to={item.to}>
-          <item.icon />
+          <BrandIcon name={item.icon} />
           <span>{t(item.labelKey)}</span>
         </Link>
       </SidebarMenuButton>
@@ -277,21 +287,30 @@ function NavigationRow({ item, isActive }: { item: NavigationItem; isActive: boo
 }
 
 /**
- * The project's X profile, the last row of the footer group. An external
- * anchor, so a plain `<a>` and not the router's `Link`. The tooltip is what
- * names it on the collapsed icon rail, where the row is the mark alone and
- * `SidebarMenuButton` clips the label.
+ * The project site and the source code, under Settings. They lead out of the
+ * app, so they are quieter than a destination: small, muted, and side by side
+ * on one line. On the collapsed icon rail they stack as two icons, each named
+ * by its tooltip, because `SidebarMenuButton` clips the label there. External
+ * anchors, so a plain `<a>` and not the router's `Link`.
  */
-export function SidebarXProfileRow() {
+export function SidebarProjectLinks() {
+  const links = useProjectLinks();
   return (
-    <SidebarMenuItem>
-      <SidebarMenuButton asChild tooltip={X_PROFILE_HANDLE}>
-        <a href={X_PROFILE_URL} target="_blank" rel="noopener noreferrer">
-          <XMark />
-          <span>{X_PROFILE_HANDLE}</span>
-        </a>
-      </SidebarMenuButton>
-    </SidebarMenuItem>
+    <SidebarMenu
+      data-slot="sidebar-project-links"
+      className="flex-row group-data-[collapsible=icon]:flex-col"
+    >
+      {links.map(({ href, label, icon }) => (
+        <SidebarMenuItem key={href}>
+          <SidebarMenuButton asChild size="sm" tooltip={label} className="text-muted-foreground">
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              <BrandIcon name={icon} />
+              <span>{label}</span>
+            </a>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      ))}
+    </SidebarMenu>
   );
 }
 
@@ -322,7 +341,7 @@ export function AppSidebar({ showsPlanEntry, ...props }: AppSidebarProps) {
           meet in the middle of the screen, so an untinted one here would show
           up as a colour break halfway across the chrome. */}
       <SidebarHeader className="h-16 border-b border-primary/20 px-0">
-        <div className="flex h-full items-center">
+        <div className="flex h-full items-center group-data-[collapsible=icon]:justify-center">
           <Logo />
         </div>
       </SidebarHeader>
@@ -385,8 +404,8 @@ export function AppSidebar({ showsPlanEntry, ...props }: AppSidebarProps) {
           {footerNavigationItems.map((item) => (
             <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />
           ))}
-          <SidebarXProfileRow />
         </SidebarMenu>
+        <SidebarProjectLinks />
         {/* Which build this is, readable without navigating. Hidden on the
             collapsed icon rail, where there is no room for a version string and
             the whole row would render as unreadable clipped text. */}

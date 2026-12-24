@@ -72,6 +72,7 @@ import { useTranslation } from 'react-i18next';
 
 import enReleases from '#app/i18n/locales/en/releases.json';
 import { Link } from '#app/components/link';
+import { Figures } from '#app/components/figures';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent } from '#app/components/ui/card';
 import { BUILD } from '#app/lib/build-info';
@@ -212,7 +213,7 @@ function WhatsNewCardBody(): ReactElement | null {
         </ul>
         {remaining > 0 && (
           <p className="min-w-0 text-sm text-muted-foreground break-words">
-            {t('whatsNew.card.more', { count: remaining })}
+            <Figures text={t('whatsNew.card.more', { count: remaining })} />
           </p>
         )}
         <div className="flex w-full flex-wrap items-center gap-2">

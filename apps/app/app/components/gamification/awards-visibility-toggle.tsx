@@ -23,7 +23,7 @@
  */
 import { useEffect, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Trophy } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { SETTINGS_INSET_CLASS } from '#app/components/settings/settings-section';
 import { Label } from '#app/components/ui/label';
@@ -84,7 +84,7 @@ export function AwardsVisibilityToggle(): ReactElement {
       {/* The ROW is the target, not the 32px track. */}
       <div className="flex min-h-11 items-center justify-between gap-4">
         <Label htmlFor="awards-hidden" className="flex items-center gap-2 text-sm font-medium">
-          <Trophy className="h-5 w-5 text-primary" aria-hidden="true" />
+          <BrandIcon name="award" className="h-5 w-5 text-primary" />
           {t('awards.hide')}
         </Label>
         <Switch id="awards-hidden" checked={isHidden} onCheckedChange={handleToggle} />

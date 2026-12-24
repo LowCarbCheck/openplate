@@ -21,7 +21,7 @@
  * cannot appear where that page redirects away.
  */
 import { useTranslation } from 'react-i18next';
-import { ServerOff } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
@@ -36,7 +36,7 @@ export function IntakeUnsupportedCard({ subject }: { subject: UnsupportedSubject
     <Card data-slot="intake-unsupported-card">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <ServerOff className="h-5 w-5" aria-hidden="true" /> {t('intakeUnsupported.title')}
+          <BrandIcon name="server-off" className="h-5 w-5" /> {t('intakeUnsupported.title')}
         </CardTitle>
         <CardDescription>
           {subject === 'pantry' ? t('intakeUnsupported.pantry') : t('intakeUnsupported.recipes')}

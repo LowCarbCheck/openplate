@@ -29,7 +29,6 @@ import { z } from 'zod';
 import { getFormProps, getInputProps, useForm } from '@conform-to/react';
 import type { SubmissionResult } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
-import { HeartPulse } from 'lucide-react';
 import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { todayInTimezone } from '#app/lib/user-days';
 import { redirectWithLocalToast } from '#app/lib/client-toast';
@@ -66,7 +65,7 @@ import type { Translate } from '#app/lib/body-metrics-schema';
 import { reproductiveStatusLine } from '#app/lib/reproductive-status-line';
 import { makeLogWeightSchema } from '#app/lib/weight-log-schema';
 import { readStoredWeightUnit, writeStoredWeightUnit } from '#app/lib/weight-unit-preference';
-import { settingsChipClass } from '#app/components/settings/chip-class';
+import { choiceChipClass } from '#app/lib/choice-class';
 import { AllergenFields } from '#app/components/allergen-fields';
 import { useDiaryHasServerCopy } from '#app/hooks/use-diary-has-server-copy';
 import { hasDeviceSyncSession } from '#app/lib/sync/session-cache';
@@ -290,7 +289,7 @@ function WeightUnitToggle({ unit, onChange }: { unit: WeightUnit; onChange: (uni
           onClick={() => onChange(option)}
           className={cn(
             'min-h-11 min-w-11 px-4 py-1 transition-colors',
-            unit === option ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+            unit === option ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
           )}
         >
           {option}
@@ -326,7 +325,7 @@ function LifePhaseRow({ metrics, today }: { metrics: BodyMetrics; today: string 
 
   return (
     <div className={cn(SETTINGS_INSET_CLASS, 'overflow-hidden')}>
-      <SettingsRow to="/settings/life-phase" icon={HeartPulse} title={t('lifePhase.title')} status={status} />
+      <SettingsRow to="/settings/life-phase" icon="health" title={t('lifePhase.title')} status={status} />
     </div>
   );
 }
@@ -558,7 +557,7 @@ function BodyMetricsCard({
           <p className="text-xs text-muted-foreground">{t('bodyMetrics.sex.hint')}</p>
           <div className="flex flex-wrap gap-2 pt-1">
             {sexOptions.map((option) => (
-              <label key={option.value} className={cn('cursor-pointer', settingsChipClass(biologicalSex === option.value))}>
+              <label key={option.value} className={cn('cursor-pointer', choiceChipClass(biologicalSex === option.value))}>
                 <input
                   type="radio"
                   name={fields.biologicalSex.name}
@@ -593,7 +592,7 @@ function BodyMetricsCard({
           value={chosenAllergens}
           onChange={setChosenAllergens}
           name={ALLERGENS_FIELD}
-          chipClassName={(isSelected) => cn('cursor-pointer', settingsChipClass(isSelected))}
+          chipClassName={(isSelected) => cn('cursor-pointer', choiceChipClass(isSelected))}
         />
 
         <FieldError id={form.errorId} errors={form.errors} />
@@ -634,7 +633,7 @@ export default function SettingsProfile({ loaderData }: Route.ComponentProps) {
   };
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       {/* KEYED off the stored metrics: the card's fields are uncontrolled
           (Conform seeds them once from `defaultValue`), so when "Remove these
           details" wipes the store and the client loader revalidates, only a

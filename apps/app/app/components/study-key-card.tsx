@@ -42,7 +42,7 @@
  * `--destructive` for the line that is a defect.
  */
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, KeyRound, Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
@@ -63,14 +63,14 @@ export function StudyKeyCard({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <KeyRound className="h-5 w-5 text-primary" aria-hidden="true" /> {t('research.console.identity.title')}
+          <BrandIcon name="key" className="h-5 w-5 text-primary" /> {t('research.console.identity.title')}
         </CardTitle>
         <CardDescription>{t('research.console.identity.account', { accountId: identity.accountId })}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {identity.hasUnopenedCompartment && (
           <output className="flex items-start gap-2 border border-accent-amber-border bg-accent-amber-surface px-3 py-2 text-sm text-accent-amber">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <BrandIcon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
             <span className="flex-1">{t('research.console.identity.unopened')}</span>
           </output>
         )}
@@ -99,7 +99,7 @@ export function StudyKeyCard({
 
         <div className="space-y-2">
           <Button type="button" className="h-11 w-full" disabled={isBusy} onClick={onGenerate}>
-            {isBusy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+            {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
             {isBusy ? t('research.console.identity.generating') : t('research.console.identity.generate')}
           </Button>
           <p className="text-xs text-muted-foreground">{t('research.console.identity.generateHint')}</p>

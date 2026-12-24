@@ -20,7 +20,7 @@
  * failure, and a different sentence.
  */
 import { useTranslation } from 'react-i18next';
-import { ImageOff } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 /** Where the photograph for one report is. Four answers, and three of them are not an error. */
 export type FeedbackPhotoState =
@@ -52,7 +52,7 @@ export function FeedbackPhoto({ reportId, state }: FeedbackPhotoProps) {
 
   return (
     <p className="flex items-center gap-2 border border-dashed px-4 py-6 text-sm text-muted-foreground">
-      <ImageOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <BrandIcon name="image-off" className="h-4 w-4 shrink-0" />
       {state.kind === 'none' && t('admin.feedback.noPhoto')}
       {state.kind === 'loading' && t('admin.feedback.photoLoading')}
       {state.kind === 'gone' && t('admin.feedback.photoGone')}

@@ -40,7 +40,8 @@ import { useId, useState, type ReactElement } from 'react';
 import { useFetcher } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { displayFoodName } from '#app/lib/food-name';
-import { Minus, Plus, Repeat, Utensils } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import type { MealType } from '#types/enums';
 import type { UsualAtSlotOffer } from '#app/lib/local-store';
@@ -154,8 +155,8 @@ function UsualOfferButton({ offer, slot }: { offer: UsualAtSlotOffer; slot: Meal
             )}
           >
             {isBundle ?
-              <Utensils className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-            : <Repeat className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />}
+              <BrandIcon name="meal" className="h-4 w-4 shrink-0 text-primary" />
+            : <BrandIcon name="repeat" className="h-4 w-4 shrink-0 text-primary" />}
             {/* THE NAME WRAPS, it is not cut (M243 spec 05b). It was held to 12 rem
                 and ellipsed, which in the wider face hid 56 px of a 35 character
                 food name: the offer is "log THIS again", so a person who cannot
@@ -172,8 +173,8 @@ function UsualOfferButton({ offer, slot }: { offer: UsualAtSlotOffer; slot: Meal
                 `bg-muted` sits two percent of lightness away from it, so the
                 chip would have been a chip nobody could see. */}
             {isBundle && (
-              <span className="shrink-0 text-xs font-normal tabular-nums text-muted-foreground">
-                {t('usual.itemCount', { count: offer.itemCount })}
+              <span className="shrink-0 text-xs font-normal text-muted-foreground">
+                <Figures text={t('usual.itemCount', { count: offer.itemCount })} />
               </span>
             )}
           </button>
@@ -186,7 +187,7 @@ function UsualOfferButton({ offer, slot }: { offer: UsualAtSlotOffer; slot: Meal
                 sees the same figure. A single food gets a plain instruction
                 instead: there is nothing to count. */}
             <AlertDialogDescription>
-              {isBundle ? t('usual.itemCount', { count: offer.itemCount }) : t('usual.confirm.description')}
+              {isBundle ? <Figures text={t('usual.itemCount', { count: offer.itemCount })} /> : t('usual.confirm.description')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="grid gap-1">
@@ -205,9 +206,9 @@ function UsualOfferButton({ offer, slot }: { offer: UsualAtSlotOffer; slot: Meal
                 aria-label={t('usual.confirm.decrease')}
                 onClick={() => setScalePercent((current) => stepScalePercent(current, -1))}
               >
-                <Minus className="h-4 w-4" />
+                <BrandIcon name="minus" className="h-4 w-4" />
               </Button>
-              <output id={scaleOutputId} className="w-16 text-center text-sm tabular-nums">
+              <output id={scaleOutputId} className="w-16 text-center text-sm font-mono tabular-nums">
                 {t('usual.confirm.percent', { percent: scalePercent })}
               </output>
               <Button
@@ -218,7 +219,7 @@ function UsualOfferButton({ offer, slot }: { offer: UsualAtSlotOffer; slot: Meal
                 aria-label={t('usual.confirm.increase')}
                 onClick={() => setScalePercent((current) => stepScalePercent(current, 1))}
               >
-                <Plus className="h-4 w-4" />
+                <BrandIcon name="add" className="h-4 w-4" />
               </Button>
             </div>
           </div>

@@ -281,7 +281,7 @@ test('opening the header menu and the sign-out dialog moves nothing, on a page t
     const since = (await readShiftEntries(page)).length;
 
     await page.locator('header [data-slot="avatar-menu-trigger"]').click();
-    const signOut = page.getByRole('menuitem').filter({ has: page.locator('svg.lucide-log-out') });
+    const signOut = page.getByRole('menuitem').filter({ has: page.locator('svg[data-icon="log-out"]') });
     await expect(signOut, `${tab}: the menu opens`).toBeVisible();
     await settleAnimations(page);
     expect(

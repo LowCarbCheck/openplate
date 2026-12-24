@@ -44,7 +44,8 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Loader2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountLabelChip } from '#app/components/admin/account-label-chip';
 import { ActivityStrip } from '#app/components/admin/activity-strip';
@@ -111,7 +112,7 @@ export function PersonDetail({ person, activity, isSelf, onRetryActivity, ...act
     <div className="space-y-6">
       <Button asChild type="button" variant="ghost" size="sm" className="h-11">
         <Link to="/admin">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <BrandIcon name="arrow-left" className="h-4 w-4" />
           {t('admin.person.back')}
         </Link>
       </Button>
@@ -153,10 +154,10 @@ export function PersonDetail({ person, activity, isSelf, onRetryActivity, ...act
               <div data-slot="person-trial-scans">
                 <dt className="text-xs text-muted-foreground">{t('admin.columns.trialScans')}</dt>
                 <dd>
-                  {t('admin.trialScansUsed', {
+                  <Figures text={t('admin.trialScansUsed', {
                     used: person.trialScans.granted - person.trialScans.left,
                     granted: person.trialScans.granted,
-                  })}
+                  })} />
                 </dd>
               </div>
             )}
@@ -188,7 +189,7 @@ export function PersonDetail({ person, activity, isSelf, onRetryActivity, ...act
                     beside the label would not fit "Envoyer un lien de
                     réinitialisation" on a 360 px phone. */}
                 <span className={isBusy ? 'opacity-0' : undefined}>{t('admin.resetMail.cta')}</span>
-                {isBusy && <Loader2 className="absolute inset-0 m-auto h-4 w-4 animate-spin" aria-hidden="true" />}
+                {isBusy && <BrandIcon name="loader" className="absolute inset-0 m-auto h-4 w-4 animate-spin" />}
               </Button>
               {!isSelf && (
                 <>
@@ -245,7 +246,7 @@ function ActivitySection({ state, onRetry }: { state: PersonActivityState; onRet
   if (state.kind === 'loading') {
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
         {t('admin.person.activityLoading')}
       </p>
     );
@@ -268,11 +269,11 @@ function ActivitySection({ state, onRetry }: { state: PersonActivityState; onRet
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        {t('admin.person.activityWindow', {
+        <Figures text={t('admin.person.activityWindow', {
           days: activity.window.days,
           from: activity.window.fromDay,
           to: activity.window.toDay,
-        })}
+        })} />
       </p>
       <ActivityStrip days={activity.days} />
       <p className="text-sm">

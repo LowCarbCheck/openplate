@@ -280,7 +280,7 @@ describe('dictation belongs to the keyboard, and this app never claims a microph
   it('renders no microphone control at all, armed or not', () => {
     for (const speakArmed of [true, false]) {
       const markup = renderComposer({ speakArmed });
-      assert.ok(!markup.includes('lucide-mic'), 'a microphone button is back on the composer');
+      assert.ok(!markup.includes('data-icon="mic"'), 'a microphone button is back on the composer');
     }
     // And the code that drove it is gone from the route, not merely unrendered.
     for (const forbidden of ['SpeechInputButton', 'useSpeechInputAvailable', 'startListening', 'onTranscript']) {

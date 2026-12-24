@@ -187,7 +187,7 @@ async function signOutWithoutErase(page: Page): Promise<void> {
   await page.locator('header [data-slot="avatar-menu-trigger"]').click();
   await page
     .getByRole('menuitem')
-    .filter({ has: page.locator('svg.lucide-log-out') })
+    .filter({ has: page.locator('svg[data-icon="log-out"]') })
     .click();
   const dialog = page.getByRole('alertdialog');
   await expect(dialog.getByRole('checkbox')).toBeEnabled();

@@ -16,7 +16,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 
 import { withI18n } from './trends-i18n-harness';
 import { AverageDayComposition, WeeklyRecapCard } from '../../app/components/trends/weekly-recap-card';
@@ -41,7 +41,7 @@ function render(
   recap: WeeklyRecap,
   goals: { netCarbsCeiling: number | null; proteinFloor: number | null } = NO_GOALS,
 ): string {
-  return renderToStaticMarkup(
+  return renderUnwrapped(
     withI18n(
       createElement(WeeklyRecapCard, {
         current: recap,
@@ -158,7 +158,7 @@ describe('WeeklyRecapCard — average-day composition', () => {
 
 /** The average-day block alone, on a chosen basis (the card itself reads the stored choice). */
 function renderDay(basis: 'kcal' | 'grams'): string {
-  return renderToStaticMarkup(
+  return renderUnwrapped(
     withI18n(
       createElement(AverageDayComposition, {
         grams: { carbs: 30, netCarbs: 22, protein: 90, fat: 50, fiber: 8 },

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Check, Loader2, RefreshCw, RotateCcw } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { syncErrorCopyKey } from '#app/lib/sync/sync-error-copy';
 import type { StorageHealNotice } from '#app/lib/sync/storage-heal';
 import {
@@ -60,7 +60,7 @@ export function SyncRestoredNotice({ notice }: { notice: StorageHealNotice }) {
   if (notice.kind !== 'restored') return null;
   return (
     <output className="flex items-start gap-2 border border-accent-amber-border bg-accent-amber-surface p-3 text-sm text-accent-amber">
-      <RotateCcw className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <BrandIcon name="refresh" className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="space-y-1">
         <p className="font-medium">{t('sync.status.restored.title')}</p>
         <p className="text-xs opacity-80">{t('sync.status.restored.body')}</p>
@@ -78,9 +78,9 @@ export function SyncStatus({ onSyncNow }: { onSyncNow: () => void }) {
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm">
-          {session.phase === 'syncing' && <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden="true" />}
+          {session.phase === 'syncing' && <BrandIcon name="loader" className="h-4 w-4 animate-spin text-primary" />}
           {session.phase === 'idle' && session.error === null && !session.hasPendingChanges && (
-            <Check className="h-4 w-4 text-primary" aria-hidden="true" />
+            <BrandIcon name="check" className="h-4 w-4 text-primary" />
           )}
           {session.phase === 'idle' && session.hasPendingChanges && session.error === null && (
             <span className="h-2 w-2 shrink-0 rounded-full bg-accent-amber" aria-hidden="true" />
@@ -99,7 +99,7 @@ export function SyncStatus({ onSyncNow }: { onSyncNow: () => void }) {
           disabled={session.phase === 'syncing'}
           className="inline-flex min-h-11 items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline disabled:opacity-50"
         >
-          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" /> {t('sync.status.syncNow')}
+          <BrandIcon name="sync" className="h-3.5 w-3.5" /> {t('sync.status.syncNow')}
         </button>
       </div>
 
@@ -107,7 +107,7 @@ export function SyncStatus({ onSyncNow }: { onSyncNow: () => void }) {
 
       {session.error !== null && (
         <output className="flex items-start gap-2 border border-accent-amber-border bg-accent-amber-surface p-3 text-sm text-accent-amber">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <BrandIcon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="space-y-1">
             <p className="font-medium">
               {t(syncErrorCopyKey({ reason: session.error.reason, hasHiddenTheDiary: false }))}

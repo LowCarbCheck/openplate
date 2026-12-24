@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Ellipsis } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { NavLink } from '#app/components/link';
 import { cn } from '#app/lib/utils';
 import { barTabNavigationItems, type NavigationItem } from './app-sidebar';
@@ -71,7 +71,7 @@ function FlatTab({ tab }: { tab: NavigationItem }) {
       to={tab.to}
       className={({ isActive }) => cn(FLAT_TAB_CLASS, isActive ? FLAT_TAB_ACTIVE_CLASS : FLAT_TAB_IDLE_CLASS)}
     >
-      <tab.icon className="h-5 w-5" aria-hidden="true" />
+      <BrandIcon name={tab.icon} className="h-5 w-5" />
       <span className={FLAT_TAB_LABEL_CLASS}>{t(tab.labelKey)}</span>
     </NavLink>
   );
@@ -97,7 +97,7 @@ function FlatTab({ tab }: { tab: NavigationItem }) {
  * page, and the tile or row inside the sheet is the element that carries
  * `aria-current` for its page.
  *
- * `Ellipsis`, three dots in a row, and not the two by two grid the Menu tab
+ * `more`, three dots in a row, and not the two by two grid the Menu tab
  * wore: that grid is Overview's own glyph, and Overview is a tile inside the
  * sheet, so the tab and one of its tiles would have shared a picture.
  *
@@ -119,7 +119,7 @@ function MoreTab() {
       {...doorProps}
       className={cn(FLAT_TAB_CLASS, holdsCurrentPage ? FLAT_TAB_ACTIVE_CLASS : FLAT_TAB_IDLE_CLASS)}
     >
-      <Ellipsis className="h-5 w-5" aria-hidden="true" />
+      <BrandIcon name="more" className="h-5 w-5" />
       <span className={FLAT_TAB_LABEL_CLASS}>{t('nav.more')}</span>
     </button>
   );
@@ -142,7 +142,7 @@ function MoreTab() {
  */
 export function BottomNav() {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
       <div className="flex h-14 items-stretch">
         {barTabNavigationItems.map((tab) => (
           <FlatTab key={tab.to} tab={tab} />

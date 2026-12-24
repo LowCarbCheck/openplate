@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Route } from './+types/diary.entry.$id';
 import { Form, redirect, useNavigation, useSearchParams, useSubmit } from 'react-router';
 import { Link } from '#app/components/link';
+import { Figures } from '#app/components/figures';
 import { useTranslation } from 'react-i18next';
 // The singleton, not the hook: `clientAction` and the handlers it calls run
 // outside React. Both are client-only paths (this route's health data lives in
@@ -51,6 +52,7 @@ import type { Toast } from '#app/utils/toast.server';
 import { deletePlatePhoto } from '#app/lib/local-store/photos';
 import { usePlatePhoto } from '#app/hooks/use-plate-photo';
 import { ReportEstimate } from '#app/components/report-estimate';
+import { choiceChipClass } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
 import { trackEntryDeleted, trackEntryEdited, trackFoodLogged } from '#app/lib/matomo-events';
 import { noteActivity } from '#app/lib/gamification/record';
@@ -65,7 +67,7 @@ import { Badge } from '#app/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#app/components/ui/collapsible';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
-import { ChevronDown, ChevronRight, Minus, Plus, RotateCcw, Star, Trash2, Undo2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import {
   ANONYMOUS_USER_ID,
   deleteLocalFoodLog,
@@ -440,7 +442,7 @@ function FavoriteToggle({ name }: { name: string }) {
         : 'border-border text-muted-foreground hover:text-foreground',
       )}
     >
-      <Star className={cn('h-4 w-4', isFavorite && 'fill-current')} />
+      <BrandIcon name="star" className={cn('h-4 w-4', isFavorite && 'fill-current')} />
     </button>
   );
 }
@@ -785,7 +787,7 @@ export function ProvenanceNote({ log }: { log: LocalFoodLog }) {
   if (log.curatedSource) {
     return (
       <div className="space-y-1">
-        <span className="inline-flex w-fit items-center bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300">
+        <span className="inline-flex w-fit items-center bg-muted px-2 py-0.5 font-label text-xs font-medium text-foreground">
           {t('entry.provenance.curated.badge')}
         </span>
         <p className="text-xs text-muted-foreground">{t('entry.provenance.curated.note')}</p>
@@ -807,7 +809,7 @@ export function ProvenanceNote({ log }: { log: LocalFoodLog }) {
   if (log.attribution) {
     return (
       <div className="space-y-1">
-        <span className="inline-flex w-fit items-center bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300">
+        <span className="inline-flex w-fit items-center bg-muted px-2 py-0.5 font-label text-xs font-medium text-foreground">
           {t('entry.provenance.adapted.badge')}
         </span>
         <p className="text-xs text-muted-foreground">{t('entry.provenance.adapted.note')}</p>
@@ -840,12 +842,12 @@ function LoggedTogether({ siblings }: { siblings: LocalFoodLog[] }) {
           <Link
             key={sibling.id}
             to={`/diary/entry/${sibling.id}`}
-            className="flex min-h-11 items-center justify-between gap-3 border p-3 transition-colors hover:border-teal-300 hover:bg-muted/50 dark:hover:border-teal-600"
+            className="flex min-h-11 items-center justify-between gap-3 border p-3 transition-colors hover:border-primary/40 hover:bg-muted/50"
           >
             <span className="min-w-0 truncate text-sm font-medium">{displayFoodName(sibling, i18n.language)}</span>
-            <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground tabular-nums">
+            <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground font-mono tabular-nums">
               {formatMeasureIn(i18n.language, sibling.quantityGrams, 'g')}
-              <ChevronRight className="h-4 w-4" />
+              <BrandIcon name="chevron-right" className="h-4 w-4" />
             </span>
           </Link>
         ))}
@@ -1015,7 +1017,7 @@ export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps[
       // `icon` opts Undo into its icon button beside the sentence, named by
       // the label (M265/07); every other status action stays the sentence's
       // last words.
-      action: { label: t('entry.toast.undo'), onClick: handleUndo, icon: Undo2 },
+      action: { label: t('entry.toast.undo'), onClick: handleUndo, icon: 'undo' },
     });
     // Device-local photo cache: when this is the batch's last remaining entry,
     // drop its cached photo too. Best-effort — an undo-restored entry simply has
@@ -1046,7 +1048,7 @@ export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps[
           <FavoriteToggle name={log.name} />
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <span className="tabular-nums">
+          <span className="font-mono tabular-nums">
             {loggedAtDate} · {loggedAtTime}
           </span>
           {log.mealType && (
@@ -1055,7 +1057,7 @@ export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps[
             // language showing the wire value.
             <Badge
               variant="outline"
-              className="border-transparent bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300"
+              className="border-transparent bg-muted text-foreground"
             >
               {t(MEAL_TYPE_LABEL_KEYS[log.mealType])}
             </Badge>
@@ -1071,11 +1073,11 @@ export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps[
         <CardContent className="space-y-1 p-6">
           {heroPreview && carbStatus ?
             <>
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <p className="font-label text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 {t('entry.hero.netCarbsPerServing')}
               </p>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-4xl font-bold tabular-nums">
+                <span className="text-4xl font-bold font-mono tabular-nums">
                   {formatMacroNumberIn(i18n.language, heroPreview.netCarbsForPortion)}
                   {/* A real (no-break) space, not a bare `ml-1`: the margin
                       looked right but the hero's TEXT was "21,3g", which is
@@ -1084,11 +1086,11 @@ export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps[
                 </span>
                 <span
                   className={cn(
-                    'inline-flex w-fit items-center px-2 py-0.5 text-xs font-medium',
+                    'inline-flex w-fit items-center px-2 py-0.5 font-label text-xs font-medium',
                     carbStatusBadgeClass[carbStatus],
                   )}
                 >
-                  {t('entry.hero.per100gBadge', { value: formatMacroNumberIn(i18n.language, heroPreview.netCarbsPer100g) })}
+                  <Figures text={t('entry.hero.per100gBadge', { value: formatMacroNumberIn(i18n.language, heroPreview.netCarbsPer100g) })} />
                 </span>
               </div>
             </>
@@ -1149,17 +1151,17 @@ export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps[
             pending={logAgainFetcher.state !== 'idle'}
             pendingLabel={t('entry.action.logAgainPending')}
           >
-            <RotateCcw className="h-4 w-4" /> {t('entry.action.logAgain')}
+            <BrandIcon name="copy-day" className="h-4 w-4" /> {t('entry.action.logAgain')}
           </SubmitButton>
         </logAgainFetcher.Form>
         <Button
           type="button"
           variant="ghost"
-          className="h-11 w-full text-destructive hover:text-destructive"
+          className="h-11 w-full text-destructive-ink hover:text-destructive-ink"
           onClick={handleDeleteClick}
           disabled={isDeleting}
         >
-          <Trash2 className="h-4 w-4" /> {t('entry.action.delete')}
+          <BrandIcon name="trash" className="h-4 w-4" /> {t('entry.action.delete')}
         </Button>
       </div>
 
@@ -1188,12 +1190,15 @@ export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps[
  * One fact of the receipt. `py-2` rather than `py-1`: the audit measured these
  * rows at 29 px, the tightest stack in the app, and a label that wraps had no
  * air around it at all. The value never wraps mid-figure.
+ *
+ * The facts stand in two columns, so the bottom line is one fact or two: the
+ * last one, and the one beside it when it starts that line. Neither draws a rule.
  */
 function FactRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-2 border-b py-2 last:border-b-0">
+    <div className="flex items-center justify-between gap-2 border-b py-2 last:border-b-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0">
       <dt className="min-w-0 break-words text-muted-foreground">{label}</dt>
-      <dd className="shrink-0 font-medium whitespace-nowrap tabular-nums">{value}</dd>
+      <dd className="shrink-0 font-medium whitespace-nowrap font-mono tabular-nums">{value}</dd>
     </div>
   );
 }
@@ -1349,14 +1354,11 @@ export function EditEntry({
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => setGrams(scalePortionGrams(baseGrams, option.multiplier))}
-                      className={cn(
-                        'inline-flex min-h-11 items-center justify-center border px-4 py-2 text-xs font-medium transition-colors',
-                        isSelected ?
-                          'border-primary bg-primary text-primary-foreground'
-                        : 'border-border text-muted-foreground hover:border-teal-300 hover:text-foreground dark:hover:border-teal-600',
-                      )}
+                      className={choiceChipClass(isSelected)}
                     >
-                      {portionScaleLabel({ option, t })} ({formatMultiplierHintIn(i18n.language, option.hint)})
+                      <Figures
+                        text={`${portionScaleLabel({ option, t })} (${formatMultiplierHintIn(i18n.language, option.hint)})`}
+                      />
                     </button>
                   );
                 })}
@@ -1374,12 +1376,12 @@ export function EditEntry({
                   aria-label={t('entry.edit.decreaseGrams')}
                   onClick={() => setGrams(currentGrams - GRAMS_STEP)}
                 >
-                  <Minus className="h-4 w-4" />
+                  <BrandIcon name="minus" className="h-4 w-4" />
                 </Button>
                 <Input
                   {...getInputProps(fields.quantityGrams, { type: 'number', step: '0.1' })}
                   inputMode="decimal"
-                  className="h-11 text-center tabular-nums"
+                  className="h-11 text-center font-mono tabular-nums"
                   onChange={(event) => setGramsInput(event.target.value)}
                 />
                 <Button
@@ -1390,7 +1392,7 @@ export function EditEntry({
                   aria-label={t('entry.edit.increaseGrams')}
                   onClick={() => setGrams(currentGrams + GRAMS_STEP)}
                 >
-                  <Plus className="h-4 w-4" />
+                  <BrandIcon name="add" className="h-4 w-4" />
                 </Button>
               </div>
               <FieldError id={fields.quantityGrams.errorId} errors={fields.quantityGrams.errors} />
@@ -1401,11 +1403,11 @@ export function EditEntry({
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span
                   className={cn(
-                    'inline-flex w-fit items-center px-2 py-0.5 text-xs font-medium',
+                    'inline-flex w-fit items-center px-2 py-0.5 font-label text-xs font-medium',
                     carbStatusBadgeClass[previewCarbStatus],
                   )}
                 >
-                  {t('entry.preview.netCarbsBadge', { value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion) })}
+                  <Figures text={t('entry.preview.netCarbsBadge', { value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion) })} />
                 </span>
                 {previewMuted && <span className="text-xs text-muted-foreground">{previewMuted}</span>}
               </div>
@@ -1470,7 +1472,7 @@ export function EditEntry({
         <Collapsible>
           <CollapsibleTrigger asChild>
             <Button type="button" variant="ghost" size="sm" className="gap-1 px-0">
-              <ChevronDown className="h-4 w-4" /> {t('entry.edit.fineTune')}
+              <BrandIcon name="chevron-down" className="h-4 w-4" /> <Figures text={t('entry.edit.fineTune')} />
             </Button>
           </CollapsibleTrigger>
           {/* forceMount + data-[state=closed]:hidden (scan.tsx's pattern) keeps
@@ -1490,7 +1492,7 @@ export function EditEntry({
                 <FieldError id={fields[key].errorId} errors={fields[key].errors} />
               </div>
             ))}
-            <p className="text-xs text-muted-foreground">{t('entry.edit.per100gHint')}</p>
+            <p className="text-xs text-muted-foreground"><Figures text={t('entry.edit.per100gHint')} /></p>
           </CollapsibleContent>
         </Collapsible>
 

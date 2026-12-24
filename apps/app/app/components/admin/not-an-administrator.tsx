@@ -17,7 +17,7 @@
  * the one that points at the human who can do it.
  */
 import { useTranslation } from 'react-i18next';
-import { ShieldOff } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
@@ -28,7 +28,7 @@ export function NotAnAdministratorCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <ShieldOff className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+          <BrandIcon name="shield-off" className="h-5 w-5 text-muted-foreground" />
           {t('admin.notAdmin.title')}
         </CardTitle>
         <CardDescription>{t('admin.notAdmin.body')}</CardDescription>

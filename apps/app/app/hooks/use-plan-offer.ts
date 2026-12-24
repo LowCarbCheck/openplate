@@ -13,6 +13,7 @@
  */
 import { useEffect, useState } from 'react';
 
+import { useSyncSession } from '#app/components/sync-status';
 import { currentPlansClient } from '#app/lib/plans/plans-session';
 import type { PlanOffer } from '#app/lib/sync/engine/client/plans-wire';
 
@@ -20,7 +21,11 @@ import type { PlanOffer } from '#app/lib/sync/engine/client/plans-wire';
 export type OfferReadState = { settled: false } | { settled: true; offer: PlanOffer | null };
 
 /**
- * Reads the offer once per mount, and again when the language changes.
+ * Reads the offer once per mount, and again when the language or the account changes.
+ *
+ * THE ACCOUNT, because a page load opens the stored session a moment after the
+ * first render. A card that mounts before it finds no client, and without this
+ * it settled on "no offer" for as long as it stayed on screen.
  *
  * @param input.isEnabled - `false` sends nothing and stays unsettled. A caller
  *   passes whether it would draw the offer at all, so a paying person's plan
@@ -40,10 +45,17 @@ export function usePlanOffer({
   locale: string;
   refresh?: number;
 }): OfferReadState {
+  const accountId = useSyncSession().account?.id ?? null;
   const [state, setState] = useState<OfferReadState>({ settled: false });
 
   useEffect(() => {
     if (!isEnabled) return;
+    // Nobody is signed in yet, so there is nobody to ask for. Answered here and not from the missing
+    // client: the session can open between this render and its effect, and then both would ask.
+    if (accountId === null) {
+      setState({ settled: true, offer: null });
+      return;
+    }
     let isMounted = true;
     const read = async (): Promise<void> => {
       const client = currentPlansClient();
@@ -62,7 +74,7 @@ export function usePlanOffer({
     return () => {
       isMounted = false;
     };
-  }, [isEnabled, locale, refresh]);
+  }, [isEnabled, locale, refresh, accountId]);
 
   return state;
 }

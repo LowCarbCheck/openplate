@@ -180,7 +180,8 @@
         "greekYogurt": "Süzme yoğurt",
         "rice": "Pirinç"
       },
-      "throttled": "Arama kısa bir ara veriyor. {{when}} tekrar dene. Son ve kayıtlı yiyeceklerin aşağıda çalışmaya devam eder."
+      "throttled": "Arama kısa bir ara veriyor. {{when}} tekrar dene. Son ve kayıtlı yiyeceklerin aşağıda çalışmaya devam eder.",
+      "clear": "Aramayı temizle"
     },
     "title": "Yiyecek ekle",
     "aiIntake": {
@@ -394,7 +395,7 @@
     "footerTagline": "<lcc>lowcarbcheck.org</lcc> tarafından geliştirilen {{appName}}, verilerini cihazında tutan bir beslenme takipçisi",
     "footerTaglineManaged": "<lcc>lowcarbcheck.org</lcc> tarafından sunulan {{appName}}, günlüğünü cihazında şifreleyen bir besin takipçisi",
     "imprint": "Künye",
-    "licence": "MIT lisansı",
+    "licence": "MIT Lisansı",
     "licenceShort": "Lisans",
     "loading": "Yükleniyor…",
     "openTracker": "Takipçiyi aç",
@@ -619,7 +620,8 @@
     },
     "chips": {
       "favorites": "Favoriler",
-      "quickAdd": "Hızlı ekle"
+      "quickAdd": "Hızlı ekle",
+      "dotKey": "100 g başına net karbonhidrat"
     },
     "copy": {
       "all": "Tümü ({{total}})",
@@ -639,7 +641,7 @@
       "netCarbsMeaning": "Net karbonhidrat = lif ve şeker alkolleri hariç karbonhidrat.",
       "fiberEnergyNote": "Kalori payı, lifi gram başına 2 kcal olarak hesaplar.",
       "noTarget": "Hedef belirlenmedi",
-      "derivedTag": "hedeflerinden",
+      "derivedTag": "hesaplandı",
       "referenceTag": "referans",
       "referenceTagDateMissing": "referans, tahmini doğum tarihini ekle",
       "referenceTagBirthDateMissing": "referans, doğum tarihini ekle",
@@ -689,7 +691,7 @@
     "hero": {
       "absolute": "g net karbonhidrat",
       "calories": "kalori",
-      "eyebrow": "Bugün şu ana kadar",
+      "eyebrow": "Bugün",
       "kcalLeftOf": "{{target}} değerinden kalan",
       "kcalOverToday": "bugün aşılan miktar",
       "leftOf": "{{ceiling}} sınırından kalan g",
@@ -1125,7 +1127,7 @@
       "label": "Günlük kalori hedefi",
       "placeholder": "ör. 2000",
       "suggested": "Günde {{kcal}} kcal kullan (hafif hareketli)",
-      "suggestionUnavailable": "Aşağıya boyunu, doğum yılını ve cinsiyetini ekle, bir de tartı kaydı gir; sana bir başlangıç sayısı önerebiliriz."
+      "suggestionUnavailable": "Boyunu, doğum yılını ve cinsiyetini ekle, bir de tartı kaydı gir; sana bir başlangıç sayısı önerebiliriz."
     },
     "protein": {
       "basis": {
@@ -1137,7 +1139,7 @@
       "method": "Bu, {{basis}} üzerinden hesaplanan bir tahmindir. Aklında bir miktar varsa kendin yaz.",
       "placeholder": "ör. 100",
       "recommended": "Bu tahmini kullan ({{grams}} g)",
-      "suggestionUnavailable": "Aşağıya boyunu ve cinsiyetini ekle veya bir kilo kaydet; sana bir miktar önerebiliriz."
+      "suggestionUnavailable": "Boyunu ve cinsiyetini ekle veya bir kilo kaydet; sana bir miktar önerebiliriz."
     },
     "save": "Hedefleri kaydet",
     "saving": "Kaydediliyor…",
@@ -1264,7 +1266,7 @@
         "title": "Tek bir konteyner içinde kendin barındır"
       },
       "source": {
-        "body": "Bir günlük beslenmeni emanet etmeden önce her satırı oku. Çatalla, değiştir, kendi projelerine ekle. Lisans, telif hakkı bildirimi dışında hiçbir şey talep etmez.",
+        "body": "Bir günlük beslenmeni emanet etmeden önce her satırını oku. Çatalla, değiştir, kendi projelerinde dağıt. Lisans yalnızca telif hakkı bildirimini ister, başka bir şey talep etmez.",
         "title": "Açık kaynak, MIT Lisansı altında"
       },
       "subtitle": "Bunların hiçbiri yol haritası maddesi değildir. Hepsi bugün depoda mevcuttur.",
@@ -1384,7 +1386,7 @@
     "photo": "Fotoğraf"
   },
   "nutrition": {
-    "title": "Yeme ve hedefler",
+    "title": "Hedefler",
     "loading": "Yükleniyor…"
   },
   "profile": {
@@ -1440,7 +1442,7 @@
     "landingManaged": "openplate, günlüğünü cihazında şifreleyen bir besin takipçisi",
     "landingDescription": "Tabağının fotoğrafını çek veya yediklerini ara. openplate karbonhidrat miktarını saniyeler içinde gösterir ve belirlediğin günlük hedefe göre takip eder. Ücretsiz, hesap gerekmez ve kaydettiğin her şey kendi cihazında kalır.",
     "lifePhase": "Yaşam evresi · openplate",
-    "nutrition": "Beslenme ve hedefler · openplate",
+    "nutrition": "Hedefler · openplate",
     "profile": "Senin hakkında · openplate",
     "meals": "Kayıtlı öğünler · openplate",
     "notFound": "Sayfa bulunamadı · openplate",
@@ -1477,7 +1479,7 @@
     "summary": "30 günlük özet · openplate",
     "experiments": "Kişisel deneyler · openplate",
     "household": "Aile kasası · openplate",
-    "mcp": "Yapay zeka ve MCP bağlantıları · openplate"
+    "mcp": "Yapay zeka ajanları (MCP) · openplate"
   },
   "nav": {
     "add": "Ekle",
@@ -1513,8 +1515,8 @@
     },
     "coverage": {
       "notEnoughData": "Yetersiz veri",
-      "notEnoughDataDetail": "Bu zaman aralığında kaydettiğin verilerin yalnızca %{{share}} kadarı bunun için bir değer içeriyor, bu yüzden gösterilmeye değer bir toplam yok.",
-      "why": "Yalnızca LowCarbCheck veritabanındaki gıdalar vitamin ve mineral değerleri taşır. Yapay zekanın tahmin ettiği tabaklar ve kendi yazdığın gıdalar bu değerleri içermez, dolayısıyla yedigin şeylere dahil edilirler ancak ölçülebilir olanlara dahil edilmezler."
+      "why": "Yalnızca LowCarbCheck veritabanındaki gıdalar vitamin ve mineral değerleri taşır. Yapay zekanın tahmin ettiği tabaklar ve kendi yazdığın gıdalar bu değerleri içermez, dolayısıyla yedigin şeylere dahil edilirler ancak ölçülebilir olanlara dahil edilmezler.",
+      "groupedDetail": "Kaydedilen yiyeceklerin çok azında bu ögelerin değerleri yer alıyor. Gösterilebilecek anlamlı bir toplam yok."
     },
     "hero": {
       "addDetails": "Doğum yılını ve biyolojik cinsiyetini eklediğinde, seninle eşleşen referans değerler burada görünür. O zamana kadar hiçbir varsayımda bulunulmaz.",
@@ -2048,7 +2050,7 @@
       "analyze": "Çözümle",
       "cancel": "İptal",
       "chooseLibrary": "Kitaplıktan seç",
-      "description": "Tabağındakileri belirlemek için fotoğrafın doğrudan kendi yapay zeka sağlayıcına gönderilir. Ardından, kayıtta tekrar görebilmen için yalnızca bu cihazda tutulur (openplate sunucusunda değil), bunu ayarlardaki Veri ve yedekleme altından dilediğin zaman kapatabilir veya silebilirsin.",
+      "description": "Tabağındakileri belirlemek için fotoğrafın doğrudan kendi yapay zeka sağlayıcına gönderilir. Ardından, kayıtta tekrar görebilmen için yalnızca bu cihazda tutulur (openplate sunucusunda değil). Bunu ayarlardaki Veri ve yedekleme altından dilediğin zaman kapatabilir veya silebilirsin.",
       "emptyHint": "Kendi yapay zeka sağlayıcın tarafından çözümlendi, ardından yalnızca bu cihazda tutuldu.",
       "emptyTitle": "Tabağının fotoğrafını çek veya bir görsel seç",
       "photoLabel": "Tabak fotoğrafı",
@@ -2340,8 +2342,8 @@
     },
     "groups": {
       "profile": "Hakkında",
-      "nutrition": "Beslenme ve hedefler",
-      "scanning": "Tarama ve yapay zeka",
+      "nutrition": "Beslenme ve oruç",
+      "scanning": "Yapay zeka ve tarama",
       "appearance": "Görünüm ve dil",
       "account": "Hesap ve plan",
       "lists": "Listelerim ve verilerim",
@@ -2361,7 +2363,7 @@
     },
     "rows": {
       "about": {
-        "status": "Sürüm {{version}} · MIT lisansı",
+        "status": "Sürüm {{version}} · MIT Lisansı",
         "title": "openplate hakkında"
       },
       "ai": {
@@ -2418,11 +2420,11 @@
       },
       "household": {
         "title": "Aile kasası",
-        "status": "Paylaşılan kiler, tarifler, alışveriş listesi ve aile alerjileri"
+        "status": "Paylaşılan kiler, tarifler, alışveriş listesi ve aile profilleri"
       },
       "mcp": {
-        "title": "Yapay zeka ve MCP bağlantıları",
-        "status": "Katılım sağlanan Ajan Görünümü, kapsamlı belirteçler ve Yazma Gelen Kutusu"
+        "title": "Yapay zeka ajanları (MCP)",
+        "status": "Claude, ChatGPT veya Cursor uygulamasını yiyecek verilerine bağla"
       }
     },
     "style": {
@@ -2698,7 +2700,7 @@
       "label": "Bir nabız paylaş"
     },
     "title": "Paylaşım",
-    "intro": "Bir diyetisyenin veya doktorun günlüğünü okumasına izin ver. Veriler aktarılırken şifreli kalır: anahtarının onların anahtarıyla mühürlenmiş bir kopyasını alırlar ve bu paylaşım sunucuya okuyabileceği yeni hiçbir şey vermez.",
+    "intro": "Bir diyetisyenin veya doktorun günlüğünü okumasına izin ver. Veriler aktarılırken şifreli kalır: Anahtarının bir kopyası onların anahtarıyla mühürlenir ve bu paylaşım sunucuya okunabilecek yeni hiçbir şey vermez.",
     "unavailable": "Bu çekirdek sunucu paylaşım sunmuyor. Burada hiçbir şey açılmadı ve hiçbir şey gönderilmedi.",
     "needsSession": "Paylaşım için hesap şifren gerekir. Önce bu cihazda oturum aç.",
     "needsSessionCta": "Hesaba git",
@@ -3149,7 +3151,7 @@
         "raw": "tartıda",
         "trend": "eğilim"
       },
-      "pointCaptionIdle": "Bir günü okumak için grafik üzerinde gezin.",
+      "pointCaptionIdle": "Bir günü okumak için grafiğe dokun veya üzerinde gezin.",
       "singleEntry": "Şimdiye kadar bir tartım var, bir eğilim için birkaç tane daha gerekir.",
       "stat": {
         "atTarget": "Hedefindesin",
@@ -4032,7 +4034,7 @@
     },
     "hide": "Serileri ve ödülleri gizle",
     "hideDescription": "Uygulama kaydı her iki durumda da tutar, yalnızca göstermeyi bırakır.",
-    "note": "{{title}}, artık bu senin.",
+    "note": "Kayıtlarında yeni: {{title}}",
     "explorer": {
       "log": {
         "food": {
@@ -4320,7 +4322,11 @@
     "delete": "Yoklamayı sil",
     "deleted": "Yoklama kaldırıldı.",
     "toPatterns": "Denemeye değer örüntüler",
-    "toExperiments": "Kişisel deneyler"
+    "toExperiments": "Kişisel deneyler",
+    "gutComfortLow": "Rahatsız",
+    "gutComfortHigh": "Rahat",
+    "recentStool": "Dışkı",
+    "recentUrine": "İdrar"
   },
   "labelCheck": {
     "title": "Etiket kontrolü",
@@ -4335,15 +4341,15 @@
     "matchedRule": "{{rule}} (\"{{term}}\" ile eşleşti)",
     "watchListHeading": "Takip listen",
     "watchListDescription": "Şeker alkolleri veya inülin gibi uzak durduğun ek içerikleri ekle.",
-    "watchListPlaceholder": "İçerik kelimesi ekle (örneğin maltitol)",
+    "watchListPlaceholder": "Örnek: maltitol",
     "addTerm": "Ekle",
     "suggestedHeading": "Yaygın bağırsak takip listesi terimleri",
-    "profileAllergensLabel": "Profil alerjenleri",
+    "profileAllergensLabel": "Alerjenlerin",
     "profileAllergensNone": "Ayarlanmadı",
-    "editAllergensLink": "Profilden düzenle",
+    "editAllergensLink": "\"Senin hakkında\" bölümünde düzenle",
     "disclaimer": "Bu cihazda kararlı metin eşleştirme yapılır. Bu, tıbbi bir güvence veya alerjen güvenliği garantisi değildir.",
-    "householdToggleLabel": "{{name}} alerji profillerini dahil et",
-    "manageHouseholdLink": "Aileyi yönet"
+    "householdToggleLabel": "{{name}} aile profillerini dahil et",
+    "manageHouseholdLink": "Aile kasasını yönet"
   },
   "summary": {
     "title": "30 günlük özet",
@@ -4370,7 +4376,7 @@
     "loading": "Bireysel deneyler yükleniyor…",
     "newHeading": "Kişisel bir test başlat",
     "subjectLabel": "Neyi test etmek istiyorsun?",
-    "subjectPlaceholder": "Örneğin: akşam tüketilen süt ürünleri, sorbitollü sakızlar, geç saatte kahve",
+    "subjectPlaceholder": "Örnek: akşam süt ürünleri",
     "modeLabel": "Program",
     "modes": {
       "coin_flip": "Yazı tura (%50/%50)",
@@ -4389,11 +4395,28 @@
     "markComplete": "Tamamla",
     "delete": "Deneyi sil",
     "copyResult": "Özeti kopyala",
-    "copied": "Kopyalandı"
+    "copied": "Kopyalandı",
+    "durationDays_one": "{{count}} gün",
+    "durationDays_other": "{{count}} gün"
   },
   "patterns": {
     "heading": "Test etmeye değer kalıplar",
+    "description": "Durum kontrollerini, öncesinde yediklerinle karşılaştırır. Bu bir kayıttır, tıbbi tavsiye değildir.",
     "worthTestingBadge": "Kişisel bir teste değer",
+    "counts": "{{badTotal}} rahatsız günün {{badExposed}} tanesinden ve {{normalTotal}} normal günün {{normalExposed}} tanesinden önce kaydedildi. Yazı tura ile yapılan kişisel bir deney bunun doğru olup olmadığını gösterir.",
+    "notCause": "Bu, birlikte görülenleri gösterir, nedeni değil. Belirtiler sürerse bir sağlık uzmanına danış.",
+    "signals": {
+      "polyols": "Şeker alkolleri (polioller)",
+      "dairy": "Süt ürünleri",
+      "wheat": "Buğday veya gluten",
+      "alcohol": "Alkol",
+      "caffeine": "Öğleden sonra veya akşam kafein",
+      "fiber": "Az lif veya az sıvı"
+    },
+    "windows": {
+      "short": "0 ila 12 saat önce",
+      "long": "12 ila 48 saat önce"
+    },
     "insufficient": "Aralıkları karşılaştırmak için en az 14 gün boyunca yiyecekleri ve günlük durum kontrollerini günlüğe kaydet (şu anda {{count}} gün).",
     "noneStandingOut": "Şu anda bir test önerecek kadar güçlü tek bir yiyecek sinyali öne çıkmadı.",
     "partialCoverage": "Bu aralıktaki bazı öğünlerde tam lif veya poliol ayrıntıları eksikti, bu yüzden kapsam kısmidir.",
@@ -4409,7 +4432,7 @@
   },
   "household": {
     "title": "Aile kasası",
-    "intro": "Kiler öğelerini, aile tariflerini, alışveriş listesini ve alerji profillerini en fazla 6 yetişkinle paylaş.",
+    "intro": "Kiler öğelerini, aile tariflerini, alışveriş listesini ve aile profillerini en fazla 6 yetişkinle paylaş.",
     "needsSession": "Şifrelenmiş bir aile kasası oluşturmak veya bir kasaya katılmak için eşitlenmiş bir hesapla giriş yap.",
     "needsSessionCta": "Hesap ayarlarına git",
     "unavailable": "Paylaşılan aile kasaları bu sunucuda etkinleştirilmemiş.",
@@ -4426,25 +4449,25 @@
       "member": "Üye"
     },
     "privacy": {
-      "title": "Yalnızca paylaşılan mutfak. Kişisel günlük kayıtları gizli kalır.",
-      "body": "Bu kasa; paylaşılan kiler öğelerini, tarifleri, alışveriş listelerini ve aile alerji profillerini ayrı bir hane anahtarı altında tutar. Kişisel öğünlerin, kilon, oruçların ve günlük kontrollerin asla bu kasaya girmez."
+      "title": "Yalnızca aile kasası paylaşılır. Günlüğün gizli kalır.",
+      "body": "Bu kasa; paylaşılan kiler öğelerini, tarifleri, alışveriş listelerini ve aile profillerini kendine ait bir anahtar altında tutar. Kişisel öğünlerin, kilon, oruçların ve günlük kontrollerin asla bu kasaya girmez. Kasadaki her yetişkin; kileri, tarifleri ve profilleri kendi yapay zekâ ajanları için bir kopyaya dahil etmeyi seçebilir. Sunucu bu kopyayı okuyabilir."
     },
     "create": {
       "title": "Aile kasası oluştur",
-      "description": "Anahtarına sarılmış, şifrelenmiş yeni bir hane kasası oluşturur. En fazla 5 yetişkin daha davet edebilirsin.",
-      "nameLabel": "Hane adı",
-      "namePlaceholder": "Aile Mutfağı",
-      "submit": "Şifrelenmiş hane oluştur"
+      "description": "Anahtarınla korunan, şifrelenmiş yeni bir aile kasası oluşturur. En fazla 5 yetişkin daha davet edebilirsin.",
+      "nameLabel": "Aile kasasının adı",
+      "namePlaceholder": "Ailemiz",
+      "submit": "Aile kasası oluştur"
     },
     "tabs": {
       "pantry": "Kiler",
       "recipes": "Tarifler",
       "shopping": "Alışveriş",
-      "allergies": "Alerjiler"
+      "allergies": "Profiller"
     },
     "pantry": {
       "title": "Ortak kiler",
-      "description": "Bu evdeki herkesin görebildiği malzemeler.",
+      "description": "Bu aile kasasındaki herkesin görebildiği malzemeler.",
       "namePlaceholder": "Süzme yoğurt, ıspanak, yumurta...",
       "amountPlaceholder": "Miktar (g)",
       "add": "Ekle",
@@ -4455,7 +4478,7 @@
     },
     "recipes": {
       "title": "Aile tarifleri",
-      "description": "Evdeki herkesin pişirebileceği ortak yemek fikirleri.",
+      "description": "Ailedeki herkesin pişirebileceği ortak yemek fikirleri.",
       "titleLabel": "Tarif başlığı",
       "titlePlaceholder": "Fırında somon ve brokoli",
       "ingredientsLabel": "Malzemeler (virgülle veya satırla ayrılmış)",
@@ -4467,19 +4490,19 @@
     },
     "shopping": {
       "title": "Ortak alışveriş listesi",
-      "description": "Evden biri aldıkça ögelerin üzerini çiz.",
+      "description": "Aileden biri aldıkça ögelerin üzerini çiz.",
       "placeholder": "Alınacak bir öge ekle...",
       "add": "Ekle",
       "clearChecked": "İşaretlileri temizle",
       "empty": "Ortak alışveriş listen boş."
     },
     "allergies": {
-      "title": "Aile alerjileri ve çocuklar",
-      "description": "Yetişkin üyeler veya ebeveyne bağlı çocuk profilleri ekle. Çocuklar asla hesap veya e-posta adresi almaz.",
+      "title": "Aile profilleri",
+      "description": "Yetişkinlerin ve çocukların alerjilerini ekle. Çocuklar asla hesap veya e-posta adresi almaz.",
       "nameLabel": "Ad veya takma ad",
       "namePlaceholder": "Leo (çocuk)",
       "dependentLabel": "Bağlı çocuk profili",
-      "dependentHint": "Yalnızca bu şifreli hane kasasında saklanır. Çocuk hesabı veya e-posta bulunmaz.",
+      "dependentHint": "Hesap veya e-posta olmadan bu şifreli aile kasasında saklanır. Yapay zekâ ajanları bunu yalnızca bir yetişkin aile profillerini kendi ajan görünümüne dahil ederse görür.",
       "dependentBadge": "Bağlı çocuk · hesap yok",
       "allergensLabel": "Alerjenler",
       "lifePhaseLabel": "Yaşam evresi (yalnızca yetişkinler)",
@@ -4487,19 +4510,19 @@
       "lifePhasePregnant": "Hamile",
       "lifePhaseLactating": "Emziriyor",
       "add": "Profil ekle",
-      "empty": "Henüz hane alerji profili yok.",
+      "empty": "Henüz aile profili yok.",
       "noAllergens": "Alerjen seçilmedi",
       "openLabelCheck": "Etiket denetiminde paketli içerikleri bu profillere göre kontrol et"
     },
     "members": {
       "title": "Yetişkin üyeler ve anahtar döndürme",
-      "description": "En fazla {{max}} yetişkin hesabı. Bir yetişkini kaldırmak hane anahtarını hemen döndürür.",
+      "description": "En fazla {{max}} yetişkin hesabı. Bir yetişkini kaldırmak aile kasasının anahtarını hemen döndürür.",
       "accountLabel": "Hesap #{{id}}",
       "you": "sen",
       "makeOwner": "Sahip yap",
       "removeAndRotate": "Kaldır ve anahtarı döndür",
-      "removeDialogTitle": "Üye kaldırılsın ve hane anahtarı döndürülsün mü?",
-      "removeDialogBody": "Hesap #{{id}} erişimini hemen kaybedecek ve hane kasası, yalnızca kalan üyeler için {{nextVersion}} anahtar sürümüyle yeniden şifrelenecek."
+      "removeDialogTitle": "Üye kaldırılsın ve aile kasasının anahtarı döndürülsün mü?",
+      "removeDialogBody": "Hesap #{{id}} erişimini hemen kaybedecek ve aile kasası, yalnızca kalan üyeler için {{nextVersion}} anahtar sürümüyle yeniden şifrelenecek."
     },
     "invite": {
       "title": "Yetişkin bir üye ekle",
@@ -4513,15 +4536,15 @@
       "submit": "Yetişkini doğrula ve ekle"
     },
     "dissolve": {
-      "button": "Haneyi dağıt",
+      "button": "Aile kasasını dağıt",
       "title": "Bu aile kasası dağıtılsın mı?",
-      "body": "Paylaşılan hane kasasını ve tüm üye anahtarlarını sunucudan siler. Kişisel günlükler etkilenmez.",
-      "confirm": "Haneyi dağıt"
+      "body": "Paylaşılan aile kasasını ve tüm üye anahtarlarını sunucudan siler. Kişisel günlükler etkilenmez.",
+      "confirm": "Aile kasasını dağıt"
     },
     "identity": {
-      "title": "Hane üyesi anahtarın",
+      "title": "Aile kasası üye anahtarın",
       "description": "Seni kendi aile kasalarına ekleyebilmeleri için bu bilgileri başka bir yetişkinle paylaş.",
-      "generate": "Hane anahtarımı oluştur",
+      "generate": "Üye anahtarımı oluştur",
       "accountId": "Hesap kimliği",
       "fingerprint": "Sesli okuma parmak izi",
       "publicKey": "Genel anahtar"
@@ -4530,88 +4553,219 @@
       "created": "Şifrelenmiş aile kasası oluşturuldu.",
       "saved": "Şifrelenmiş aile kasasına kaydedildi.",
       "memberAdded": "Yetişkin üye doğrulandı ve eklendi.",
-      "memberRemoved": "Üye kaldırıldı ve hane anahtarı v{{keyVersion}} sürümüne döndürüldü.",
-      "ownerTransferred": "Hane sahipliği devredildi.",
+      "memberRemoved": "Üye kaldırıldı. Aile kasasının anahtarı artık v{{keyVersion}}.",
+      "ownerTransferred": "Aile kasasının sahipliği devredildi.",
       "dissolved": "Aile kasası dağıtıldı."
     },
     "errors": {
-      "conflict": "Kasayı başka bir aile üyesi güncelledi. En son sürüm yeniden yüklendi.",
+      "conflict": "Aile kasasını başka bir aile üyesi güncelledi. En son sürüm yeniden yüklendi.",
       "invalidAccountId": "Geçerli bir sayısal hesap kimliği gir.",
       "invalidKey": "Bu genel anahtar geçerli bir 65 baytlık P-256 anahtarı değil.",
       "fingerprintMismatch": "Yazılan parmak izi bu genel anahtarla eşleşmiyor. Hiçbir şey paylaşılmadı.",
       "memberConflict": "Üyelik güncellenemedi ({{reason}}).",
       "missingMemberKeys": "Bu cihazda şu hesap(lar) için sabitlenmiş genel anahtar eksik: {{ids}}.",
-      "memberFailed": "Hane üyeliği güncellenemedi."
+      "memberFailed": "Aile kasasının üyeleri güncellenemedi."
     }
   },
   "mcpSettings": {
-    "title": "MCP bağlantıları",
-    "intro": "Ana günlük anahtarını cihazında tutarak Claude, ChatGPT, Gemini veya kendi aracını barındırılan MCP üzerinden bağla.",
-    "needsSession": "Barındırılan MCP belirteçlerini ve Agent View görünümünü yapılandırmak için eşitlenmiş bir hesapla giriş yap.",
+    "title": "YZ ajanları (MCP)",
+    "intro": "Claude, ChatGPT, Cursor veya kendi ajanının yiyecek aramasına, paylaşılan verileri okumasına ve öğün taslağı hazırlamasına izin ver. MCP, bu uygulamaların bağlanmak için kullandığı açık standarttır.",
+    "needsSession": "Verilerin için bir belirteç oluşturmak üzere senkronize edilmiş bir hesapla giriş yap.",
     "needsSessionCta": "Hesap ayarlarına git",
     "copyDigestLink": "Bunun yerine yapay zekam için çevrimdışı Kopyala seçeneğini kullan",
-    "unavailable": "Barındırılan MCP bu sunucuda etkin değil.",
+    "unavailable": "Bu sunucuda barındırılan MCP kapatılmış. Herkese açık erişim ve çevrimdışı erişim çalışmaya devam eder.",
     "retry": "Yeniden dene",
     "copy": "Kopyala",
     "copied": "Kopyalandı",
     "refreshAll": "Durumu yenile",
-    "disclosure": {
-      "title": "Düz metin Ajan Görünümü açıklaması",
-      "body": "Barındırılan MCP, yalnızca burada açıkça yayınlamayı seçtiğin Ajan Görünümünü okur. Ana şifreli günlük anahtarın MCP sunucusuna asla ulaşmaz. Sindirim, idrar ve belirti kayıtları varsayılan olarak kapalı kalır."
+    "guide": {
+      "title": "Yapay zeka ajanını bağla",
+      "sourceQuestion": "Ajan nelere erişebilir?",
+      "clientQuestion": "Hangi uygulamayı kullanıyorsun?",
+      "sources": {
+        "public": {
+          "title": "Yiyecek arama",
+          "tag": "Hesap gerekmez",
+          "body": "Yiyecekleri arar, öğünleri toplar ve içerik listelerini kontrol eder. Günlük verilerini asla görmez."
+        },
+        "vault": {
+          "title": "openplate verilerim",
+          "tag": "Belirteç gerektirir",
+          "body": "Aşağıda paylaştığın günlük verilerini okur ve onaylaman için öğün kayıtları taslağı hazırlar."
+        },
+        "local": {
+          "title": "Bilgisayarımda çevrimdışı",
+          "tag": "Yerel çalışır",
+          "body": "Yerel bir program yedekleme dosyanı okur ve dosyaya kayıt ekleyebilir. Hiçbir openplate sunucusu kullanılmaz."
+        }
+      },
+      "vault": {
+        "publishView": "Ajan görünümünü yayımla",
+        "createToken": "Belirteç oluştur",
+        "done": "Tamamlandı",
+        "todo": "Yapılacak"
+      },
+      "fillToken": "Yeni belirtecimi aşağıdaki metne ekle",
+      "steps": {
+        "inAppChoose": "<name>{{app}}</name> içinde <name>{{place}}</name> bölümünü aç ve <name>{{action}}</name> seçeneğini belirle.",
+        "openThenChoose": "<name>{{place}}</name> bölümünü aç ve <name>{{action}}</name> seçeneğini belirle.",
+        "pasteServerUrl": "Sunucu URL adresini yapıştır ve <name>{{action}}</name> seçeneğini belirle.",
+        "confirmNoSignIn": "Oturum açmayı <name>{{option}}</name> olarak bırak ve <name>{{action}}</name> seçeneğini seç.",
+        "addHeader": "<name>{{section}}</name> altında <name>{{header}}</name> seçeneğini belirle ve başlık değerini yapıştır. Ardından <name>{{action}}</name> seçeneğini seç.",
+        "nameAndUrl": "<name>{{name}}</name> adını gir ve sunucu URL adresini yapıştır.",
+        "noAuthCreate": "Kimlik doğrulamayı <name>{{option}}</name> olarak ayarla, uyarıyı kabul et ve <name>{{action}}</name> seçeneğini seç.",
+        "openFile": "Bilgisayarında <file>{{file}}</file> dosyasını aç. Dosya yoksa oluştur.",
+        "pasteBlock": "Aşağıdaki metni yapıştır. Dosyada başka sunucular listeleniyorsa yalnızca <name>{{name}}</name> bölümünü ekle.",
+        "saveRestart": "Dosyayı kaydet ve <name>{{app}}</name> uygulamasını yeniden başlat.",
+        "openTerminal": "<name>{{app}}</name> çalıştıran bilgisayarda bir uçbirim aç.",
+        "runCommand": "Aşağıdaki komutu çalıştır. Bu komut bağlantıyı kaydeder ve test eder.",
+        "exportBackup": "<backup>Veri ve yedekleme</backup> altında bir yedekleme dosyası kaydet.",
+        "getCode": "Programı ilk bloğu kullanarak bir kez indir. Node.js <figure>24</figure> ve pnpm gerektirir.",
+        "pasteWithPaths": "<file>{{place}}</file> konumunu aç ve ikinci bloğu dosyaya yapıştır. Dosyada başka sunucular listeleniyorsa yalnızca <name>{{name}}</name> bölümünü ekle. Her iki <file>/path/to/</file> kısmını kendi dosya yollarınla değiştir ve <name>{{app}}</name> uygulamasını yeniden başlat.",
+        "pasteFromMenu": "<name>{{app}}</name> içinde <name>{{place}}</name> menüsünü aç ve ikinci bloğu gösterilen dosyaya yapıştır. Dosyada başka sunucular listeleniyorsa yalnızca <name>{{name}}</name> bölümünü ekle. Her iki <file>/path/to/</file> kısmını kendi dosya yollarınla değiştir ve <name>{{app}}</name> uygulamasını yeniden başlat.",
+        "runWithPaths": "İkinci bloktaki her iki <file>/path/to/</file> kısmını kendi dosya yollarınla değiştir ve çalıştır. Başka bir stdio ajanı için bunları üçüncü blokta değiştir ve bloğu sunucu komutu olarak gir."
+      },
+      "replaceToken": "Aşağıdaki metinde bir yer tutucu var. Kaydetmeden veya komutu çalıştırmadan önce <token>yer tutucuyu</token> kendi belirtecinle değiştir.",
+      "blocks": {
+        "serverUrl": "Sunucu URL adresi",
+        "authHeader": "Başlık değeri",
+        "terminal": "Uçbirim",
+        "config": "Ayarlar dosyası",
+        "anyAgent": "Diğer stdio ajanları"
+      },
+      "callsFromTheCloud": "{{app}} adresi kendi sunucularından çağırır. Adresin internetten erişilebilir olması gerekir.",
+      "tryIt": {
+        "lead": "Ardından ajanına şunu sor:",
+        "public": "\"200 g pişmiş mercimeğin makroları nedir?\"",
+        "vault": "\"Dün ne yedim ve içinde ne kadar protein vardı?\"",
+        "local": "\"Dün ne yedim?\""
+      },
+      "unsupported": {
+        "chatgptVault": "ChatGPT henüz belirteç gönderemez ve verilerini açamaz. Yiyecek aramaları için kullan ya da verilerin için başka bir uygulama seç.",
+        "chatgptLocal": "ChatGPT yerel programları çalıştıramaz. Yiyecek aramaları için kullan ya da çevrimdışı erişim için başka bir uygulama seç."
+      },
+      "providerReads": "Ajanını çalıştıran şirket, ajanın okuduğu tüm verileri alır.",
+      "addressIsLocal": "{{app}} bu adresten openplate uygulamasına ulaşamaz. Çağrı internet üzerinden gelir, ancak adres yerel veya https içermiyor. Bunun yerine bilgisayarında Cursor, Goose veya OpenClaw kullan.",
+      "offlineInstead": "Yukarıdan \"{{choice}}\" seçeneğini de kullanabilirsin. {{app}} ile çalışır.",
+      "headerFieldMissing": "Claude henüz her hesaba \"{{section}}\" özelliğini sunmuyor. Hesabında bu bölüm yoksa verilerin için Cursor, Goose veya OpenClaw kullan.",
+      "copyHasToken": "Kopyalanan metin, gizli olsa bile gerçek belirtecini içerir.",
+      "textHoldsToken": "Aşağıdaki metin belirtecini içerir.",
+      "tokenIsSecret": "Ona parola gibi davran: asla paylaşma ve bir depoya kaydetme.",
+      "serverReadsView": "Sunucu, yayımladığın ajan görünümünü okuyabilir. Hiçbir ajan günlüğünün geri kalanını okuyamaz.",
+      "showStepsAnyway": "Adımları yine de göster"
     },
-    "endpoint": {
-      "title": "Barındırılan MCP uç noktası",
-      "description": "Kapsamı belirlenmiş bir taşıyıcı belirteç kullanan Claude Connectors, ChatGPT Apps veya herhangi bir MCP istemcisi için akış yapılabilir HTTP uç noktası."
+    "facts": {
+      "title": "Bir ajanın yapabilecekleri ve yapamayacakları",
+      "key": "Bir ajan, günlüğünün anahtarını asla almaz.",
+      "recovery": "Eşitlenen günlüğün şifrelidir. Sunucunun işleticisi, parola sıfırlama işlemleri için bir yedekleme anahtarı saklar ve bu anahtar işleticinin günlüğünü okumasına olanak tanır.",
+      "lookup": "Yiyecek araması yalnızca ajanının gönderdiği kelimeleri alır. Günlüğünü açamaz.",
+      "bridge": "Program, yedekleme dosyanı okur ve kayıtları yalnızca bu dosyaya ekler. Bu uygulamadaki günlük değişmez.",
+      "bridgeLookup": "Yiyecek araması, yiyeceğin adını lowcarbcheck.org adresine gönderir. openplate tarafına hiçbir şey gitmez.",
+      "bridgeCheckins": "Komuta --include-checkins ekleyene kadar program sindirim, idrar ve semptom kayıtlarını okuyamaz. Yine de dosyaya yeni kayıtlar ekleyebilir.",
+      "agentView": "Bir ajan yalnızca yayımladığın ajan görünümünü okur. Ajanlar şifrelenmiş verileri okuyamadığı için sunucu da bu görünümü okuyabilir.",
+      "checkins": "Sindirim, idrar ve belirti kontrolleri varsayılan olarak gizli kalır. Aşağıda onayını ve checkins:read iznine sahip bir belirteç gerektirirler.",
+      "tokens": "Bir belirteç ya günlüğünü ya da aile kasasını açar, asla ikisini birden açmaz.",
+      "writes": "Taslak girdiler yazma gelen kutusunda bekler. Onları inceler ve eklersin, eklemeleri tek dokunuşla geri alabilirsin.",
+      "provider": "Ajanını çalıştıran yapay zeka şirketi, ajanın okuduğu her şeyi alır. Bu veriler o şirketin gizlilik kurallarına tabidir."
     },
     "agentView": {
-      "title": "Katılınan Ajan Görünümü",
-      "description": "Bağlı ajanın için son 30 günün öğünlerini, kilerdeki ürünleri, aktif deneyleri ve evdeki alerjileri yayınlar.",
+      "title": "Ajan görünümü",
+      "description": "Sunucunun okuyabildiği bir kopya. Böylece ajanların da onu okuyabilir. Yalnızca yeniden yayımladığında güncellenir.",
+      "contents": {
+        "title": "Kopyada her zaman bulunanlar",
+        "meals": "Son 30 günün öğünleri: adlar, miktarlar ve makrolar",
+        "pantry": "Tek kiler, kendi kilerin: ürün adları ve miktarlar",
+        "experiments": "Deneyler: başlıklar, tür ve durum",
+        "readers": "\"{{diary}}\" belirteci öğünleri, deneyleri ve dahil edilen günlük kontrolleri okuyabilir. \"{{family}}\" belirteci kileri, dahil edilen aile profillerini ve tarifleri okuyabilir. Seçtiğin izinler sınırı belirler.",
+        "sharedPantry": "Tek kiler, paylaşılan kiler: ürün adları ve miktarlar"
+      },
       "statusLabel": "Mevcut durum",
       "notPublished": "Yayınlanmadı",
-      "publishedAt": "{{date}} UTC tarihinde yayınlandı",
+      "publishedAt": "Yayımlanma tarihi: {{date}}",
       "includeCheckinsLabel": "Sindirim, idrar ve belirti kayıtlarını dahil et",
-      "includeCheckinsHint": "Varsayılan olarak kapalıdır. Bağlı yapay zekanın günlük vücut kayıtlarını okumasını istemiyorsan kapalı bırak.",
-      "publish": "Ajan Görünümünü Yayınla",
-      "refresh": "Ajan Görünümünü Yenile",
-      "delete": "Ajan Görünümünü Sil",
-      "publishedNotice": "Ajan Görünümü yayınlandı.",
-      "deletedNotice": "Sunucu tarafındaki Ajan Görünümü hemen silindi."
+      "includeCheckinsHint": "Varsayılan olarak kapalıdır. Son 30 günün günlük kayıtlarını ekler.",
+      "publish": "Ajan görünümünü yayımla",
+      "refresh": "Yeniden yayımla",
+      "delete": "Ajan görünümünü sil",
+      "publishedNotice": "Ajan görünümü yayımlandı.",
+      "deletedNotice": "Ajan görünümü sunucudan silindi.",
+      "optionsTitle": "Yalnızca sen açarsan",
+      "includeProfilesLabel": "Aile profillerini dahil et",
+      "includeProfilesHint": "Varsayılan olarak kapalıdır. Aile kasasındaki her profilin adını, alerjilerini, çocuk olup olmadığını ve hamilelik veya emzirme bilgisini ekler.",
+      "includeSharedLabel": "Ortak kileri ve tarifleri dahil et",
+      "includeSharedHint": "Varsayılan olarak kapalıdır. Miktarlarıyla kiler ürünlerini, malzemeleri ve notlarıyla tarifleri ekler. Bunlara diğer yetişkinler de katkıda bulunmuş olabilir. Kopyada ortak kiler o zaman kendi kilerinin yerini alır.",
+      "householdField": "Kopyadaki aile kasası",
+      "householdHint": "Kopya tek bir aile kasası içerir. Her aile kasası belirteci bu kasayı okur.",
+      "copyDiffers": "Yayımlanan kopyada hâlâ başka seçimler var. Seçimlerini uygulamak için yeniden yayımla.",
+      "householdUnavailable": "openplate aile kasasını açamadı. Hiçbir şey yayımlanmadı."
     },
     "tokens": {
-      "title": "Kapsamlı MCP belirteçleri",
-      "description": "Kişisel günlük erişimi veya paylaşılan ev mutfağı erişimi için ayrı belirteçler oluştur.",
-      "labelField": "Belirteç etiketi",
+      "title": "Belirteçler",
+      "description": "Ayrı ayrı iptal edebilmek için her uygulama adına ayrı bir belirteç oluştur.",
+      "labelField": "Ad",
       "labelPlaceholder": "Claude asistanım",
-      "familyLabel": "Erişim sınırı",
-      "familyPersonal": "Kişisel günlük belirteci",
-      "familyHousehold": "Ev mutfağı belirteci",
-      "familyBoundaryHint": "Kişisel ve ev kapsamları tek bir belirteçte asla birleştirilemez, bu da üyeler arası komut enjeksiyonunu önler.",
-      "householdField": "Ev halkı",
+      "familyLabel": "Neleri açar",
+      "familyPersonal": "Günlüğüm",
+      "familyHousehold": "Aile kasası",
+      "familyBoundaryHint": "Bir belirteç asla ikisini birden açmaz. Aile kasası belirteci kopyadaki kileri okur, bu kendi kilerin olsa bile. Günlüğünü okuyamaz.",
       "scopesLabel": "İzinler",
-      "createButton": "Kapsamlı belirteç oluştur",
-      "copyOnceWarning": "Bu belirteci şimdi kopyala. Yalnızca bir kez gösterilir.",
-      "createdNotice": "Kapsamlı MCP belirteci oluşturuldu.",
-      "revokedNotice": "Belirteç derhal iptal edildi.",
-      "scopeMixError": "Kişisel ve ev halkı kapsamları aynı belirteçte birleştirilemez.",
-      "empty": "Henüz barındırılan bir MCP belirteci oluşturulmadı.",
+      "createButton": "Belirteç oluştur",
+      "copyOnceWarning": "Bunu bir parola gibi değerlendir ve hemen kopyala. Bu sayfadan ayrıldıktan sonra onu bir daha göremezsin.",
+      "createdNotice": "Belirteç oluşturuldu.",
+      "revokedNotice": "Belirteç iptal edildi.",
+      "scopeMixError": "Tek bir belirteç hem günlüğe hem de aile kasasına erişemez.",
+      "empty": "Henüz belirteç yok.",
       "revoked": "İptal edildi",
-      "revoke": "İptal et"
+      "revoke": "İptal et",
+      "lastUsed": "Son kullanım: {{date}}",
+      "neverUsed": "Henüz kullanılmadı",
+      "show": "Göster",
+      "hide": "Gizle",
+      "openGuide": "Kurulum adımlarına git",
+      "createNeeds": "Bir ad gir ve en az bir izin seç.",
+      "scopeWords": {
+        "diaryRead": "Öğünlerini okuma",
+        "diaryWrite": "Onayın için öğün taslakları oluşturma",
+        "checkinsRead": "Günlük kontrollerini okuma",
+        "checkinsWrite": "Onayın için günlük kontrol taslakları oluşturma",
+        "experimentsRead": "Deneylerini okuma",
+        "experimentsWrite": "Onayın için deney günü taslakları oluşturma",
+        "pantryRead": "Kopyadaki kileri okuma",
+        "pantryWrite": "Onayın için kendi kilerinde değişiklik taslakları oluşturma",
+        "recipesRead": "Paylaşılan tarifleri okuma",
+        "householdRead": "Dahil edilen aile profillerini okuma"
+      }
     },
     "inbox": {
-      "title": "Ajan Yazma Gelen Kutusu",
-      "description": "Yapay zeka ajanının gönderdiği girdiler, sen onları cihaz depolama alanına aktarana kadar burada bekler.",
-      "empty": "Yazma Gelen Kutusunda bekleyen girdi yok.",
+      "title": "Yazma gelen kutusu",
+      "description": "Ajanının hazırladığı girdiler, sen onları bu cihaza ekleyene kadar burada bekler. Kiler değişiklikleri kendi kilerine gider, asla ortak kilere gitmez.",
+      "empty": "Bekleyen hiçbir şey yok.",
       "dismiss": "Kapat",
-      "mergeAll": "{{count}} ögeyi cihazıma aktar",
-      "mergedNotice": "{{count}} Yazma Gelen Kutusu ögesi cihazına aktarıldı.",
-      "undoPrompt": "Yapay zeka ajanından gelen ögeler yerel depolama alanına aktarıldı.",
-      "undoButton": "Aktarmayı geri al",
-      "undoneNotice": "Son Yazma Gelen Kutusu aktarması geri alındı."
+      "mergeAll_one": "{{count}} girdiyi cihazıma ekle",
+      "mergeAll_other": "{{count}} girdiyi cihazıma ekle",
+      "mergedNotice_one": "Bu cihaza {{count}} girdi eklendi.",
+      "mergedNotice_other": "Bu cihaza {{count}} girdi eklendi.",
+      "undoPrompt": "Ajan girdileri artık günlüğünde.",
+      "undoButton": "Geri al",
+      "undoneNotice": "Geri alındı. Girdiler bu cihazdan kaldırıldı.",
+      "kinds": {
+        "meal": "Öğün",
+        "pantry": "Kiler",
+        "body_checkin": "Check-in",
+        "experiment_day": "Deney günü"
+      },
+      "unreadable": "openplate bu girdiyi okuyamıyor. Girdiyi kapatabilirsin."
     },
     "audit": {
-      "title": "Son MCP denetim kaydı",
-      "description": "Barındırılan her MCP araç çağrısı, hassas notlar saklanmadan burada günlüğe kaydedilir.",
-      "empty": "Henüz kaydedilmiş bir MCP araç çağrısı yok."
-    }
+      "title": "Aktivite günlüğü",
+      "description": "İçerik hariç olmak üzere, bir ajandan gelen her çağrı.",
+      "empty": "Henüz ajan etkinliği yok.",
+      "outcomes": {
+        "ok": "Tamamlandı",
+        "denied": "Reddedildi",
+        "error": "Başarısız oldu"
+      }
+    },
+    "vaultAccess": "Ajan erişimini yönet"
   }
 }

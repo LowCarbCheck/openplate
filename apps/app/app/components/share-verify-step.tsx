@@ -31,7 +31,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyRound, Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
@@ -140,7 +140,7 @@ export function ShareVerifyStep({
 
       <div className="space-y-2 border border-primary/30 bg-primary/5 p-4">
         <Label htmlFor="share-typed-fingerprint" className="flex items-center gap-2">
-          <KeyRound className="h-4 w-4 text-primary" aria-hidden="true" />
+          <BrandIcon name="key" className="h-4 w-4 text-primary" />
           {t('sharing.grant.fingerprintLabel')}
         </Label>
         <p className="text-sm text-muted-foreground">{t('sharing.grant.fingerprintHint')}</p>
@@ -155,13 +155,13 @@ export function ShareVerifyStep({
         <p className="text-xs text-muted-foreground">{t('sharing.grant.fingerprintWhy')}</p>
       </div>
 
-      {message !== null && <p className="text-sm text-destructive">{message}</p>}
+      {message !== null && <p className="text-sm text-destructive-ink">{message}</p>}
 
       {/* The typed value must match the key that actually arrived. There is no
           "share anyway" beside this button, and adding one would be the
           regression prohibition 6 names. */}
       <Button type="submit" className="h-11 w-full" disabled={!isMatch || isSubmitting}>
-        {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+        {isSubmitting && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
         {t('sharing.grant.submit')}
       </Button>
     </form>

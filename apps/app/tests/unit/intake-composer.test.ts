@@ -196,7 +196,7 @@ describe('the photo button', () => {
     assert.match(classes, /\bmin-h-16\b/, 'the photo button is not 64 px tall');
     assert.match(classes, /\bw-full\b/, 'the photo button is not full width');
     assert.doesNotMatch(classes, /\brounded/, 'the photo button rounds its corners');
-    assert.match(button, /lucide-camera/, 'the photo button lost its glyph');
+    assert.match(button, /data-icon="camera"/, 'the photo button lost its glyph');
     assert.match(button, />Plate photo<\/span>/, 'the photo button is not named in words');
     // ABOVE the row: the first control in the strip, before either link.
     assert.ok(html.indexOf('data-slot="intake-composer-photo"') < html.indexOf('<a '), 'the button is not first');
@@ -204,7 +204,7 @@ describe('the photo button', () => {
 
   it('is the one camera in the standalone strip: the row has no key', () => {
     const html = render(createElement(IntakeComposer, { describeTo: ADD_DESCRIBE_PATH }));
-    assert.equal((html.match(/lucide-camera/g) ?? []).length, 1, 'the strip draws more than one camera');
+    assert.equal((html.match(/data-icon="camera"/g) ?? []).length, 1, 'the strip draws more than one camera');
     assert.doesNotMatch(html, /aria-label="Photo"/, 'the icon-only camera key is back in the row');
     assert.equal((html.match(/<input\b/g) ?? []).length, 1);
   });
@@ -221,7 +221,7 @@ describe('the photo button', () => {
       createElement(IntakeComposer, { describeTo: ADD_DESCRIBE_PATH, label: 'Type', variant: 'wordsOnly' }),
     );
     assert.doesNotMatch(wordsOnly, /intake-composer-photo/, 'the words-only strip draws a photo button');
-    assert.doesNotMatch(wordsOnly, /lucide-camera/, 'the words-only strip still draws a camera glyph');
+    assert.doesNotMatch(wordsOnly, /data-icon="camera"/, 'the words-only strip still draws a camera glyph');
     assert.doesNotMatch(wordsOnly, /<input\b/, 'the words-only strip renders a capture input');
     // It still types and speaks: two links, the writing surface and the mic.
     assert.equal((wordsOnly.match(/<a\b/g) ?? []).length, 2, 'the words-only strip lost type or speak');

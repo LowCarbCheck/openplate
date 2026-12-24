@@ -22,7 +22,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { ActivityOverview, type ActivityOverviewState } from '#app/components/admin/activity-overview';
 import { NotAnAdministratorCard } from '#app/components/admin/not-an-administrator';
@@ -100,7 +100,7 @@ export default function AdminActivity() {
   if (people.kind === 'loading') {
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
         {t('admin.people.loading')}
       </p>
     );

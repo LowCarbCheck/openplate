@@ -22,6 +22,9 @@ export interface AdherenceCellPaint {
   level: AdherenceLevel | null;
 }
 
+/** A day with no entry, in the grid and in its legend. */
+export const EMPTY_CELL_CLASS = 'bg-adherence-empty ring-1 ring-inset ring-muted-foreground/40';
+
 /**
  * The one place a cell state becomes a class. Tokens only, no literals.
  *
@@ -30,7 +33,9 @@ export interface AdherenceCellPaint {
  * fill (the same two-state teal the habit strip uses), not a ramp.
  */
 export const CELL_FILL = {
-  'no-data': 'bg-adherence-empty',
+  // The pale fill alone is 1.1:1 on a card, so an empty day is drawn by its
+  // edge. An inset ring, not a border, so every cell stays the same square.
+  'no-data': EMPTY_CELL_CLASS,
   unrated: 'bg-adherence-unrated',
   logged: 'bg-adherence-4',
   rated: 'bg-adherence-empty', // unreachable, `rated` always resolves via level

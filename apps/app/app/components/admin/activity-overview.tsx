@@ -32,7 +32,8 @@
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 
 import { ActivityStrip } from '#app/components/admin/activity-strip';
 import { LastSeenValue } from '#app/components/admin/last-seen';
@@ -95,18 +96,18 @@ export function ActivityOverview({ people, state, requestedDays, onRequestDays, 
             key={days}
             type="button"
             size="sm"
-            variant={days === requestedDays ? 'default' : 'outline'}
+            variant={days === requestedDays ? 'picked' : 'outline'}
             aria-pressed={days === requestedDays}
             onClick={() => onRequestDays(days)}
           >
-            {t('admin.activity.windowDays', { days })}
+            <Figures text={t('admin.activity.windowDays', { days })} />
           </Button>
         ))}
       </div>
 
       {state.kind === 'loading' && (
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
           {t('admin.person.activityLoading')}
         </p>
       )}
@@ -122,11 +123,11 @@ export function ActivityOverview({ people, state, requestedDays, onRequestDays, 
 
       {state.kind === 'ready' && (
         <p className="text-sm text-muted-foreground">
-          {t('admin.person.activityWindow', {
+          <Figures text={t('admin.person.activityWindow', {
             days: state.window.days,
             from: state.window.fromDay,
             to: state.window.toDay,
-          })}
+          })} />
         </p>
       )}
 
@@ -154,19 +155,19 @@ export function ActivityOverview({ people, state, requestedDays, onRequestDays, 
 
                   {row.days !== null && (
                     <div className={COLUMN_CLASS.strip}>
-                      <InlineLabel>{t('admin.columns.recentDays', { days: row.days.length })}</InlineLabel>
+                      <InlineLabel><Figures text={t('admin.columns.recentDays', { days: row.days.length })} /></InlineLabel>
                       <ActivityStrip days={row.days} size="row" />
                     </div>
                   )}
 
                   {row.days !== null && (
-                    <div className={`${COLUMN_CLASS.photosRead} text-sm tabular-nums`}>
+                    <div className={`${COLUMN_CLASS.photosRead} text-sm font-mono tabular-nums`}>
                       <InlineLabel>{t('admin.columns.photosRead')}</InlineLabel>
                       <span>{activityTotal(row.days)}</span>
                     </div>
                   )}
 
-                  <div className={`${COLUMN_CLASS.lastSeen} text-sm tabular-nums`}>
+                  <div className={`${COLUMN_CLASS.lastSeen} text-sm font-mono tabular-nums`}>
                     <InlineLabel>{t('admin.columns.lastSeen')}</InlineLabel>
                     <span className="text-muted-foreground">
                       <LastSeenValue lastSeenAt={row.account.lastSeenAt} />
@@ -196,7 +197,7 @@ function ActivityHeader({ windowDays }: { windowDays: number | null }) {
     <div className="hidden items-center gap-x-4 border-b px-4 py-2 text-xs font-medium text-muted-foreground sm:flex">
       <span className={COLUMN_CLASS.person}>{t('admin.columns.person')}</span>
       {windowDays !== null && (
-        <span className={COLUMN_CLASS.strip}>{t('admin.columns.recentDays', { days: windowDays })}</span>
+        <span className={COLUMN_CLASS.strip}><Figures text={t('admin.columns.recentDays', { days: windowDays })} /></span>
       )}
       {windowDays !== null && <span className={COLUMN_CLASS.photosRead}>{t('admin.columns.photosRead')}</span>}
       <span className={COLUMN_CLASS.lastSeen}>{t('admin.columns.lastSeen')}</span>

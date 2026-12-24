@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Trash2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -106,11 +107,11 @@ export function PhotoCacheCard() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground">{usageLine}</p>
+        <p className="text-sm text-muted-foreground"><Figures text={usageLine} /></p>
         <AlertDialog open={clearOpen} onOpenChange={setClearOpen}>
           <AlertDialogTrigger asChild>
             <Button variant="outline" size="sm" className="h-11 sm:h-9" disabled={usage.count === 0}>
-              <Trash2 className="h-4 w-4" /> {t('settings.photos.clearAll')}
+              <BrandIcon name="trash" className="h-4 w-4" /> {t('settings.photos.clearAll')}
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>

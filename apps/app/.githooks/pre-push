@@ -199,8 +199,10 @@ else
 fi
 build_pid=$!
 
+# OPENPLATE_PUSH_GATE makes `tests/unit/brand-icons.test.ts` refuse icons that were synced from an
+# uncommitted brand checkout. A local run only reports them, so a preview can be tested.
 echo "▶ pre-push: unit tests"
-run pnpm test:unit
+run env OPENPLATE_PUSH_GATE=1 pnpm test:unit
 
 echo "▶ pre-push: integration tests"
 run pnpm test:integration

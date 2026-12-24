@@ -22,8 +22,10 @@
  * found.
  */
 import type { ReactNode } from 'react';
-import { ChevronDown, ChevronRight, type LucideIcon } from 'lucide-react';
+import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 
+import { Figures } from '#app/components/figures';
+import { IconTile } from '#app/components/icon-tile';
 import { Link } from '#app/components/link';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#app/components/ui/collapsible';
 import { SECTION_EYEBROW_CLASS, SectionEyebrow } from '#app/components/typography';
@@ -45,38 +47,40 @@ export const SETTINGS_INSET_CLASS = 'border bg-card';
  */
 export function SettingsRow({
   to,
-  icon: Icon,
+  icon,
   title,
   status,
 }: {
   to: string;
-  icon: LucideIcon;
+  icon: BrandIconName;
   title: string;
   status: string | null;
 }) {
   return (
     <Link
       to={to}
-      className="flex min-h-13 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/50 active:bg-muted/70 focus-visible:bg-muted/50"
+      className="flex min-h-15 items-center gap-3.5 px-4 py-3 transition-colors hover:bg-muted/50 active:bg-muted/70 focus-visible:bg-muted/50"
     >
-      {/* THE ICON LOST ITS TILE, not the row its icon (M243 spec 03). It used
-          to be a teal glyph on a grey `size-9` tile, so a hub of fifteen rows
-          spent fifteen brand moments on decoration and had none left for the
-          one thing a person came to do. The glyph stays, grey, because a hub of
-          fifteen rows in six languages is scanned by shape before it is read.
-          The box keeps its size so the rows still line up with each other. */}
-      <span className="flex size-9 shrink-0 items-center justify-center text-muted-foreground">
-        <Icon className="size-[18px]" aria-hidden="true" />
-      </span>
+      {/* THE TILE IS BACK, AND IT IS NEUTRAL (operator, 2026-12-23). M243 spec
+          03 took it away because the glyph on it was teal, so a hub of fifteen
+          rows spent fifteen brand moments on decoration. The brand's own icons
+          carry the brand in their shape, so the tile is a hairline square and
+          the glyph is in the text colour: no teal is spent, and the rows are
+          still scanned by shape before they are read. */}
+      <IconTile name={icon} />
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-medium leading-tight">{title}</span>
         {/* `line-clamp-2`, not a single-line `truncate`: German subtitles are
             roughly a third longer than the English ones, and at 390px the
             "Data & backup" row lost most of its sentence to an ellipsis. Two
             lines fit every current subtitle in both languages. */}
-        {status !== null && <span className="block line-clamp-2 text-xs text-muted-foreground">{status}</span>}
+        {status !== null && (
+          <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted-foreground">
+            <Figures text={status} />
+          </span>
+        )}
       </span>
-      <ChevronRight className="size-4 shrink-0 text-muted-foreground/60" aria-hidden="true" />
+      <BrandIcon name="chevron-right" className="size-4 shrink-0 text-muted-foreground/60" />
     </Link>
   );
 }
@@ -90,7 +94,7 @@ export function SettingsRow({
 export function SettingsGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
-      <SectionEyebrow as="h2" className="px-4">
+      <SectionEyebrow as="h2">
         {label}
       </SectionEyebrow>
       <div data-slot="settings-inset" className={cn(SETTINGS_INSET_CLASS, 'divide-y divide-border overflow-hidden')}>
@@ -126,10 +130,14 @@ export function SettingsSection({
 }) {
   return (
     <section className="space-y-2">
-      <SectionEyebrow as="h2" className="px-4">
+      <SectionEyebrow as="h2">
         {label}
       </SectionEyebrow>
-      {description !== undefined && <p className="px-4 text-sm text-muted-foreground">{description}</p>}
+      {description !== undefined && (
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          <Figures text={description} />
+        </p>
+      )}
       <div data-slot="settings-inset" className={cn(SETTINGS_INSET_CLASS, 'space-y-4 px-4 py-4', contentClassName)}>
         {children}
       </div>
@@ -178,7 +186,7 @@ export function SettingsDisclosure({
   return (
     <section className="space-y-2" data-slot="settings-disclosure">
       <Collapsible>
-        <h2 className="px-4">
+        <h2>
           <CollapsibleTrigger asChild>
             <button
               type="button"
@@ -190,10 +198,8 @@ export function SettingsDisclosure({
               )}
             >
               {label}
-              <ChevronDown
-                className="size-3.5 shrink-0 transition-transform group-data-[state=open]:rotate-180"
-                aria-hidden="true"
-              />
+              <BrandIcon name="chevron-down"
+                className="size-3.5 shrink-0 transition-transform group-data-[state=open]:rotate-180" />
             </button>
           </CollapsibleTrigger>
         </h2>

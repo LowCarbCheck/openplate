@@ -69,7 +69,7 @@
 import { useState } from 'react';
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
-import { LogIn, LogOut, User } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Avatar, AvatarFallback } from './ui/avatar';
 import { Button } from './ui/button';
@@ -141,7 +141,7 @@ function SignOutRow() {
 
   return (
     <DropdownMenuItem onSelect={() => openSignOutDialog()} className="cursor-pointer py-2">
-      <LogOut className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+      <BrandIcon name="log-out" className="h-4 w-4 shrink-0 text-primary" />
       <span>{t('signOut.menuItem')}</span>
     </DropdownMenuItem>
   );
@@ -154,7 +154,7 @@ function SignInRow() {
   return (
     <DropdownMenuItem asChild className="cursor-pointer py-2">
       <Link to="/sign-in">
-        <LogIn className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <BrandIcon name="log-in" className="h-4 w-4 shrink-0 text-primary" />
         <span>{t('signIn.title')}</span>
       </Link>
     </DropdownMenuItem>
@@ -168,7 +168,7 @@ function NavigationMenuRow({ item }: { item: NavigationItem }) {
   return (
     <DropdownMenuItem asChild className="cursor-pointer py-2">
       <Link to={item.to}>
-        <item.icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <BrandIcon name={item.icon} className="h-4 w-4 shrink-0 text-primary" />
         <span>{t(item.labelKey)}</span>
       </Link>
     </DropdownMenuItem>
@@ -231,7 +231,6 @@ function ThemeRow() {
       className="flex gap-1 bg-muted/40 p-1"
     >
       {THEME_OPTIONS.map((option) => {
-        const Icon = option.icon;
         return (
           <DropdownMenuRadioItem
             key={option.value}
@@ -248,7 +247,7 @@ function ThemeRow() {
               'data-[state=checked]:shadow-sm data-[state=checked]:ring-1 data-[state=checked]:ring-primary/30',
             )}
           >
-            <Icon className="h-4 w-4" aria-hidden="true" />
+            <BrandIcon name={option.icon} className="h-4 w-4" />
             <span>{t(option.labelKey)}</span>
           </DropdownMenuRadioItem>
         );
@@ -357,12 +356,15 @@ export function AvatarMenu({ showsPlanEntry }: AvatarMenuProps) {
           </span>
           <Avatar data-slot="avatar-menu-circle" className="h-7 w-7">
             <AvatarFallback className="text-sm">
-              <User className="h-4 w-4" />
+              <BrandIcon name="user" className="h-4 w-4" />
             </AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
+      <DropdownMenuContent
+        align="end"
+        className="surface-menu w-64 border-sidebar-border bg-sidebar text-sidebar-foreground shadow-lg"
+      >
         {/* WHO THIS IS: the account's name, or the device when there is no
             name to show. The email used to sit under this label as well; the
             footer strip carries it now, and printing the same address twice

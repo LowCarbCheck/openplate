@@ -32,7 +32,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 import { z } from 'zod';
 
@@ -43,6 +42,7 @@ import {
   RepeatYesterdayRow,
 } from '../../app/components/repeat-yesterday-door';
 import { selectRepeatYesterday, type RepeatYesterdayOffer } from '../../app/lib/copy-day';
+import { renderUnwrapped } from './unwrap-figures';
 
 const doorCopySchema = z.object({
   diary: z.object({
@@ -86,7 +86,7 @@ function renderSurface(
   const router = createMemoryRouter([{ path: '/dashboard', element: withI18n(element) }], {
     initialEntries: ['/dashboard'],
   });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /** The pill door, which `/describe` renders. */
@@ -328,7 +328,7 @@ describe('the Wie gestern row on the dashboard', () => {
     assert.ok(tag !== null);
     assert.doesNotMatch(tag, /\sdisabled(=""|\s|>)/, 'the row opens disabled');
     // The control for that regex: the class it must NOT be fooled by is present.
-    assert.match(tag, /disabled:opacity-50/);
+    assert.match(tag, /disabled:opacity-60/);
     assert.match(tag, /\bh-11\b/, 'the button is under the 44 px floor on a phone');
 
     // The name is the title and the visible word together: the visible word is

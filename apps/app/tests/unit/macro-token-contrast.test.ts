@@ -228,3 +228,25 @@ describe('the exemption', () => {
     );
   });
 });
+
+/** WCAG 1.4.11: the edge that says "this is a field" against what it lies on. */
+const NON_TEXT_FLOOR = 3;
+
+for (const theme of ['light', 'dark'] as const) {
+  describe(`the edge of a field in the ${theme} theme`, () => {
+    const section = themeSections()[theme];
+    const edge = toSrgb(readToken(section, 'input'));
+
+    for (const surface of ['card', 'background'] as const) {
+      it(`--input clears ${NON_TEXT_FLOOR}:1 on --${surface}`, () => {
+        const ratio = contrastRatio(edge, toSrgb(readToken(section, surface)));
+        assert.ok(ratio >= NON_TEXT_FLOOR, `--input measures ${ratio.toFixed(2)}:1 on --${surface} in ${theme}`);
+      });
+    }
+
+    it('CONTROL: the hairline of a card is far under that floor, so the two tokens stay apart', () => {
+      const ratio = contrastRatio(toSrgb(readToken(section, 'border')), toSrgb(readToken(section, 'card')));
+      assert.ok(ratio < NON_TEXT_FLOOR, `--border measures ${ratio.toFixed(2)}:1`);
+    });
+  });
+}

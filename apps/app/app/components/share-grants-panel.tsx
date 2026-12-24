@@ -19,7 +19,7 @@
  *    "tightening the copy" cannot quietly turn it into a claim.
  */
 import { useTranslation } from 'react-i18next';
-import { ShieldAlert, ShieldCheck, ShieldX } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import {
@@ -42,9 +42,9 @@ const STATUS_PRESENTATION = {
 } as const satisfies Record<ShareGrantStatus, { key: string; helpKey: string }>;
 
 function StatusIcon({ status }: { status: ShareGrantStatus }) {
-  if (status === 'verified') return <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />;
-  if (status === 'unpinned') return <ShieldAlert className="h-4 w-4 text-accent-amber" aria-hidden="true" />;
-  return <ShieldX className="h-4 w-4 text-destructive" aria-hidden="true" />;
+  if (status === 'verified') return <BrandIcon name="shield-check" className="h-4 w-4 text-primary" />;
+  if (status === 'unpinned') return <BrandIcon name="shield-alert" className="h-4 w-4 text-accent-amber" />;
+  return <BrandIcon name="shield-off" className="h-4 w-4 text-destructive-ink" />;
 }
 
 export function ShareGrantsPanel({

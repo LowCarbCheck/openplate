@@ -34,7 +34,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import { FlaskConical, Loader2, ShieldQuestion } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
@@ -95,7 +95,7 @@ export default function JoinStudy() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FlaskConical className="h-5 w-5 text-primary" aria-hidden="true" /> {t('research.join.title')}
+            <BrandIcon name="experiments" className="h-5 w-5 text-primary" /> {t('research.join.title')}
           </CardTitle>
           <CardDescription>{t('research.join.description')}</CardDescription>
         </CardHeader>
@@ -112,7 +112,7 @@ function LoadingCard() {
   const { t } = useTranslation();
   return (
     <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-      <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
+      <BrandIcon name="loader" className="h-6 w-6 animate-spin text-primary" />
       <p className="text-sm text-muted-foreground">{t('research.join.reading')}</p>
     </CardContent>
   );
@@ -131,7 +131,7 @@ function QueryStringCard({ parameters }: { parameters: readonly string[] }) {
   return (
     <CardContent className="space-y-4 py-6">
       <Alert variant="warning">
-        <ShieldQuestion className="h-4 w-4" aria-hidden="true" />
+        <BrandIcon name="shield-question" className="h-4 w-4" />
         <AlertTitle>{t('research.join.queryString.title')}</AlertTitle>
         <AlertDescription>{t('research.join.queryString.body')}</AlertDescription>
       </Alert>

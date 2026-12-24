@@ -24,8 +24,9 @@
  *    line keeps two lines of height; the meter or its stand-in is 8 px. An
  *    empty day, a logged day, over, reached and no target are one box.
  */
-import { Check } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
+import { Figures } from '#app/components/figures';
 import { ROW_FILL_CLASS, ROW_TRACK_CLASS, ReferenceTag, RowSemantics } from '#app/components/day-budget-rows';
 import { UNIT_SPACE } from '#app/lib/format-macro-number';
 import type { HeroLead } from '#app/lib/day-hero-lead';
@@ -69,11 +70,14 @@ function LeadMeter({ lead }: { lead: HeroLead }) {
   }
   const { fill, track } = meterClasses(lead);
   return (
-    <div data-slot="budget-track" aria-hidden="true" className={cn('mt-3.5 h-2 overflow-hidden', track)}>
-      <div
-        className={cn('h-full motion-safe:transition-[width] motion-safe:duration-500', fill)}
-        style={{ width: `${lead.fraction * 100}%` }}
-      />
+    // The solid base keeps the graph paper out of the see-through track.
+    <div data-slot="budget-track" aria-hidden="true" className="mt-3.5 h-2 overflow-hidden bg-card">
+      <div className={cn('h-full', track)}>
+        <div
+          className={cn('h-full motion-safe:transition-[width] motion-safe:duration-500', fill)}
+          style={{ width: `${lead.fraction * 100}%` }}
+        />
+      </div>
     </div>
   );
 }
@@ -99,22 +103,24 @@ export function DayBudgetLead({ lead }: { lead: HeroLead }) {
         <p
           data-slot="budget-lead-figure"
           className={cn(
-            'shrink-0 text-[2.875rem] font-semibold leading-none tracking-tight tabular-nums',
+            'shrink-0 text-[2.875rem] font-semibold leading-none tracking-tight font-mono tabular-nums',
             figureInkClass(lead.tone),
           )}
         >
           {lead.figure}
-          <span className="text-xl font-medium">
+          {/* `leading-[0]`: the row is the big figure's 46 px. With a line height of its own the
+              smaller unit made it 46, 48 or 49 px, by the font that had arrived. */}
+          <span className="text-xl font-medium leading-[0]">
             {UNIT_SPACE}
             {lead.unit}
           </span>
         </p>
         <p
           data-slot="budget-lead-caption"
-          className={cn('min-w-0 pb-1 text-sm leading-tight tabular-nums', captionInkClass(lead.tone))}
+          className={cn('min-w-0 pb-1 text-sm leading-tight', captionInkClass(lead.tone))}
         >
-          {lead.caption}
-          {isMet && <Check className="ms-1 inline size-4 align-text-bottom" aria-hidden="true" />}
+          <Figures text={lead.caption} />
+          {isMet && <BrandIcon name="check" className="ms-1 inline size-4 align-text-bottom" />}
         </p>
       </div>
       <LeadMeter lead={lead} />
@@ -125,12 +131,12 @@ export function DayBudgetLead({ lead }: { lead: HeroLead }) {
         short line does not. Reserving the second line is what keeps the box
         one size between the two.
       */}
-      <div className="mt-1.5 flex min-h-8 justify-between gap-x-3 text-xs text-muted-foreground tabular-nums">
+      <div className="mt-1.5 flex min-h-8 justify-between gap-x-3 text-xs text-muted-foreground">
         <span data-slot="budget-lead-scale-start" className="min-w-0">
-          {lead.scaleStart}
+          <Figures text={lead.scaleStart} />
         </span>
         <span data-slot="budget-lead-scale-end" className="min-w-0 text-right">
-          {lead.scaleEnd}
+          <Figures text={lead.scaleEnd} />
           {row.targetSource === 'default' && row.referenceDateMissing && (
             <ReferenceTag row={row} className="block text-xs text-muted-foreground" />
           )}

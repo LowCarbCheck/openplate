@@ -264,7 +264,7 @@ test('the nudge speaks for a device whose only copy is here, and never for one t
   //////////////////////////////////////////////////////////////////////////
   await page.goto('/settings/account');
   await expect(page.getByText(E2E_ACCOUNT_EMAIL).first()).toBeVisible();
-  await page.locator('button:has(svg.lucide-log-out)').first().click();
+  await page.locator('button:has(svg[data-icon="log-out"])').first().click();
   const dialog = page.getByRole('alertdialog');
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: EN.signOut.confirm, exact: true }).click();

@@ -12,7 +12,7 @@
  * visible, the active one is obvious without opening anything, and each target
  * clears the 44px touch minimum.
  */
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -67,10 +67,10 @@ export const THEME_LABEL_KEYS = {
  * offer different options or different words for them.
  */
 export const THEME_OPTIONS = [
-  { value: 'light', labelKey: THEME_LABEL_KEYS.light, icon: Sun },
-  { value: 'dark', labelKey: THEME_LABEL_KEYS.dark, icon: Moon },
-  { value: 'system', labelKey: THEME_LABEL_KEYS.system, icon: Monitor },
-] as const satisfies ReadonlyArray<{ value: Theme; labelKey: string; icon: typeof Sun }>;
+  { value: 'light', labelKey: THEME_LABEL_KEYS.light, icon: 'sun' },
+  { value: 'dark', labelKey: THEME_LABEL_KEYS.dark, icon: 'moon' },
+  { value: 'system', labelKey: THEME_LABEL_KEYS.system, icon: 'monitor' },
+] as const satisfies ReadonlyArray<{ value: Theme; labelKey: string; icon: BrandIconName }>;
 
 /**
  * The theme preference as state: what's stored, whether we've read it yet, and
@@ -135,7 +135,6 @@ export function ThemeSelector() {
       className="grid grid-cols-3 gap-2 border bg-muted/40 p-1.5"
     >
       {THEME_OPTIONS.map((option) => {
-        const Icon = option.icon;
         // Before hydration nothing is marked active — showing `system` as
         // selected would be a guess, and a wrong one for most users.
         const isActive = hydrated && theme === option.value;
@@ -160,7 +159,7 @@ export function ThemeSelector() {
               onChange={() => selectTheme(option.value)}
               className="sr-only"
             />
-            <Icon className="h-4 w-4" aria-hidden="true" />
+            <BrandIcon name={option.icon} className="h-4 w-4" />
             <span>{t(option.labelKey)}</span>
           </label>
         );

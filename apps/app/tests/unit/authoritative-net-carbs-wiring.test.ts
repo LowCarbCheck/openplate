@@ -32,7 +32,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 // The real, initialized shared instance, `PortionStep` renders through
 // `useTranslation`, and the schema's messages come from the same catalog, so
 // the markup asserted below is the actual English the app ships.
@@ -170,7 +170,7 @@ const noop = () => undefined;
 
 /** Surface 1: the search RESULT LIST row (per-100g badge, before selection). */
 function renderSearchResultRow(candidate: AddSearchCandidate): string {
-  return renderToStaticMarkup(createElement(SearchResultRow, { candidate, onSelect: noop }));
+  return renderUnwrapped(createElement(SearchResultRow, { candidate, onSelect: noop }));
 }
 
 /**
@@ -188,7 +188,7 @@ function renderPortionStep(candidate: AddSearchCandidate): string {
     onBack: noop,
   });
   const router = createMemoryRouter([{ path: '/add/search', element }], { initialEntries: ['/add/search'] });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /**
@@ -568,7 +568,7 @@ function renderConfirmStep(formData: FormData): string {
     typedText: null,
   });
   const router = createMemoryRouter([{ path: '/add/photo', element }], { initialEntries: ['/add/photo'] });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /** The hidden input the confirm step emits to carry the authoritative figure into the log write. */
@@ -1060,7 +1060,7 @@ function receiptLoaderData({ log, food }: { log: LocalFoodLog; food: LocalPerson
 function renderEntryReceipt({ log, food }: { log: LocalFoodLog; food: LocalPersonalFood | null }): string {
   const element = createElement(EntryReceipt, { loaderData: receiptLoaderData({ log, food }) });
   const router = createMemoryRouter([{ path: '/diary/entry/1', element }], { initialEntries: ['/diary/entry/1'] });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /** The receipt's per-100 g hero badge ("21.7 g net carbs / 100 g"). */
@@ -1180,7 +1180,7 @@ describe('editing a saved personal food keeps its authoritative figure honest', 
 function chipHiddenInputs(chip: LocalFrequentChip): Map<string, string> {
   const element = createElement(QuickAddChipButton, { chip, date: DAY_KEY });
   const router = createMemoryRouter([{ path: '/diary', element }], { initialEntries: ['/diary'] });
-  const html = renderToStaticMarkup(createElement(RouterProvider, { router }));
+  const html = renderUnwrapped(createElement(RouterProvider, { router }));
 
   const fields = new Map<string, string>();
   for (const [tag] of html.matchAll(/<input[^>]*type="hidden"[^>]*>/g)) {

@@ -13,7 +13,7 @@
  * sync.
  *
  * ── WHAT THIS DOES AND DOES NOT CHECK ──
- * It checks that the document NAMES each role, not that the prose around it is good. A sixth font
+ * It checks that the document NAMES each role, not that the prose around it is good. A new font
  * role therefore fails here until somebody writes the sentence that explains it, which is the whole
  * point: the edit that adds the role is the edit that documents it.
  *
@@ -33,14 +33,14 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
-import { BODY_STACK, BRAND_STACK, PROSE_STACK } from '../design-contract';
+import { BODY_STACK, BRAND_STACK, MONO_STACK, PROSE_STACK } from '../design-contract';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const APP_CSS = readFileSync(join(ROOT, 'app/app.css'), 'utf8');
 const DESIGN_MD = readFileSync(join(ROOT, 'DESIGN.md'), 'utf8');
 
 /** How many `--font-*` names the `@theme` block carries today, so a deleted role also fails. */
-const FONT_NAME_COUNT = 6;
+const FONT_NAME_COUNT = 8;
 
 /** The stylesheet with every block comment removed, so a name written only in prose is not a name. */
 function withoutComments(css: string): string {
@@ -116,8 +116,8 @@ describe('DESIGN.md names every font role in the @theme block', () => {
     );
   });
 
-  it('DESIGN.md quotes the three role stacks the tests hold', () => {
-    for (const stack of [BODY_STACK, PROSE_STACK, BRAND_STACK]) {
+  it('DESIGN.md quotes the role stacks the tests hold', () => {
+    for (const stack of [BODY_STACK, PROSE_STACK, MONO_STACK, BRAND_STACK]) {
       assert.ok(DESIGN_MD.includes(stack), `DESIGN.md section 4 must quote the stack \`${stack}\``);
     }
   });

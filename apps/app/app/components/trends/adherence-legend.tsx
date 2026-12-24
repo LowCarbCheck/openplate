@@ -11,7 +11,7 @@
  * with no goal configured there is no magnitude to encode, so a fewer→more
  * scale would be inventing one.
  */
-import type { ReactNode } from 'react';
+import { EMPTY_CELL_CLASS } from '#app/lib/adherence-cell-fill';import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AdherenceMode } from '#app/models/adherence-grid';
 
@@ -56,7 +56,7 @@ export function AdherenceLegend({ mode, hasUnratedDays }: { mode: AdherenceMode;
         </span>
       : <LegendItem swatch={<Swatch className="bg-adherence-4" />} label={t('trends.grid.legendLogged')} />}
 
-      <LegendItem swatch={<Swatch className="bg-adherence-empty" />} label={t('trends.legend.noEntry')} />
+      <LegendItem swatch={<Swatch className={EMPTY_CELL_CLASS} />} label={t('trends.legend.noEntry')} />
 
       {hasUnratedDays && (
         <LegendItem swatch={<Swatch className="bg-adherence-unrated" />} label={t('trends.grid.legendUnrated')} />

@@ -26,7 +26,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 import { z } from 'zod';
 
@@ -38,6 +37,7 @@ import { noteActivity } from '../../app/lib/gamification/record';
 import { createPrimaryStore } from '../../app/lib/local-store/store';
 import { listLocalActivityMarks, listLocalAwards, putLocalProfileGoals } from '../../app/lib/local-store/primary-store';
 import type { LocalActivityMark, LocalAward, LocalProfileGoals, LocalStoreHandle } from '../../app/lib/local-store';
+import { renderUnwrapped } from './unwrap-figures';
 
 const copySchema = z.object({
   awards: z.object({ title: z.string() }),
@@ -65,7 +65,7 @@ function renderCard(hidden: boolean): string {
   const router = createMemoryRouter([{ path: '/trends', element: withI18n(element) }], {
     initialEntries: ['/trends'],
   });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /** The awards screen for a device holding exactly these awards. */
@@ -74,7 +74,7 @@ function renderAwards(earned: EarnedAward[]): string {
   const router = createMemoryRouter([{ path: '/awards', element: withI18n(element) }], {
     initialEntries: ['/awards'],
   });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /** One earned, unacknowledged award. */
@@ -127,7 +127,7 @@ describe('the streak card', () => {
     const router = createMemoryRouter([{ path: '/trends', element: withI18n(stale) }], {
       initialEntries: ['/trends'],
     });
-    const markup = renderToStaticMarkup(createElement(RouterProvider, { router }));
+    const markup = renderUnwrapped(createElement(RouterProvider, { router }));
     assert.ok(markup.includes(COPY.trends.streak.empty));
     assert.ok(!markup.includes('in a row'), 'a dead streak must not be announced');
   });

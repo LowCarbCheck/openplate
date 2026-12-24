@@ -17,22 +17,7 @@
  */
 import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Camera,
-  Check,
-  EyeOff,
-  Gauge,
-  Github,
-  HardDrive,
-  Key,
-  Mail,
-  RefreshCw,
-  Search,
-  Server,
-  Smartphone,
-  Target,
-  type LucideIcon,
-} from 'lucide-react';
+import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { NewsletterSignup } from '#app/components/newsletter-signup';
@@ -538,12 +523,12 @@ interface HowStepShot {
  * offers, and this is one sequence.
  */
 function HowStep({
-  icon: Icon,
+  icon,
   title,
   body,
   shot,
 }: {
-  icon: LucideIcon;
+  icon: BrandIconName;
   title: string;
   body: string;
   /**
@@ -634,7 +619,7 @@ function HowStep({
       : null}
       <div className="order-1 min-w-0 space-y-2 sm:order-2 sm:row-start-2 sm:mt-0 sm:space-y-3">
         <span className="inline-flex h-10 w-10 items-center justify-center bg-primary/10 text-primary">
-          <Icon className="h-5 w-5" aria-hidden="true" />
+          <BrandIcon name={icon} className="h-5 w-5" />
         </span>
         <h3 className="text-lg font-semibold tracking-tight text-balance">{title}</h3>
         <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
@@ -661,11 +646,11 @@ function HowStep({
  * one, the close carries that ask, and one card in a six-card grid growing an
  * extra line also made the grid's rows uneven for no gain.
  */
-function FeatureCard({ icon: Icon, title, body }: { icon: LucideIcon; title: string; body: string }): ReactElement {
+function FeatureCard({ icon, title, body }: { icon: BrandIconName; title: string; body: string }): ReactElement {
   return (
     <div className="border bg-card p-5 shadow-sm">
       <span className="inline-flex h-9 w-9 items-center justify-center bg-primary/10 text-primary">
-        <Icon className="h-5 w-5" aria-hidden="true" />
+        <BrandIcon name={icon} className="h-5 w-5" />
       </span>
       {/* `text-lg`, one step up from the body it sits on. At `text-base` these
           six titles were the same size as nothing else on the page and only a
@@ -683,7 +668,7 @@ function FeatureCard({ icon: Icon, title, body }: { icon: LucideIcon; title: str
 function GoalPoint({ children }: { children: ReactNode }): ReactElement {
   return (
     <li className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
-      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+      <BrandIcon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
       <span>{children}</span>
     </li>
   );
@@ -706,7 +691,7 @@ function SetupStep({ step, title, body }: { step: number; title: string; body: s
         className="relative mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-background"
       >
         <span className="absolute inset-0 rounded-full bg-primary/10" />
-        <span className="relative text-sm font-semibold tabular-nums text-primary">{step}</span>
+        <span className="relative text-sm font-semibold font-mono tabular-nums text-primary">{step}</span>
       </span>
       <div className="space-y-1.5">
         <h3 className="text-lg font-semibold tracking-tight text-balance">{title}</h3>
@@ -764,13 +749,13 @@ function SetupStep({ step, title, body }: { step: number; title: string; body: s
  * h3 (18px).
  */
 function LadderCard({
-  icon: Icon,
+  icon,
   title,
   media,
   mediaWide = false,
   children,
 }: {
-  icon: LucideIcon;
+  icon: BrandIconName;
   title: string;
   /** The right-hand column. A screenshot, or a form, never decoration. */
   media: ReactNode;
@@ -795,7 +780,7 @@ function LadderCard({
       >
         <div className="min-w-0 max-w-[65ch] space-y-4">
           <span className="inline-flex h-10 w-10 items-center justify-center bg-primary/10 text-primary">
-            <Icon className="h-5 w-5" aria-hidden="true" />
+            <BrandIcon name={icon} className="h-5 w-5" />
           </span>
           <h2 className="text-2xl font-bold tracking-tight text-balance sm:text-[28px]">{title}</h2>
           {children}
@@ -1054,7 +1039,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
               real content. Its two neighbours ARE cropped by the box and do
               take the fade. */}
           <HowStep
-            icon={Camera}
+            icon="camera"
             title={t('landing.how.scan.title')}
             body={t('landing.how.scan.body')}
             shot={{
@@ -1066,7 +1051,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
             }}
           />
           <HowStep
-            icon={Search}
+            icon="search"
             title={t('landing.how.search.title')}
             body={t('landing.how.search.body')}
             shot={{
@@ -1076,7 +1061,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
             }}
           />
           <HowStep
-            icon={Gauge}
+            icon="gauge"
             title={t('landing.how.see.title')}
             body={t('landing.how.see.body')}
             shot={{
@@ -1181,24 +1166,24 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
               twin (M196/02), which named the server's encrypted copy, left
               with the managed landing. */}
           <FeatureCard
-            icon={HardDrive}
+            icon="storage"
             title={t('landing.features.local.title')}
             body={t('landing.features.local.body')}
           />
           {/* The AI card: a key you bring and a provider that bills you. */}
-          <FeatureCard icon={Key} title={t('landing.features.byok.title')} body={t('landing.features.byok.body')} />
+          <FeatureCard icon="key" title={t('landing.features.byok.title')} body={t('landing.features.byok.body')} />
           <FeatureCard
-            icon={Smartphone}
+            icon="device"
             title={t('landing.features.install.title')}
             body={t('landing.features.install.body')}
           />
           <FeatureCard
-            icon={Github}
+            icon="open-source"
             title={t('landing.features.source.title')}
             body={t('landing.features.source.body')}
           />
           <FeatureCard
-            icon={Server}
+            icon="self-host"
             title={t('landing.features.selfHost.title')}
             body={t('landing.features.selfHost.body')}
           />
@@ -1211,7 +1196,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
               tracked, which is true at every level, so it stays a two-way
               choice between "analytics exist here" and "they do not". */}
           <FeatureCard
-            icon={EyeOff}
+            icon="eye-off"
             title={t(
               analyticsLevel === null ?
                 'landing.features.noTracking.title'
@@ -1274,7 +1259,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
             overview shot the setup section uses, the same picture twice on
             one page is the reader noticing the page repeat itself. */}
         <LadderCard
-          icon={Target}
+          icon="goals"
           title={t('landing.goals.title')}
           media={
             <PhoneShot
@@ -1307,7 +1292,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
             this shot means re-measure and re-capture, never crop the file. */}
         {syncEnabled && (
           <LadderCard
-            icon={RefreshCw}
+            icon="sync"
             title={t('landing.sync.title')}
             media={
               <PhoneShot
@@ -1340,7 +1325,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
             only order that fits a phone. */}
         {newsletter !== null && (
           <LadderCard
-            icon={Mail}
+            icon="mail"
             title={t('landing.newsletter.title')}
             media={<NewsletterSignup turnstileSiteKey={newsletter.turnstileSiteKey} />}
             mediaWide

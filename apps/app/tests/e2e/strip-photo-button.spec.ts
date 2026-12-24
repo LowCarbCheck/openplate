@@ -69,7 +69,7 @@ const SEEDED_FOOD = { name: 'Strip photo cheddar', grams: '40', carbs: '1.2' } a
 const TYPE_LINK = 'main a[href^="/add/describe"]:not([href*="speak=1"])';
 
 /** Any camera control, a link or a button that draws the camera glyph. */
-const CAMERA_CONTROL = ':is(a, button):has(svg.lucide-camera)';
+const CAMERA_CONTROL = ':is(a, button):has(svg[data-icon="camera"])';
 
 /** What one read of a strip found. */
 interface StripReading {
@@ -271,7 +271,7 @@ test('CONTROL: the reader reports a small, narrow, low, unfilled button and a se
       strip.append(button);
       // A second camera: the old icon-only key, back beside the speak key.
       const key = document.createElement('button');
-      key.innerHTML = '<svg class="lucide lucide-camera"></svg>';
+      key.innerHTML = '<svg data-icon="camera"></svg>';
       strip.firstElementChild?.append(key);
     },
     { typeSelector: TYPE_LINK, name: label },

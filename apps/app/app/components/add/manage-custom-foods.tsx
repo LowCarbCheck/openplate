@@ -32,8 +32,10 @@ import type { LocalPersonalFood } from '#app/lib/local-store';
 import type { MacroEntryBasis } from '#app/lib/portions';
 import type { CarbBasis } from '#app/lib/net-carbs';
 import { CARB_BASIS_AUTOMATIC_VALUE, CarbBasisField } from '#app/components/carb-basis-field';
-import { CHIP_NEUTRAL, LIST_ROW_CLASS, LIST_STACK_CLASS } from '#app/components/list-row';
+import { Figures } from '#app/components/figures';
+import { LIST_ROW_CLASS, LIST_STACK_CLASS } from '#app/components/list-row';
 import { formatMacroNumberIn } from '#app/lib/format-macro-number';
+import { choiceChipClass } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
 import { displayFoodName } from '#app/lib/food-name';
 import { Button } from '#app/components/ui/button';
@@ -59,7 +61,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '#app/components/ui/alert-dialog';
-import { Pencil, Trash2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 /**
  * The narrow slice of i18next's `t` this module's pure helpers depend on —
@@ -114,20 +116,6 @@ export function formatPer100gLine(macros: Macros, t: Translate, language: string
   if (macros.carbs !== null) parts.push(t('add.custom.carbsSummary', { value: formatMacroNumberIn(language, macros.carbs) }));
   if (macros.kcal !== null) parts.push(t('add.custom.caloriesSummary', { value: formatMacroNumberIn(language, macros.kcal) }));
   return parts.join(' · ');
-}
-
-/**
- * Small selected/unselected pill, matching the portion/basis chips used elsewhere in the add flow.
- *
- * The unselected half reads the shared neutral recipe (M243 spec 05b): a chip
- * that is not chosen states a value, and a value is not the brand colour.
- */
-function toggleButtonClass(isSelected: boolean): string {
-  return cn(
-    CHIP_NEUTRAL,
-    'inline-flex min-h-11 items-center justify-center border border-transparent px-3 py-1 text-xs font-medium transition-colors hover:bg-muted/70',
-    isSelected && 'border-primary bg-primary text-primary-foreground',
-  );
 }
 
 /** Turns an edit failure reason into a plain sentence — never a raw error code. */
@@ -190,15 +178,15 @@ function EditFoodForm({
           type="button"
           aria-pressed={basis === 'per100g'}
           onClick={() => setBasis('per100g')}
-          className={toggleButtonClass(basis === 'per100g')}
+          className={choiceChipClass(basis === 'per100g')}
         >
-          {t('add.custom.per100gToggle')}
+          <Figures text={t('add.custom.per100gToggle')} />
         </button>
         <button
           type="button"
           aria-pressed={basis === 'perServing'}
           onClick={() => setBasis('perServing')}
-          className={toggleButtonClass(basis === 'perServing')}
+          className={choiceChipClass(basis === 'perServing')}
         >
           {t('add.custom.perServingToggle')}
         </button>
@@ -296,7 +284,7 @@ function CustomFoodRow({
     <div data-slot="custom-food-row" className={cn(LIST_ROW_CLASS, 'flex items-start justify-between gap-3')}>
       <div className="min-w-0 flex-1 space-y-1">
         <p className="truncate text-sm font-medium">{displayFoodName(food, i18n.language)}</p>
-        {summary && <p className="text-xs text-muted-foreground">{t('add.custom.per100g', { summary })}</p>}
+        {summary && <p className="text-xs text-muted-foreground"><Figures text={t('add.custom.per100g', { summary })} /></p>}
       </div>
       {/* A thumb's width apart, and a thumb each: these two keys sat 4 px
           apart at 32 px square, and the right-hand one deletes a food. `md`
@@ -310,7 +298,7 @@ function CustomFoodRow({
           onClick={onEdit}
           aria-label={t('add.custom.editAria', { name: displayFoodName(food, i18n.language) })}
         >
-          <Pencil className="h-4 w-4" />
+          <BrandIcon name="edit" className="h-4 w-4" />
         </Button>
         <AlertDialog>
           <AlertDialogTrigger asChild>
@@ -321,7 +309,7 @@ function CustomFoodRow({
               className="size-11 md:size-8"
               aria-label={t('add.custom.removeAria', { name: displayFoodName(food, i18n.language) })}
             >
-              <Trash2 className="h-4 w-4" />
+              <BrandIcon name="trash" className="size-4 text-muted-foreground" />
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
@@ -388,8 +376,10 @@ export function ManageCustomFoodsSheet({ foods }: { foods: LocalPersonalFood[] }
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button type="button" variant="ghost" size="sm" className="min-h-11 px-0 text-muted-foreground md:min-h-8">
-          {foods.length > 0 ? t('add.custom.triggerWithCount', { total: foods.length }) : t('add.custom.trigger')}
+        <Button type="button" variant="ghost" size="sm" className="min-h-11 px-0 font-normal text-muted-foreground underline decoration-current/40 underline-offset-4 hover:bg-transparent hover:decoration-current md:min-h-8">
+          <Figures
+            text={foods.length > 0 ? t('add.custom.triggerWithCount', { total: foods.length }) : t('add.custom.trigger')}
+          />
         </Button>
       </SheetTrigger>
       <SheetContent className="overflow-y-auto">

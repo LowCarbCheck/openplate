@@ -55,11 +55,11 @@ describe('MacroBasisToggle', () => {
     }
   });
 
-  it('marks the active option with a foreground border and spends no teal on it', () => {
+  it('fills the active option with ink and spends no teal on it', () => {
     for (const basis of ['kcal', 'grams'] as const) {
       const html = render(basis);
       assert.ok(!/primary/.test(html), `${basis}: the teal budget has no room for a toggle`);
-      assert.equal([...html.matchAll(/\bborder-foreground\b/g)].length, 1, `${basis}: one option wears the border`);
+      assert.equal([...html.matchAll(/\bbg-foreground text-background\b/g)].length, 1, `${basis}: one option is filled`);
       // Control: the other option wears a transparent border of the same width, so nothing resizes.
       assert.equal([...html.matchAll(/\bborder-transparent\b/g)].length, 1);
       assert.equal([...html.matchAll(/\bborder-2\b/g)].length, 2);

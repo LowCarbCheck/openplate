@@ -43,12 +43,13 @@ import type { Route } from './+types/pantry';
 import { useCallback, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Plus, Trash2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent } from '#app/components/ui/card';
+import { cn } from '#app/lib/utils';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
@@ -103,7 +104,7 @@ export const meta: Route.MetaFunction = ({ matches }) => [{ title: metaTitle(met
 export const handle = {
   title: 'Pantry',
   titleKey: 'pantry.title',
-  backTo: '/dashboard',
+  // No `backTo`: `/pantry` is a top-level catalog destination like `/fasting`.
 };
 
 /** The composer's own links, so the strip on this page hands its intake back to this page. */
@@ -292,6 +293,10 @@ export function draftFromReading(
   };
 }
 
+/** The columns of the list, for its head and for every line in it. */
+const PANTRY_ROW_GRID =
+  'grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2.75rem] items-center gap-2 px-3 sm:grid-cols-[minmax(0,1fr)_5.5rem_9rem_2.25rem]';
+
 /** An empty line, for "add a line". */
 function blankRow(key: string): PantryDraftRow {
   return { key, name: '', amount: '', unit: null, category: 'other' };
@@ -311,75 +316,91 @@ function PantryRows({
     onChange(rows.map((row) => (row.key === key ? { ...row, ...change } : row)));
 
   return (
-    // A FIXED TWO ROW SHAPE, not a wrapping flex row. Wrapping put the unit
-    // select and the delete button side by side in the middle of the card, so
-    // the button that throws a line away moved with the width of the unit
-    // word beside it.
+    // ONE LIST, not a card a line. Nine cards with three labels each were three
+    // phone screens of the words "Item", "Amount" and "Unit". The labels are
+    // now the head of the list from `sm`, and on a phone the hint in an empty
+    // field; every field keeps its own label for a screen reader.
+    //
+    // A FIXED SHAPE, not a wrapping flex row. Wrapping put the unit select and
+    // the delete button side by side in the middle of the card, so the button
+    // that throws a line away moved with the width of the unit word beside it.
+    // On a phone the name and the button share the first line, the amount and
+    // its unit the second. From `sm` the four of them are one line.
     <div className="space-y-3">
-      {rows.map((row) => (
-        <Card key={row.key}>
-          <CardContent className="space-y-2 p-3">
-            <div className="grid grid-cols-[1fr_5rem] gap-2">
-              <div className="min-w-0 space-y-1">
-                <Label htmlFor={`pantry-name-${row.key}`} className="text-xs text-muted-foreground">
-                  {t('pantry.review.nameLabel')}
-                </Label>
-                <Input
-                  id={`pantry-name-${row.key}`}
-                  className="h-11 sm:h-9"
-                  value={row.name}
-                  onChange={(event) => patch(row.key, { name: event.target.value })}
-                />
-              </div>
-              <div className="min-w-0 space-y-1">
-                <Label htmlFor={`pantry-amount-${row.key}`} className="text-xs text-muted-foreground">
-                  {t('pantry.review.amountLabel')}
-                </Label>
-                <Input
-                  id={`pantry-amount-${row.key}`}
-                  className="h-11 sm:h-9"
-                  inputMode="decimal"
-                  value={row.amount}
-                  onChange={(event) => patch(row.key, { amount: event.target.value })}
-                />
-              </div>
+      {rows.length > 0 && (
+        <Card data-slot="pantry-rows">
+          <CardContent className="divide-y divide-border p-0">
+            <div
+              aria-hidden="true"
+              className={cn(PANTRY_ROW_GRID, 'hidden py-2 font-label text-xs font-medium text-muted-foreground sm:grid')}
+            >
+              <span>{t('pantry.review.nameLabel')}</span>
+              <span>{t('pantry.review.amountLabel')}</span>
+              <span>{t('pantry.review.unitLabel')}</span>
             </div>
-            <div className="flex items-end gap-2">
-              <div className="min-w-0 flex-1 space-y-1">
-                <Label htmlFor={`pantry-unit-${row.key}`} className="text-xs text-muted-foreground">
-                  {t('pantry.review.unitLabel')}
-                </Label>
-                <Select
-                  value={row.unit ?? NO_UNIT_VALUE}
-                  onValueChange={(value) => patch(row.key, { unit: readUnitValue(value) })}
+            {rows.map((row) => (
+              <div key={row.key} className={cn(PANTRY_ROW_GRID, 'grid py-3 sm:py-2')}>
+                <div className="col-span-2 col-start-1 row-start-1 min-w-0 sm:col-span-1">
+                  <Label htmlFor={`pantry-name-${row.key}`} className="sr-only">
+                    {t('pantry.review.nameLabel')}
+                  </Label>
+                  <Input
+                    id={`pantry-name-${row.key}`}
+                    className="h-11 sm:h-9"
+                    placeholder={t('pantry.review.nameLabel')}
+                    value={row.name}
+                    onChange={(event) => patch(row.key, { name: event.target.value })}
+                  />
+                </div>
+                <div className="col-start-1 row-start-2 min-w-0 sm:col-start-2 sm:row-start-1">
+                  <Label htmlFor={`pantry-amount-${row.key}`} className="sr-only">
+                    {t('pantry.review.amountLabel')}
+                  </Label>
+                  <Input
+                    id={`pantry-amount-${row.key}`}
+                    className="h-11 sm:h-9"
+                    inputMode="decimal"
+                    placeholder={t('pantry.review.amountLabel')}
+                    value={row.amount}
+                    onChange={(event) => patch(row.key, { amount: event.target.value })}
+                  />
+                </div>
+                <div className="col-span-2 col-start-2 row-start-2 min-w-0 sm:col-span-1 sm:col-start-3 sm:row-start-1">
+                  <Label htmlFor={`pantry-unit-${row.key}`} className="sr-only">
+                    {t('pantry.review.unitLabel')}
+                  </Label>
+                  <Select
+                    value={row.unit ?? NO_UNIT_VALUE}
+                    onValueChange={(value) => patch(row.key, { unit: readUnitValue(value) })}
+                  >
+                    <SelectTrigger id={`pantry-unit-${row.key}`} className="h-11 w-full sm:h-9">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value={NO_UNIT_VALUE}>{t('pantry.review.unitNone')}</SelectItem>
+                      {PANTRY_UNITS.map((unit) => (
+                        <SelectItem key={unit} value={unit}>
+                          {t(`pantry.units.${unit}`)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  className="col-start-3 row-start-1 size-11 sm:col-start-4 sm:size-9"
+                  aria-label={t('pantry.review.removeAria', { name: row.name })}
+                  onClick={() => onChange(rows.filter((other) => other.key !== row.key))}
                 >
-                  <SelectTrigger id={`pantry-unit-${row.key}`} className="h-11 w-full sm:h-9">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={NO_UNIT_VALUE}>{t('pantry.review.unitNone')}</SelectItem>
-                    {PANTRY_UNITS.map((unit) => (
-                      <SelectItem key={unit} value={unit}>
-                        {t(`pantry.units.${unit}`)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  <BrandIcon name="trash" className="size-4 text-muted-foreground" />
+                </Button>
               </div>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                className="ml-auto size-11 shrink-0"
-                aria-label={t('pantry.review.removeAria', { name: row.name })}
-                onClick={() => onChange(rows.filter((other) => other.key !== row.key))}
-              >
-                <Trash2 className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </div>
+            ))}
           </CardContent>
         </Card>
-      ))}
+      )}
       <Button
         type="button"
         variant="outline"
@@ -389,7 +410,7 @@ function PantryRows({
           onChange([...rows, blankRow(`new-${nextKey.current}`)]);
         }}
       >
-        <Plus className="h-4 w-4" aria-hidden="true" />
+        <BrandIcon name="add" className="h-4 w-4" />
         {t('pantry.review.addLine')}
       </Button>
     </div>
@@ -519,7 +540,7 @@ export function PantryList({
 }): ReactElement {
   const { t } = useTranslation();
   return (
-    <div className="mx-auto max-w-xl space-y-4">
+    <div data-slot="pantry-page" className="mx-auto max-w-2xl space-y-4">
       {alert}
       <p className="text-sm text-muted-foreground">
         {isPantryOpen ? t(pantryLeadKey({ intakeWays, hasStoredItems })) : t('pantry.leadClosed')}
@@ -594,7 +615,7 @@ export function PantryReview({
 }): ReactElement {
   const { t } = useTranslation();
   return (
-    <div className="mx-auto max-w-xl space-y-4">
+    <div data-slot="pantry-page" className="mx-auto max-w-2xl space-y-4">
       {alert}
       <div className="space-y-1">
         <h1 className="text-xl font-semibold">{t('pantry.review.title')}</h1>
@@ -740,12 +761,16 @@ export default function Pantry({ loaderData }: Route.ComponentProps): ReactEleme
     );
 
   if (effective === null) {
-    return <ConnectCard logDate={null} />;
+    return (
+      <div className="mx-auto max-w-2xl">
+        <ConnectCard logDate={null} />
+      </div>
+    );
   }
 
   if (phase.kind === 'reading') {
     return (
-      <output className="mx-auto block max-w-xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+      <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
         {t('pantry.reading')}
       </output>
     );
@@ -785,7 +810,7 @@ export default function Pantry({ loaderData }: Route.ComponentProps): ReactEleme
 
   if (phase.kind === 'failed') {
     return (
-      <div className="mx-auto max-w-xl space-y-4">
+      <div data-slot="pantry-page" className="mx-auto max-w-2xl space-y-4">
         {/* THE CORE'S REFUSAL OF A CLOSED FEATURE takes the error slot's place
             with the same note the gate draws (M2/05). */}
         {phase.isFeatureClosed ?

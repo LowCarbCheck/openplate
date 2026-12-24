@@ -33,6 +33,7 @@
  *
  * Props only, apart from `t`, so every state renders in a unit test.
  */
+import { Figures } from '#app/components/figures';
 import { useTranslation } from 'react-i18next';
 
 import type { PublicPricesRead } from '#app/hooks/use-public-plan-prices';
@@ -139,11 +140,11 @@ export function SignupOffer({ trialScans, trialDays, prices, chosenPlan, size }:
     <div data-slot="signup-offer" className={cn('space-y-1', size === 'sm' ? 'text-sm' : 'text-xs')}>
       <p data-slot="signup-offer-scans" className="font-medium text-foreground">
         {trialDays === null ?
-          t('signupOffer.scans', { count: trialScans })
-        : t('signupOffer.scansOrDays', {
+          <Figures text={t('signupOffer.scans', { count: trialScans })} />
+        : <Figures text={t('signupOffer.scansOrDays', {
             count: trialScans,
             days: t('signupOffer.days', { count: trialDays }),
-          })
+          })} />
         }
       </p>
       {prices.kind !== 'idle' && <PriceLine prices={prices} hasDayLimit={hasDayLimit} />}

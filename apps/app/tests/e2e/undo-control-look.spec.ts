@@ -260,7 +260,34 @@ function undoControl(page: Page, path: UndoPath, copy: Copy): Locator {
   return headerStatus(page).getByRole('button', { name: undoLabel(path, copy), exact: true });
 }
 
-/** Takes the Undo and waits until the diary is back to its seeded state. */
+/** How many entries with this name the device's own database holds, as the next page load will read it. */
+async function savedEntryCount(page: Page, name: string): Promise<number> {
+  return page.evaluate(
+    (foodName) =>
+      new Promise<number>((resolve, reject) => {
+        const request = indexedDB.open('openplate-primary');
+        request.addEventListener('error', () => reject(new Error('the primary database could not be opened')));
+        request.addEventListener('success', () => {
+          const db = request.result;
+          const read = db.transaction('t', 'readonly').objectStore('t').get('foodLogs');
+          read.addEventListener('error', () => reject(new Error('the food logs could not be read')));
+          read.addEventListener('success', () => {
+            db.close();
+            const rows: string[] = Object.values(read.result?.v ?? {}).map((row) => JSON.stringify(row));
+            resolve(rows.filter((row) => row.includes(foodName)).length);
+          });
+        });
+      }),
+    name,
+  );
+}
+
+/**
+ * Takes the Undo and waits until the diary is back to its seeded state, on the
+ * screen and in the database. Every case ends in a page load, and on a loaded
+ * host the load overtook the save of the undo: the entry was back, and the next
+ * case counted two of it (seen twice on 2026-12-23, only in full runs).
+ */
 async function takeUndo(page: Page, path: UndoPath, undo: Locator, names: DiaryNames = SEED_NAMES): Promise<void> {
   switch (path) {
     case 'delete':
@@ -268,16 +295,20 @@ async function takeUndo(page: Page, path: UndoPath, undo: Locator, names: DiaryN
       await expect(entryLinks(page, names.todayFood)).toHaveCount(0);
       await undo.click();
       await expect(entryLinks(page, names.todayFood)).toHaveCount(1);
+      await expect.poll(() => savedEntryCount(page, names.todayFood)).toBe(1);
       return;
     case 'quick-add':
       await expect(entryLinks(page, names.chipFood)).toHaveCount(1);
       await undo.click();
       await expect(entryLinks(page, names.chipFood)).toHaveCount(0);
+      // The two seeded past days, and not today's.
+      await expect.poll(() => savedEntryCount(page, names.chipFood)).toBe(2);
       return;
     case 'copy':
       await expect(entryLinks(page, names.yesterdayFood)).toHaveCount(1);
       await undo.click();
       await expect(entryLinks(page, names.yesterdayFood)).toHaveCount(0);
+      await expect.poll(() => savedEntryCount(page, names.yesterdayFood)).toBe(1);
   }
 }
 

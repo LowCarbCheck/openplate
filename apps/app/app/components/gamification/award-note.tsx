@@ -27,7 +27,7 @@
  */
 import { useEffect, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Award } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Card, CardContent } from '#app/components/ui/card';
 import { awardDefinition } from '#app/lib/gamification/catalog';
@@ -92,7 +92,7 @@ export function AwardNote({ hidden }: { hidden: boolean }): ReactElement | null 
   return (
     <Card className="border-primary/40">
       <CardContent className="flex items-center gap-2 p-4 text-sm font-medium">
-        <Award className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+        <BrandIcon name="award" className="h-5 w-5 shrink-0 text-primary" />
         {t('awards.note', { title: t(definition.titleKey) })}
       </CardContent>
     </Card>

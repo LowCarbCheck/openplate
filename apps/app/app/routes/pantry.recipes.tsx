@@ -36,7 +36,8 @@ import type { Route } from './+types/pantry.recipes';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactElement } from 'react';
 import { redirect, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Clock, Minus, Plus, ShoppingBasket } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Button } from '#app/components/ui/button';
@@ -358,8 +359,8 @@ export function RecipeCard({
         <p className="text-sm text-muted-foreground">{recipe.whyItFits}</p>
         {recipe.prepMinutes !== null && (
           <p className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Clock className="h-3 w-3" aria-hidden="true" />
-            {t('recipes.prepMinutes', { minutes: whole(recipe.prepMinutes) })}
+            <BrandIcon name="clock" className="h-3 w-3" />
+            <Figures text={t('recipes.prepMinutes', { minutes: whole(recipe.prepMinutes) })} />
           </p>
         )}
       </CardHeader>
@@ -377,7 +378,7 @@ export function RecipeCard({
                     figures was read backwards by two of the five translators. */}
                 {line.remaining !== null && (
                   <span className="ml-1 text-xs text-muted-foreground">
-                    {t('recipes.macros.ofLeft', { left: whole(line.remaining) })}
+                    <Figures text={t('recipes.macros.ofLeft', { left: whole(line.remaining) })} />
                   </span>
                 )}
               </dd>
@@ -390,9 +391,9 @@ export function RecipeCard({
             portion nobody named. "About" and the rounding are the honest
             frame: the model estimated this from its own ingredient amounts. */}
         <p className="text-xs text-muted-foreground">
-          {t('recipes.servingWeight', {
+          <Figures text={t('recipes.servingWeight', {
             grams: roundServingGramsForDisplay(recipe.servingGrams * servingsEaten),
-          })}
+          })} />
         </p>
 
         <div className="space-y-1">
@@ -410,7 +411,7 @@ export function RecipeCard({
                     they did not know they needed. */}
                 {!ingredient.fromPantry && (
                   <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                    <ShoppingBasket className="h-3 w-3" aria-hidden="true" />
+                    <BrandIcon name="shopping-list" className="h-3 w-3" />
                     {t('recipes.notInPantry')}
                   </span>
                 )}
@@ -445,9 +446,9 @@ export function RecipeCard({
               aria-label={t('recipes.servingsEaten.decrease')}
               onClick={() => setServingsEaten((current) => stepServings(options, current, -1))}
             >
-              <Minus className="h-4 w-4" />
+              <BrandIcon name="minus" className="h-4 w-4" />
             </Button>
-            <output id={stepperId} className="w-16 text-center text-sm tabular-nums">
+            <output id={stepperId} className="w-16 text-center text-sm font-mono tabular-nums">
               {servingsText}
             </output>
             <Button
@@ -458,7 +459,7 @@ export function RecipeCard({
               aria-label={t('recipes.servingsEaten.increase')}
               onClick={() => setServingsEaten((current) => stepServings(options, current, 1))}
             >
-              <Plus className="h-4 w-4" />
+              <BrandIcon name="add" className="h-4 w-4" />
             </Button>
           </div>
         </div>
@@ -636,7 +637,11 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
   );
 
   if (effective === null) {
-    return <ConnectCard logDate={null} />;
+    return (
+      <div className="mx-auto max-w-2xl">
+        <ConnectCard logDate={null} />
+      </div>
+    );
   }
 
   // NOT YET ANSWERED: the loading screen the route arrived on, so the page or
@@ -648,14 +653,14 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
 
   if (!pantryGate.isOpen) {
     return (
-      <div className="mx-auto max-w-xl space-y-4">
+      <div className="mx-auto max-w-2xl space-y-4">
         <ClosedFeatureNote feature="pantry" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-4">
       <p className="text-sm text-muted-foreground">{t('recipes.lead')}</p>
       <MealSelectField
         id="recipes-meal"

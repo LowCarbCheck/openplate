@@ -20,7 +20,7 @@
  */
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Trash2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { SettingsSection } from '#app/components/settings/settings-section';
 import {
@@ -162,11 +162,11 @@ export function YazioRemoveSection() {
       >
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
           <dt className="text-muted-foreground">{t('settings.data.yazio.remove.entries')}</dt>
-          <dd data-slot="yazio-remove-entry-count" className="tabular-nums">
+          <dd data-slot="yazio-remove-entry-count" className="font-mono tabular-nums">
             {formatCount(counts.entries)}
           </dd>
           <dt className="text-muted-foreground">{t('settings.data.yazio.remove.weighIns')}</dt>
-          <dd data-slot="yazio-remove-weigh-in-count" className="tabular-nums">
+          <dd data-slot="yazio-remove-weigh-in-count" className="font-mono tabular-nums">
             {formatCount(counts.weighIns)}
           </dd>
         </dl>
@@ -179,7 +179,7 @@ export function YazioRemoveSection() {
               disabled={isRemoving}
               data-slot="yazio-remove"
             >
-              <Trash2 />
+              <BrandIcon name="trash" />
               {t('settings.data.yazio.remove.button')}
             </Button>
           </AlertDialogTrigger>

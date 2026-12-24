@@ -1,6 +1,7 @@
 import type { Route } from './+types/settings.ai';
 import { useState } from 'react';
 import { Form, redirect, useSearchParams } from 'react-router';
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import { Trans, useTranslation } from 'react-i18next';
 // The singleton, not the hook: `clientAction` and the pure helpers it reaches
@@ -60,7 +61,7 @@ import { SettingsDisclosure, SettingsSection } from '#app/components/settings/se
 import { ProviderCapabilitySummary } from '#app/components/settings/provider-capability-summary';
 import { useProviderCapabilities } from '#app/components/add/use-provider-capabilities';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#app/components/ui/collapsible';
-import { ChevronDown } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
 import { useAppNavigate } from '#app/hooks/use-app-navigate';
 
@@ -517,7 +518,7 @@ function CatalogModelSection({
             type="button"
             className="-my-2 flex min-h-11 items-center gap-1 py-2 text-sm text-muted-foreground underline-offset-4 hover:underline"
           >
-            <ChevronDown className="h-3.5 w-3.5" /> {t('settingsAi.model.customToggle')}
+            <BrandIcon name="chevron-down" className="h-3.5 w-3.5" /> {t('settingsAi.model.customToggle')}
           </button>
         </CollapsibleTrigger>
         <CollapsibleContent className="mt-2 space-y-1">
@@ -615,9 +616,9 @@ function ConnectedPanel({ settings, onDisconnected }: { settings: LocalAiSetting
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-emerald-500/30 bg-emerald-500/10 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-primary/30 bg-primary/5 p-3">
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" />
+          <span className="h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden="true" />
           <span>
             <Trans
               i18nKey="settingsAi.connected.status"
@@ -1057,7 +1058,7 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
     hasHiddenAdvancedFieldError || (!isConnected && (fields.apiKey.errors?.length ?? 0) > 0);
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       {/* Order while disconnected: DO first (quickstart), then the form, then
           the WHY (explainer) and the WHAT-IF (troubleshooting) as reference
           below it. Connected, both first-run cards drop away entirely. */}
@@ -1080,7 +1081,7 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
             while nothing is connected: replacing a live connection is
             disconnect-then-reconnect here, same as for every provider. */}
         {!isConnected && <InstancePresetConnect onConnected={refreshSettings} />}
-        {settingsUsageLine && <p className="text-xs text-muted-foreground">{settingsUsageLine}</p>}
+        {settingsUsageLine && <p className="text-xs text-muted-foreground"><Figures text={settingsUsageLine} /></p>}
 
         <Form method="post" {...getFormProps(form)} className="space-y-6">
           <input type="hidden" name={fields.provider.name} value={providerValue} />
@@ -1203,7 +1204,7 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
                     type="button"
                     className="-my-2 flex min-h-11 items-center gap-1 py-2 text-sm text-muted-foreground underline-offset-4 hover:underline"
                   >
-                    <ChevronDown className="h-3.5 w-3.5" />
+                    <BrandIcon name="chevron-down" className="h-3.5 w-3.5" />
                     {supportsOauthPkce(selectedProvider) ?
                       t('settingsAi.manualEntry.orPasteKey')
                     : t('settingsAi.manualEntry.enterKey')}
@@ -1228,7 +1229,7 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
                         type="button"
                         className="-my-2 flex min-h-11 items-center gap-1 py-2 text-sm text-muted-foreground underline-offset-4 hover:underline"
                       >
-                        <ChevronDown className="h-3.5 w-3.5" /> {t('settingsAi.advanced.toggle')}
+                        <BrandIcon name="chevron-down" className="h-3.5 w-3.5" /> {t('settingsAi.advanced.toggle')}
                       </button>
                     </CollapsibleTrigger>
                     <CollapsibleContent

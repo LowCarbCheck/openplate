@@ -613,7 +613,7 @@ export default function SettingsNotifications() {
      * the states that never got to show it. When the content outgrows the
      * area, `mt-auto` has no free space left and everything behaves as before.
      */
-    <div data-slot="notifications-page" className="mx-auto flex min-h-full max-w-xl flex-col gap-5">
+    <div data-slot="notifications-page" className="mx-auto flex min-h-full max-w-2xl flex-col gap-5">
       <SettingsSection
         label={t('settings.notifications.title')}
         description={t('settings.notifications.lead')}

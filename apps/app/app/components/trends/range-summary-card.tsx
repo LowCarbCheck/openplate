@@ -8,6 +8,7 @@
 import { useTranslation } from 'react-i18next';
 import type { RangeMetricSummary, RangeSummary } from '#app/lib/range-summary';
 import { MIN_TREND_DAYS, SparseTrendNotice } from '#app/components/trends/sparse-trend-notice';
+import { Figures } from '#app/components/figures';
 import {
   STAT_FIGURE_CLASS,
   STAT_GRID_CLASS,
@@ -16,7 +17,6 @@ import {
   StatTile,
 } from '#app/components/trends/stat-tile';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
-import { cn } from '#app/lib/utils';
 
 /** The narrow slice of i18next's `t` the module-scope formatter needs. */
 type Translate = (key: string, params?: Readonly<Record<string, string | number | boolean | Date>>) => string;
@@ -59,11 +59,11 @@ function MetricTile({
         <span className={STAT_UNIT_CLASS}>{unit}</span>
       </p>
       {summary.change !== null && (
-        <p className={cn(STAT_NOTE_CLASS, 'tabular-nums')}>
-          {t('trends.overview.summary.change', {
+        <p className={STAT_NOTE_CLASS}>
+          <Figures text={t('trends.overview.summary.change', {
             change: formatSignedDelta({ value: summary.change, unit, t }),
             days: range,
-          })}
+          })} />
         </p>
       )}
     </StatTile>
@@ -87,8 +87,8 @@ export function RangeSummaryCard({ summary, range }: { summary: RangeSummary; ra
         <CardTitle>{t('trends.overview.summary.title', { days: range })}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        <p data-slot="range-summary-logged-days" className="text-sm text-muted-foreground tabular-nums">
-          {t('trends.meals.averages.loggedDays', { days: summary.loggedDays, total: range })}
+        <p data-slot="range-summary-logged-days" className="text-sm text-muted-foreground">
+          <Figures text={t('trends.meals.averages.loggedDays', { days: summary.loggedDays, total: range })} />
         </p>
         <div className={STAT_GRID_CLASS}>
           <MetricTile

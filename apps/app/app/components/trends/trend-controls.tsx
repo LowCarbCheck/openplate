@@ -25,6 +25,7 @@
  * is the same height in every state: it holds only controls, and none of them
  * changes size with its value.
  */
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
 import { useAppNavigate } from '#app/hooks/use-app-navigate';
@@ -170,10 +171,10 @@ export function TrendControls({ metric, range, slot, tab }: TrendSelection) {
                 aria-current={isActive ? 'true' : undefined}
                 className={cn(
                   'flex min-h-11 min-w-0 items-center justify-center px-1 text-center text-xs font-medium leading-tight transition-colors md:min-h-7',
-                  isActive ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+                  isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
-                {t(option.labelKey)}
+                <Figures text={t(option.labelKey)} />
               </Link>
             );
           })}

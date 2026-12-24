@@ -20,6 +20,8 @@ import { mealTypeForTime } from '#app/lib/meal-time';
 import type { MealType } from '#types/enums';
 import { MEAL_LABEL_KEYS, mealTypeFormField } from '#app/lib/meal-choice';
 import { MealSelectField } from '#app/components/meal-select-field';
+import { ClearSearchButton } from '#app/components/clear-search-button';
+import { Figures } from '#app/components/figures';
 import { instantOnDate, parseDateParam, todayInTimezone } from '#app/lib/user-days';
 import { formatDayLabel } from '#app/lib/format-day-label';
 import {
@@ -77,6 +79,7 @@ import { UsualAtSlot } from '#app/components/usual-at-slot';
 import { showFoodAddedToast } from '#app/lib/food-added-toast';
 import { readDayCarbTotals } from '#app/lib/day-carb-totals';
 import { getCarbStatus, carbStatusBadgeClass } from '#app/utils/carb-status';
+import { choiceChipClass } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
 import { trackCustomFoodDeleted, trackCustomFoodEdited, trackFoodLogged } from '#app/lib/matomo-events';
 import { noteActivity } from '#app/lib/gamification/record';
@@ -85,7 +88,6 @@ import { OfflineBanner } from '#app/components/offline-banner';
 import { LoggingToBanner } from '#app/components/logging-to-banner';
 import { SearchResultRow } from '#app/components/add/search-result-row';
 import { QueryPartChips, SEARCH_CHIP_CLASS } from '#app/components/add/query-part-chips';
-import { CHIP_NEUTRAL } from '#app/components/list-row';
 import { queryPartsToOffer } from '#app/lib/query-parts';
 import { useAiIntake } from '#app/components/add/use-ai-connection';
 import { NoAiIntakeNotice } from '#app/components/add/no-ai-intake-notice';
@@ -102,7 +104,7 @@ import { Label } from '#app/components/ui/label';
 import { SectionEyebrow } from '#app/components/typography';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#app/components/ui/collapsible';
-import { ChevronDown, ChevronLeft, Search, Sparkles } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { ADD_PHOTO_PATH, ADD_SEARCH_PATH } from '#app/lib/intake-hrefs';
 
 export { RouteErrorBoundary as ErrorBoundary };
@@ -1153,23 +1155,6 @@ function toHiddenMacro(value: number | null): string {
   return value === null ? '' : String(value);
 }
 
-/**
- * Shared chip-button classes (portion choices, meal-less states, basis toggle) — a small selected/unselected pill.
- *
- * THE UNSELECTED CHIP IS NEUTRAL, from `CHIP_NEUTRAL` (M243 spec 05b, decision
- * 3): only the one that is actually chosen wears the brand colour. It used to
- * be a bordered ghost whose hairline turned to a raw palette green on hover,
- * which is both a colour the brand repository does not own and a second thing
- * on the row asking to be pressed.
- */
-function chipButtonClass(isSelected: boolean): string {
-  return cn(
-    CHIP_NEUTRAL,
-    'inline-flex min-h-11 items-center justify-center border border-transparent px-4 py-2 text-xs font-medium transition-colors hover:bg-muted/70',
-    isSelected && 'border-primary bg-primary text-primary-foreground',
-  );
-}
-
 /** A relative-size fallback chip — a label plus the gram weight it actually represents, never hidden behind vague wording like the old "As shown". */
 export interface FallbackPortionChoice {
   label: string;
@@ -1318,7 +1303,7 @@ export function PortionStep({
         onClick={onBack}
         className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ChevronLeft className="h-4 w-4" /> {t('add.portion.back')}
+        <BrandIcon name="chevron-left" className="h-4 w-4" /> {t('add.portion.back')}
       </button>
       {logContext.date && logContext.label && (
         <LoggingToBanner label={logContext.label} switchToTodayHref={logContext.switchToTodayHref} />
@@ -1427,7 +1412,7 @@ export function PortionStep({
                     type="button"
                     aria-pressed={selectedQuantity === choice.quantity}
                     onClick={() => setGramsInput(String(choice.grams))}
-                    className={chipButtonClass(selectedQuantity === choice.quantity)}
+                    className={choiceChipClass(selectedQuantity === choice.quantity)}
                   >
                     {choice.label}
                   </button>
@@ -1443,7 +1428,7 @@ export function PortionStep({
                     type="button"
                     aria-pressed={validGrams === choice.grams}
                     onClick={() => setGramsInput(String(choice.grams))}
-                    className={chipButtonClass(validGrams === choice.grams)}
+                    className={choiceChipClass(validGrams === choice.grams)}
                   >
                     {choice.label}
                   </button>
@@ -1456,11 +1441,11 @@ export function PortionStep({
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span
                   className={cn(
-                    'inline-flex w-fit items-center px-2 py-0.5 text-xs font-medium',
+                    'inline-flex w-fit items-center px-2 py-0.5 font-label text-xs font-medium',
                     carbStatusBadgeClass[carbStatus],
                   )}
                 >
-                  {t('add.portion.netCarbs', { value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion) })}
+                  <Figures text={t('add.portion.netCarbs', { value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion) })} />
                 </span>
                 {mutedPreview && <span className="text-xs text-muted-foreground">{mutedPreview}</span>}
               </div>
@@ -1528,7 +1513,7 @@ function ManualAddForm({
     <Card>
       <CardHeader>
         <CardTitle>{t('add.manual.title')}</CardTitle>
-        <CardDescription>{t('add.manual.description')}</CardDescription>
+        <CardDescription><Figures text={t('add.manual.description')} /></CardDescription>
       </CardHeader>
       <CardContent>
         {/* `replace`, for the same reason the search form above carries it:
@@ -1568,7 +1553,7 @@ function ManualAddForm({
           <Collapsible>
             <CollapsibleTrigger asChild>
               <Button type="button" variant="ghost" size="sm" className="min-h-11 gap-1 px-0 md:min-h-8">
-                <ChevronDown className="h-4 w-4" /> {t('add.manual.nutritionToggle')}
+                <BrandIcon name="chevron-down" className="h-4 w-4" /> {t('add.manual.nutritionToggle')}
               </Button>
             </CollapsibleTrigger>
             {/* Fine-tune: forceMount keeps the inputs in the DOM (so they always submit) while collapsed. */}
@@ -1584,15 +1569,15 @@ function ManualAddForm({
                   type="button"
                   aria-pressed={macroBasis === 'per100g'}
                   onClick={() => setMacroBasis('per100g')}
-                  className={chipButtonClass(macroBasis === 'per100g')}
+                  className={choiceChipClass(macroBasis === 'per100g')}
                 >
-                  {t('add.manual.per100g')}
+                  <Figures text={t('add.manual.per100g')} />
                 </button>
                 <button
                   type="button"
                   aria-pressed={macroBasis === 'perServing'}
                   onClick={() => setMacroBasis('perServing')}
-                  className={chipButtonClass(macroBasis === 'perServing')}
+                  className={choiceChipClass(macroBasis === 'perServing')}
                 >
                   {t('add.manual.perServing')}
                 </button>
@@ -1851,7 +1836,7 @@ function SearchStep({
       <div className="grid gap-2">
         <Label htmlFor="food-search">{t('add.search.label')}</Label>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <BrandIcon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             id="food-search"
             ref={searchInputRef}
@@ -1876,7 +1861,14 @@ function SearchStep({
             // wants 310 px in the wider face against 278 px of room, so the
             // last three words were simply cut. Only the hint shrinks; a typed
             // food name stays at the field's own size.
-            className="h-11 pl-9 placeholder:text-sm"
+            className="h-11 pl-9 pr-11 placeholder:text-sm md:h-11"
+          />
+          <ClearSearchButton
+            isEmpty={searchValue === ''}
+            onClear={() => {
+              setSearchValue('');
+              searchInputRef.current?.focus();
+            }}
           />
         </div>
         {/* THE PRIMARY ACTION ON THIS SCREEN. A whole meal in one sentence
@@ -1911,9 +1903,11 @@ function SearchStep({
               disabled={searchValue.trim() === ''}
               className="h-11 w-full"
             >
-              <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('add.aiIntake.submit')}
+              <BrandIcon name="sparkles" className="h-4 w-4" /> {t('add.aiIntake.submit')}
             </Button>
-            <p className="text-xs text-muted-foreground">{t('add.aiIntake.hint')}</p>
+            <p className="text-xs text-muted-foreground">
+              <Figures text={t('add.aiIntake.hint')} />
+            </p>
           </div>
           {/* NO AI, so no button that cannot work. The search below is
               unaffected and needs no AI at all, which is what this says
@@ -2005,7 +1999,7 @@ function SearchStep({
         <button
           type="button"
           onClick={() => setShowManual((open) => !open)}
-          className="-my-3 inline-flex min-h-11 items-center py-3 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          className="-my-3 inline-flex min-h-11 items-center py-3 text-sm text-muted-foreground underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-current"
         >
           {t('add.search.addManually')}
         </button>

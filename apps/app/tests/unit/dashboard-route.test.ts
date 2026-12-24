@@ -123,7 +123,7 @@ describe('the Wie gestern door on the today card (M217/02)', () => {
     // Above it, the dashed card pushed the camera down by its own height.
     const composerAt = dashboardSource.indexOf('<IntakeComposer describeTo={ADD_DESCRIBE_PATH} />', hero);
     const rowAt = dashboardSource.indexOf('<RepeatYesterdayRow offer={repeatYesterday} />', hero);
-    const pantryAt = dashboardSource.indexOf('<Link to="/pantry"', hero);
+    const pantryAt = dashboardSource.indexOf('<ScreenDoor to="/pantry"', hero);
 
     assert.notEqual(rowAt, -1, 'the today card lost its Wie gestern row');
     assert.notEqual(composerAt, -1, 'the today card lost its add actions');

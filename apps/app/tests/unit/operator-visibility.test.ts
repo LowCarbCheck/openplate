@@ -55,7 +55,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { z } from 'zod';
 
 import { withI18n } from './trends-i18n-harness';
@@ -70,6 +69,7 @@ import {
 } from '../../app/lib/admin/operator-visibility';
 import { OperatorVisibilityCard } from '../../app/components/operator-visibility-card';
 import enCommon from '../../app/i18n/locales/en/common.json';
+import { renderUnwrapped } from './unwrap-figures';
 
 /** A translation catalog: nested groups of keys bottoming out in translated strings. */
 type Catalog = { [key: string]: string | Catalog };
@@ -123,7 +123,7 @@ describe('every field the admin account view exposes is named in the copy', () =
   });
 
   it('names a shipped English string for every line, and the line reaches the card', () => {
-    const html = renderToStaticMarkup(withI18n(createElement(OperatorVisibilityCard)));
+    const html = renderUnwrapped(withI18n(createElement(OperatorVisibilityCard)));
     for (const line of OPERATOR_VISIBLE_LINES) {
       const text = englishString(line.copyKey);
       assert.ok(html.includes(text), `${line.copyKey} is in the table and not on the screen`);
@@ -154,7 +154,7 @@ describe('a field added to the admin view with no line fails, proven against a f
 });
 
 describe('the card says the two things a field list cannot say', () => {
-  const html = renderToStaticMarkup(withI18n(createElement(OperatorVisibilityCard)));
+  const html = renderUnwrapped(withI18n(createElement(OperatorVisibilityCard)));
 
   it('names the day-by-day counts and that older ones are deleted', () => {
     // The number is INTERPOLATED, so a `{{days}}` reaching a screen is a

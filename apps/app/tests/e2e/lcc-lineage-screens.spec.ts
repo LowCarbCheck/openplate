@@ -3,8 +3,8 @@
  * finger something to hit (M243 spec 05).
  *
  * WHY ONE SPEC FOR THREE CLAIMS. They are three ways of asking the same question about the same
- * change: the data rows got shorter and denser, the hero got shorter, and the body face draws 13
- * percent wider than the one the layout was written against. A row that compacts too far breaks
+ * change: the data rows got shorter and denser, the hero got shorter, and the M243 face change drew text
+ * 13 percent wider than the one the layout was written against (the body is Inter again since 2026-12-23). A row that compacts too far breaks
  * the tap floor; a hero that compacts by squeezing its neighbours breaks a chart; a row that keeps
  * its content on one line breaks the width. Reading all three on one page load is also what keeps
  * the walk cheap enough to run at two widths.

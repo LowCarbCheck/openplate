@@ -43,6 +43,7 @@
  * detour through settings.
  */
 import { useTranslation } from 'react-i18next';
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import type { AiIntakeDoor } from '#app/components/add/use-ai-connection';
 import { PlanOfferCompact } from '#app/components/plans/plan-offer-compact';
@@ -88,7 +89,7 @@ export function NoAiIntakeNotice({ door, byokMessage, byokLinkLabel, byokHref }:
   if (door.kind === 'allowance-ended') {
     return (
       <p className={NOTICE_CLASS}>
-        {t('aiIntake.allowanceEnded', { date: formatNumericDate(door.endedAt, i18n.language) })}
+        <Figures text={t('aiIntake.allowanceEnded', { date: formatNumericDate(door.endedAt, i18n.language) })} />
       </p>
     );
   }

@@ -20,7 +20,7 @@ import type { ReactElement } from 'react';
 import type { RepeatYesterdayOffer } from '#app/lib/copy-day';
 import { CopyFields, useCopyDoor } from '#app/components/repeat-yesterday-door';
 import { cn } from '#app/lib/utils';
-import { CopyPlus } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 type VariantProps = {
   offer: RepeatYesterdayOffer | null;
@@ -52,7 +52,7 @@ function RepeatYesterdayEyebrowBody({
             isCopying && 'pulse-soft',
           )}
         >
-          <CopyPlus className="size-4" aria-hidden="true" />
+          <BrandIcon name="copy-day" className="size-4" />
           {label}
         </button>
       </div>

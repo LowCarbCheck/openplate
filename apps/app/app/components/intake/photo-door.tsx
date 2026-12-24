@@ -19,7 +19,7 @@
  * renders it (`use-camera-capture.ts`). This component owns no camera.
  */
 import type { ReactElement, Ref } from 'react';
-import { Camera } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 interface PhotoDoorProps {
   /** The visible name: "Plate photo" where a meal is logged, "Photo" on the pantry. */
@@ -45,7 +45,7 @@ export function PhotoDoor({ label, onClick, dataSlot, ref }: PhotoDoorProps): Re
       data-slot={dataSlot}
       className="flex min-h-16 w-full min-w-0 items-center justify-center gap-3 bg-primary text-primary-foreground px-4 text-base font-semibold shadow-sm transition-colors hover:bg-primary/90 active:bg-primary/85 motion-safe:active:scale-[0.99]"
     >
-      <Camera className="size-6 shrink-0" aria-hidden="true" />
+      <BrandIcon name="camera" className="size-6 shrink-0" />
       <span className="truncate">{label}</span>
     </button>
   );

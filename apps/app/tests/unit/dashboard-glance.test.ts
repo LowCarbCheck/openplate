@@ -253,12 +253,12 @@ describe('the week glance tile draws the budget ridge', () => {
     // a structural claim: the teal budget (M243 spec 05b) muted this arrow, because a decorative
     // chevron on a tile that is already a link spends the accent on nothing. What matters here is
     // still that the arrow is a plain span and not a second anchor.
-    const plainSpanArrow = /<span className="shrink-0 [^"]*">\s*<ArrowRight\b/u;
+    const plainSpanArrow = /<span className="shrink-0 [^"]*">\s*<BrandIcon name="arrow-right"/u;
     assert.match(header, plainSpanArrow, 'the arrow sits in a plain span, not a link');
     // CONTROL: the same reader must refuse an anchor in that position, or it would pass a header
     // that had quietly grown its second link back.
     assert.doesNotMatch(
-      '<a className="shrink-0 text-muted-foreground">\n<ArrowRight className="h-5 w-5" />',
+      '<a className="shrink-0 text-muted-foreground">\n<BrandIcon name="arrow-right" className="h-5 w-5" />',
       plainSpanArrow,
       'CONTROL: an anchor around the arrow must not satisfy the plain-span claim',
     );

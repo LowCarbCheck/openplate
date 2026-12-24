@@ -458,7 +458,7 @@ function GoalTag({ goalFraction, label }: { goalFraction: number; label: string 
 
   return (
     <span
-      className="pointer-events-none absolute right-0 -translate-y-full whitespace-nowrap bg-muted px-1 py-px text-xs font-medium tabular-nums text-muted-foreground"
+      className="pointer-events-none absolute right-0 -translate-y-full whitespace-nowrap bg-muted px-1 py-px text-xs font-medium font-mono tabular-nums text-muted-foreground"
       style={{ top: `${(1 - goalFraction) * 100}%` }}
     >
       <span className="sr-only">{t('trends.chart.goalTagPrefix')}</span>
@@ -541,7 +541,7 @@ export function TrendChart({
             <span
               key={tick}
               data-slot="chart-axis-label"
-              className="absolute right-0 -translate-y-1/2 text-xs tabular-nums text-muted-foreground"
+              className="absolute right-0 -translate-y-1/2 text-xs font-mono tabular-nums text-muted-foreground"
               style={{ top: `${(1 - tick / domainMax) * 100}%` }}
             >
               {axisLabel(tick, metric, i18n.language)}
@@ -549,7 +549,7 @@ export function TrendChart({
           ))}
           <span
             data-slot="chart-axis-label"
-            className="absolute bottom-0 right-0 translate-y-1/2 text-xs tabular-nums text-muted-foreground"
+            className="absolute bottom-0 right-0 translate-y-1/2 text-xs font-mono tabular-nums text-muted-foreground"
           >
             0
           </span>
@@ -626,7 +626,7 @@ export function TrendChart({
               <span
                 data-slot="chart-day-label"
                 className={cn(
-                  'text-xs tabular-nums text-muted-foreground',
+                  'text-xs font-mono tabular-nums text-muted-foreground',
                   bars.length > DENSE_AXIS_BARS && (bars.length - 1 - index) % 2 !== 0 && 'hidden sm:inline',
                 )}
               >

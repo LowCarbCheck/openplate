@@ -51,7 +51,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { PlanChoice } from '#app/components/plans/plan-choice';
 import { SelfHostCard } from '#app/components/plans/self-host-card';
@@ -368,7 +368,7 @@ export function PlanOrder({
           role={isAlert ? 'alert' : undefined}
           className={cn(
             'min-h-10 text-sm',
-            isAlert ? 'text-destructive' : 'text-muted-foreground',
+            isAlert ? 'text-destructive-ink' : 'text-muted-foreground',
             line === null && 'invisible',
           )}
         >
@@ -383,7 +383,7 @@ export function PlanOrder({
           onClick={onOrder}
           disabled={held !== null || isOrdering}
         >
-          {isOrdering && <Loader2 className="h-4 w-4 animate-spin" />}
+          {isOrdering && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
           {offer.texts.button}
         </Button>
       </SettingsSection>

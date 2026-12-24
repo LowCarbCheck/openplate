@@ -63,9 +63,9 @@ describe('tier presentation maps', () => {
     }
   });
 
-  it('has a subtle zinc chip class for every tier', () => {
+  it('has a subtle chip class on the shared neutral ground for every tier', () => {
     for (const tier of tiers) {
-      assert.match(matchTierChipClass[tier], /zinc/);
+      assert.match(matchTierChipClass[tier], /\bbg-muted\b/);
     }
   });
 });

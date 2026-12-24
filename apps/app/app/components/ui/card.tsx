@@ -31,8 +31,8 @@ CardHeader.displayName = 'CardHeader';
 
 const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    // DESIGN.md §4: a card title is a semibold label in the BODY face, at
-    // `text-lg` (18px). It used to be the display serif at `text-lg` over a
+    // DESIGN.md §4: a card title is semibold in the TITLE role, Victor Mono, at
+    // `text-lg` (18px), over a description in Inter. It used to be the display serif at `text-lg` over a
     // tracked teal eyebrow (M129), and that pairing is the generated-template
     // signature M243 removed. M243 also stepped the default down to 16px, but
     // fourteen Insights cards kept an explicit `text-lg`, so one screen carried
@@ -44,11 +44,11 @@ const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivE
     // a different size (auth screens' `text-xl`, onboarding's `text-2xl`)
     // still override via `className`. This is also a label, never a live
     // figure: every number that changes as you use the app lives in card
-    // CONTENT with `tabular-nums`.
+    // CONTENT with `font-mono tabular-nums`.
     <div
       ref={ref}
       data-slot="card-title"
-      className={cn('text-lg font-semibold leading-tight tracking-tight text-balance', className)}
+      className={cn('font-title text-lg font-semibold leading-tight tracking-tight text-balance', className)}
       {...props}
     />
   ),
@@ -57,7 +57,7 @@ CardTitle.displayName = 'CardTitle';
 
 const CardDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('text-sm text-muted-foreground', className)} {...props} />
+    <div ref={ref} className={cn('text-sm leading-relaxed text-muted-foreground', className)} {...props} />
   ),
 );
 CardDescription.displayName = 'CardDescription';

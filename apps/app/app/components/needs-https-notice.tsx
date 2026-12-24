@@ -11,7 +11,7 @@
  * The link opens the project site in a new tab rather than leaving the app,
  * because the person who reads it is often not the person who can act on it.
  */
-import { ExternalLink } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 
 import { useProjectSiteUrl } from '#app/hooks/use-project-site-url';
@@ -46,7 +46,7 @@ export function NeedsHttpsNotice({
         className="inline-flex min-h-11 items-center gap-1 text-primary underline underline-offset-4"
       >
         {t('secureContext.guide')}
-        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        <BrandIcon name="external-link" className="h-3.5 w-3.5" />
       </a>
     </div>
   );

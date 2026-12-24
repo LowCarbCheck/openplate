@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { dateLabelLocale } from '#app/i18n/date-locale';
 import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { cn } from '#app/lib/utils';
 import { fromKg, toKg, type WeightUnit } from '#app/lib/weight-units';
@@ -59,6 +60,8 @@ const PLOT_BOTTOM = VIEW_HEIGHT - 14;
  * which is the one a reader actually targets.
  */
 const CROWDED_DOT_COUNT = 40;
+/** A window shorter than this names its two ends only. */
+const MIN_DAYS_FOR_MIDDLE_LABEL = 14;
 /** How many horizontal gridlines the axis aims for. */
 const TICK_COUNT = 4;
 /** A point this close to either end (as a share of the plot width) pins its tooltip to that edge. */
@@ -100,6 +103,10 @@ export function WeightTrendChart({
     [points, targetWeightKg, today, weightUnit],
   );
   const { t, i18n } = useTranslation();
+  const axisDay = useMemo(
+    () => new Intl.DateTimeFormat(dateLabelLocale(i18n.language), { timeZone: 'UTC', day: 'numeric', month: 'short' }),
+    [i18n.language],
+  );
 
   if (!geometry) {
     return (
@@ -138,7 +145,8 @@ export function WeightTrendChart({
   };
 
   return (
-    <figure className="m-0 flex gap-1.5">
+    <figure>
+      <div className="flex gap-1.5">
       {/*
         THE Y AXIS IS HTML, NOT SVG `<text>`. The plot's viewBox is stretched to
         the card's width, so a 10-unit SVG label rendered at 4.3px on a 360px
@@ -150,7 +158,7 @@ export function WeightTrendChart({
           <span
             key={tick.value}
             data-slot="weight-axis-label"
-            className="absolute right-0 -translate-y-1/2 whitespace-nowrap text-xs tabular-nums text-muted-foreground"
+            className="absolute right-0 -translate-y-1/2 whitespace-nowrap text-xs font-mono tabular-nums text-muted-foreground"
             style={{ top: `${(tick.y / VIEW_HEIGHT) * 100}%` }}
           >
             {formatMacroNumberIn(i18n.language, tick.value)}
@@ -225,7 +233,7 @@ export function WeightTrendChart({
         {geometry.targetY !== null && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 -translate-y-full bg-card px-1 text-xs tabular-nums text-muted-foreground"
+            className="pointer-events-none absolute right-0 -mt-1 -translate-y-full bg-card px-1 text-xs font-mono tabular-nums text-muted-foreground"
             style={{ top: `${(geometry.targetY / VIEW_HEIGHT) * 100}%` }}
           >
             {t('trends.weight.target', {
@@ -300,6 +308,17 @@ export function WeightTrendChart({
           onPointerLeave={() => onActiveIndexChange(null)}
         />
       </div>
+      </div>
+      {/* The x axis: the first day, the middle and today, in the gutter's own 12 px. */}
+      <div
+        aria-hidden="true"
+        data-slot="weight-date-axis"
+        className="mt-1 flex justify-between pl-[2.875rem] font-label text-xs leading-4 text-muted-foreground"
+      >
+        {_axisDates(points[0]?.date ?? today, today).map((date) => (
+          <span key={date}>{axisDay.format(new Date(`${date}T00:00:00Z`))}</span>
+        ))}
+      </div>
     </figure>
   );
 }
@@ -323,6 +342,16 @@ interface ChartGeometry {
   trendPath: string;
   targetY: number | null;
   ticks: AxisTick[];
+}
+
+/** The days the x axis names: both ends, and the middle when the window is long enough to have one. */
+function _axisDates(first: string, last: string): string[] {
+  const span = daysBetweenDates(first, last);
+  if (span <= 0) return [last];
+  if (span < MIN_DAYS_FOR_MIDDLE_LABEL) return [first, last];
+  const middle = new Date(`${first}T00:00:00Z`);
+  middle.setUTCDate(middle.getUTCDate() + Math.round(span / 2));
+  return [first, middle.toISOString().slice(0, 10), last];
 }
 
 /** The index of the dot nearest `viewX`, or null when there are none. */

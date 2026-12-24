@@ -68,8 +68,8 @@ describe('metaTitle', () => {
     // what an unknown key does here.
     assert.strictEqual(metaTitle('en', 'meta.profile'), 'About you · openplate');
     assert.strictEqual(metaTitle('de', 'meta.profile'), 'Über dich · openplate');
-    assert.strictEqual(metaTitle('en', 'meta.nutrition'), 'Eating and targets · openplate');
-    assert.strictEqual(metaTitle('de', 'meta.nutrition'), 'Ernährung und Ziele · openplate');
+    assert.strictEqual(metaTitle('en', 'meta.nutrition'), 'Goals · openplate');
+    assert.strictEqual(metaTitle('de', 'meta.nutrition'), 'Ziele · openplate');
     // CONTROL: the retired key is gone from both catalogs, so nothing can go
     // on rendering the old title while claiming to be one of these pages.
     assert.strictEqual(metaTitle('en', 'meta.goals'), 'meta.goals');

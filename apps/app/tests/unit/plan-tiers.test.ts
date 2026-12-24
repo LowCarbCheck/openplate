@@ -20,7 +20,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 
 import { withI18n } from './trends-i18n-harness';
@@ -57,6 +56,7 @@ import {
 import type { InstanceDescriptor } from '../../app/lib/sync/engine/protocol';
 import fixtureOffer from '../fixtures/plan-offer.json';
 import fixtureTiers from '../fixtures/plan-offer-tiers.json';
+import { renderUnwrapped } from './unwrap-figures';
 
 const SELLING: InstanceDescriptor = {
   name: 'Example',
@@ -377,7 +377,7 @@ function render({
         hasLegalPages,
       }
     );
-  return renderToStaticMarkup(
+  return renderUnwrapped(
     createElement(
       MemoryRouter,
       null,

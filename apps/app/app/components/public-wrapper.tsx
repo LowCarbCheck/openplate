@@ -323,7 +323,7 @@ export default function PublicWrapper({
                     a thick left border. */}
                 <Link
                   to="/widerrufen"
-                  className={cn(FOOTER_LINK_CLASS, 'border border-input px-3 md:min-h-0 md:py-0.5')}
+                  className={cn(FOOTER_LINK_CLASS, 'border border-border px-3 md:min-h-0 md:py-0.5')}
                 >
                   {t('chrome.withdrawContract')}
                 </Link>

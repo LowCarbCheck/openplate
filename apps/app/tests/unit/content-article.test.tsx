@@ -26,6 +26,7 @@ import { z } from 'zod';
 import { ContentArticle, ContentBlocks } from '../../app/components/content-article';
 import { parseContentDocument, type ContentBlock, type ContentInline } from '../../app/lib/content/markdown';
 import { withI18n } from './trends-i18n-harness';
+import { unwrapFigures } from './unwrap-figures';
 
 function render(element: ReactElement): string {
   const router = createMemoryRouter([{ path: '*', element: withI18n(element) }], { initialEntries: ['/terms'] });
@@ -126,7 +127,7 @@ describe('the article', () => {
     const markup = render(createElement(ContentArticle, props));
     assert.match(markup, /<article class="font-prose [^"]*" lang="en">/);
     assert.match(markup, /<h1 [^>]*>A fixture page<\/h1>/);
-    assert.match(markup, /Last updated: January 15, 2026/);
+    assert.match(unwrapFigures(markup), /Last updated: January 15, 2026/);
   });
 
   it('leaves the date out where the page asks, as a receipt does', () => {

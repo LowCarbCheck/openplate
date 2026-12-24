@@ -1,29 +1,30 @@
 /**
- * Reading a page for clipped text, in the app's own face and in the face it replaced (M243 spec 08).
+ * Reading a page for clipped text, as built and with every structure role in Inter (M243 spec 08).
  *
  * WHAT THE PROBLEM IS. A page-level `scrollWidth` of 390 cannot see text that is clipped INSIDE a
  * `truncate` or `overflow-hidden` box: the box is 172 px wide, the text wants 209, the tail is
  * gone, and the document is still exactly as wide as the phone. Victor Mono is a flat 0.6 em per
  * character and Inter is proportional, so the same mixed-case German string is 13 to 31 percent
- * wider in the new face, and every one of the app's roughly 63 `truncate` sites gets worse
- * without any test noticing. Food names are user data, so no static list can name them all.
+ * wider in Victor Mono, and a `truncate` site in that face gets worse without any test noticing.
+ * Food names are user data, so no static list can name them all.
  *
  * WHAT THIS MODULE DOES. It reads every element that CAN clip (an ellipsis, `overflow: hidden`,
  * or one of the two labels the brief holds hard) and how many pixels of its content run past its
- * box, then reads the same page again with the Inter stack injected, and compares. The result is
- * a list of what the wider face changed, not a pass or a fail.
+ * box, then reads the same page again with the structure roles set to Inter, and compares. The
+ * result is a list of what the wider face changed, not a pass or a fail. In the code, `mono` is
+ * the read of the app as built and `inter` is the baseline read.
  *
- * THE BASELINE IS ONE CUSTOM PROPERTY, ON PURPOSE. `--font-body` is the role the `body` asks for
- * (`app/app.css`), so setting it back to the prose stack at `:root` puts the body in Inter exactly
- * as it was before M243 while `font-mono` elements stay mono and the wordmark stays serif, which
- * is what the old build did. It is injected at runtime with `page.addStyleTag`, so both reads
- * come from the SAME build and the SAME DOM: no second build, no second port, and no drift
+ * THE BASELINE IS THREE CUSTOM PROPERTIES. Since 2026-12-23 the body is Inter already, and Victor
+ * Mono draws the title, label and mono roles, so those three are set to the Inter stack at
+ * `:root`. The wordmark keeps its face. It is injected at runtime with `page.addStyleTag`, so both
+ * reads come from the SAME build and the SAME DOM: no second build, no second port, and no drift
  * between what the two reads measured.
  *
  * THE HEADER TITLE IS NOT JUDGED AGAINST INTER ANY MORE (operator, 2026-09-22). It is 18 px in
  * both reads, the size it had in Inter, and its claim is absolute: it fits its slot or it is a
  * defect in its string (`headerTitleOverflows`, and `header-title-fit.ts` for the titles still
- * waiting for a shorter string). Only the bottom bar's tab labels are still held against Inter.
+ * waiting for a shorter string). A bottom bar tab label is in the body face, so its claim is
+ * absolute too (`tabLabelOverflows`); the comparison with the baseline is kept beside it.
  *
  * READING RULES, so a number means one thing:
  *
@@ -43,9 +44,9 @@ import type { Page } from '@playwright/test';
 import { z } from 'zod';
 
 import {
-  BODY_STACK,
   HEADER_TITLE_PX,
   INTER,
+  MONO_STACK,
   PROSE_STACK,
   VICTOR_MONO,
   familyStartsWith,
@@ -57,8 +58,8 @@ export const APP_HEADER_TITLE = 'header.sticky h1';
 /** The bottom bar. A label in it is the last `span` of a tab, holding text and nothing else. */
 export const BOTTOM_BAR = '[data-slot="bottom-nav-shell"] nav';
 
-/** The baseline stylesheet: the body role back to Inter, and nothing else. */
-export const INTER_BASELINE_CSS = `:root { --font-body: ${PROSE_STACK} !important; }\n`;
+/** The baseline stylesheet: the three structure roles set to Inter, and nothing else. */
+export const INTER_BASELINE_CSS = `:root { --font-title: ${PROSE_STACK} !important; --font-label: ${PROSE_STACK} !important; --font-mono: ${PROSE_STACK} !important; }\n`;
 
 /**
  * Stops every animation and transition, so a measurement is of the layout and not of a frame.
@@ -342,6 +343,16 @@ export function hardViolations<Row extends { role: ClipRole | null }>(rows: read
 }
 
 /**
+ * The bottom bar tab labels in one read that are cut or wrap onto a second line.
+ *
+ * @param read - the read taken of the app as built.
+ * @returns the tab label readings that clip or take more than one line.
+ */
+export function tabLabelOverflows(read: ClipRead): ClipReading[] {
+  return read.readings.filter((reading) => reading.role === 'tab-label' && (reading.clip > 0 || reading.lines > 1));
+}
+
+/**
  * The app header titles in one read that do not fit their slot.
  *
  * The operator's rule, word for word: `scrollWidth <= clientWidth`, so there is no tolerance and
@@ -411,32 +422,49 @@ export async function settleFonts(page: Page): Promise<void> {
 }
 
 /**
- * Puts the page in the face it replaced, in place.
+ * The computed family of the title role, read off a probe, so it works on a page with no title.
+ *
+ * @param page - a loaded page.
+ * @returns the family stack, as the browser writes it.
+ */
+async function titleRoleFamily(page: Page): Promise<string> {
+  return page.evaluate(() => {
+    const probe = document.createElement('span');
+    probe.style.fontFamily = 'var(--font-title)';
+    document.body.append(probe);
+    const family = getComputedStyle(probe).fontFamily;
+    probe.remove();
+    return family;
+  });
+}
+
+/**
+ * Puts the structure roles in Inter, in place.
  *
  * Fails loudly if the injection did not take: a baseline that quietly stayed in Victor Mono would
  * compare the app with itself and report a clean sweep.
  *
- * @param page - a loaded page, already read in Victor Mono.
+ * @param page - a loaded page, already read as built.
  */
 export async function useInterBaseline(page: Page): Promise<void> {
   await page.addStyleTag({ content: INTER_BASELINE_CSS });
-  const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+  const family = await titleRoleFamily(page);
   if (!familyStartsWith(INTER).test(family)) {
-    throw new Error(`the Inter baseline did not take: the body is still drawn in ${family}`);
+    throw new Error(`the Inter baseline did not take: the title role is still ${family}`);
   }
   await settleFonts(page);
 }
 
 /**
- * Reads a loaded page in Victor Mono and then again in Inter.
+ * Reads a loaded page as built and then again with the structure roles in Inter.
  *
- * @param page - a page that is loaded and quiet, in the app's own face.
+ * @param page - a page that is loaded and quiet, as built.
  * @returns both reads, in the same DOM.
  */
 export async function readBothFaces(page: Page): Promise<{ mono: ClipRead; inter: ClipRead }> {
-  const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+  const family = await titleRoleFamily(page);
   if (!familyStartsWith(VICTOR_MONO).test(family)) {
-    throw new Error(`the mono read must be taken in Victor Mono, and the body is drawn in ${family}`);
+    throw new Error(`the first read must have Victor Mono titles, and the title role is ${family}`);
   }
   await page.addStyleTag({ content: FREEZE_MOTION_CSS });
   await settleFonts(page);
@@ -458,8 +486,8 @@ export const CONTROL_IDS = {
  * assertion can be shown to fail.
  *
  * Each control is a single line of `overflow: hidden` text with an ellipsis, in a box as wide as
- * the MIDPOINT between the string's width in Inter and its width in Victor Mono. It inherits the
- * body's face, so it is clipped in the first read and fits in the second, by construction:
+ * the MIDPOINT between the string's width in Inter and its width in Victor Mono. It asks for the
+ * title role, so it is clipped in the first read and fits in the second, by construction:
  *
  * - `plain` is an ordinary element, which the reader must list.
  * - `tab` is a label inside the bottom bar, which must carry the `tab-label` role.
@@ -509,7 +537,8 @@ export async function injectClipControls(page: Page): Promise<ControlGeometry[]>
         element.textContent = text;
         element.style.cssText =
           `position:absolute;left:0;top:0;margin:0;display:block;width:${boxWidth}px;` +
-          `overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:${monoSize}px;font-weight:600;`;
+          `overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:${monoSize}px;font-weight:600;` +
+          `font-family:var(--font-title);`;
         geometry.push({ id, boxWidth, monoWidth, interWidth });
       };
 
@@ -533,7 +562,7 @@ export async function injectClipControls(page: Page): Promise<ControlGeometry[]>
     },
     {
       ids: CONTROL_IDS,
-      monoStack: BODY_STACK,
+      monoStack: MONO_STACK,
       interStack: PROSE_STACK,
       sizes: { body: 14, title: HEADER_TITLE_PX },
     },

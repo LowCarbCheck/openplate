@@ -95,7 +95,7 @@ export function OAuthConnectButton({ className, variant = 'default', children }:
               <p>{t('oauth.connect.leaveNote')}</p>
               <p>{t('oauth.connect.spendingCap')}</p>
               <p>{t('oauth.connect.photoNote')}</p>
-              {startError && <p className="text-destructive">{startError}</p>}
+              {startError && <p className="text-destructive-ink">{startError}</p>}
             </div>
           </AlertDialogDescription>
         </AlertDialogHeader>

@@ -65,7 +65,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Outlet, useLoaderData, useLocation } from 'react-router';
 import type { ShouldRevalidateFunctionArgs } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { UserPlus } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import type { MetaFunction } from 'react-router';
 
 import { CONFIG } from '#app/config';
@@ -92,6 +92,7 @@ export const handle = {
   titleKey: 'admin.title',
   title: 'Administration',
   backTo: '/settings',
+  isWideColumn: true,
 };
 
 /**
@@ -167,7 +168,7 @@ export default function AdminLayout() {
 
   if (view === 'denied') {
     return (
-      <div className="mx-auto max-w-xl">
+      <div className="mx-auto max-w-2xl">
         <NotAnAdministratorCard />
       </div>
     );
@@ -256,7 +257,7 @@ function AdminChrome() {
         {location.pathname !== '/admin/invite' && (
           <Button asChild className="h-11 shrink-0">
             <Link to="/admin/invite">
-              <UserPlus className="h-4 w-4" aria-hidden="true" /> {t('admin.invite.cta')}
+              <BrandIcon name="user-plus" className="h-4 w-4" /> {t('admin.invite.cta')}
             </Link>
           </Button>
         )}

@@ -8,8 +8,9 @@ import { getCarbStatus, carbStatusBadgeClass } from '#app/utils/carb-status';
 import { matchTierChipClass, type MatchTier } from '#app/lib/match-quality';
 import { cn } from '#app/lib/utils';
 import { Badge } from '#app/components/ui/badge';
+import { Figures } from '#app/components/figures';
 import { CHIP_NEUTRAL, LIST_ROW_CLASS } from '#app/components/list-row';
-import { ChevronRight } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { displayFoodName } from '#app/lib/food-name';
 
 /**
@@ -19,7 +20,7 @@ import { displayFoodName } from '#app/lib/food-name';
  */
 export type Translate = (key: string, params?: Readonly<Record<string, string | number | boolean | Date>>) => string;
 
-/** Neutral zinc provenance label keys for the two on-device sources (DESIGN.md §6 — meal/source chips stay off the carb palette). A curated row shows its match-quality tier instead — see `SearchResultRow`. */
+/** Neutral provenance label keys for the two on-device sources (DESIGN.md §6: meal and source chips stay off the carb palette). A curated row shows its match-quality tier instead, see `SearchResultRow`. */
 const PROVENANCE_LABEL_KEYS = {
   recent: 'add.results.provenance.recent',
   custom: 'add.results.provenance.custom',
@@ -158,11 +159,11 @@ export function SearchResultRow({ candidate, onSelect }: { candidate: SearchResu
       onClick={onSelect}
       className={cn(
         LIST_ROW_CLASS,
-        'flex min-h-11 w-full items-center gap-3 text-left transition-all duration-200 hover:border-teal-300 hover:shadow-md dark:hover:border-teal-600',
+        'flex min-h-11 w-full items-center gap-3 text-left transition-all duration-200 hover:border-primary/40 hover:shadow-md',
       )}
     >
       {candidate.imageUrl && (
-        <div className="h-12 w-12 shrink-0 overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+        <div className="h-12 w-12 shrink-0 overflow-hidden bg-muted">
           <img src={candidate.imageUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
         </div>
       )}
@@ -182,21 +183,21 @@ export function SearchResultRow({ candidate, onSelect }: { candidate: SearchResu
           {candidate.source !== 'curated' && (
             <Badge
               variant="outline"
-              className="border-transparent bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300"
+              className="border-transparent bg-muted text-foreground"
             >
               {t(PROVENANCE_LABEL_KEYS[candidate.source])}
             </Badge>
           )}
           {candidate.source === 'curated' && shouldShowMatchTierChip(candidate.matchTier) && (
             <span
-              className={cn('px-2 py-0.5 text-xs font-medium', matchTierChipClass[candidate.matchTier])}
+              className={cn('px-2 py-0.5 font-label text-xs font-medium', matchTierChipClass[candidate.matchTier])}
             >
               {t(MATCH_TIER_LABEL_KEYS[candidate.matchTier])}
             </span>
           )}
           {preview && carbStatus && (
-            <span className={cn('px-2 py-0.5 text-xs font-medium', carbStatusBadgeClass[carbStatus])}>
-              {t('add.results.netCarbs', { value: formatMacroNumberIn(i18n.language, preview.netCarbsPer100g) })}
+            <span className={cn('px-2 py-0.5 font-label text-xs font-medium', carbStatusBadgeClass[carbStatus])}>
+              <Figures text={t('add.results.netCarbs', { value: formatMacroNumberIn(i18n.language, preview.netCarbsPer100g) })} />
             </span>
           )}
           {/* HOW OFTEN, AS A CHIP. It was a bare grey sentence at the end of
@@ -206,18 +207,18 @@ export function SearchResultRow({ candidate, onSelect }: { candidate: SearchResu
               beside a label" and carries no colour decision, so a much-logged
               row gains weight without gaining a hue. */}
           {loggedHint && (
-            <span data-slot="logged-count" className={cn(CHIP_NEUTRAL, 'text-xs font-medium tabular-nums')}>
+            <span data-slot="logged-count" className={cn(CHIP_NEUTRAL, 'text-xs font-medium font-mono tabular-nums')}>
               {loggedHint}
             </span>
           )}
           {summary && (
             <span className="min-w-0 truncate text-xs text-muted-foreground">
-              {t('add.results.per100g', { summary })}
+              <Figures text={t('add.results.per100g', { summary })} />
             </span>
           )}
         </div>
       </div>
-      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+      <BrandIcon name="chevron-right" className="h-4 w-4 shrink-0 text-muted-foreground" />
     </button>
   );
 }

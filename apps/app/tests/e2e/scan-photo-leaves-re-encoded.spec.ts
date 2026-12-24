@@ -155,7 +155,7 @@ function plateCameraInput(page: Page) {
 
 /** The pantry composer's own camera input, not the tab bar's raised launcher. */
 function pantryCameraInput(page: Page) {
-  return page.locator('main div.max-w-xl input[type="file"][capture]');
+  return page.locator('main [data-slot="pantry-page"] input[type="file"][capture]');
 }
 
 test('a photo this device cannot re-encode is refused, nothing is sent, and the card holds still', async ({ page }) => {

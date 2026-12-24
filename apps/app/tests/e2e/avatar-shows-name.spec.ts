@@ -77,7 +77,7 @@ const TEST_BUDGET_MS = 90_000;
 /** The name the owner gave when they signed up, in the fixture's words. */
 const NAME = 'Ada Lovelace';
 
-/** Sixty characters, far past the name box's 160 px of 14 px Victor Mono. */
+/** Sixty characters, far past the name box's 160 px of 14 px Inter. */
 const LONG_NAME = 'Maximiliane Konstantina Alexandropoulos-Weatherby Schoenberg';
 
 /** The name box's fixed width, `w-40`. */

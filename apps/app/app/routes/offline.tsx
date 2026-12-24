@@ -1,5 +1,5 @@
 import { Link } from '#app/components/link';
-import { WifiOff } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import type { MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Button } from '#app/components/ui/button';
@@ -57,7 +57,7 @@ export default function Offline() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center text-foreground">
-      <WifiOff className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
+      <BrandIcon name="wifi-off" className="h-10 w-10 text-muted-foreground" />
       <h1 className="text-2xl font-semibold tracking-tight">{t('offline.heading')}</h1>
       <p className="max-w-sm text-sm text-muted-foreground">
         {t(serverHoldsTheDiary ? 'offline.bodyManaged' : 'offline.body')}

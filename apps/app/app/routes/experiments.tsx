@@ -10,9 +10,14 @@ import { useState, type FormEvent, type ReactElement } from 'react';
 import { useRevalidator, useSearchParams } from 'react-router';
 import type { Route } from './+types/experiments';
 import { useTranslation } from 'react-i18next';
-import { Check, Copy, Trash2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
+import { ChoiceChip } from '#app/components/choice-chip';
+import { EmptyPanel } from '#app/components/empty-panel';
+import { Figures } from '#app/components/figures';
+import { PageIntro } from '#app/components/page-intro';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
+import { SectionEyebrow } from '#app/components/typography';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
 import { Input } from '#app/components/ui/input';
@@ -29,6 +34,7 @@ import {
   type ExperimentMode,
   type LocalSelfExperiment,
 } from '#app/lib/local-store';
+import { formatDayLabel } from '#app/lib/format-day-label';
 import { buildExperimentSchedule, summarizeSelfExperiment } from '#app/lib/self-experiments';
 import { randomUuid } from '#app/lib/uuid';
 import { todayInTimezone } from '#app/lib/user-days';
@@ -81,7 +87,7 @@ export function HydrateFallback(): ReactElement {
 }
 
 export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const revalidator = useRevalidator();
   const [searchParams] = useSearchParams();
   const { today, experiments, bodyCheckins } = loaderData;
@@ -164,41 +170,42 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
     );
     return (
       <Card key={experiment.id} data-slot="experiment-card">
-        <CardHeader className="flex flex-row items-start justify-between gap-3">
-          <div className="space-y-1">
-            <CardTitle className="text-base">{experiment.title}</CardTitle>
+        <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
+          <div className="min-w-0 space-y-1">
+            <CardTitle>{experiment.title}</CardTitle>
             <CardDescription>
-              {t(MODE_LABEL_KEYS[experiment.mode])} · {experiment.startDayKey} ({experiment.durationDays}d)
+              <Figures text={t(MODE_LABEL_KEYS[experiment.mode])} />
+              {' · '}
+              <span className="whitespace-nowrap font-mono tabular-nums">
+                {formatDayLabel(experiment.startDayKey, i18n.language)}
+              </span>
+              {' · '}
+              <Figures text={t('experiments.durationDays', { count: experiment.durationDays })} />
             </CardDescription>
           </div>
-          <div className="flex items-center gap-1">
-            {experiment.status === 'active' && (
-              <Button type="button" variant="outline" size="sm" onClick={() => void handleComplete(experiment)}>
-                <Check className="h-4 w-4" aria-hidden="true" />
-                {t('experiments.markComplete')}
-              </Button>
-            )}
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              aria-label={t('experiments.delete')}
-              onClick={() => void handleDelete(experiment.id)}
-            >
-              <Trash2 className="h-4 w-4" />
-            </Button>
-          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="-mr-2 -mt-2 shrink-0 text-muted-foreground"
+            aria-label={t('experiments.delete')}
+            onClick={() => void handleDelete(experiment.id)}
+          >
+            <BrandIcon name="trash" className="size-4" />
+          </Button>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border border-border bg-muted/40 p-3 text-sm">
-            <span className="tabular-nums">{tally.shareCardLine}</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-muted/40 p-3 text-sm leading-relaxed">
+            <span>
+              <Figures text={tally.shareCardLine} />
+            </span>
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => void handleCopyTally(experiment.id, tally.shareCardLine)}
             >
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              <BrandIcon name="copy" className="h-3.5 w-3.5" />
               {copiedId === experiment.id ? t('experiments.copied') : t('experiments.copyResult')}
             </Button>
           </div>
@@ -209,10 +216,12 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
               return (
                 <li key={dayKey} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs tabular-nums">{dayKey}</span>
+                    <span className="w-24 shrink-0 font-mono text-[13px] tabular-nums">
+                      {formatDayLabel(dayKey, i18n.language)}
+                    </span>
                     <span
                       className={cn(
-                        'border px-2 py-0.5 text-xs font-medium',
+                        'border px-2 py-0.5 font-label text-xs font-medium',
                         assignment === 'test'
                           ? 'border-primary bg-primary/10 text-primary'
                           : 'border-border bg-muted text-muted-foreground',
@@ -225,7 +234,7 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
                     <Button
                       type="button"
                       size="sm"
-                      variant={adherence === 'followed' ? 'default' : 'outline'}
+                      variant={adherence === 'followed' ? 'picked' : 'outline'}
                       onClick={() => void handleSetAdherence(experiment, dayKey, 'followed')}
                     >
                       {t('experiments.followed')}
@@ -233,7 +242,7 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
                     <Button
                       type="button"
                       size="sm"
-                      variant={adherence === 'skipped' ? 'default' : 'outline'}
+                      variant={adherence === 'skipped' ? 'picked' : 'outline'}
                       onClick={() => void handleSetAdherence(experiment, dayKey, 'skipped')}
                     >
                       {t('experiments.skipped')}
@@ -243,6 +252,12 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
               );
             })}
           </ul>
+          {experiment.status === 'active' && (
+            <Button type="button" variant="outline" className="h-11" onClick={() => void handleComplete(experiment)}>
+              <BrandIcon name="check" className="size-4" />
+              {t('experiments.markComplete')}
+            </Button>
+          )}
         </CardContent>
       </Card>
     );
@@ -250,13 +265,16 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
 
   return (
     <div data-slot="experiments-page" className="mx-auto max-w-2xl space-y-6">
+      <PageIntro icon="experiments">
+        <p>{t('experiments.subtitle')}</p>
+      </PageIntro>
+
       <Card>
         <CardHeader>
           <CardTitle>{t('experiments.newHeading')}</CardTitle>
-          <CardDescription>{t('experiments.subtitle')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={(event) => void handleCreate(event)} className="space-y-4">
+          <form onSubmit={(event) => void handleCreate(event)} className="space-y-5">
             <div className="space-y-1.5">
               <Label htmlFor="experiment-subject">{t('experiments.subjectLabel')}</Label>
               <Input
@@ -264,6 +282,7 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
                 value={title}
                 maxLength={120}
                 placeholder={t('experiments.subjectPlaceholder')}
+                required
                 onChange={(event) => setTitle(event.target.value)}
               />
             </div>
@@ -272,20 +291,9 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
               <legend className="text-sm font-medium">{t('experiments.modeLabel')}</legend>
               <div className="flex flex-wrap gap-2">
                 {EXPERIMENT_MODES.map((candidate) => (
-                  <button
-                    key={candidate}
-                    type="button"
-                    aria-pressed={mode === candidate}
-                    onClick={() => setMode(candidate)}
-                    className={cn(
-                      'min-h-10 border px-3 py-1.5 text-sm font-medium transition-colors',
-                      mode === candidate
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border bg-background text-foreground hover:bg-muted',
-                    )}
-                  >
-                    {t(MODE_LABEL_KEYS[candidate])}
-                  </button>
+                  <ChoiceChip key={candidate} isPressed={mode === candidate} onClick={() => setMode(candidate)}>
+                    <Figures text={t(MODE_LABEL_KEYS[candidate])} />
+                  </ChoiceChip>
                 ))}
               </div>
             </fieldset>
@@ -294,37 +302,24 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
               <legend className="text-sm font-medium">{t('experiments.durationLabel')}</legend>
               <div className="flex flex-wrap gap-2">
                 {DURATION_OPTIONS.map((days) => (
-                  <button
-                    key={days}
-                    type="button"
-                    aria-pressed={durationDays === days}
-                    onClick={() => setDurationDays(days)}
-                    className={cn(
-                      'min-h-10 border px-3 py-1.5 text-sm font-medium tabular-nums transition-colors',
-                      durationDays === days
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border bg-background text-foreground hover:bg-muted',
-                    )}
-                  >
-                    {days}d
-                  </button>
+                  <ChoiceChip key={days} isPressed={durationDays === days} onClick={() => setDurationDays(days)}>
+                    <Figures text={t('experiments.durationDays', { count: days })} />
+                  </ChoiceChip>
                 ))}
               </div>
             </fieldset>
 
-            <Button type="submit" disabled={title.trim() === ''}>
+            <Button type="submit" className="h-11 w-full sm:w-auto">
               {t('experiments.start')}
             </Button>
           </form>
         </CardContent>
       </Card>
 
-      <div className="space-y-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          {t('experiments.activeHeading')}
-        </h2>
+      <div className="space-y-3">
+        <SectionEyebrow as="h2">{t('experiments.activeHeading')}</SectionEyebrow>
         {activeExperiments.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t('experiments.empty')}</p>
+          <EmptyPanel icon="experiments">{t('experiments.empty')}</EmptyPanel>
         ) : (
           activeExperiments.map(renderExperimentCard)
         )}
@@ -332,9 +327,7 @@ export default function ExperimentsRoute({ loaderData }: Route.ComponentProps): 
 
       {completedExperiments.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            {t('experiments.completedHeading')}
-          </h2>
+          <SectionEyebrow as="h2">{t('experiments.completedHeading')}</SectionEyebrow>
           {completedExperiments.map(renderExperimentCard)}
         </div>
       )}

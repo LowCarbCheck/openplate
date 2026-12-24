@@ -22,7 +22,8 @@ export function StickySubheader({ children }: { children: React.ReactNode }) {
   // The negative margins cancel the page padding `p-4 md:p-6` that `InnerContent`
   // gives every page, so this bar runs edge to edge like the header instead of
   // stopping short of both screen edges. The matching `px` puts the padding back
-  // on the content inside.
+  // on the content inside. From `lg` the page column is narrower than the screen,
+  // so there is no edge to reach and the bar keeps the width of the cards under it.
   //
   // `first:-mt-4` cancels that page padding at the TOP as well. Without it the
   // page's own 16px of `bg-background` showed between the header's hairline and
@@ -37,7 +38,7 @@ export function StickySubheader({ children }: { children: React.ReactNode }) {
   // move it would pin it to the top of a 61px box and it would scroll away.
   return (
     <div
-      className="sticky top-16 z-30 -mx-4 border-b border-primary/20 bg-card px-4 py-2 first:-mt-4 md:-mx-6 md:px-6 md:first:-mt-6"
+      className="sticky top-16 z-30 -mx-4 border-b border-primary/20 bg-card px-4 py-2 first:-mt-4 md:-mx-6 md:px-6 md:first:-mt-6 lg:mx-0 lg:border-x lg:px-4"
       data-slot="sticky-subheader"
     >
       {children}

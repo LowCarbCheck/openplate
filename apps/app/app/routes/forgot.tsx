@@ -37,7 +37,7 @@ import type { MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { getFormProps, getInputProps, useForm } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
-import { Check, Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountsNeedHttps } from '#app/components/accounts-need-https';
 import { CredentialSubmitButton } from '#app/components/credential-submit-button';
@@ -184,7 +184,7 @@ function ForgotForm({ serverUrl }: { serverUrl: string }) {
               fired from this browser and a native submit abandons it. See
               `credential-submit-button.tsx`. */}
           <CredentialSubmitButton className="h-11 w-full" disabled={state.kind === 'sending'}>
-            {state.kind === 'sending' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {state.kind === 'sending' && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
             {t('forgot.submit')}
           </CredentialSubmitButton>
         </form>
@@ -193,7 +193,7 @@ function ForgotForm({ serverUrl }: { serverUrl: string }) {
           className={cn('space-y-2 self-center text-sm', state.kind !== 'sent' && 'invisible')}
         >
           <span className="flex items-start gap-2 text-primary">
-            <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <BrandIcon name="check" className="mt-0.5 h-4 w-4 shrink-0" />
             {t('forgot.sent')}
           </span>
           <span className="block text-muted-foreground">{t('forgot.sentHint')}</span>

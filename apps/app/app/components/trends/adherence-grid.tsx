@@ -21,7 +21,8 @@
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Minus } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 import { cn } from '#app/lib/utils';
 import { dateLabelLocale } from '#app/i18n/date-locale';
 import { describeAdherenceDay, type AdherenceDayDescription } from '#app/lib/adherence-message';
@@ -80,10 +81,10 @@ function AdherenceDayReadout({
       {description.rows.length > 0 && (
         <ul className="space-y-0.5">
           {description.rows.map((row) => (
-            <li key={row.key} className="flex items-center gap-1.5 tabular-nums">
+            <li key={row.key} className="flex items-center gap-1.5">
               {row.verdict === 'met' ?
-                <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
-              : <Minus className="h-3 w-3 shrink-0" aria-hidden="true" />}
+                <BrandIcon name="check" className="h-3 w-3 shrink-0" />
+              : <BrandIcon name="minus" className="h-3 w-3 shrink-0" />}
               <span
                 className={cn(
                   'h-2 w-2 shrink-0',
@@ -326,7 +327,7 @@ export function AdherenceGrid({
               <li
                 key={name}
                 aria-hidden="true"
-                className="flex items-center justify-end pr-1 text-xs leading-none text-muted-foreground"
+                className="flex items-center justify-end pr-1 font-label text-xs leading-none text-muted-foreground"
               >
                 {LABELLED_WEEKDAY_ROWS.has(row) ? name : ''}
               </li>
@@ -359,7 +360,9 @@ export function AdherenceGrid({
         {activeDay !== null && activeDescription !== null ?
           <AdherenceDayReadout day={activeDay} description={activeDescription} tone="surface" />
         : <div className="space-y-0.5">
-            <p className="tabular-nums">{summarySentence(grid, t)}</p>
+            <p>
+              <Figures text={summarySentence(grid, t)} />
+            </p>
             <p>{t('trends.grid.captionIdle')}</p>
           </div>
         }
@@ -377,6 +380,24 @@ function keyStep(key: string): number | undefined {
   return undefined;
 }
 
+/** Columns a short month name needs before the next one: at a phone width a column is 23 px and "Sept" is 29. */
+const MONTH_LABEL_COLUMNS = 2;
+
+/**
+ * Whether the month name at `weekIndex` can be drawn without running into the
+ * next one. The window opens on whatever week it opens on, so its first column
+ * can belong to a month that ends one column later: "Sept" and "Oct" were then
+ * printed over each other. The earlier name gives way, because the later one
+ * labels the weeks that are really there.
+ */
+function hasRoomForLabel({ labels, weekIndex }: { labels: Map<number, string>; weekIndex: number }): boolean {
+  if (!labels.has(weekIndex)) return false;
+  for (let next = weekIndex + 1; next < weekIndex + MONTH_LABEL_COLUMNS; next += 1) {
+    if (labels.has(next)) return false;
+  }
+  return true;
+}
+
 /**
  * The month row above the grid. A label is drawn on the first column and on
  * every column whose Monday opens a new month; it may overhang its column
@@ -389,9 +410,9 @@ function MonthLabelRow({ labels, weekCount }: { labels: Map<number, string>; wee
       {Array.from({ length: weekCount }, (_unused, weekIndex) => (
         <span
           key={weekIndex}
-          className="relative overflow-visible text-xs leading-none whitespace-nowrap text-muted-foreground"
+          className="relative overflow-visible font-label text-xs leading-none whitespace-nowrap text-muted-foreground"
         >
-          {labels.get(weekIndex) ?? ''}
+          {hasRoomForLabel({ labels, weekIndex }) ? labels.get(weekIndex) : ''}
         </span>
       ))}
     </div>

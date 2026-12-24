@@ -18,7 +18,8 @@ import type { ChangeEvent } from 'react';
 import type { Route } from './+types/settings.data';
 import { useTranslation } from 'react-i18next';
 import { publishStatus } from '#app/lib/status';
-import { Copy, Download, FileText, Upload } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 
 import { buildCopyForMyAiDigest } from '#app/lib/ai-digest';
@@ -201,7 +202,7 @@ function ImportBackupSection() {
         disabled={isImporting}
         onClick={() => fileInputRef.current?.click()}
       >
-        <Upload />
+        <BrandIcon name="import" />
         {isImporting ? t('settings.data.importing') : t('settings.data.importButton')}
       </Button>
     </div>
@@ -226,7 +227,7 @@ function DownloadButtons() {
         disabled={isDownloading !== null}
         onClick={() => handleDownload('csv', downloadDiaryCsv)}
       >
-        <Download />
+        <BrandIcon name="export" />
         {isDownloading === 'csv' ? t('settings.data.preparing') : t('settings.data.downloadCsv')}
       </Button>
       <Button
@@ -236,7 +237,7 @@ function DownloadButtons() {
         disabled={isDownloading !== null}
         onClick={() => handleDownload('json', downloadEverythingJson)}
       >
-        <Download />
+        <BrandIcon name="export" />
         {isDownloading === 'json' ? t('settings.data.preparing') : t('settings.data.downloadJson')}
       </Button>
     </div>
@@ -277,13 +278,13 @@ function CopyForMyAiSection() {
           className="h-11 w-full justify-center sm:h-10 sm:w-auto"
           onClick={() => void handleCopy()}
         >
-          <Copy />
+          <BrandIcon name="copy" />
           {copied ? t('settings.data.share.copied') : t('settings.data.share.copyAi')}
         </Button>
         <Button asChild variant="outline" className="h-11 w-full justify-center sm:h-10 sm:w-auto">
           <Link to="/summary">
-            <FileText />
-            {t('settings.data.share.openSummary')}
+            <BrandIcon name="clinician-brief" />
+            <Figures text={t('settings.data.share.openSummary')} />
           </Link>
         </Button>
       </div>
@@ -301,7 +302,7 @@ export default function SettingsData() {
   const { serverHoldsTheDiary } = useInstancePolicy();
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       {/* `scroll-mt-20`: the backup nudge banner links here by hash, and the
           pinned app header (see `app-wrapper.tsx`) would otherwise cover it.
           The anchor is a wrapper rather than the section itself, so the id

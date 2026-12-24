@@ -10,7 +10,8 @@
 import { useState, type ReactElement } from 'react';
 import type { Route } from './+types/summary';
 import { useTranslation } from 'react-i18next';
-import { Copy, Printer } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Button } from '#app/components/ui/button';
@@ -44,6 +45,7 @@ export const handle = {
   title: '30-day summary',
   titleKey: 'summary.title',
   backTo: '/trends',
+  isWideColumn: true,
 };
 
 const WINDOW_DAYS = 30;
@@ -84,7 +86,7 @@ export function HydrateFallback(): ReactElement {
   const { t } = useTranslation();
   return (
     <output className="mx-auto block max-w-3xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
-      {t('summary.loading')}
+      <Figures text={t('summary.loading')} />
     </output>
   );
 }
@@ -108,11 +110,11 @@ export default function SummaryRoute({ loaderData }: Route.ComponentProps): Reac
         </div>
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="outline" onClick={() => void handleCopy()}>
-            <Copy className="h-4 w-4" aria-hidden="true" />
+            <BrandIcon name="copy" className="h-4 w-4" />
             {copied ? t('summary.copied') : t('summary.copyMarkdown')}
           </Button>
           <Button type="button" onClick={() => window.print()}>
-            <Printer className="h-4 w-4" aria-hidden="true" />
+            <BrandIcon name="print" className="h-4 w-4" />
             {t('summary.print')}
           </Button>
         </div>
@@ -128,15 +130,15 @@ export default function SummaryRoute({ loaderData }: Route.ComponentProps): Reac
         <CardContent className="grid gap-4 sm:grid-cols-3">
           <div className="border border-border p-3">
             <p className="text-xs text-muted-foreground">{t('summary.mealDays')}</p>
-            <p className="text-2xl font-semibold tabular-nums">{summary.daysWithMeals}</p>
+            <p className="text-2xl font-semibold font-mono tabular-nums">{summary.daysWithMeals}</p>
           </div>
           <div className="border border-border p-3">
             <p className="text-xs text-muted-foreground">{t('summary.checkinDays')}</p>
-            <p className="text-2xl font-semibold tabular-nums">{summary.daysWithCheckins}</p>
+            <p className="text-2xl font-semibold font-mono tabular-nums">{summary.daysWithCheckins}</p>
           </div>
           <div className="border border-border p-3">
             <p className="text-xs text-muted-foreground">{t('summary.avgMacros')}</p>
-            <p className="text-sm font-medium tabular-nums">
+            <p className="text-sm font-medium font-mono tabular-nums">
               {summary.avgKcalPerLoggedDay} kcal, {summary.avgNetCarbsGPerLoggedDay}g net carbs,{' '}
               {summary.avgProteinGPerLoggedDay}g protein, {summary.avgFiberGPerLoggedDay}g fiber
             </p>
@@ -149,11 +151,11 @@ export default function SummaryRoute({ loaderData }: Route.ComponentProps): Reac
           <CardHeader>
             <CardTitle className="text-base">{t('summary.bristolHeading')}</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-1 text-sm tabular-nums">
+          <CardContent className="space-y-1 text-sm">
             {BRISTOL_SCALES.map((scale) => (
-              <div key={scale} className="flex justify-between">
+              <div key={scale} className="flex items-baseline justify-between gap-3">
                 <span>Type {scale}</span>
-                <span>{summary.bristolCounts[scale]}</span>
+                <span className="font-mono tabular-nums">{summary.bristolCounts[scale]}</span>
               </div>
             ))}
           </CardContent>
@@ -163,11 +165,11 @@ export default function SummaryRoute({ loaderData }: Route.ComponentProps): Reac
           <CardHeader>
             <CardTitle className="text-base">{t('summary.stoolEaseHeading')}</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-1 text-sm tabular-nums">
+          <CardContent className="space-y-1 text-sm">
             {STOOL_EASES.map((ease) => (
-              <div key={ease} className="flex justify-between">
+              <div key={ease} className="flex items-baseline justify-between gap-3">
                 <span>{t(`checkIn.ease.${ease}`)}</span>
-                <span>{summary.stoolEaseCounts[ease]}</span>
+                <span className="font-mono tabular-nums">{summary.stoolEaseCounts[ease]}</span>
               </div>
             ))}
           </CardContent>
@@ -177,18 +179,18 @@ export default function SummaryRoute({ loaderData }: Route.ComponentProps): Reac
           <CardHeader>
             <CardTitle className="text-base">{t('summary.urineHeading')}</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-1 text-sm tabular-nums">
+          <CardContent className="space-y-1 text-sm">
             {URINE_COLORS.map((color) => (
-              <div key={color} className="flex justify-between">
+              <div key={color} className="flex items-baseline justify-between gap-3">
                 <span>{t(`checkIn.urineColor.${color}`)}</span>
-                <span>{summary.urineColorCounts[color]}</span>
+                <span className="font-mono tabular-nums">{summary.urineColorCounts[color]}</span>
               </div>
             ))}
             <div className="border-t border-border pt-2">
               {URINE_SMELLS.map((smell) => (
-                <div key={smell} className="flex justify-between">
+                <div key={smell} className="flex items-baseline justify-between gap-3">
                   <span>{t(`checkIn.urineSmell.${smell}`)}</span>
-                  <span>{summary.urineSmellCounts[smell]}</span>
+                  <span className="font-mono tabular-nums">{summary.urineSmellCounts[smell]}</span>
                 </div>
               ))}
             </div>
@@ -199,18 +201,18 @@ export default function SummaryRoute({ loaderData }: Route.ComponentProps): Reac
           <CardHeader>
             <CardTitle className="text-base">{t('summary.tagsAndSymptomsHeading')}</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-1 text-sm tabular-nums">
+          <CardContent className="space-y-1 text-sm">
             {GI_TAGS.map((tag) => (
-              <div key={tag} className="flex justify-between">
+              <div key={tag} className="flex items-baseline justify-between gap-3">
                 <span>{t(`checkIn.giTags.${tag}`)}</span>
-                <span>{summary.giTagCounts[tag]}</span>
+                <span className="font-mono tabular-nums">{summary.giTagCounts[tag]}</span>
               </div>
             ))}
             <div className="border-t border-border pt-2">
               {BODY_SYMPTOMS.map((symptom) => (
-                <div key={symptom} className="flex justify-between">
+                <div key={symptom} className="flex items-baseline justify-between gap-3">
                   <span>{t(`checkIn.symptoms.${symptom}`)}</span>
-                  <span>{summary.symptomCounts[symptom]}</span>
+                  <span className="font-mono tabular-nums">{summary.symptomCounts[symptom]}</span>
                 </div>
               ))}
             </div>
@@ -224,10 +226,10 @@ export default function SummaryRoute({ loaderData }: Route.ComponentProps): Reac
         </CardHeader>
         <CardContent>
           {summary.days.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('summary.empty')}</p>
+            <p className="text-sm text-muted-foreground"><Figures text={t('summary.empty')} /></p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-xs tabular-nums">
+              <table className="w-full border-collapse text-left text-xs font-mono tabular-nums">
                 <thead>
                   <tr className="border-b border-border text-muted-foreground">
                     <th className="py-2 pr-3 font-medium">Date</th>

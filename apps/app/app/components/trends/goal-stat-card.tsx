@@ -12,6 +12,7 @@
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { Figures } from '#app/components/figures';
 import { formatMeasureIn } from '#app/lib/format-macro-number';
 import type { GoalStat } from '#app/lib/goal-stats';
 import type { Translate } from '#app/lib/adherence-message';
@@ -59,9 +60,9 @@ function RunLine({ stat }: { stat: GoalStat }): ReactElement {
   const { t } = useTranslation();
   const hasAnyRun = stat.bestRun > 0;
   return (
-    <p data-slot="goal-run" className="text-xs text-pretty text-muted-foreground tabular-nums">
-      {stat.currentRun > 0 && <span>{t('trends.goals.run.current', { count: stat.currentRun })} </span>}
-      {hasAnyRun ? t('trends.goals.run.best', { count: stat.bestRun }) : t('trends.goals.run.none')}
+    <p data-slot="goal-run" className="text-xs text-pretty text-muted-foreground">
+      {stat.currentRun > 0 && <span><Figures text={t('trends.goals.run.current', { count: stat.currentRun })} /> </span>}
+      {hasAnyRun ? <Figures text={t('trends.goals.run.best', { count: stat.bestRun })} /> : t('trends.goals.run.none')}
     </p>
   );
 }
@@ -87,7 +88,7 @@ export function GoalStatCard({ stat, showRuns }: { stat: GoalStat; showRuns: boo
         {stat.hitRate === null ?
           <p className="text-sm text-muted-foreground">{t('trends.goals.noRatedDays')}</p>
         : <>
-            <p data-slot="goal-hit-rate" className="text-sm font-medium text-foreground tabular-nums">
+            <p data-slot="goal-hit-rate" className="text-sm font-medium text-foreground">
               {t('trends.goals.hitRate', { met: stat.metDays, rated: stat.ratedDays })}
             </p>
             <div className="h-2 w-full overflow-hidden bg-muted" aria-hidden="true">
@@ -95,9 +96,9 @@ export function GoalStatCard({ stat, showRuns }: { stat: GoalStat; showRuns: boo
             </div>
           </>
         }
-        {distance !== null && <p className="text-sm text-muted-foreground tabular-nums">{distance}</p>}
+        {distance !== null && <p className="text-sm text-muted-foreground">{distance}</p>}
         {stat.unknownDays > 0 && (
-          <p className="text-xs text-muted-foreground">{t('trends.goals.unknownDays', { count: stat.unknownDays })}</p>
+          <p className="text-xs text-muted-foreground"><Figures text={t('trends.goals.unknownDays', { count: stat.unknownDays })} /></p>
         )}
         {showRuns && stat.ratedDays > 0 && <RunLine stat={stat} />}
       </CardContent>

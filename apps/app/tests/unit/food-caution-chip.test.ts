@@ -134,9 +134,9 @@ function chipTags(markup: string): string[] {
   );
 }
 
-/** The class list of the first `<svg>` in a render, empty when there is none. */
+/** The `data-icon` name of the first `<svg>` in a render, empty when there is none. */
 function iconOf(markup: string): string {
-  return /<svg[^>]*class="([^"]*)"/.exec(markup)?.[1] ?? '';
+  return /<svg[^>]*data-icon="([^"]*)"/.exec(markup)?.[1] ?? '';
 }
 
 /** One attribute off one tag. */
@@ -458,9 +458,9 @@ describe('FoodCautionChip', () => {
     assert.notEqual(iconOf(pregnancy), '', 'the pregnancy chip has no icon');
     assert.notEqual(iconOf(allergen), '', 'the allergen chip has no icon');
     assert.notEqual(iconOf(pregnancy), iconOf(allergen));
-    // Lucide names its icons in the class list, so the two names differ.
-    assert.equal(/lucide-baby/.test(pregnancy), true);
-    assert.equal(/lucide-triangle-alert/.test(allergen), true);
+    // `BrandIcon` writes its name on the svg.
+    assert.equal(iconOf(pregnancy), 'child');
+    assert.equal(iconOf(allergen), 'alert');
     // The icon is decoration: the sentence carries the meaning.
     assert.equal(/<svg[^>]*aria-hidden="true"/.test(pregnancy), true);
   });

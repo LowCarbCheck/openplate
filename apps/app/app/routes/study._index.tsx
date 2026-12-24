@@ -34,7 +34,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import { FlaskConical, Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { HealthConsentField } from '#app/components/health-consent-field';
@@ -208,7 +208,7 @@ function StudyConsoleBody({ serverUrl }: { serverUrl: string }) {
     <div className="mx-auto max-w-xl space-y-6 px-4 py-10">
       <header className="space-y-2">
         <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <FlaskConical className="h-6 w-6 text-primary" aria-hidden="true" /> {t('research.console.title')}
+          <BrandIcon name="experiments" className="h-6 w-6 text-primary" /> {t('research.console.title')}
         </h1>
         <p className="text-sm text-muted-foreground">{t('research.console.description')}</p>
         {/* `research.console.separateAccount` used to be repeated here, word for
@@ -217,7 +217,7 @@ function StudyConsoleBody({ serverUrl }: { serverUrl: string }) {
             actually acting on a decision the reader is about to make. */}
       </header>
 
-      {error !== null && <p className="text-sm text-destructive">{error}</p>}
+      {error !== null && <p className="text-sm text-destructive-ink">{error}</p>}
 
       {isCreated && (
         <Alert>
@@ -378,7 +378,7 @@ function SignInCard({
               somebody seeded a field. The guard that is ABOUT the leak lives
               in `credential-submit-button.tsx`. */}
           <CredentialSubmitButton className="h-11 w-full" disabled={isBusy || email === '' || passphrase === ''}>
-            {isBusy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+            {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
             {t('research.console.signIn.signIn')}
           </CredentialSubmitButton>
           <Button
@@ -488,11 +488,11 @@ function CohortSection({ onConsentRefused }: { onConsentRefused: () => void }) {
             disabled={isPulling || fromDayKey === '' || toDayKey === ''}
             onClick={() => void handlePull()}
           >
-            {isPulling && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+            {isPulling && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
             {isPulling ? t('research.console.cohort.pulling') : t('research.console.cohort.pull')}
           </Button>
 
-          {error !== null && <p className="text-sm text-destructive">{error}</p>}
+          {error !== null && <p className="text-sm text-destructive-ink">{error}</p>}
           {cohort.status === 'unavailable' && (
             <p className="text-sm text-muted-foreground">{t('research.console.cohort.unavailable')}</p>
           )}

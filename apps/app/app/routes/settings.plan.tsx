@@ -69,7 +69,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObjec
 import { useLoaderData, useSearchParams } from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import { ExternalLink, Loader2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import type { Route } from './+types/settings.plan';
 import { CONFIG } from '#app/config';
@@ -326,7 +327,7 @@ function MoveResultLine({ result }: { result: MoveResult }) {
   );
   return (
     <output data-slot="plan-move-result" data-effect={result.effect} className="block border p-3 text-sm">
-      {result.effect === 'now' ? t('plan.move.doneNow') : t('plan.move.donePeriodEnd', { date })}
+      {result.effect === 'now' ? t('plan.move.doneNow') : <Figures text={t('plan.move.donePeriodEnd', { date })} />}
     </output>
   );
 }
@@ -343,15 +344,15 @@ function PortalControls({
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="secondary" onClick={onManage} disabled={busy !== 'none'}>
           {busy === 'portal' ?
-            <Loader2 className="h-4 w-4 animate-spin" />
-          : <ExternalLink className="h-4 w-4" />}
+            <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
+          : <BrandIcon name="external-link" className="h-4 w-4" />}
           {t('plan.manage')}
         </Button>
       </div>
       <p
         data-slot="plan-portal-line"
         role={portalFailed ? 'alert' : undefined}
-        className={cn('min-h-5 text-sm text-destructive', !portalFailed && 'invisible')}
+        className={cn('min-h-5 text-sm text-destructive-ink', !portalFailed && 'invisible')}
       >
         {portalFailed ? t('plan.actionFailed') : '\u00a0'}
       </p>
@@ -494,7 +495,7 @@ function CheckoutReturnLine({
     <div data-slot="plan-return" aria-live="polite" className="grid">
       <ReturnState isShown={confirmation === 'checking'}>
         <p className="flex items-start gap-2 text-sm">
-          <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin" aria-hidden="true" />
+          <BrandIcon name="loader" className="mt-0.5 size-4 shrink-0 animate-spin" />
           <span>{t('plan.returned.success')}</span>
         </p>
       </ReturnState>
@@ -531,11 +532,11 @@ export function PlanScreen(props: PlanScreenProps) {
     />
   );
   return (
-    <div className={cn('mx-auto space-y-5', props.isWide === true ? 'max-w-5xl' : 'max-w-xl')}>
+    <div className={cn('mx-auto space-y-5', props.isWide === true ? 'max-w-5xl' : 'max-w-2xl')}>
       {/* THE RETURN LINE KEEPS ITS COLUMN whatever the page does next: the wide
           page only arrives with the tiers, and a line that changed width would
           change height under the person. */}
-      {props.isWide === true ? <div className="mx-auto max-w-xl">{returnLine}</div> : returnLine}
+      {props.isWide === true ? <div className="mx-auto max-w-2xl">{returnLine}</div> : returnLine}
       {!isAwaitingPayment && <PlanBody {...props} />}
     </div>
   );
@@ -624,7 +625,7 @@ function PlanBody(props: PlanScreenProps) {
             <p
               data-slot="plan-portal-line"
               role={props.portalFailed ? 'alert' : undefined}
-              className={cn('min-h-5 px-4 text-sm text-destructive', !props.portalFailed && 'invisible')}
+              className={cn('min-h-5 px-4 text-sm text-destructive-ink', !props.portalFailed && 'invisible')}
             >
               {props.portalFailed ? t('plan.actionFailed') : '\u00a0'}
             </p>
@@ -681,7 +682,7 @@ function PlanBody(props: PlanScreenProps) {
       {/* THE ANSWERS AND THE ORDER KEEP THE ONE COLUMN, whatever width the list
           above took, and the order is where a press on a tier scrolls to. The
           margin clears the sticky header. */}
-      <div ref={props.orderRef} data-slot="plan-order-column" className="mx-auto max-w-xl scroll-mt-20 space-y-5 empty:hidden">
+      <div ref={props.orderRef} data-slot="plan-order-column" className="mx-auto max-w-2xl scroll-mt-20 space-y-5 empty:hidden">
         {order === null && props.moveResult !== undefined && props.moveResult !== null && (
           <MoveResultLine result={props.moveResult} />
         )}

@@ -24,7 +24,8 @@
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
-import { Check } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 import type { AnimatedHeadlines, BudgetFigure, DayBudgetRow, DayBudgetRowKey } from '#app/lib/day-budget-rows';
 import { buildLedgerStatus } from '#app/lib/day-hero-lead';
 import {
@@ -75,7 +76,7 @@ export const ROW_TRACK_CLASS = {
  * not.
  */
 const REFERENCE_TAG_CLASS =
-  'col-start-1 row-start-2 min-w-0 text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground';
+  'col-start-1 row-start-2 min-w-0 font-label text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground';
 
 /**
  * The tag beside a reference row's label.
@@ -175,7 +176,7 @@ function BudgetRow({ row, animated }: { row: DayBudgetRow; animated: AnimatedHea
         )}
       >
         {headlineFor(row, animated)}
-        {isMet && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
+        {isMet && <BrandIcon name="check" className="h-4 w-4 shrink-0" />}
       </span>
       {/*
         The dot closes the row and spans both lines, so it stays centred
@@ -215,7 +216,7 @@ function BudgetRow({ row, animated }: { row: DayBudgetRow; animated: AnimatedHea
       <span
         data-slot="budget-subline"
         aria-hidden={subline === null ? true : undefined}
-        className="col-start-2 row-start-2 justify-self-end text-right text-xs text-muted-foreground tabular-nums"
+        className="col-start-2 row-start-2 justify-self-end text-right text-xs text-muted-foreground font-mono tabular-nums"
       >
         {subline ?? '\u00a0'}
       </span>
@@ -281,7 +282,7 @@ function LeadViewMeter({ row, heightClass }: { row: DayBudgetRow; heightClass: s
 /**
  * The footnote a target that is not the person's own carries: "reference" for
  * a population figure, the linked date request when the reference fell back,
- * "from your targets" for the derived fat figure. Nothing for a goal they set.
+ * "calculated" for the derived fat figure. Nothing for a goal they set.
  * Inline, beside the label, in the quiet list.
  */
 function InlineTargetTag({ row }: { row: DayBudgetRow }) {
@@ -293,7 +294,7 @@ function InlineTargetTag({ row }: { row: DayBudgetRow }) {
 }
 
 /** The tag recipe in the quiet list: the reference tag's type, placed after the label rather than under it. */
-const INLINE_TAG_CLASS = 'ms-2 text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground';
+const INLINE_TAG_CLASS = 'ms-2 font-label text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground';
 
 /**
  * The caption under the lead figure.
@@ -320,10 +321,10 @@ function LeadCaption({ row, headline }: { row: DayBudgetRow; headline: string })
   }
   const isMet = row.tone === 'met';
   return (
-    <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground tabular-nums">
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
       <span className={cn('inline-flex items-center gap-1', row.tone === 'default' ? undefined : toneTextClass(row))}>
-        {headline}
-        {isMet && <Check className="size-3.5 shrink-0" aria-hidden="true" />}
+        <Figures text={headline} />
+        {isMet && <BrandIcon name="check" className="size-3.5 shrink-0" />}
       </span>
       {row.targetSource === 'default' &&
         (row.referenceDateMissing ?
@@ -348,7 +349,7 @@ function BudgetLead({ row, headline, figure }: { row: DayBudgetRow; headline: st
     <div data-slot="budget-lead" data-metric={row.key} className="space-y-2 border-b pb-3">
       <div>
         <p className="text-xs text-muted-foreground">{row.label}</p>
-        <p className={cn('mt-1 text-[2rem] font-semibold leading-tight tabular-nums', toneTextClass(row))}>
+        <p className={cn('mt-1 text-[2rem] font-semibold leading-tight font-mono tabular-nums', toneTextClass(row))}>
           {figure.value}
           <span className="text-sm font-normal text-muted-foreground"> {figure.suffix}</span>
         </p>
@@ -369,6 +370,11 @@ function BudgetLead({ row, headline, figure }: { row: DayBudgetRow; headline: st
  * sentence each row used to print is still what assistive tech hears.
  *
  * A row with no target draws no meter, the same rule the older layout keeps.
+ *
+ * TOP ALIGNED, with the label set 1 px lower by hand. The label is Inter and the
+ * figure is Victor Mono, whose baselines differ by 1 px at this size. Aligning
+ * them with `items-baseline` made every row 1 px taller or shorter as the fonts
+ * arrived, and the page under the list moved.
  */
 function QuietRow({ row }: { row: DayBudgetRow }) {
   const isMet = row.tone === 'met';
@@ -376,15 +382,15 @@ function QuietRow({ row }: { row: DayBudgetRow }) {
     <li
       data-slot="budget-row"
       data-metric={row.key}
-      className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1.5 py-2 last:pb-0"
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5 py-2 last:pb-0"
     >
-      <span className="min-w-0 break-words text-sm">
+      <span className="min-w-0 translate-y-px break-words text-sm">
         {row.label}
         <InlineTargetTag row={row} />
       </span>
       <span
         className={cn(
-          'inline-flex items-center gap-1 text-right text-sm font-semibold tabular-nums',
+          'inline-flex items-center gap-1 text-right text-sm font-semibold font-mono tabular-nums',
           toneTextClass(row),
         )}
       >
@@ -392,7 +398,7 @@ function QuietRow({ row }: { row: DayBudgetRow }) {
           {row.figure.value}
           <span className="text-xs font-normal text-muted-foreground"> {row.figure.suffix}</span>
         </span>
-        {isMet && <Check className="size-3.5 shrink-0" aria-hidden="true" />}
+        {isMet && <BrandIcon name="check" className="size-3.5 shrink-0" />}
       </span>
       {row.fraction !== null && (
         <div className="col-span-2">
@@ -459,24 +465,24 @@ function LedgerRow({ row }: { row: DayBudgetRow }) {
     <li
       data-slot="budget-row"
       data-metric={row.key}
-      className="grid min-h-9 grid-cols-[5.5rem_minmax(0,1fr)_5.5rem] items-center gap-x-2.5 border-t px-3 py-1 first:border-t-0 sm:grid-cols-[6.5rem_minmax(0,1fr)_6.5rem] sm:gap-x-3"
+      className="grid min-h-9 grid-cols-[5.5rem_minmax(0,1fr)_5.5rem] items-center gap-x-2.5 border-t px-3 py-1 first:border-t-0 sm:grid-cols-[7.5rem_minmax(0,1fr)_6.5rem] sm:gap-x-3"
     >
       <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 break-words text-sm leading-tight text-muted-foreground">
         {row.label}
         <LedgerTag row={row} />
       </span>
       <LedgerMeter row={row} />
-      <span className="min-w-0 text-right leading-tight tabular-nums">
+      <span className="min-w-0 text-right leading-tight font-mono tabular-nums">
         <span className="block text-sm font-semibold leading-tight text-foreground">
           {row.figure.value}
           <span className="text-xs font-normal text-muted-foreground"> {row.figure.suffix}</span>
         </span>
         <span
           data-slot="budget-status"
-          className={cn('inline-flex items-center gap-1 text-xs leading-tight', ledgerStatusClass(status.tone))}
+          className={cn('inline-flex items-center gap-1 font-body text-xs leading-tight', ledgerStatusClass(status.tone))}
         >
-          {status.text}
-          {isMet && <Check className="size-3 shrink-0" aria-hidden="true" />}
+          <Figures text={status.text} />
+          {isMet && <BrandIcon name="check" className="size-3 shrink-0" />}
         </span>
       </span>
       {row.targetSource === 'default' && row.referenceDateMissing && (
@@ -488,11 +494,11 @@ function LedgerRow({ row }: { row: DayBudgetRow }) {
 }
 
 /** The footnote tag's type in the ledger: the reference tag's recipe, set inline after the label. */
-const LEDGER_TAG_CLASS = 'text-xs font-medium leading-tight uppercase tracking-[0.08em] text-muted-foreground';
+const LEDGER_TAG_CLASS = 'font-label text-xs font-medium leading-tight uppercase tracking-[0.08em] text-muted-foreground';
 
 /**
- * The tag after a ledger label: "reference" for a population figure, "from
- * your targets" for the derived fat figure, nothing for a goal the person set.
+ * The tag after a ledger label: "reference" for a population figure,
+ * "calculated" for the derived fat figure, nothing for a goal the person set.
  *
  * A reference that fell back for a missing date is NOT drawn here. Its words
  * are a whole request ("reference, add your due date") and a link, which would
@@ -555,12 +561,12 @@ export function DayBudgetRows({
   if (lead !== null) {
     const [first, ...rest] = rows;
     if (first === undefined) throw new Error('DayBudgetRows was asked for a lead view with no rows');
-    // ONE quiet fill under the whole block, the data row recipe's own
-    // `bg-muted/40`: the hero card draws graph paper (DESIGN.md section 5b),
-    // and it is the content's fill that keeps the paper out from under small
-    // text. The rows used to carry it one by one; the lead view is one block.
+    // NO FILL AND NO INSET. The hero card draws graph paper behind its head
+    // band only (DESIGN.md section 5b): the lead figure stands on it, as the
+    // Overview's does, and the paper has faded out where the rows start. A
+    // tinted block here read as a second card inside the first.
     return (
-      <div data-slot="budget-lead-view" className="bg-muted/40 p-3">
+      <div data-slot="budget-lead-view">
         <BudgetLead
           row={first}
           headline={headlineFor(first, animatedHeadlines)}

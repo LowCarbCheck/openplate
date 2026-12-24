@@ -25,7 +25,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFetcher } from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
-import { Check, Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { useHasLegalPages } from '#app/hooks/use-public-config';
@@ -153,7 +153,7 @@ export function NewsletterSignup({ turnstileSiteKey }: { turnstileSiteKey: strin
   if (outcome !== null && outcome.ok) {
     return (
       <p className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
-        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <BrandIcon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         <span>{t(`landing.newsletter.status.${outcome.status}`)}</span>
       </p>
     );
@@ -256,7 +256,7 @@ export function NewsletterSignup({ turnstileSiteKey }: { turnstileSiteKey: strin
           disabled={!consented || token === null || isPending}
           aria-describedby={awaitingChallenge ? CHALLENGE_HINT_ID : undefined}
         >
-          {isPending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+          {isPending && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
           {isPending ? t('landing.newsletter.pending') : t('landing.newsletter.submit')}
         </Button>
         {/* A disabled control with no stated reason is a dead end — the visitor

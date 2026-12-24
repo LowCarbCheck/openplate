@@ -154,7 +154,7 @@ export function SlotShareCard({
                     one thing that tells the rows apart cut off. */}
                     <span
                       aria-hidden="true"
-                      className="w-32 shrink-0 break-words text-xs tabular-nums text-muted-foreground"
+                      className="w-32 shrink-0 break-words text-xs font-mono tabular-nums text-muted-foreground"
                     >
                       {dateLabel}
                     </span>

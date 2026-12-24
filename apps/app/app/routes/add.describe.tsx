@@ -67,7 +67,7 @@ import type { Route } from './+types/add.describe';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Send } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Label } from '#app/components/ui/label';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { useAiIntake, type AiConnection, type AiIntakeDoor } from '#app/components/add/use-ai-connection';
@@ -386,7 +386,7 @@ export function DescribeComposer({
               canSend ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground',
             )}
           >
-            <Send className="h-4 w-4" aria-hidden="true" />
+            <BrandIcon name="send" className="h-4 w-4" />
           </button>
         </div>
 

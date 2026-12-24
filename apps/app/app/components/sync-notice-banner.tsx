@@ -35,7 +35,7 @@
  * banner comes back, leave it up for a month and it stays out of the way.
  */
 import { useEffect, useState } from 'react';
-import { Megaphone, X } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 import type { OperatorNotice } from '#app/lib/sync/engine/protocol';
 import { readServerNotice } from '#app/lib/sync/sync-actions';
@@ -161,7 +161,7 @@ export function SyncNoticeBanner({
         className,
       )}
     >
-      <Megaphone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <BrandIcon name="announcement" className="mt-0.5 h-4 w-4 shrink-0" />
       <span className="flex-1">
         {/* Text, as a JSX child. The server does not get to write markup. */}
         {notice.text}
@@ -185,7 +185,7 @@ export function SyncNoticeBanner({
         onClick={dismiss}
         className="shrink-0 p-0.5 text-accent-amber/70 hover:text-accent-amber"
       >
-        <X className="h-4 w-4" />
+        <BrandIcon name="close" className="h-4 w-4" />
       </button>
     </output>
   );

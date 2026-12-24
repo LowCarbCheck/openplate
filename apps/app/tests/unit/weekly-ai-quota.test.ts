@@ -49,6 +49,7 @@ import type { AccountViewWire } from '../../app/lib/sync/engine/client/auth-wire
 import { planOfferSchema, type PlanOffer } from '../../app/lib/sync/engine/client/plans-wire';
 import fixtureTiers from '../fixtures/plan-offer-tiers.json';
 import { withI18n } from './trends-i18n-harness';
+import { renderUnwrapped } from './unwrap-figures';
 
 // ---------------------------------------------------------------------------
 // The shipped catalogs, parsed, and a translator over them
@@ -348,7 +349,7 @@ function renderInMenu(node: ReturnType<typeof createElement>): string {
     createElement(DropdownMenuPrimitive.Content, { forceMount: true }, node),
   );
   const router = createMemoryRouter([{ path: '/', element: withI18n(content) }], { initialEntries: ['/'] });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 function renderStripWith(allowance: Parameters<typeof AccountStripView>[0]['allowance']): string {

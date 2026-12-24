@@ -75,7 +75,7 @@ function composer(page: Page) {
 
 /** The pantry composer's own camera input, not the tab bar's launcher. */
 function shelfCamera(page: Page) {
-  return page.locator('main div.max-w-xl input[type="file"][capture]');
+  return page.locator('main [data-slot="pantry-page"] input[type="file"][capture]');
 }
 
 /** What a spec says about the account and the instance. */

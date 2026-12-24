@@ -180,7 +180,8 @@
         "greekYogurt": "Yogur griego",
         "rice": "Arroz"
       },
-      "throttled": "La búsqueda se está tomando un breve descanso. Inténtalo de nuevo {{when}}. Tus alimentos recientes y guardados siguen funcionando abajo."
+      "throttled": "La búsqueda se está tomando un breve descanso. Inténtalo de nuevo {{when}}. Tus alimentos recientes y guardados siguen funcionando abajo.",
+      "clear": "Borrar búsqueda"
     },
     "title": "Añadir alimento",
     "aiIntake": {
@@ -619,7 +620,8 @@
     },
     "chips": {
       "favorites": "Favoritos",
-      "quickAdd": "Añadir rápido"
+      "quickAdd": "Añadir rápido",
+      "dotKey": "carbohidratos netos por 100 g"
     },
     "copy": {
       "all": "Todos ({{total}})",
@@ -639,7 +641,7 @@
       "netCarbsMeaning": "Carbohidratos netos = carbohidratos sin fibra ni polialcoholes.",
       "fiberEnergyNote": "La proporción de calorías calcula la fibra a 2 kcal por gramo.",
       "noTarget": "Sin objetivo establecido",
-      "derivedTag": "de tus objetivos",
+      "derivedTag": "calculado",
       "referenceTag": "referencia",
       "referenceTagDateMissing": "referencia, añade tu fecha prevista de parto",
       "referenceTagBirthDateMissing": "referencia, añade la fecha de nacimiento",
@@ -689,7 +691,7 @@
     "hero": {
       "absolute": "g de carbohidratos netos",
       "calories": "calorías",
-      "eyebrow": "Hoy hasta ahora",
+      "eyebrow": "Hoy",
       "kcalLeftOf": "restantes de {{target}}",
       "kcalOverToday": "por encima hoy",
       "leftOf": "g restantes de {{ceiling}}",
@@ -1125,7 +1127,7 @@
       "label": "Objetivo diario de calorías",
       "placeholder": "p. ej. 2000",
       "suggested": "Usar {{kcal}} kcal al día (actividad ligera)",
-      "suggestionUnavailable": "Añade abajo tu estatura, año de nacimiento y sexo, además de un pesaje, y podremos sugerirte una cifra inicial."
+      "suggestionUnavailable": "Añade tu estatura, año de nacimiento y sexo, además de un pesaje, y podremos sugerirte una cifra inicial."
     },
     "protein": {
       "basis": {
@@ -1137,7 +1139,7 @@
       "method": "Esto es una estimación calculada a partir de {{basis}}. Escribe tu propia cantidad si tienes una.",
       "placeholder": "p. ej. 100",
       "recommended": "Usar esta estimación ({{grams}} g)",
-      "suggestionUnavailable": "Añade abajo tu estatura y sexo, o registra un peso, y podremos sugerirte una cantidad."
+      "suggestionUnavailable": "Añade tu estatura y sexo, o registra un peso, y podremos sugerirte una cantidad."
     },
     "save": "Guardar objetivos",
     "saving": "Guardando…",
@@ -1264,7 +1266,7 @@
         "title": "Aloja tú mismo el servicio en un solo contenedor"
       },
       "source": {
-        "body": "Lee cada línea antes de confiarle el registro de un día de tus comidas. Crea una bifurcación, modifícalo, intégralo en algo propio. La licencia solo exige el aviso de derechos de autor y nada más.",
+        "body": "Lee cada línea antes de confiarle un día de tus comidas. Haz un fork, modifícalo, distribúyelo como parte de algo propio. La licencia solo exige el aviso de derechos de autor y nada más.",
         "title": "Código abierto, bajo la Licencia MIT"
       },
       "subtitle": "Ninguno de estos puntos es una propuesta a futuro. Todos y cada uno de ellos están ya en el repositorio hoy.",
@@ -1384,7 +1386,7 @@
     "photo": "Foto"
   },
   "nutrition": {
-    "title": "Dieta y objetivos",
+    "title": "Objetivos",
     "loading": "Cargando…"
   },
   "profile": {
@@ -1440,7 +1442,7 @@
     "landingManaged": "openplate, un registro de alimentos que cifra tu diario en tu dispositivo",
     "landingDescription": "Haz una foto del plato o busca lo que has comido. openplate calcula los carbohidratos en unos segundos y los compara con el objetivo diario que hayas definido. Gratis, sin cuenta y con todos tus registros guardados en tu dispositivo.",
     "lifePhase": "Etapa vital · openplate",
-    "nutrition": "Alimentación y objetivos · openplate",
+    "nutrition": "Objetivos · openplate",
     "profile": "Sobre ti · openplate",
     "meals": "Comidas guardadas · openplate",
     "notFound": "Página no encontrada · openplate",
@@ -1477,7 +1479,7 @@
     "summary": "Resumen de 30 días · openplate",
     "experiments": "Autoexperimentos · openplate",
     "household": "Bóveda familiar · openplate",
-    "mcp": "Conexiones de IA y MCP · openplate"
+    "mcp": "Agentes de IA (MCP) · openplate"
   },
   "nav": {
     "add": "Añadir",
@@ -1513,8 +1515,8 @@
     },
     "coverage": {
       "notEnoughData": "No hay datos suficientes",
-      "notEnoughDataDetail": "Solo el {{share}} de lo que registraste en este periodo incluye datos para este nutriente, por lo que no hay un total que valga la pena mostrar.",
-      "why": "Solo los alimentos de la base de datos LowCarbCheck contienen datos de vitaminas y minerales. Los platos estimados por IA y los alimentos que escribiste manualmente no los incluyen, así que cuentan para lo que comiste pero no para lo que se puede medir."
+      "why": "Solo los alimentos de la base de datos LowCarbCheck contienen datos de vitaminas y minerales. Los platos estimados por IA y los alimentos que escribiste manualmente no los incluyen, así que cuentan para lo que comiste pero no para lo que se puede medir.",
+      "groupedDetail": "Muy pocos alimentos registrados incluyen valores para estos elementos. No hay un total significativo que mostrar."
     },
     "hero": {
       "addDetails": "Añade tu año de nacimiento y sexo biológico, y aquí aparecerán las cantidades de referencia adaptadas a ti. Hasta entonces, no se asume nada.",
@@ -2048,7 +2050,7 @@
       "analyze": "Analizar",
       "cancel": "Cancelar",
       "chooseLibrary": "Elegir de la fototeca",
-      "description": "Tu foto se envía directamente a tu propio proveedor de IA para identificar lo que hay en tu plato. Después se guarda solo en este dispositivo (no en el servidor de openplate) para que puedas volver a verla en la entrada, desactívalo o bórrala cuando quieras en Datos y copia de seguridad dentro de los ajustes.",
+      "description": "Tu foto se envía directamente a tu propio proveedor de IA para identificar lo que hay en tu plato. Después se guarda solo en este dispositivo (no en el servidor de openplate) para que puedas volver a verla en la entrada. Puedes desactivarlo o borrarla cuando quieras en Datos y copia de seguridad dentro de los ajustes.",
       "emptyHint": "Analizada por tu propio proveedor de IA y guardada luego solo en este dispositivo.",
       "emptyTitle": "Haz una foto de tu plato o elige una imagen",
       "photoLabel": "Foto del plato",
@@ -2340,8 +2342,8 @@
     },
     "groups": {
       "profile": "Sobre ti",
-      "nutrition": "Comida y objetivos",
-      "scanning": "Escaneo e IA",
+      "nutrition": "Alimentación y ayuno",
+      "scanning": "IA y escaneo",
       "appearance": "Apariencia e idioma",
       "account": "Cuenta y plan",
       "lists": "Mis listas y datos",
@@ -2418,11 +2420,11 @@
       },
       "household": {
         "title": "Bóveda familiar",
-        "status": "Despensa compartida, recetas, lista de la compra y alergias familiares"
+        "status": "Despensa compartida, recetas, lista de la compra y perfiles familiares"
       },
       "mcp": {
-        "title": "Conexiones de IA y MCP",
-        "status": "Vista de agente autorizada, tokens con alcance limitado y bandeja de entrada de escritura"
+        "title": "Agentes de IA (MCP)",
+        "status": "Conecta Claude, ChatGPT o Cursor a tus datos de alimentación"
       }
     },
     "style": {
@@ -2698,7 +2700,7 @@
       "label": "Compartir un pulso"
     },
     "title": "Compartir",
-    "intro": "Permite que un dietista o médico lea tu diario. La información viaja siempre cifrada: recibe una copia de tu clave sellada con la suya, y compartir no da al servidor acceso a nada nuevo.",
+    "intro": "Permite que un dietista o médico lea tu diario. Permanece cifrado en el trayecto: reciben una copia de tu clave sellada con la suya, y compartir no le da nada nuevo para leer al servidor.",
     "unavailable": "Este servidor central no ofrece la opción de compartir. No hay nada activado aquí y no se ha enviado nada.",
     "needsSession": "Para compartir necesitas la contraseña de tu cuenta. Inicia sesión en este dispositivo primero.",
     "needsSessionCta": "Ir a la cuenta",
@@ -3149,7 +3151,7 @@
         "raw": "en la báscula",
         "trend": "tendencia"
       },
-      "pointCaptionIdle": "Muévete por el gráfico para ver los datos de un día.",
+      "pointCaptionIdle": "Toca el gráfico o muévete por él para ver los datos de un día.",
       "singleEntry": "Un pesaje hasta ahora, una tendencia necesita un par más.",
       "stat": {
         "atTarget": "En tu objetivo",
@@ -4032,7 +4034,7 @@
     },
     "hide": "Ocultar rachas y logros",
     "hideDescription": "La aplicación guarda el historial de todos modos, solo deja de mostrarlo.",
-    "note": "{{title}}, ya lo has conseguido.",
+    "note": "Nuevo en tu historial: {{title}}",
     "explorer": {
       "log": {
         "food": {
@@ -4320,7 +4322,11 @@
     "delete": "Eliminar registro",
     "deleted": "Registro eliminado.",
     "toPatterns": "Patrones que vale la pena probar",
-    "toExperiments": "Autoexperimentos"
+    "toExperiments": "Autoexperimentos",
+    "gutComfortLow": "Incómodo",
+    "gutComfortHigh": "Cómodo",
+    "recentStool": "Heces",
+    "recentUrine": "Orina"
   },
   "labelCheck": {
     "title": "Revisar etiqueta",
@@ -4335,15 +4341,15 @@
     "matchedRule": "{{rule}} (coincidencia con \"{{term}}\")",
     "watchListHeading": "Tu lista de seguimiento",
     "watchListDescription": "Añade ingredientes adicionales que evitas, como polialcoholes o inulina.",
-    "watchListPlaceholder": "Añade una palabra de ingrediente (por ejemplo, maltitol)",
+    "watchListPlaceholder": "Por ejemplo: maltitol",
     "addTerm": "Añadir",
     "suggestedHeading": "Términos habituales de seguimiento intestinal",
-    "profileAllergensLabel": "Alérgenos del perfil",
+    "profileAllergensLabel": "Tus alérgenos",
     "profileAllergensNone": "Ninguno configurado",
-    "editAllergensLink": "Editar en el perfil",
+    "editAllergensLink": "Editar en \"Sobre ti\"",
     "disclaimer": "Coincidencia determinista de texto en este dispositivo. Esto no es una garantía médica ni de seguridad frente a alérgenos.",
-    "householdToggleLabel": "Incluir perfiles de alergias de {{name}}",
-    "manageHouseholdLink": "Gestionar familia"
+    "householdToggleLabel": "Incluir los perfiles familiares de {{name}}",
+    "manageHouseholdLink": "Gestionar la bóveda familiar"
   },
   "summary": {
     "title": "Resumen de 30 días",
@@ -4370,7 +4376,7 @@
     "loading": "Cargando autoexperimentos…",
     "newHeading": "Iniciar una prueba personal",
     "subjectLabel": "¿Qué quieres probar?",
-    "subjectPlaceholder": "Por ejemplo: lácteos por la noche, chicles con sorbitol, café a deshoras",
+    "subjectPlaceholder": "Por ejemplo: lácteos por la noche",
     "modeLabel": "Programación",
     "modes": {
       "coin_flip": "Lanzar una moneda (50/50)",
@@ -4389,11 +4395,28 @@
     "markComplete": "Completar",
     "delete": "Eliminar experimento",
     "copyResult": "Copiar resumen",
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "durationDays_one": "{{count}} día",
+    "durationDays_other": "{{count}} días"
   },
   "patterns": {
     "heading": "Patrones que conviene probar",
+    "description": "Compara tus revisiones con lo que comiste antes. Es un registro, no un consejo médico.",
     "worthTestingBadge": "Vale la pena hacer una prueba personal",
+    "counts": "Registrado antes de {{badExposed}} de {{badTotal}} días molestos y antes de {{normalExposed}} de {{normalTotal}} días normales. Un experimento a cara o cruz te muestra si se confirma.",
+    "notCause": "Muestra lo que ocurrió a la vez, no la causa. Habla con un profesional sanitario si los síntomas continúan.",
+    "signals": {
+      "polyols": "Polioles (alcoholes de azúcar)",
+      "dairy": "Lácteos",
+      "wheat": "Trigo o gluten",
+      "alcohol": "Alcohol",
+      "caffeine": "Cafeína por la tarde o por la noche",
+      "fiber": "Poca fibra o poco líquido"
+    },
+    "windows": {
+      "short": "De 0 a 12 horas antes",
+      "long": "De 12 a 48 horas antes"
+    },
     "insufficient": "Registra comidas y revisiones diarias durante al menos 14 días para comparar periodos (actualmente {{count}} días).",
     "noneStandingOut": "Ningún indicio alimentario fue suficientemente claro como para sugerir una prueba ahora mismo.",
     "partialCoverage": "A algunas comidas de este periodo les faltaban detalles completos de fibra o polioles, por lo que la cobertura es parcial.",
@@ -4409,7 +4432,7 @@
   },
   "household": {
     "title": "Bóveda familiar",
-    "intro": "Comparte artículos de la despensa, recetas familiares, una lista de la compra y perfiles de alergias con hasta 6 adultos.",
+    "intro": "Comparte artículos de la despensa, recetas familiares, una lista de la compra y perfiles familiares con hasta 6 adultos.",
     "needsSession": "Inicia sesión con una cuenta sincronizada para crear una bóveda familiar cifrada o unirte a ella.",
     "needsSessionCta": "Ir a los ajustes de la cuenta",
     "unavailable": "Las bóvedas familiares compartidas no están habilitadas en este servidor.",
@@ -4426,25 +4449,25 @@
       "member": "Miembro"
     },
     "privacy": {
-      "title": "Solo cocina compartida. Los diarios personales se mantienen privados.",
-      "body": "Esta bóveda guarda artículos compartidos de la despensa, recetas, listas de la compra y perfiles de alergias familiares bajo una clave independiente del hogar. Tus comidas personales, peso, ayunos y registros diarios nunca entran en esta bóveda."
+      "title": "Solo se comparte la bóveda familiar. Tu diario sigue siendo privado.",
+      "body": "Esta bóveda guarda artículos compartidos de la despensa, recetas, listas de la compra y perfiles familiares bajo una clave propia. Tus comidas personales, peso, ayunos y registros diarios nunca entran en esta bóveda. Cada adulto de la bóveda puede decidir incluir la despensa, las recetas y los perfiles en una copia para sus propios agentes de IA. El servidor puede leer esa copia."
     },
     "create": {
       "title": "Crear una bóveda familiar",
-      "description": "Crea una nueva bóveda cifrada para el hogar vinculada a tu clave. Puedes invitar hasta a otros 5 adultos.",
-      "nameLabel": "Nombre del hogar",
-      "namePlaceholder": "Cocina familiar",
-      "submit": "Crear hogar cifrado"
+      "description": "Crea una nueva bóveda familiar cifrada, protegida con tu clave. Puedes invitar hasta a otros 5 adultos.",
+      "nameLabel": "Nombre de la bóveda familiar",
+      "namePlaceholder": "Nuestra familia",
+      "submit": "Crear bóveda familiar"
     },
     "tabs": {
       "pantry": "Despensa",
       "recipes": "Recetas",
       "shopping": "Compras",
-      "allergies": "Alergias"
+      "allergies": "Perfiles"
     },
     "pantry": {
       "title": "Despensa compartida",
-      "description": "Ingredientes visibles para todos en este hogar.",
+      "description": "Ingredientes visibles para todos en esta bóveda familiar.",
       "namePlaceholder": "Yogur griego, espinacas, huevos...",
       "amountPlaceholder": "Cantidad (g)",
       "add": "Añadir",
@@ -4455,7 +4478,7 @@
     },
     "recipes": {
       "title": "Recetas familiares",
-      "description": "Ideas de comidas compartidas que cualquiera en el hogar puede preparar.",
+      "description": "Ideas de comidas compartidas que toda la familia puede preparar.",
       "titleLabel": "Título de la receta",
       "titlePlaceholder": "Salmón y brócoli al horno",
       "ingredientsLabel": "Ingredientes (separados por coma o salto de línea)",
@@ -4467,19 +4490,19 @@
     },
     "shopping": {
       "title": "Lista de compras compartida",
-      "description": "Tacha los elementos a medida que cualquiera en el hogar los compre.",
+      "description": "Marca los artículos a medida que alguien de la familia los compre.",
       "placeholder": "Añade un elemento para comprar...",
       "add": "Añadir",
       "clearChecked": "Limpiar marcados",
       "empty": "Tu lista de compras compartida está vacía."
     },
     "allergies": {
-      "title": "Alergias familiares y menores",
-      "description": "Añade miembros adultos o perfiles dependientes de menores gestionados por sus progenitores. Los menores nunca tienen cuentas ni direcciones de correo electrónico.",
+      "title": "Perfiles familiares",
+      "description": "Añade las alergias de adultos y menores. Los menores nunca tienen cuentas ni direcciones de correo electrónico.",
       "nameLabel": "Nombre o apodo",
       "namePlaceholder": "Leo (menor)",
       "dependentLabel": "Perfil de menor dependiente",
-      "dependentHint": "Guardado únicamente en esta cámara acorazada cifrada del hogar. Sin cuenta ni correo electrónico del menor.",
+      "dependentHint": "Guardado en esta bóveda familiar cifrada, sin cuenta ni correo electrónico. Los agentes de IA solo lo ven si un adulto incluye los perfiles familiares en su vista de agente.",
       "dependentBadge": "Menor dependiente · sin cuenta",
       "allergensLabel": "Alérgenos",
       "lifePhaseLabel": "Etapa de vida (solo adultos)",
@@ -4487,19 +4510,19 @@
       "lifePhasePregnant": "Embarazo",
       "lifePhaseLactating": "Lactancia",
       "add": "Añadir perfil",
-      "empty": "Aún no hay perfiles de alergias en el hogar.",
+      "empty": "Aún no hay perfiles familiares.",
       "noAllergens": "No se han seleccionado alérgenos",
       "openLabelCheck": "Comprueba los ingredientes envasados comparándolos con estos perfiles en Revisión de etiqueta"
     },
     "members": {
       "title": "Miembros adultos y rotación de claves",
-      "description": "Hasta {{max}} cuentas de adultos. Eliminar a un adulto rota de inmediato la clave del hogar.",
+      "description": "Hasta {{max}} cuentas de adultos. Eliminar a un adulto rota de inmediato la clave de la bóveda familiar.",
       "accountLabel": "Cuenta n.º {{id}}",
       "you": "tú",
       "makeOwner": "Hacer propietario",
       "removeAndRotate": "Eliminar y rotar clave",
-      "removeDialogTitle": "¿Eliminar miembro y rotar la clave del hogar?",
-      "removeDialogBody": "La cuenta n.º {{id}} perderá el acceso de inmediato y la cámara acorazada del hogar se volverá a cifrar con la versión de clave {{nextVersion}} solo para los miembros restantes."
+      "removeDialogTitle": "¿Eliminar miembro y rotar la clave de la bóveda familiar?",
+      "removeDialogBody": "La cuenta n.º {{id}} perderá el acceso de inmediato y la bóveda familiar se volverá a cifrar con la versión de clave {{nextVersion}} solo para los miembros restantes."
     },
     "invite": {
       "title": "Añadir un miembro adulto",
@@ -4513,105 +4536,236 @@
       "submit": "Verificar y añadir adulto"
     },
     "dissolve": {
-      "button": "Disolver grupo familiar",
-      "title": "¿Disolver esta caja fuerte familiar?",
-      "body": "Elimina del servidor la caja fuerte familiar compartida y todas las claves de los miembros. Los diarios personales no se ven afectados.",
-      "confirm": "Disolver grupo familiar"
+      "button": "Disolver la bóveda familiar",
+      "title": "¿Disolver esta bóveda familiar?",
+      "body": "Elimina del servidor la bóveda familiar compartida y todas las claves de los miembros. Los diarios personales no se ven afectados.",
+      "confirm": "Disolver la bóveda familiar"
     },
     "identity": {
-      "title": "Tu clave de miembro del grupo familiar",
-      "description": "Comparte estos datos con otro adulto para que pueda añadirte a su caja fuerte familiar.",
-      "generate": "Crear mi clave de grupo familiar",
+      "title": "Tu clave de miembro de la bóveda familiar",
+      "description": "Comparte estos datos con otro adulto para que pueda añadirte a su bóveda familiar.",
+      "generate": "Crear mi clave de miembro",
       "accountId": "ID de cuenta",
       "fingerprint": "Huella para lectura en voz alta",
       "publicKey": "Clave pública"
     },
     "messages": {
-      "created": "Caja fuerte familiar cifrada creada.",
-      "saved": "Guardado en la caja fuerte familiar cifrada.",
+      "created": "Bóveda familiar cifrada creada.",
+      "saved": "Guardado en la bóveda familiar cifrada.",
       "memberAdded": "Miembro adulto verificado y añadido.",
-      "memberRemoved": "Miembro eliminado y clave del grupo familiar rotada a la v{{keyVersion}}.",
-      "ownerTransferred": "Propiedad del grupo familiar transferida.",
-      "dissolved": "Caja fuerte familiar disuelta."
+      "memberRemoved": "Miembro eliminado. La clave de la bóveda familiar es ahora v{{keyVersion}}.",
+      "ownerTransferred": "Propiedad de la bóveda familiar transferida.",
+      "dissolved": "Bóveda familiar disuelta."
     },
     "errors": {
-      "conflict": "Otro miembro de la familia actualizó la caja fuerte. Se recargó la versión más reciente.",
+      "conflict": "Otro miembro de la familia actualizó la bóveda familiar. Se recargó la versión más reciente.",
       "invalidAccountId": "Introduce un ID de cuenta numérico válido.",
       "invalidKey": "Esa clave pública no es una clave P-256 válida de 65 bytes.",
       "fingerprintMismatch": "La huella escrita no coincide con esa clave pública. No se compartió nada.",
       "memberConflict": "No se pudo actualizar la membresía ({{reason}}).",
       "missingMemberKeys": "Falta la clave pública fijada en este dispositivo para la(s) cuenta(s): {{ids}}.",
-      "memberFailed": "No se pudo actualizar la membresía del grupo familiar."
+      "memberFailed": "No se pudieron actualizar los miembros de la bóveda familiar."
     }
   },
   "mcpSettings": {
-    "title": "Conexiones MCP",
-    "intro": "Conecta Claude, ChatGPT, Gemini o tu propio agente mediante MCP alojado mientras mantienes la clave maestra de tu diario en tu dispositivo.",
-    "needsSession": "Inicia sesión con una cuenta sincronizada para configurar los tokens de MCP alojado y Agent View.",
+    "title": "Agentes de IA (MCP)",
+    "intro": "Permite que Claude, ChatGPT, Cursor o tu propio agente busquen alimentos, lean datos compartidos y preparen comidas. MCP es el estándar abierto que usan estas aplicaciones para conectarse.",
+    "needsSession": "Inicia sesión con una cuenta sincronizada para crear un token para tus datos.",
     "needsSessionCta": "Ir a los ajustes de la cuenta",
     "copyDigestLink": "Usar en su lugar Copiar para mi IA sin conexión",
-    "unavailable": "El MCP alojado no está habilitado en este servidor.",
+    "unavailable": "Este servidor tiene desactivado el MCP alojado. El acceso público y sin conexión siguen funcionando.",
     "retry": "Reintentar",
     "copy": "Copiar",
     "copied": "Copiado",
     "refreshAll": "Actualizar estado",
-    "disclosure": {
-      "title": "Divulgación de Agent View en texto plano",
-      "body": "El MCP alojado solo lee la Agent View que decidas publicar explícitamente aquí. Tu clave maestra cifrada del diario nunca llega al servidor MCP. Los registros de digestión, orina y síntomas permanecen desactivados de forma predeterminada."
+    "guide": {
+      "title": "Conecta tu agente de IA",
+      "sourceQuestion": "¿A qué puede acceder el agente?",
+      "clientQuestion": "¿Qué aplicación usas?",
+      "sources": {
+        "public": {
+          "title": "Búsqueda de alimentos",
+          "tag": "Sin cuenta",
+          "body": "Busca alimentos, calcula los totales de las comidas y revisa listas de ingredientes. Nunca ve tu diario."
+        },
+        "vault": {
+          "title": "Mis datos de openplate",
+          "tag": "Requiere un token",
+          "body": "Lee los datos del diario que compartas abajo y prepara borradores de registros de comidas para que los apruebes."
+        },
+        "local": {
+          "title": "Sin conexión en mi ordenador",
+          "tag": "Funciona en local",
+          "body": "Un programa local lee tu copia de seguridad y puede añadirle entradas. No se utiliza ningún servidor de openplate."
+        }
+      },
+      "vault": {
+        "publishView": "Publicar la vista de agente",
+        "createToken": "Crear un token",
+        "done": "Hecho",
+        "todo": "Por hacer"
+      },
+      "fillToken": "Insertar mi nuevo token en el texto de abajo",
+      "steps": {
+        "inAppChoose": "En <name>{{app}}</name>, abre <name>{{place}}</name> y selecciona <name>{{action}}</name>.",
+        "openThenChoose": "Abre <name>{{place}}</name> y elige <name>{{action}}</name>.",
+        "pasteServerUrl": "Pega la URL del servidor y selecciona <name>{{action}}</name>.",
+        "confirmNoSignIn": "Deja el inicio de sesión en <name>{{option}}</name> y selecciona <name>{{action}}</name>.",
+        "addHeader": "En <name>{{section}}</name>, selecciona <name>{{header}}</name> y pega el valor de la cabecera. Luego selecciona <name>{{action}}</name>.",
+        "nameAndUrl": "Escribe el nombre <name>{{name}}</name> y pega la URL del servidor.",
+        "noAuthCreate": "Establece la autenticación en <name>{{option}}</name>, acepta la advertencia y selecciona <name>{{action}}</name>.",
+        "openFile": "Abre <file>{{file}}</file> en tu ordenador. Crea el archivo si no existe.",
+        "pasteBlock": "Pega el texto de abajo. Si el archivo lista otros servidores, añade solo la sección <name>{{name}}</name>.",
+        "saveRestart": "Guarda el archivo y reinicia <name>{{app}}</name>.",
+        "openTerminal": "Abre una terminal en el ordenador que ejecuta <name>{{app}}</name>.",
+        "runCommand": "Ejecuta el comando de abajo. Guarda y prueba la conexión.",
+        "exportBackup": "Guarda un archivo de copia de seguridad en <backup>Datos y copia de seguridad</backup>.",
+        "getCode": "Descarga el programa una vez con el primer bloque. Requiere Node.js <figure>24</figure> y pnpm.",
+        "pasteWithPaths": "Abre <file>{{place}}</file> y pega el segundo bloque en el archivo. Si el archivo lista otros servidores, añade solo la sección <name>{{name}}</name>. Sustituye ambas partes <file>/path/to/</file> por tus propias rutas y reinicia <name>{{app}}</name>.",
+        "pasteFromMenu": "En <name>{{app}}</name>, abre <name>{{place}}</name> y pega el segundo bloque en el archivo que se muestra. Si el archivo lista otros servidores, añade solo la sección <name>{{name}}</name>. Sustituye ambas partes <file>/path/to/</file> por tus propias rutas y reinicia <name>{{app}}</name>.",
+        "runWithPaths": "En el segundo bloque, sustituye ambas partes <file>/path/to/</file> por tus propias rutas y ejecútalo. Para otro agente stdio, sustitúyelas en el tercer bloque e introdúcelo como comando del servidor."
+      },
+      "replaceToken": "El texto de abajo contiene un marcador. Sustituye <token>el marcador</token> por tu propio token antes de guardar o ejecutar el comando.",
+      "blocks": {
+        "serverUrl": "URL del servidor",
+        "authHeader": "Valor de la cabecera",
+        "terminal": "Terminal",
+        "config": "Archivo de configuración",
+        "anyAgent": "Cualquier otro agente stdio"
+      },
+      "callsFromTheCloud": "{{app}} llama a la dirección desde sus propios servidores. Debe poder accederse a la dirección desde internet.",
+      "tryIt": {
+        "lead": "Luego pregúntale a tu agente:",
+        "public": "\"¿Cuáles son los macros de 200 g de lentejas cocidas?\"",
+        "vault": "\"¿Qué comí ayer y cuánta proteína tenía?\"",
+        "local": "\"¿Qué comí ayer?\""
+      },
+      "unsupported": {
+        "chatgptVault": "ChatGPT no puede enviar tokens todavía y no puede abrir tus datos. Úsalo para consultar alimentos, o elige otra aplicación para tus datos.",
+        "chatgptLocal": "ChatGPT no puede ejecutar programas locales. Úsalo para consultar alimentos, o elige otra aplicación para acceder sin conexión."
+      },
+      "providerReads": "La empresa que ejecuta tu agente recibe todos los datos que este lee.",
+      "addressIsLocal": "{{app}} no puede llegar a openplate en esta dirección. La llamada pasa por internet, pero la dirección es local o no tiene https. Usa mejor Cursor, Goose u OpenClaw en tu ordenador.",
+      "offlineInstead": "También puedes elegir \"{{choice}}\" arriba. Funciona con {{app}}.",
+      "headerFieldMissing": "Claude aún no ofrece \"{{section}}\" para todas las cuentas. Si no lo tienes, usa Cursor, Goose u OpenClaw para tus datos.",
+      "copyHasToken": "La copia incluye tu token real, aunque esté oculto.",
+      "textHoldsToken": "El texto de abajo contiene tu token.",
+      "tokenIsSecret": "Trátalo como una contraseña: no lo compartas nunca ni lo subas a un repositorio.",
+      "serverReadsView": "El servidor puede leer la vista de agente que publicas. Ningún agente puede leer el resto de tu diario.",
+      "showStepsAnyway": "Mostrar los pasos de todos modos"
     },
-    "endpoint": {
-      "title": "Punto de conexión del MCP alojado",
-      "description": "Punto de conexión HTTP transmisible para Claude Connectors, ChatGPT Apps o cualquier cliente MCP que use un token portador con ámbito delimitado."
+    "facts": {
+      "title": "Lo que un agente puede y no puede hacer",
+      "key": "Un agente nunca recibe la clave de tu diario.",
+      "recovery": "Tu diario sincronizado está cifrado. Quien opera el servidor conserva una clave de respaldo para restablecer contraseñas, y esa clave le permite leer tu diario.",
+      "lookup": "La búsqueda de alimentos solo recibe las palabras que envía tu agente. No puede abrir tu diario.",
+      "bridge": "El programa lee tu copia de seguridad y añade entradas solo en ese archivo. El diario de esta aplicación no cambia.",
+      "bridgeLookup": "Una búsqueda envía el nombre del alimento a lowcarbcheck.org. No se envía nada a openplate.",
+      "bridgeCheckins": "El programa no puede leer los registros de digestión, orina y síntomas hasta que añadas --include-checkins al comando. Aun así, puede añadir registros nuevos al archivo.",
+      "agentView": "Un agente solo lee la vista de agente que publicas. El servidor también puede leer esa vista, porque los agentes no pueden leer datos cifrados.",
+      "checkins": "Los registros de digestión, orina y síntomas se mantienen privados de forma predeterminada. Requieren tu consentimiento abajo y un token con el permiso checkins:read.",
+      "tokens": "Un token abre tu diario o la bóveda familiar, nunca ambos.",
+      "writes": "Las entradas preparadas esperan en la bandeja de escritura. Las revisas y las añades, y puedes deshacer lo añadido con un solo toque.",
+      "provider": "La empresa de IA que ejecuta tu agente recibe todo lo que el agente lee. Sus normas de privacidad cubren esos datos."
     },
     "agentView": {
-      "title": "Agent View habilitada",
-      "description": "Publica los últimos 30 días de comidas, elementos de la despensa, experimentos activos y alergias del hogar para tu agente conectado.",
+      "title": "Vista de agente",
+      "description": "Una copia que el servidor puede leer, para que tus agentes también puedan leerla. Solo se actualiza cuando la vuelves a publicar.",
+      "contents": {
+        "title": "Siempre en la copia",
+        "meals": "Comidas de los últimos 30 días: nombres, cantidades y macros",
+        "pantry": "Una despensa, la tuya: nombres y cantidades",
+        "experiments": "Experimentos: títulos, tipo y estado",
+        "readers": "Un token para \"{{diary}}\" puede leer las comidas, los experimentos y los registros incluidos. Un token para \"{{family}}\" puede leer la despensa, y los perfiles familiares y las recetas incluidos. Los permisos que elijas marcan el límite.",
+        "sharedPantry": "Una despensa, la compartida: nombres y cantidades"
+      },
       "statusLabel": "Estado actual",
       "notPublished": "No publicado",
-      "publishedAt": "Publicado el {{date}} UTC",
+      "publishedAt": "Publicado el {{date}}",
       "includeCheckinsLabel": "Incluir registros de digestión, orina y síntomas",
-      "includeCheckinsHint": "Desactivado de forma predeterminada. Déjalo desactivado a menos que quieras que tu IA conectada lea los registros corporales diarios.",
-      "publish": "Publicar Agent View",
-      "refresh": "Actualizar Agent View",
-      "delete": "Eliminar Agent View",
-      "publishedNotice": "Agent View publicada.",
-      "deletedNotice": "Agent View del lado del servidor eliminada de inmediato."
+      "includeCheckinsHint": "Desactivado de forma predeterminada. Añade tus registros diarios de los últimos 30 días.",
+      "publish": "Publicar la vista de agente",
+      "refresh": "Publicar de nuevo",
+      "delete": "Eliminar la vista de agente",
+      "publishedNotice": "Vista de agente publicada.",
+      "deletedNotice": "Vista de agente eliminada del servidor.",
+      "optionsTitle": "Solo si lo activas",
+      "includeProfilesLabel": "Incluir los perfiles familiares",
+      "includeProfilesHint": "Desactivado de forma predeterminada. Añade, de cada perfil de la bóveda familiar, el nombre, las alergias, si es menor, y el embarazo o la lactancia.",
+      "includeSharedLabel": "Incluir la despensa y las recetas compartidas",
+      "includeSharedHint": "Desactivado de forma predeterminada. Añade los artículos de la despensa con sus cantidades, y las recetas con ingredientes y notas. Otros adultos también pueden haber contribuido. En la copia, la despensa compartida sustituye entonces a la tuya.",
+      "householdField": "Bóveda familiar en la copia",
+      "householdHint": "La copia contiene una sola bóveda familiar. Todo token de una bóveda familiar lee esta.",
+      "copyDiffers": "La copia publicada aún tiene otras opciones. Publica de nuevo para aplicar las tuyas.",
+      "householdUnavailable": "openplate no pudo abrir la bóveda familiar. No se publicó nada."
     },
     "tokens": {
-      "title": "Tokens MCP con ámbito delimitado",
-      "description": "Crea tokens independientes para el acceso al diario personal o para el acceso compartido a la cocina del hogar.",
-      "labelField": "Etiqueta del token",
+      "title": "Tokens",
+      "description": "Crea un token independiente para cada aplicación de modo que puedas revocarlos por separado.",
+      "labelField": "Nombre",
       "labelPlaceholder": "Mi asistente Claude",
-      "familyLabel": "Límite de acceso",
-      "familyPersonal": "Token del diario personal",
-      "familyHousehold": "Token de la cocina del hogar",
-      "familyBoundaryHint": "Los ámbitos personal y del hogar nunca pueden combinarse en un solo token, lo que evita la inyección de instrucciones entre miembros.",
-      "householdField": "Hogar",
+      "familyLabel": "A qué da acceso",
+      "familyPersonal": "Mi diario",
+      "familyHousehold": "Bóveda familiar",
+      "familyBoundaryHint": "Un token nunca abre ambos. Un token de la bóveda familiar lee la despensa de la copia, incluso la tuya. No puede leer tu diario.",
       "scopesLabel": "Permisos",
-      "createButton": "Crear token con alcance",
-      "copyOnceWarning": "Copia este token ahora. Solo se muestra una vez.",
-      "createdNotice": "Token MCP con alcance creado.",
-      "revokedNotice": "Token revocado de inmediato.",
-      "scopeMixError": "Los alcances personales y del hogar no se pueden combinar en el mismo token.",
-      "empty": "Aún no se han creado tokens MCP alojados.",
+      "createButton": "Crear token",
+      "copyOnceWarning": "Trata esto como una contraseña y cópialo ahora. No podrás volver a verlo cuando salgas de esta página.",
+      "createdNotice": "Token creado.",
+      "revokedNotice": "Token revocado.",
+      "scopeMixError": "Un mismo token no puede acceder tanto al diario como a la bóveda familiar.",
+      "empty": "Aún no hay tokens.",
       "revoked": "Revocado",
-      "revoke": "Revocar"
+      "revoke": "Revocar",
+      "lastUsed": "Usado por última vez el {{date}}",
+      "neverUsed": "Aún no se ha usado",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "openGuide": "Ir a los pasos de configuración",
+      "createNeeds": "Introduce un nombre y elige al menos un permiso.",
+      "scopeWords": {
+        "diaryRead": "Leer tus comidas",
+        "diaryWrite": "Crear borradores de comidas para tu aprobación",
+        "checkinsRead": "Leer tus registros de control",
+        "checkinsWrite": "Crear borradores de registros de control para tu aprobación",
+        "experimentsRead": "Leer tus experimentos",
+        "experimentsWrite": "Crear borradores de días de experimento para tu aprobación",
+        "pantryRead": "Leer la despensa de la copia",
+        "pantryWrite": "Crear borradores de cambios en tu propia despensa para tu aprobación",
+        "recipesRead": "Leer recetas compartidas",
+        "householdRead": "Leer los perfiles familiares incluidos"
+      }
     },
     "inbox": {
-      "title": "Bandeja de entrada de escritura del agente",
-      "description": "Las entradas enviadas por tu agente de IA esperan aquí hasta que las fusiones en el almacenamiento de tu dispositivo.",
-      "empty": "No hay entradas pendientes en la bandeja de entrada de escritura.",
+      "title": "Bandeja de escritura",
+      "description": "Las entradas que prepara tu agente esperan aquí hasta que las añades a este dispositivo. Los cambios de despensa van a la tuya, nunca a la compartida.",
+      "empty": "No hay nada pendiente.",
       "dismiss": "Descartar",
-      "mergeAll": "Fusionar {{count}} elemento(s) en mi dispositivo",
-      "mergedNotice": "Se fusionaron {{count}} elemento(s) de la bandeja de entrada de escritura en tu dispositivo.",
-      "undoPrompt": "Se fusionaron los elementos de tu agente de IA en el almacenamiento local.",
-      "undoButton": "Deshacer fusión",
-      "undoneNotice": "Se deshizo la última fusión de la bandeja de entrada de escritura."
+      "mergeAll_one": "Añadir {{count}} entrada a mi dispositivo",
+      "mergeAll_other": "Añadir {{count}} entradas a mi dispositivo",
+      "mergedNotice_one": "Se ha añadido {{count}} entrada a este dispositivo.",
+      "mergedNotice_other": "Se han añadido {{count}} entradas a este dispositivo.",
+      "undoPrompt": "Las entradas del agente ya están en tu diario.",
+      "undoButton": "Deshacer",
+      "undoneNotice": "Acción deshecha. Se han eliminado las entradas de este dispositivo.",
+      "kinds": {
+        "meal": "Comida",
+        "pantry": "Despensa",
+        "body_checkin": "Registro",
+        "experiment_day": "Día de experimento"
+      },
+      "unreadable": "openplate no puede leer esta entrada. Puedes descartarla."
     },
     "audit": {
-      "title": "Registro de auditoría reciente de MCP",
-      "description": "Cada llamada a herramientas MCP alojadas se registra aquí sin guardar notas confidenciales.",
-      "empty": "Aún no se han registrado llamadas a herramientas MCP."
-    }
+      "title": "Registro de actividad",
+      "description": "Cada llamada de un agente, excluyendo el contenido.",
+      "empty": "Aún no hay actividad de agentes.",
+      "outcomes": {
+        "ok": "Listo",
+        "denied": "Denegado",
+        "error": "Fallido"
+      }
+    },
+    "vaultAccess": "Gestionar el acceso de los agentes"
   }
 }

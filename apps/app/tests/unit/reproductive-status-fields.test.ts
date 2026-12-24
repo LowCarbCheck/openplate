@@ -24,11 +24,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 
 import { z } from 'zod';
 
 import { withI18n } from './trends-i18n-harness';
+import { renderUnwrapped } from './unwrap-figures';
 import {
   ReproductiveStatusFields,
   type ReproductiveStatusValue,
@@ -94,7 +94,7 @@ function render(input: {
   value: ReproductiveStatusValue;
   reserveLayout?: boolean;
 }): string {
-  return renderToStaticMarkup(
+  return renderUnwrapped(
     withI18n(
       createElement(ReproductiveStatusFields, {
         biologicalSex: input.biologicalSex,

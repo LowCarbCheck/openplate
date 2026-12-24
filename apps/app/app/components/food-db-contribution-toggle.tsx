@@ -22,7 +22,7 @@
  */
 import { useEffect, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Database } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { SettingsSection } from '#app/components/settings/settings-section';
 import { Label } from '#app/components/ui/label';
@@ -55,7 +55,7 @@ export function FoodDbContributionToggle({ isInstanceOn }: { isInstanceOn: boole
       {/* The ROW is the target, not the 32 px track. */}
       <div className="flex min-h-11 items-center justify-between gap-4">
         <Label htmlFor="food-db-contribute" className="flex items-center gap-2 text-sm font-medium">
-          <Database className="h-5 w-5 text-primary" aria-hidden="true" />
+          <BrandIcon name="storage" className="h-5 w-5 text-primary" />
           {t('settingsAi.foodDb.label')}
         </Label>
         <Switch id="food-db-contribute" checked={isOn} onCheckedChange={handleToggle} />

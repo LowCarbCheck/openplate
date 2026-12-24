@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 import { DayPicker, type ChevronProps, type DayPickerProps } from 'react-day-picker';
 
@@ -16,8 +16,8 @@ export type CalendarProps = DayPickerProps;
  */
 function CalendarChevron({ orientation, className, size }: ChevronProps) {
   return orientation === 'left' ?
-      <ChevronLeft className={cn('size-4', className)} size={size} />
-    : <ChevronRight className={cn('size-4', className)} size={size} />;
+      <BrandIcon name="chevron-left" className={cn('size-4', className)} size={size} />
+    : <BrandIcon name="chevron-right" className={cn('size-4', className)} size={size} />;
 }
 
 const CALENDAR_COMPONENTS = { Chevron: CalendarChevron };

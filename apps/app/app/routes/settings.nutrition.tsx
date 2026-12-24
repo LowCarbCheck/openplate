@@ -67,10 +67,12 @@ import { makeEatingStyleSchema, planEatingStyleSave, CARB_SUB_PRESETS, styleNeed
 import { effectiveMainGoal, MAIN_GOAL_IDS, MAIN_GOAL_LABEL_KEY, type MainGoalId } from '#app/lib/main-goal';
 import { eatingStyleCardKey, goalsCardKey } from '#app/lib/goals-form-key';
 import { EatingStyleCautionNote, EatingStylePicker } from '#app/components/eating-style-picker';
+import { Figures } from '#app/components/figures';
+import { Link } from '#app/components/link';
 import type { Translate } from '#app/lib/body-metrics-schema';
 import { resolveGestation, resolveLactationMonths } from '#app/lib/reproductive-stage';
 import { readStoredWeightUnit } from '#app/lib/weight-unit-preference';
-import { settingsChipClass } from '#app/components/settings/chip-class';
+import { choiceChipClass } from '#app/lib/choice-class';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SubmitButton } from '#app/components/submit-button';
 import { FieldError } from '#app/components/field-error';
@@ -90,7 +92,7 @@ export const meta: Route.MetaFunction = ({ matches }) => [
 ];
 
 export const handle = {
-  title: 'Eating and targets',
+  title: 'Goals',
   titleKey: 'nutrition.title',
   backTo: '/settings',
 };
@@ -585,6 +587,19 @@ function mainGoalRowClass(isSelected: boolean): string {
   );
 }
 
+/** Why there is no suggestion yet, and the page where the missing height, year of birth and sex are entered. */
+function NeedsAboutYou({ children }: { children: string }) {
+  const { t } = useTranslation();
+  return (
+    <p className="text-xs text-muted-foreground">
+      {children}{' '}
+      <Link to="/settings/profile" className="font-medium text-primary underline underline-offset-2">
+        {t('profile.title')}
+      </Link>
+    </p>
+  );
+}
+
 function GoalsCard({
   goals,
   proteinSuggestion,
@@ -668,9 +683,14 @@ function GoalsCard({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setCarbCeiling(String(preset.ceiling))}
-                  className={settingsChipClass(isSelected)}
+                  className={choiceChipClass(isSelected)}
                 >
-                  {t('onboarding.carbPreset.chipWithCeiling', { label: t(preset.labelKey), ceiling: preset.ceiling })}
+                  <Figures
+                    text={t('onboarding.carbPreset.chipWithCeiling', {
+                      label: t(preset.labelKey),
+                      ceiling: preset.ceiling,
+                    })}
+                  />
                 </button>
               );
             })}
@@ -681,7 +701,7 @@ function GoalsCard({
                 setCarbCeiling('');
                 carbInputRef.current?.focus();
               }}
-              className={settingsChipClass(isCustomSelected)}
+              className={choiceChipClass(isCustomSelected)}
             >
               {t('goals.carbs.custom')}
             </button>
@@ -715,15 +735,15 @@ function GoalsCard({
                 type="button"
                 aria-pressed={isSuggestedProteinSelected}
                 onClick={() => setProteinFloor(String(proteinSuggestion.grams))}
-                className={cn(settingsChipClass(isSuggestedProteinSelected), 'tabular-nums')}
+                className={choiceChipClass(isSuggestedProteinSelected)}
               >
-                {t('goals.protein.recommended', { grams: proteinSuggestion.grams })}
+                <Figures text={t('goals.protein.recommended', { grams: proteinSuggestion.grams })} />
               </button>
               <p className="text-xs text-muted-foreground">
                 {t('goals.protein.method', { basis: t(`goals.protein.basis.${proteinSuggestion.method}`) })}
               </p>
             </div>
-          : <p className="text-xs text-muted-foreground">{t('goals.protein.suggestionUnavailable')}</p>}
+          : <NeedsAboutYou>{t('goals.protein.suggestionUnavailable')}</NeedsAboutYou>}
           <Input
             id={fields.goalProteinFloorG.id}
             name={fields.goalProteinFloorG.name}
@@ -740,7 +760,7 @@ function GoalsCard({
 
         <div className="grid gap-2">
           <Label htmlFor={fields.goalKcalTarget.id}>{t('goals.kcal.label')}</Label>
-          <p className="text-xs text-muted-foreground">{t('goals.kcal.hint')}</p>
+          <p className="text-xs text-muted-foreground"><Figures text={t('goals.kcal.hint')} /></p>
           {/* Suggestion, never auto-fill, the same contract the protein chip
               above already keeps. It only appears when a weight AND all three
               body metrics are on file; missing any of them means no chip at
@@ -750,18 +770,11 @@ function GoalsCard({
               type="button"
               aria-pressed={isSuggestedKcalSelected}
               onClick={() => setKcalTarget(String(suggestedKcalTarget))}
-              // `tabular-nums` because the chip carries a LIVE figure, it
-              // moves with every weigh-in, and DESIGN.md section 4 keeps
-              // every changing number in the body face with tabular digits.
-              // That face is a monospace since M243, so the class is
-              // redundant today and stays anyway: it is what makes a rollback
-              // to a proportional face safe. Same treatment the fasting
-              // summary line gives its interpolated number.
-              className={cn(settingsChipClass(isSuggestedKcalSelected), 'tabular-nums')}
+              className={choiceChipClass(isSuggestedKcalSelected)}
             >
-              {t('goals.kcal.suggested', { kcal: suggestedKcalTarget })}
+              <Figures text={t('goals.kcal.suggested', { kcal: suggestedKcalTarget })} />
             </button>
-          : <p className="text-xs text-muted-foreground">{t('goals.kcal.suggestionUnavailable')}</p>}
+          : <NeedsAboutYou>{t('goals.kcal.suggestionUnavailable')}</NeedsAboutYou>}
           <Input
             id={fields.goalKcalTarget.id}
             name={fields.goalKcalTarget.name}
@@ -817,7 +830,7 @@ export default function SettingsNutrition({ loaderData }: Route.ComponentProps) 
   const [weightUnit] = useState<WeightUnit>(readStoredWeightUnit);
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       {/* First on the page: the style decides which of the numbers below are
           kept at all, so it is asked before them. KEYED off the stored style
           AND the stored goals: a save that changes the style resets the card's

@@ -16,7 +16,7 @@
  *
  * Props only, apart from `t`, so it renders in a unit test.
  */
-import { ExternalLink } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 
 import { SELF_HOSTING_DOCS_URL } from '#app/lib/brand';
@@ -41,7 +41,7 @@ export function SelfHostCard() {
           className="inline-flex items-center gap-1 text-primary underline underline-offset-4"
         >
           {t('plan.selfHost.link')}
-          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          <BrandIcon name="external-link" className="h-3 w-3" />
         </a>
       </p>
     </div>

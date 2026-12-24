@@ -21,7 +21,7 @@
  * illustration.
  */
 import type { ReactNode } from 'react';
-import { Mic } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import type { WayToLogId } from '#app/lib/ways-to-log';
 
@@ -112,7 +112,7 @@ function TypeGlyph() {
  * off, which is a complete drawing at rest exactly like the other two.
  */
 function SpeakGlyph() {
-  return <Mic className="size-10 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" focusable="false" />;
+  return <BrandIcon name="mic" className="size-10 shrink-0 text-primary" />;
 }
 
 /**

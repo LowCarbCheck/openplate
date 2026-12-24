@@ -38,7 +38,8 @@ import type { ReactElement } from 'react';
 import { useId } from 'react';
 import { useFetcher } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { CopyPlus } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import type { RepeatYesterdayOffer } from '#app/lib/copy-day';
@@ -124,13 +125,13 @@ function RepeatYesterdayButton({
           isCopying && 'pulse-soft',
         )}
       >
-        <CopyPlus className="h-4 w-4" aria-hidden="true" />
+        <BrandIcon name="copy-day" className="h-4 w-4" />
         {label}
       </button>
       {/* The count is the whole answer to "what will this do to my day", so it
           is on the screen and not only in the accessible name. */}
       <p id={hintId} className="text-center text-xs text-muted-foreground">
-        {hint}
+        <Figures text={hint} />
       </p>
     </Form>
   );
@@ -189,7 +190,7 @@ function RepeatYesterdayGhostBody({
         <span className="flex items-center justify-between gap-2">
           <span className="truncate text-sm font-semibold text-foreground">{label}</span>
           <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-            <CopyPlus className="size-4" aria-hidden="true" />
+            <BrandIcon name="copy-day" className="size-4" />
           </span>
         </span>
         <span className="mt-2.5 flex flex-col gap-1.5" aria-hidden="true">
@@ -207,7 +208,7 @@ function RepeatYesterdayGhostBody({
             hidden element, which is what makes the count reach the user once
             rather than twice. */}
         <span id={hintId} aria-hidden="true" className="mt-2.5 block text-xs text-muted-foreground">
-          {hint}
+          <Figures text={hint} />
         </span>
       </button>
     </Form>
@@ -266,13 +267,13 @@ function RepeatYesterdayRowBody({ offer, className }: { offer: RepeatYesterdayOf
           isCopying && 'pulse-soft',
         )}
       >
-        <CopyPlus className="size-4 text-primary" aria-hidden="true" />
+        <BrandIcon name="copy-day" className="size-4 text-primary" />
         <span className="min-w-0">
           <span id={titleId} className="block text-sm font-medium">
             {t('diary.copy.door')}
           </span>
           <span id={hintId} className="block text-xs text-muted-foreground">
-            {line}
+            <Figures text={line} />
           </span>
         </span>
         <Button

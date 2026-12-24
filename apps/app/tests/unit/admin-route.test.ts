@@ -43,7 +43,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement, type ReactElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 import { MemoryRouter } from 'react-router';
 
 import { withI18n } from './trends-i18n-harness';
@@ -67,7 +67,7 @@ import type {
 } from '../../app/lib/admin/admin-wire';
 
 function render(element: ReactElement): string {
-  return renderToStaticMarkup(createElement(MemoryRouter, null, withI18n(element)));
+  return renderUnwrapped(createElement(MemoryRouter, null, withI18n(element)));
 }
 
 const ADMIN: AdminAccountView = {
@@ -503,8 +503,8 @@ test('the four sortable headings are buttons, and only the active one shows its 
   assert.match(heading('person'), /invisible/, 'an idle heading keeps its arrow in the box and does not draw it');
 
   const oldest = peopleList({ people: [ADMIN, FRESH_MEMBER], filter: filterOf({ sort: 'oldest' }) });
-  assert.match(oldest.match(/<button[^>]*data-sort-column="joined".*?<\/button>/)?.[0] ?? '', /lucide-arrow-up/);
-  assert.match(heading('joined'), /lucide-arrow-down/);
+  assert.match(oldest.match(/<button[^>]*data-sort-column="joined".*?<\/button>/)?.[0] ?? '', /data-icon="arrow-up"/);
+  assert.match(heading('joined'), /data-icon="arrow-down"/);
 });
 
 test('Used today draws a thin bar, amber from eighty percent of the allowance', () => {
@@ -617,7 +617,7 @@ test('a row looks like it goes somewhere: a chevron at its end, and a hover back
   // The chevron is the part a pointerless screen can also see. `(hover: hover)`
   // is false in a headless browser, so the hover class is asserted here rather
   // than looked for in a screenshot.
-  assert.equal((html.match(/lucide-chevron-right/g) ?? []).length, 2, 'one per row, at the end of the row');
+  assert.equal((html.match(/data-icon="chevron-right"/g) ?? []).length, 2, 'one per row, at the end of the row');
   assert.match(html, /hover:bg-muted\/50/, 'the background the app already uses for a hovered list row');
 });
 
@@ -631,7 +631,7 @@ test('the chevron is hidden below the wide form, where it would sit alone in a c
 
   assert.match(
     html,
-    /class="lucide lucide-chevron-right hidden h-4 w-4 shrink-0 text-muted-foreground @2xl:block"/,
+    /class="hidden h-4 w-4 shrink-0 text-muted-foreground @2xl:block" data-icon="chevron-right"/,
     'hidden by default, shown again once the container is wide enough for columns',
   );
 });

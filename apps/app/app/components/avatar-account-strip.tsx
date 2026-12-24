@@ -41,7 +41,8 @@
  * plus the theme group and this component renders nothing at all.
  */
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Check, Loader2, LogIn, RefreshCw } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 
 import { Link } from '#app/components/link';
 import { TrialDaysLeftLine } from '#app/components/plans/trial-days-left-line';
@@ -173,21 +174,21 @@ export function useSyncStatusLine(state: SyncMenuState): string | null {
 /** The leading icon carries the state too, so it never rests on the status line's color alone. */
 function SyncStateIcon({ state }: { state: SyncMenuState }) {
   if (state.status === 'not-set-up') {
-    return <LogIn className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />;
+    return <BrandIcon name="log-in" className="h-4 w-4 shrink-0 text-primary" />;
   }
   if (state.status === 'error') {
-    return <AlertTriangle className="h-4 w-4 shrink-0 text-accent-amber" aria-hidden="true" />;
+    return <BrandIcon name="alert" className="h-4 w-4 shrink-0 text-accent-amber" />;
   }
   if (state.status === 'syncing') {
-    return <Loader2 className="h-4 w-4 shrink-0 animate-spin text-primary" aria-hidden="true" />;
+    return <BrandIcon name="loader" className="h-4 w-4 shrink-0 animate-spin text-primary" />;
   }
   if (state.status === 'pending') {
-    return <RefreshCw className="h-4 w-4 shrink-0 text-accent-amber" aria-hidden="true" />;
+    return <BrandIcon name="sync" className="h-4 w-4 shrink-0 text-accent-amber" />;
   }
   if (state.status === 'synced') {
-    return <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />;
+    return <BrandIcon name="check" className="h-4 w-4 shrink-0 text-primary" />;
   }
-  return <RefreshCw className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />;
+  return <BrandIcon name="sync" className="h-4 w-4 shrink-0 text-primary" />;
 }
 
 /** What {@link AccountStripView} draws, with no hook between it and the props. */
@@ -267,11 +268,11 @@ export function AccountStripView({ state, title, allowance, timeZone }: AccountS
                 read from the same snapshot, so the menu opens with the line
                 already there and nothing under it moves. */}
             {allowance.kind === 'usage' && resetLine !== null && (
-              <span className="block truncate text-xs text-muted-foreground">{resetLine}</span>
+              <span className="block truncate text-xs text-muted-foreground"><Figures text={resetLine} /></span>
             )}
             {allowance.kind === 'trial-scans' && (
               <span className="block truncate text-xs text-muted-foreground">
-                {t('account.allowance.trialScans', { left: allowance.left, granted: allowance.granted })}
+                <Figures text={t('account.allowance.trialScans', { left: allowance.left, granted: allowance.granted })} />
               </span>
             )}
             {/* THE DAYS, UNDER THE SCANS (owner decision 2026-09-30): the free

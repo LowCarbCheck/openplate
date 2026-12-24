@@ -37,7 +37,9 @@ import type { ReactElement } from 'react';
 import type { Route } from './+types/dashboard';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight } from 'lucide-react';
+import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
+import { IconTile } from '#app/components/icon-tile';
 import { Link } from '#app/components/link';
 import { CONFIG } from '#app/config';
 import {
@@ -128,16 +130,40 @@ const HANDOFF_LINK_CLASS =
   'inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline md:min-h-0';
 
 /**
- * The pantry door under the composer (M233/02).
+ * A door to another screen: the pantry under the composer (M233/02), and the
+ * check-in and the label check under the glance row.
  *
  * A quiet bordered row, NOT a second `surface-brand` card and not a filled
  * button: this page already has exactly one hero (DESIGN.md §2), and the
- * composer directly above it is the loud thing in this block. The door is a
- * headline plus one line, which is enough to say what it is for without
- * competing with the control it sits under.
+ * composer above the pantry's door is the loud thing in that block. The door is
+ * the screen's own icon on a neutral tile, a headline and one line, which is
+ * enough to say what it is for without competing with the control it sits under.
  */
-const PANTRY_DOOR_CLASS =
-  'flex w-full flex-col gap-0.5 border border-border/70 bg-card/60 px-3 py-2.5 text-left transition-colors hover:border-primary/40 hover:bg-primary/5';
+function ScreenDoor({
+  to,
+  icon,
+  title,
+  line,
+}: {
+  to: string;
+  icon: BrandIconName;
+  title: string;
+  line: string;
+}): ReactElement {
+  return (
+    <Link
+      to={to}
+      className="flex w-full items-start gap-3 border border-border bg-card p-3 text-left transition-colors hover:border-primary/40 hover:bg-primary/5"
+    >
+      <IconTile name={icon} />
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-medium text-foreground">{title}</span>
+        <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{line}</span>
+      </span>
+      <BrandIcon name="arrow-right" className="size-4 shrink-0 self-center text-muted-foreground" />
+    </Link>
+  );
+}
 
 /**
  * Card padding for the two glance tiles.
@@ -499,7 +525,9 @@ function TodayHeroCard({
   });
 
   const actions = (
-    <div className="space-y-3">
+    // `xl:contents`: from `xl` each part below is a part of the hero card itself, so the card can
+    // spread them evenly when the record beside it is taller.
+    <div className="space-y-3 xl:contents">
       <IntakeComposer describeTo={ADD_DESCRIBE_PATH} />
       {/*
         CONDITIONAL, and UNDER the composer (2026-10-11). It sat above it as a
@@ -522,13 +550,10 @@ function TodayHeroCard({
         the composer say which is which; a toggle inside it would make every
         photograph a guess about which list it lands in.
       */}
-      <Link to="/pantry" className={PANTRY_DOOR_CLASS}>
-        <span className="text-sm font-medium">{t('pantry.door.title')}</span>
-        <span className="text-xs text-muted-foreground">{t('pantry.door.line')}</span>
-      </Link>
+      <ScreenDoor to="/pantry" icon="pantry" title={t('pantry.door.title')} line={t('pantry.door.line')} />
       <Link to="/diary" className={HANDOFF_LINK_CLASS}>
         {t('dashboard.today.openDiary')}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <BrandIcon name="arrow-right" className="h-4 w-4" />
       </Link>
     </div>
   );
@@ -539,11 +564,11 @@ function TodayHeroCard({
   // not a fill or a border of its own: those are an ordinary card's since
   // M243/04.
   return (
-    <Card className="surface-brand overflow-hidden shadow-sm">
+    <Card className="surface-brand overflow-hidden shadow-sm xl:flex xl:flex-1 xl:flex-col">
       {/* `p-4 space-y-4` rather than `p-5 space-y-5` (M243 spec 05a): the hero
           filled about four fifths of the phone, and the graph paper it now
           draws is only worth drawing if some of the page shows beside it. */}
-      <CardContent className="space-y-4 p-4 sm:p-5">
+      <CardContent className="space-y-4 p-4 sm:p-5 xl:flex xl:flex-1 xl:flex-col xl:justify-between">
         <div className="space-y-3">
           {/*
             The eyebrow, and the verdict chip beside it. The chip is graded on a
@@ -664,7 +689,7 @@ function WeekGlanceCard({ ridge }: { ridge: DayRidgeModel }): ReactElement {
         <CardHeader className={cn(GLANCE_HEADER_CLASS, 'flex-row items-start justify-between gap-2 space-y-0')}>
           <CardTitle>{t('dashboard.week.title')}</CardTitle>
           <span className="shrink-0 text-muted-foreground">
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            <BrandIcon name="arrow-right" className="h-5 w-5" />
           </span>
         </CardHeader>
         <CardContent className={GLANCE_CONTENT_CLASS}>
@@ -714,7 +739,7 @@ function WeightGlanceCard({ weight }: { weight: WeightGlance }): ReactElement {
           {weight.latestKg === null || weight.latestDate === null ?
             <p className="text-sm text-muted-foreground">{t('trends.weight.empty')}</p>
           : <>
-              <p className="text-2xl font-semibold tabular-nums">
+              <p className="text-2xl font-semibold font-mono tabular-nums">
                 {formatKgForDisplay(weight.latestKg, weightUnit)}{' '}
                 <span className="text-base font-normal text-muted-foreground">{weightUnit}</span>
               </p>
@@ -725,18 +750,18 @@ function WeightGlanceCard({ weight }: { weight: WeightGlance }): ReactElement {
                 tile, is where the dated history actually lives.
               */}
               <p className="hidden text-xs text-muted-foreground sm:block">
-                {t('trends.weight.stat.latestOn', { date: formatDayLabel(weight.latestDate, i18n.language) })}
+                <Figures text={t('trends.weight.stat.latestOn', { date: formatDayLabel(weight.latestDate, i18n.language) })} />
               </p>
               {weight.deltaKg !== null && (
-                <p className="text-xs text-muted-foreground tabular-nums">
-                  {t('dashboard.weight.since', { delta: formatWeightDelta(weight.deltaKg, weightUnit) })}
+                <p className="text-xs text-muted-foreground">
+                  <Figures text={t('dashboard.weight.since', { delta: formatWeightDelta(weight.deltaKg, weightUnit) })} />
                 </p>
               )}
             </>
           }
           <span className={HANDOFF_LINK_CLASS}>
             {t('dashboard.weight.link')}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <BrandIcon name="arrow-right" className="h-4 w-4" />
           </span>
         </CardContent>
       </Card>
@@ -772,7 +797,20 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
   const [isInsightsHintDismissedThisSession, setIsInsightsHintDismissedThisSession] = useState(false);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-4 xl:max-w-6xl">
+      {/*
+        TWO COLUMNS FROM `xl`, one below it, in the same order (operator,
+        2026-12-23). One 672 px column on a 1440 px screen left half the window
+        empty and the glance row under the fold. The left column is today, the
+        right one is the record. A phone and a tablet read exactly what they
+        read before: the wrappers stack, with the page's own gap between them.
+
+        The two columns end on one line. Their heights differ by 16 to 120 px,
+        by the goals, a new award and a fast. The hero spreads its share between
+        its parts (`xl:justify-between`), so no part of it is a hole.
+      */}
+      <div className="space-y-4 xl:grid xl:grid-cols-2 xl:gap-4 xl:space-y-0">
+      <div className="flex min-w-0 flex-col gap-4">
       <TodayHeroCard
         summary={summary}
         goals={goals}
@@ -793,6 +831,8 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
         lactationStartDate={lactationStartDate}
         today={new Date()}
       />
+      </div>
+      <div className="flex min-w-0 flex-col gap-4">
       {/*
         The 13-week record, directly under the hero and its banner and ABOVE
         the fast strip and the glance row (owner's call, 2026-09-10). It is the
@@ -835,19 +875,16 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
         grid stretches the LINK around each card, never the card inside it, so
         the weight tile drew 118 px of card inside a 180 px cell.
       */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:flex-1 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <WeekGlanceCard ridge={ridge} />
         <WeightGlanceCard weight={weight} />
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Link to="/check-in" className={PANTRY_DOOR_CLASS}>
-          <span className="text-sm font-medium text-foreground">{t('checkIn.title')}</span>
-          <span className="text-xs text-muted-foreground">{t('checkIn.subtitle')}</span>
-        </Link>
-        <Link to="/label-check" className={PANTRY_DOOR_CLASS}>
-          <span className="text-sm font-medium text-foreground">{t('labelCheck.title')}</span>
-          <span className="text-xs text-muted-foreground">{t('labelCheck.subtitle')}</span>
-        </Link>
+      </div>
+      </div>
+      {/* The same two columns and the same gap as the grid above, so the edges line up. */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ScreenDoor to="/check-in" icon="check-in" title={t('checkIn.title')} line={t('checkIn.subtitle')} />
+        <ScreenDoor to="/label-check" icon="label-check" title={t('labelCheck.title')} line={t('labelCheck.subtitle')} />
       </div>
       {/*
         The one-time door to Insights (M239/06), UNDER the glance row: by this

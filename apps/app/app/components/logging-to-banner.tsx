@@ -1,5 +1,5 @@
 import { Link } from '#app/components/link';
-import { CalendarDays } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Trans, useTranslation } from 'react-i18next';
 
 /**
@@ -16,7 +16,7 @@ export function LoggingToBanner({ label, switchToTodayHref }: { label: string; s
 
   return (
     <div className="flex items-center gap-2 border border-primary/20 bg-primary/5 px-3 py-2 text-sm">
-      <CalendarDays className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+      <BrandIcon name="calendar" className="h-4 w-4 shrink-0 text-primary" />
       <span className="min-w-0 flex-1">
         {/* `Trans`, not plain interpolation: the day label carries its own
             emphasis, and a language that puts the date first must be able to

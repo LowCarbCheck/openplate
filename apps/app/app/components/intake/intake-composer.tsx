@@ -99,7 +99,7 @@
  */
 import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, Mic } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { PhotoDoor } from '#app/components/intake/photo-door';
@@ -264,7 +264,7 @@ function ComposerStrip({
                 accent once, on the filled photo button above, and three teal
                 marks in one strip left nothing to say which of them is the
                 offer. The hover still lights up, so the affordance is intact. */}
-            <Keyboard className="size-4 shrink-0" aria-hidden="true" />
+            <BrandIcon name="manual-entry" className="size-4 shrink-0" />
             <span className="truncate">{label ?? t('launcher.sheetTitle')}</span>
           </Link>
           <span className="h-6 w-px shrink-0 bg-border" aria-hidden="true" />
@@ -273,7 +273,7 @@ function ComposerStrip({
             aria-label={t('launcher.speak')}
             className="flex size-11 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground active:bg-primary/15 motion-safe:active:scale-95"
           >
-            <Mic className="size-5" aria-hidden="true" />
+            <BrandIcon name="mic" className="size-5" />
           </Link>
         </div>
       )}

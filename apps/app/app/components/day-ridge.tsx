@@ -4,12 +4,15 @@
  * Presentational only: the whole model arrives pre-computed from
  * `#app/models/day-ridge`, which owns every verdict.
  *
- * HEIGHT ARITHMETIC. The tile is drawn to a fixed 172 px card, border to
+ * HEIGHT ARITHMETIC. The tile is drawn to a fixed 176 px card, border to
  * border:
  *
  *   1 top border + 16 header padding + 32 title (two lines at 16 px)
- *   + 8 header padding + 16 goal caption + 62 drawing area + 4 gap
- *   + 16 weekday row + 16 content padding + 1 bottom border = 172.
+ *   + 8 header padding + 16 goal caption + 4 gap + 62 drawing area + 4 gap
+ *   + 16 weekday row + 16 content padding + 1 bottom border = 176.
+ *
+ * The gap under the caption is for today's ring, which stands 3 px outside its
+ * bar: a full bar's ring ran through the caption's letters.
  *
  * The caption and the weekday row were 12 px boxes of 10 px type. Nothing in
  * this app sets text below 12 px any more, and the two rows carry the 4 px
@@ -67,7 +70,7 @@ const MIN_LOGGED_BAR_PX = 4;
  * this way (operator decision, 2026-09-10).
  */
 const RIDGE_BAR_CLASS = {
-  none: 'border border-muted-foreground/30',
+  none: 'border border-muted-foreground/60',
   logged: 'bg-primary',
   met: 'bg-primary',
   over: 'bg-accent-amber',
@@ -173,7 +176,7 @@ export function DayRidge({
       </p>
       <p
         aria-hidden="true"
-        className="text-right text-xs leading-4 text-muted-foreground tabular-nums"
+        className="mb-1 text-right text-xs leading-4 text-muted-foreground font-mono tabular-nums"
         style={{ height: 16 }}
       >
         {captionFor(ridge, t)}
@@ -194,7 +197,7 @@ export function DayRidge({
           const barClassName = cn(
             'block w-full transition-colors',
             RIDGE_BAR_CLASS[day.state],
-            day.isToday && 'ring-2 ring-primary/40 ring-offset-1 ring-offset-background',
+            day.isToday && 'ring-2 ring-primary/40 ring-offset-1 ring-offset-card',
           );
 
           // Read-only: the same paint and the same screen-reader sentence, with
@@ -227,7 +230,7 @@ export function DayRidge({
       <div
         aria-hidden="true"
         data-slot="day-ridge-weekdays"
-        className="mt-1 flex gap-[3px] text-xs leading-4 text-muted-foreground"
+        className="mt-1 flex gap-[3px] font-label text-xs leading-4 text-muted-foreground"
         style={{ height: 16 }}
       >
         {ridge.days.map((day) => (

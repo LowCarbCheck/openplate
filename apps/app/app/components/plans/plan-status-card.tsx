@@ -25,9 +25,10 @@
  *
  * Props only, apart from `t`, so every state renders in a unit test.
  */
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
-import { ExternalLink, Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import { SettingsSection } from '#app/components/settings/settings-section';
@@ -135,7 +136,7 @@ export function PendingChangeSlot({
       <p
         data-slot="plan-pending-line"
         role={keepFailed && !isEmpty ? 'alert' : undefined}
-        className={cn('min-h-10 text-sm', keepFailed && !isEmpty && 'text-destructive')}
+        className={cn('min-h-10 text-sm', keepFailed && !isEmpty && 'text-destructive-ink')}
       >
         {text}
       </p>
@@ -148,7 +149,7 @@ export function PendingChangeSlot({
         disabled={isKeeping}
       >
         {isKeeping ?
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
         : null}
         {isEmpty ? EMPTY_LINE : t('plan.pending.keep', { tier: change.keepTierName })}
       </Button>
@@ -163,15 +164,15 @@ function PeriodLine({ standing }: { standing: SubscribedStanding }) {
   const date = new Intl.DateTimeFormat(i18n.resolvedLanguage ?? i18n.language, { dateStyle: 'long' }).format(
     new Date(standing.periodEnd),
   );
-  if (!standing.renews) return <p className="text-sm">{t('plan.endsOn', { date })}</p>;
+  if (!standing.renews) return <p className="text-sm"><Figures text={t('plan.endsOn', { date })} /></p>;
   if (standing.interval === 'year') {
     return (
       <p data-slot="plan-year-turns-monthly" className="text-sm">
-        {t('plan.card.yearThenMonthly', { date })}
+        <Figures text={t('plan.card.yearThenMonthly', { date })} />
       </p>
     );
   }
-  return <p className="text-sm">{t('plan.renewsOn', { date })}</p>;
+  return <p className="text-sm"><Figures text={t('plan.renewsOn', { date })} /></p>;
 }
 
 /**
@@ -234,15 +235,15 @@ export function PlanStatusCard({
           {portalAvailable && (
             <Button type="button" variant="secondary" onClick={onManage} disabled={isBusy}>
               {isOpeningPortal ?
-                <Loader2 className="h-4 w-4 animate-spin" />
-              : <ExternalLink className="h-4 w-4" />}
+                <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
+              : <BrandIcon name="external-link" className="h-4 w-4" />}
               {t('plan.manage')}
             </Button>
           )}
         </div>
         {switchStartsAt !== null && (
           <p data-slot="plan-switch-booked" className="text-sm">
-            {t('plan.card.switchBooked', { date: longDate(switchStartsAt) })}
+            <Figures text={t('plan.card.switchBooked', { date: longDate(switchStartsAt) })} />
           </p>
         )}
         {pendingChange !== undefined && (

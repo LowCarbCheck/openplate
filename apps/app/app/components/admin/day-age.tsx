@@ -8,6 +8,7 @@
  * (`relativeUntilDays`), and the invitation rows use the same phrases in a
  * sentence (`SentWhen`, below).
  */
+import { Figures } from '#app/components/figures';
 import { useTranslation } from 'react-i18next';
 
 import { describeDayAge, formatShortDate } from '#app/lib/admin/people-age';
@@ -24,8 +25,8 @@ export function DayAge({ iso, now, relativeUntilDays }: DayAgeProps) {
   const age = describeDayAge({ iso, now, relativeUntilDays });
   if (age.kind === 'today') return <>{t('admin.dayAge.today')}</>;
   if (age.kind === 'yesterday') return <>{t('admin.dayAge.yesterday')}</>;
-  if (age.kind === 'days-ago') return <>{t('admin.dayAge.daysAgo', { days: age.days })}</>;
-  return <>{formatShortDate({ iso: age.iso, now, language: i18n.language })}</>;
+  if (age.kind === 'days-ago') return <Figures text={t('admin.dayAge.daysAgo', { days: age.days })} />;
+  return <Figures text={formatShortDate({ iso: age.iso, now, language: i18n.language })} />;
 }
 
 /**
@@ -40,8 +41,8 @@ export function SentWhen({ iso, now }: { iso: string; now: Date }) {
   const age = describeDayAge({ iso, now, relativeUntilDays: SENT_RELATIVE_UNTIL_DAYS });
   if (age.kind === 'today') return <>{t('admin.invites.sentToday')}</>;
   if (age.kind === 'yesterday') return <>{t('admin.invites.sentYesterday')}</>;
-  if (age.kind === 'days-ago') return <>{t('admin.invites.sentDaysAgo', { days: age.days })}</>;
-  return <>{t('admin.invites.sentOn', { date: formatShortDate({ iso: age.iso, now, language: i18n.language }) })}</>;
+  if (age.kind === 'days-ago') return <Figures text={t('admin.invites.sentDaysAgo', { days: age.days })} />;
+  return <Figures text={t('admin.invites.sentOn', { date: formatShortDate({ iso: age.iso, now, language: i18n.language }) })} />;
 }
 
 /** An invitation is "sent N days ago" for a week, then it carries its date. */

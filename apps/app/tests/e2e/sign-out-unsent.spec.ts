@@ -77,7 +77,7 @@ async function openAccountSettings(page: Page): Promise<void> {
 
 /** Opens the sign-out dialog through the settings page's own trigger, the button with the sign-out icon. */
 async function openSignOutDialog(page: Page): Promise<void> {
-  await page.locator('button:has(svg.lucide-log-out)').first().click();
+  await page.locator('button:has(svg[data-icon="log-out"])').first().click();
   await expect(page.getByRole('alertdialog')).toBeVisible();
 }
 

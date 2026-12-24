@@ -30,7 +30,8 @@ import { z } from 'zod';
 import { getFormProps, getInputProps, useForm } from '@conform-to/react';
 import type { SubmissionResult } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
-import { Trash2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 import { redirectWithLocalToast } from '#app/lib/client-toast';
 import { formatClockTime } from '#app/lib/format-clock-time';
 import { formatDayLabel } from '#app/lib/format-day-label';
@@ -94,7 +95,7 @@ import { FeatureGate } from '#app/components/plans/feature-gate';
 import { ConfirmAction } from '#app/components/confirm-action';
 import { FieldError } from '#app/components/field-error';
 import { CareSheet, PregnancyNotice } from '#app/components/fasting/care-notice';
-import { fastingChipClass } from '#app/components/fasting/chip-class';
+import { choiceChipClass } from '#app/lib/choice-class';
 import { EndFastSheet, endLabelKey } from '#app/components/fasting/end-fast-sheet';
 import type { EndFastReflection } from '#app/components/fasting/end-fast-sheet';
 import { FastingStatsRow } from '#app/components/fasting/fasting-stats-row';
@@ -701,11 +702,11 @@ function FastSummaryLine({
   return (
     <div className="space-y-1">
       <p className="text-sm">
-        <span className="font-semibold tabular-nums">{t('fasting.summary.line', { achieved })}</span>{' '}
+        <span className="font-semibold"><Figures text={t('fasting.summary.line', { achieved })} /></span>{' '}
         <span className="text-muted-foreground">
           {timeline.status === 'completed' ?
-            t('fasting.summary.metTarget', { target })
-          : t('fasting.summary.targetWas', { target })}
+            <Figures text={t('fasting.summary.metTarget', { target })} />
+          : <Figures text={t('fasting.summary.targetWas', { target })} />}
         </span>
       </p>
       {scheduleNextLabel !== null && (
@@ -919,7 +920,7 @@ function PlanFastCard({
                     : t('fasting.stages.fromHours', { hours: protocol.fastingHours })
                   }
                   onClick={() => setProtocolId(protocol.id)}
-                  className={fastingChipClass(protocolId === protocol.id)}
+                  className={choiceChipClass(protocolId === protocol.id)}
                 >
                   {/*
                   `nsSeparator: false` is load-bearing: three of the seven ids
@@ -927,14 +928,14 @@ function PlanFastCard({
                   namespace separator and resolves against a namespace called
                   `fasting.plan.protocol.16`.
                 */}
-                  {t(protocolLabelKey(protocol.id), { nsSeparator: false })}
+                  <Figures text={t(protocolLabelKey(protocol.id), { nsSeparator: false })} />
                 </button>
               ))}
               <button
                 type="button"
                 aria-pressed={protocolId === 'custom'}
                 onClick={() => setProtocolId('custom')}
-                className={fastingChipClass(protocolId === 'custom')}
+                className={choiceChipClass(protocolId === 'custom')}
               >
                 {t('fasting.plan.custom')}
               </button>
@@ -960,7 +961,7 @@ function PlanFastCard({
                 className="h-11 sm:h-9"
               />
               <p className="text-xs text-muted-foreground">
-                {t('fasting.plan.customHint', { min: FAST_MIN_CUSTOM_HOURS, max: maxCustomHours })}
+                <Figures text={t('fasting.plan.customHint', { min: FAST_MIN_CUSTOM_HOURS, max: maxCustomHours })} />
               </p>
               <FieldError id={fields.customHours.errorId} errors={fields.customHours.errors} />
             </div>
@@ -981,7 +982,7 @@ function PlanFastCard({
                   className={cn(
                     'min-h-11 min-w-11 px-4 py-1 transition-colors',
                     startMode === mode ?
-                      'bg-primary text-primary-foreground'
+                      'bg-foreground text-background'
                     : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
@@ -1043,7 +1044,7 @@ function PlanFastCard({
                   startWithCare(toLocalDateTimeInputValue(routineOccurrenceMs));
                 }}
               >
-                {t('fasting.plan.startAtRoutine', { time: routineTime })}
+                <Figures text={t('fasting.plan.startAtRoutine', { time: routineTime })} />
               </Button>
             )}
           </div>
@@ -1096,7 +1097,7 @@ function ScheduledFastCard({
             created-at) would be exactly the fabricated goal the hero rules
             exist to prevent. A plain figure is the truthful shape.
           */}
-          <p className="text-3xl font-semibold tabular-nums tracking-tight">
+          <p className="text-3xl font-semibold font-mono tabular-nums tracking-tight">
             {timeline.startsInMs === 0 ?
               t('fasting.scheduled.startsNow')
             : t('fasting.scheduled.startsIn', { duration: formatFastDuration(timeline.startsInMs, t) })}
@@ -1155,18 +1156,22 @@ function FastClockStat({ timeline, target }: { timeline: FastTimeline; target: s
       <span
         role="timer"
         aria-live="off"
-        className="text-2xl font-semibold leading-none tracking-tight tabular-nums text-foreground sm:text-3xl"
+        className="text-2xl font-semibold leading-none tracking-tight font-mono tabular-nums text-foreground sm:text-3xl"
       >
         {formatFastClock(timeline.elapsedMs)}
       </span>
-      <span className="mt-1.5 text-xs font-medium leading-none tabular-nums text-muted-foreground">
-        {timeline.hasReachedTarget ?
-          t('fasting.active.overtime', { duration: formatFastOvertime(timeline.overtimeMs, t), target })
-        : t('fasting.active.remaining', { duration: formatFastDuration(timeline.remainingMs, t) })}
+      <span className="mt-1.5 text-xs font-medium leading-none text-muted-foreground">
+        <Figures
+          text={
+            timeline.hasReachedTarget ?
+              t('fasting.active.overtime', { duration: formatFastOvertime(timeline.overtimeMs, t), target })
+            : t('fasting.active.remaining', { duration: formatFastDuration(timeline.remainingMs, t) })
+          }
+        />
       </span>
       {/* Tier 3 is what makes the elapsed-first framing legible: the big number
           is labelled, so nobody has to guess which way it counts. */}
-      <span className="mt-1 text-[10px] font-medium uppercase leading-none tracking-[0.1em] text-muted-foreground">
+      <span className="mt-1 font-label text-[10px] font-medium uppercase leading-none tracking-[0.1em] text-muted-foreground">
         {t('fasting.active.elapsedLabel')}
       </span>
     </>
@@ -1324,7 +1329,10 @@ function FastHistoryRow({ fast, nowMs, timezone }: { fast: LocalFast; nowMs: num
       {/* The start date owns a full line of its own. It is what tells one fast
           from another, and every language longer than English used to lose it
           to a truncated column that collapsed to nothing. */}
-      <p data-slot="fast-history-date" className="text-sm break-words">
+      <p
+        data-slot="fast-history-date"
+        className={cn('break-words text-sm', !isStillOpen && 'font-mono font-medium tabular-nums')}
+      >
         {isStillOpen ? t('fasting.history.stillOpenHint', { when }) : when}
       </p>
       <div className="mt-1 flex items-center gap-3">
@@ -1341,13 +1349,21 @@ function FastHistoryRow({ fast, nowMs, timezone }: { fast: LocalFast; nowMs: num
         the achieved figure alone, because splitting a translated sentence to
         style one interpolation is how a locale ends up with a stray space.
       */}
-          <span className="min-w-0 text-sm tabular-nums">
+          <span className="min-w-0 text-sm">
             {timeline.status === 'cancelled' ?
-              <span className="text-muted-foreground">{target}</span>
+              <span className="font-mono tabular-nums text-muted-foreground">{target}</span>
             : isStillOpen ?
               <span className="text-muted-foreground">{t('fasting.history.stillOpen')}</span>
-            : <span className={timeline.status === 'completed' ? 'font-medium text-primary' : 'text-foreground'}>
-                {t('fasting.history.achieved', { achieved, target })}
+            : <span
+                className={cn(
+                  'inline-flex items-center gap-1.5',
+                  timeline.status === 'completed' ? 'font-medium text-primary' : 'text-foreground',
+                )}
+              >
+                {/* One face for the whole phrase: two durations round a two-letter word is a figure line. */}
+                <span className="font-mono tabular-nums">{t('fasting.history.achieved', { achieved, target })}</span>
+                {/* The tick says "reached" to an eye that does not see the teal. */}
+                {timeline.status === 'completed' && <BrandIcon name="check" className="size-4" />}
               </span>
             }
           </span>
@@ -1360,7 +1376,7 @@ function FastHistoryRow({ fast, nowMs, timezone }: { fast: LocalFast; nowMs: num
               className="size-11 shrink-0"
               aria-label={t('fasting.history.deleteLabel', { when })}
             >
-              <Trash2 className="size-4" aria-hidden="true" />
+              <BrandIcon name="trash" className="size-4 text-muted-foreground" />
             </Button>
           }
           title={t('fasting.history.deleteTitle')}

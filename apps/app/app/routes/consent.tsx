@@ -114,7 +114,7 @@ clientLoader.hydrate = true as const;
 /** The server render has no session to ask about. The layout's loading screen covers the first paint; this covers a later run. */
 export function HydrateFallback() {
   const { t } = useTranslation();
-  return <p className="mx-auto max-w-xl text-sm text-muted-foreground">{t('chrome.loading')}</p>;
+  return <p className="mx-auto max-w-2xl text-sm text-muted-foreground">{t('chrome.loading')}</p>;
 }
 
 /** Records the consent and continues, or says why it could not. See the header for each answer. */
@@ -178,7 +178,7 @@ export default function ConsentScreen() {
   const linkClass = 'text-sm text-primary underline underline-offset-4';
 
   return (
-    <div className="mx-auto w-full max-w-xl space-y-6">
+    <div className="mx-auto w-full max-w-2xl space-y-6">
       <section
         data-slot="health-consent-screen"
         aria-labelledby="health-consent-heading"

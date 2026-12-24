@@ -1,6 +1,6 @@
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Ellipsis } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { AppSidebar } from './app-sidebar';
 import { AvatarMenu } from './avatar-menu';
 import { BottomNav } from './bottom-nav';
@@ -46,15 +46,11 @@ import * as React from 'react';
  * 36 px box, and the title and the wordmark keep the rects they had in 0.47.0.
  * `mark-opens-more.spec.ts` freezes those rects and reads the 44 px box.
  *
- * THE BADGE SAYS IT OPENS SOMETHING (M260). In 0.48.0 nothing on the mark
- * said it could be tapped; counsel noted it and the operator answered "add
- * the mark". A small round badge sits on the picture's bottom right corner,
- * drawing `Ellipsis`, the More tab's own three dots, so the two doors to one
- * sheet share one picture. Round, because the mark is round; the muted ink on
- * the page's background with a hairline, NOT the brand colour, so it reads as
- * a hint and not as a second offer. It is absolutely placed inside the
- * button's 44 px box and `aria-hidden`, so the header lays out exactly as
- * before and the button's name is still the sheet's title alone.
+ * NO BADGE ON IT. From 0.49.0 to 0.74.0 a small round badge with the More tab's
+ * three dots sat on the picture's corner, to say that the mark can be tapped
+ * (M260). The operator, on the restyled app: "the menu in the top left is
+ * awkward with the 3 dots." The mark is the clean logo again. The More tab
+ * under the thumb is the door that says what it is, and this one is a shortcut.
  *
  * `md:hidden`: at `md`+ the sidebar's own `Logo()` already occupies this
  * position, and a second mark next to it would be a duplicate. The sheet it
@@ -70,16 +66,9 @@ function HeaderMark() {
       data-slot="header-mark"
       aria-label={t('nav.more')}
       {...doorProps}
-      className="relative -m-1 flex shrink-0 p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+      className="-m-1 flex shrink-0 p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
     >
       <img src="/icons/icon-192.png?v=2" alt="" className="size-9" />
-      <span
-        data-slot="header-mark-badge"
-        aria-hidden="true"
-        className="absolute right-0 bottom-0 flex size-4 items-center justify-center rounded-full border bg-background text-muted-foreground"
-      >
-        <Ellipsis className="size-3" />
-      </span>
     </button>
   );
 }
@@ -135,10 +124,13 @@ function useTypingOnAShortViewport(): boolean {
 export default function AppWrapper({
   title,
   backTo,
+  isWideColumn = false,
   children,
 }: {
   title?: string;
   backTo?: string;
+  /** Whether the page's column is `max-w-3xl` and not `max-w-2xl`, so the Back link starts where the page does. */
+  isWideColumn?: boolean;
   children: React.ReactNode;
 }) {
   // ONE READ FOR BOTH NAVIGATIONS, the sidebar and the phone's avatar menu,
@@ -156,7 +148,7 @@ export default function AppWrapper({
             while the header stays. The sheet itself is portalled, so where
             this sits moves no box. */}
         <MoreSheetProvider showsPlanEntry={showsPlanEntry}>
-          <InnerContent title={title} backTo={backTo} showsPlanEntry={showsPlanEntry}>
+          <InnerContent title={title} backTo={backTo} isWideColumn={isWideColumn} showsPlanEntry={showsPlanEntry}>
             {children}
           </InnerContent>
         </MoreSheetProvider>
@@ -169,11 +161,13 @@ export default function AppWrapper({
 function InnerContent({
   title,
   backTo,
+  isWideColumn,
   showsPlanEntry,
   children,
 }: {
   title?: string;
   backTo?: string;
+  isWideColumn: boolean;
   showsPlanEntry: boolean;
   children: React.ReactNode;
 }) {
@@ -221,7 +215,10 @@ function InnerContent({
           `tests/unit/app-wrapper-sticky-header.test.ts` fails on that. The bar
           already sits on `bg-card`, an opaque fill, so it needs no backdrop
           blur to stay readable over scrolling content. */}
-      <header className="sticky top-0 z-40 flex min-h-16 shrink-0 items-center gap-2 border-b border-primary/20 bg-card">
+      <header
+        data-slot="app-header"
+        className="sticky top-0 z-40 flex min-h-16 shrink-0 items-center gap-2 border-b border-primary/20 bg-card"
+      >
         {/* `self-stretch` HERE AND ON THE TITLE SLOT BELOW (M265): both boxes
             fill the header's 63 px content box whatever they hold. Sized by
             their content, they were as tall as the 44 px brand mark at rest
@@ -378,7 +375,11 @@ function InnerContent({
         </div>
       </header>
       {backTo && (
-        <div className="bg-muted/50 border-b px-4 py-2 sm:px-6 lg:px-8">
+        // The padding is the page's own (`p-4 md:p-6` below), and the column
+        // inside is the page's column, so on a wide screen the link stands
+        // over the left edge of what it leads back from.
+        <div className="bg-muted/50 border-b px-4 py-2 md:px-6">
+          <div className={cn('mx-auto', isWideColumn ? 'max-w-3xl' : 'max-w-2xl')}>
           {/* `min-h-11 py-2` makes the way back a 44px target; `-my-2` spends
               that height on the bar's own padding rather than on new chrome,
               so the bar grows 4px instead of 20 and the link's box covers it
@@ -387,11 +388,12 @@ function InnerContent({
           <Link
             to={backTo}
             data-slot="back-link"
-            className="-my-2 inline-flex min-h-11 items-center py-2 text-sm text-muted-foreground transition-colors hover:text-foreground md:my-0 md:min-h-0 md:py-0"
+            className="-my-2 flex min-h-11 w-fit items-center py-2 text-sm text-muted-foreground transition-colors hover:text-foreground md:my-0 md:min-h-0 md:py-0"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
+            <BrandIcon name="arrow-left" className="w-4 h-4 mr-2" />
             {t('chrome.back')}
           </Link>
+          </div>
         </div>
       )}
       {/* Bottom padding clears the mobile `BottomNav` so page content is never

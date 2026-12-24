@@ -27,7 +27,7 @@
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Timer } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { useCurrentFast } from '#app/hooks/use-current-fast';
@@ -87,9 +87,9 @@ export function FastChip({ fast, nowMs, stageLabel, othersFasting = null }: Fast
     <Link
       to="/fasting"
       aria-label={label}
-      className="ml-auto mr-1 inline-flex min-h-9 shrink-0 items-center gap-1.5 border border-primary/30 bg-primary/5 px-2.5 text-xs font-medium tabular-nums text-primary hover:bg-primary/10"
+      className="ml-auto mr-1 inline-flex min-h-9 shrink-0 items-center gap-1.5 border border-primary/30 bg-primary/5 px-2.5 text-xs font-medium font-mono tabular-nums text-primary hover:bg-primary/10"
     >
-      <Timer className="size-3.5 shrink-0" aria-hidden="true" />
+      <BrandIcon name="fasting" className="size-3.5 shrink-0" />
       <span>{text}</span>
       {/* The `aria-label` on the anchor above already carries the whole
           sentence, so this is presentation only and needs no separator of its

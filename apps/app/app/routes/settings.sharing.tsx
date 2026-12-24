@@ -25,7 +25,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import { Activity, Loader2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { CONFIG } from '#app/config';
 import { Link } from '#app/components/link';
@@ -105,9 +106,9 @@ export default function SettingsSharing() {
   }, [refresh]);
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       <SettingsSection label={t('sharing.title')} description={t('sharing.intro')}>
-        {state.status === 'loading' && <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />}
+        {state.status === 'loading' && <BrandIcon name="loader" className="h-5 w-5 animate-spin" />}
         {state.status === 'signed-out' && <SignedOutNotice />}
         {state.status === 'unavailable' && <UnavailableNotice />}
         {state.status === 'ready' && <GrantsSection grants={state.grants} onChanged={() => void refresh()} />}
@@ -159,12 +160,12 @@ function PulseCard() {
     <div className={cn(SETTINGS_INSET_CLASS, 'space-y-3 px-4 py-4')}>
       <div className="flex items-center justify-between gap-4">
         <Label htmlFor="sharing-pulse" className="flex items-center gap-2 text-sm font-medium">
-          <Activity className="h-5 w-5 text-primary" aria-hidden="true" />
+          <BrandIcon name="activity" className="h-5 w-5 text-primary" />
           {t('sharing.pulse.label')}
         </Label>
         <Switch id="sharing-pulse" checked={enabled} onCheckedChange={handleToggle} />
       </div>
-      <p className="text-sm text-muted-foreground">{t('sharing.pulse.help')}</p>
+      <p className="text-sm text-muted-foreground"><Figures text={t('sharing.pulse.help')} /></p>
     </div>
   );
 }
@@ -345,12 +346,12 @@ function RotationCard({ onRotated }: { onRotated: () => void }) {
                 onChange={(event) => setPassphrase(event.target.value)}
               />
               <p className="text-xs text-muted-foreground">{t('sharing.rotate.passphraseHint')}</p>
-              {error !== null && <p className="text-sm text-destructive">{error}</p>}
+              {error !== null && <p className="text-sm text-destructive-ink">{error}</p>}
             </div>
             <AlertDialogFooter>
               <AlertDialogCancel disabled={isBusy}>{t('sharing.cancel')}</AlertDialogCancel>
               <Button disabled={isBusy || passphrase === ''} onClick={() => void handleRotate()}>
-                {isBusy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+                {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
                 {t('sharing.rotate.confirmCta')}
               </Button>
             </AlertDialogFooter>

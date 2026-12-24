@@ -32,7 +32,7 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Check, Copy, MailCheck } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
@@ -61,7 +61,7 @@ export function InviteResult({ email, delivery, next }: InviteResultProps) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <MailCheck className="h-5 w-5 text-primary" aria-hidden="true" />
+          <BrandIcon name="mail-check" className="h-5 w-5 text-primary" />
           {emailed ? t('admin.invite.sentTitle', { email }) : t('admin.invite.linkTitle', { email })}
         </CardTitle>
         <CardDescription>{emailed ? t('admin.invite.sentBody') : t('admin.invite.linkBody')}</CardDescription>
@@ -133,7 +133,7 @@ export function CopyableLinkView({ link, pageOrigin }: CopyableLinkViewProps) {
       <p className="break-all border bg-muted/30 p-3 font-mono text-xs">{link}</p>
       {warning !== null && (
         <p data-slot="link-origin-warning" className="flex items-start gap-2 text-sm text-accent-amber">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <BrandIcon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
           <span className="min-w-0 break-words">
             {warning.kind === 'other-origin' ?
               t('admin.link.otherAddress', { origin: warning.origin })
@@ -143,8 +143,8 @@ export function CopyableLinkView({ link, pageOrigin }: CopyableLinkViewProps) {
       )}
       <Button type="button" variant="outline" className="h-11" onClick={() => void copy()}>
         {isCopied ?
-          <Check className="h-4 w-4" aria-hidden="true" />
-        : <Copy className="h-4 w-4" aria-hidden="true" />}
+          <BrandIcon name="check" className="h-4 w-4" />
+        : <BrandIcon name="copy" className="h-4 w-4" />}
         {isCopied ? t('admin.invite.linkCopied') : t('admin.invite.linkCopy')}
       </Button>
     </div>

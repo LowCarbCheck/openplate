@@ -16,7 +16,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 
@@ -49,7 +49,7 @@ function renderInMenu(node: ReturnType<typeof createElement>): string {
     createElement(DropdownMenuPrimitive.Content, { forceMount: true }, node),
   );
   const router = createMemoryRouter([{ path: '/', element: withI18n(content) }], { initialEntries: ['/'] });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /** How many menu rows reached the menu. */

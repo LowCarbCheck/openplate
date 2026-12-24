@@ -26,10 +26,12 @@
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, Flame } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
+import { Figures } from '#app/components/figures';
+import { IconTile } from '#app/components/icon-tile';
 import { Link } from '#app/components/link';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { Card, CardContent, CardDescription, CardTitle } from '#app/components/ui/card';
 import { deriveActivityStreak } from '#app/lib/gamification/surfaces';
 import type { LocalActivityMark } from '#app/lib/local-store';
 import { describeStreak } from '#app/lib/streak-message';
@@ -67,20 +69,23 @@ export function ActivityStreakCard({
       // draw a square corner (DESIGN.md section 5).
       className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
+      {/* One row, not a tall card: it holds one figure and one door, and a card
+          stretched to its neighbour's height was mostly empty. */}
       <Card className="transition-colors hover:border-primary/40">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Flame className="h-5 w-5 text-muted-foreground" aria-hidden="true" /> {t('trends.streak.title')}
-          </CardTitle>
-          <CardDescription>{describeStreak(streak, t)}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {/* The whole card is the link, so this row is an affordance and not a
+        <CardContent className="flex items-center gap-3 p-4 sm:px-6">
+          <IconTile name="flame" />
+          <div className="min-w-0 flex-1">
+            <CardTitle>{t('trends.streak.title')}</CardTitle>
+            <CardDescription className="mt-1">
+              <Figures text={describeStreak(streak, t)} />
+            </CardDescription>
+          </div>
+          {/* The whole card is the link, so this is an affordance and not a
               second anchor: a nested one would be invalid markup, the same
               reason `StreakGridCard` draws its grid read-only. */}
-          <span className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
+          <span className="flex shrink-0 items-center gap-1 text-sm font-medium text-muted-foreground">
             {t('awards.title')}
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            <BrandIcon name="chevron-right" className="h-4 w-4" />
           </span>
         </CardContent>
       </Card>

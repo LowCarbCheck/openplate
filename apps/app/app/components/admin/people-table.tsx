@@ -65,7 +65,7 @@
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowDown, ArrowUp, ChevronRight } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountLabelChip } from '#app/components/admin/account-label-chip';
 import { ActivityStrip } from '#app/components/admin/activity-strip';
@@ -302,8 +302,12 @@ function SortHeading({
   children: ReactNode;
 }) {
   const isActive = isActiveColumn({ column, sort: filter.sort });
-  const Arrow = sortArrow(filter.sort) === 'up' ? ArrowUp : ArrowDown;
-  const arrow = <Arrow className={`h-3 w-3 shrink-0 ${isActive ? '' : 'invisible'}`} aria-hidden="true" />;
+  const arrow = (
+    <BrandIcon
+      name={sortArrow(filter.sort) === 'up' ? 'arrow-up' : 'arrow-down'}
+      className={`h-3 w-3 shrink-0 ${isActive ? '' : 'invisible'}`}
+    />
+  );
   return (
     <button
       type="button"
@@ -395,7 +399,7 @@ function PersonRow({
           </p>
         </div>
 
-        <div className="min-w-0 text-sm tabular-nums" title={formatNumericDate(person.createdAt, i18n.language)}>
+        <div className="min-w-0 text-sm font-mono tabular-nums" title={formatNumericDate(person.createdAt, i18n.language)}>
           <InlineLabel>{t('admin.columns.joined')}</InlineLabel>
           <DayAge iso={person.createdAt} now={now} relativeUntilDays={NEW_WITHIN_DAYS} />
         </div>
@@ -407,13 +411,13 @@ function PersonRow({
           </div>
         )}
 
-        <div className="min-w-0 text-sm tabular-nums @2xl:text-right">
+        <div className="min-w-0 text-sm font-mono tabular-nums @2xl:text-right">
           <InlineLabel>{t('admin.columns.usedToday')}</InlineLabel>
           <span className="block">{adminUsage({ person, t, now })}</span>
           <UsageBar person={person} now={now} />
         </div>
 
-        <div className="min-w-0 text-sm tabular-nums @2xl:text-right">
+        <div className="min-w-0 text-sm font-mono tabular-nums @2xl:text-right">
           <InlineLabel>{t('admin.columns.lastSeen')}</InlineLabel>
           <LastSeen person={person} now={now} />
         </div>
@@ -426,7 +430,7 @@ function PersonRow({
             and a fixed-width chevron would land alone in a cell, pointing at
             nothing. The row is already the whole link at every width, so the
             chevron is a hint, never the only affordance. */}
-        <ChevronRight className="hidden h-4 w-4 shrink-0 text-muted-foreground @2xl:block" aria-hidden="true" />
+        <BrandIcon name="chevron-right" className="hidden h-4 w-4 shrink-0 text-muted-foreground @2xl:block" />
       </Link>
     </li>
   );

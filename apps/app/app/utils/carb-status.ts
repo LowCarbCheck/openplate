@@ -7,9 +7,9 @@
  */
 
 /** Low = ≤ 5 g net carbs / 100 g. */
-const LOW_CARB_MAX_PER_100G = 5;
+export const LOW_CARB_MAX_PER_100G = 5;
 /** Moderate = ≤ 10 g net carbs / 100 g; anything above is `high`. */
-const MODERATE_CARB_MAX_PER_100G = 10;
+export const MODERATE_CARB_MAX_PER_100G = 10;
 
 export type CarbStatus = 'low' | 'moderate' | 'high';
 

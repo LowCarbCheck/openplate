@@ -76,7 +76,7 @@ export function StatsRow({ stats }: StatsRowProps) {
           }`}
         >
           <dt className="text-xs text-muted-foreground">{cell.label}</dt>
-          <dd className="text-2xl font-semibold tabular-nums">
+          <dd className="text-2xl font-semibold font-mono tabular-nums">
             {cell.to === null ?
               cell.value
             : <Link

@@ -19,26 +19,7 @@
 import { useEffect, useState } from 'react';
 import type { Route } from './+types/settings._index';
 import { useTranslation } from 'react-i18next';
-import {
-  Apple,
-  Bell,
-  BookMarked,
-  CreditCard,
-  Database,
-  FlaskConical,
-  HeartPulse,
-  Info,
-  Plug,
-  Share2,
-  ShieldCheck,
-  SlidersHorizontal,
-  Sparkles,
-  Timer,
-  Target,
-  UserRound,
-  Users,
-  type LucideIcon,
-} from 'lucide-react';
+import type { BrandIconName } from '#app/components/brand-icons';
 
 import { BUILD } from '#app/lib/build-info';
 import { DEFAULT_PUSH_PREFS, isPushDisabledByUser, readPushPrefs, rememberedEndpoint } from '#app/lib/push';
@@ -193,7 +174,7 @@ type Translate = (key: string, params?: Readonly<Record<string, string | number 
 /** One hub destination, plus the condition that decides whether it is drawn. */
 export interface SettingsHubRow {
   to: string;
-  icon: LucideIcon;
+  icon: BrandIconName;
   title: string;
   status: string | null;
   /** Whether this instance and this account can see the row at all. */
@@ -289,7 +270,7 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
       rows: [
         {
           to: '/settings/profile',
-          icon: UserRound,
+          icon: 'user',
           title: t('profile.title'),
           status: t('settings.rows.profile.status'),
           isVisible: true,
@@ -300,7 +281,7 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
         // be able to find their life phase.
         {
           to: '/settings/life-phase',
-          icon: HeartPulse,
+          icon: 'health',
           title: t('lifePhase.title'),
           status: facts.lifePhaseStatus,
           isVisible: true,
@@ -312,7 +293,7 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
       rows: [
         {
           to: '/settings/nutrition',
-          icon: Target,
+          icon: 'goals',
           title: t('nutrition.title'),
           status: nutritionRowStatus({ goals: facts.goals, t }),
           isVisible: true,
@@ -321,7 +302,7 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
         // you open to start something, this row is the preference behind it.
         {
           to: '/settings/fasting',
-          icon: Timer,
+          icon: 'fasting',
           title: t('settings.hub.fasting.label'),
           status: fastingRowStatus({ settings: facts.fastingSettings, t }),
           isVisible: true,
@@ -339,10 +320,22 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
       rows: [
         {
           to: '/settings/ai',
-          icon: Sparkles,
+          icon: 'sparkles',
           title: t('settings.rows.ai.title'),
           status: facts.aiStatus,
           isVisible: !facts.aiComesFromTheInstance,
+        },
+        // ON EVERY INSTANCE, a managed one too: the public food lookup and the
+        // offline way need neither a core server nor an account, and connecting
+        // an agent is about AI, not about who pays for the account. It sits
+        // here and not under "Account and plan" for that reason, and so that
+        // group can still come out empty.
+        {
+          to: '/settings/mcp',
+          icon: 'mcp',
+          title: t('settings.rows.mcp.title'),
+          status: t('settings.rows.mcp.status'),
+          isVisible: true,
         },
       ],
     },
@@ -351,7 +344,7 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
       rows: [
         {
           to: '/settings/preferences',
-          icon: SlidersHorizontal,
+          icon: 'sliders',
           title: t('settings.rows.preferences.title'),
           status: facts.preferencesStatus,
           isVisible: true,
@@ -361,7 +354,7 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
         // nobody to register with and nothing to send.
         {
           to: '/settings/notifications',
-          icon: Bell,
+          icon: 'bell',
           title: t('settings.hub.notifications.label'),
           status: facts.notificationsStatus,
           isVisible: facts.hasSyncServer,
@@ -369,21 +362,21 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
       ],
     },
     {
-      // ACCOUNT-SCOPED, all five of them, which is why "Your foods" and "Your
+      // ACCOUNT-SCOPED, every one of them, which is why "Your foods" and "Your
       // meals" moved out: those are device-local lists that exist with no
       // account and no server at all.
       label: t('settings.groups.account'),
       rows: [
         {
           to: '/settings/account',
-          icon: ShieldCheck,
+          icon: 'account',
           title: t('settings.rows.account.title'),
           status: facts.accountStatus,
           isVisible: facts.hasSyncServer,
         },
         {
           to: PLAN_PAGE_HREF,
-          icon: CreditCard,
+          icon: 'plan',
           title: t('settings.rows.plan.title'),
           status: t('settings.rows.plan.status'),
           isVisible: facts.hasPlanPage,
@@ -396,23 +389,16 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
         // request on every settings visit.
         {
           to: '/settings/sharing',
-          icon: Share2,
+          icon: 'share',
           title: t('settings.rows.sharing.title'),
           status: t('settings.rows.sharing.status'),
           isVisible: facts.hasSyncServer,
         },
         {
           to: '/household',
-          icon: Users,
+          icon: 'household',
           title: t('settings.rows.household.title'),
           status: t('settings.rows.household.status'),
-          isVisible: facts.hasSyncServer,
-        },
-        {
-          to: '/settings/mcp',
-          icon: Plug,
-          title: t('settings.rows.mcp.title'),
-          status: t('settings.rows.mcp.status'),
           isVisible: facts.hasSyncServer,
         },
         // Research contributions ride the same sync gate as sharing: a
@@ -420,7 +406,7 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
         // has a research lane at all is a question only the page can answer.
         {
           to: '/settings/research',
-          icon: FlaskConical,
+          icon: 'experiments',
           title: t('settings.rows.research.title'),
           status: t('settings.rows.research.status'),
           isVisible: facts.hasSyncServer,
@@ -430,7 +416,7 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
         // else, so this row is discoverability, not access control.
         {
           to: '/admin',
-          icon: ShieldCheck,
+          icon: 'shield-check',
           title: t('settings.rows.admin.title'),
           status: t('settings.rows.admin.status'),
           isVisible: facts.isAdmin,
@@ -444,11 +430,11 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
       // the same way every other durable device-local list already is.
       label: t('settings.groups.lists'),
       rows: [
-        { to: '/foods', icon: Apple, title: t('settings.rows.foods.title'), status: null, isVisible: true },
-        { to: '/meals', icon: BookMarked, title: t('settings.rows.meals.title'), status: null, isVisible: true },
+        { to: '/foods', icon: 'food', title: t('settings.rows.foods.title'), status: null, isVisible: true },
+        { to: '/meals', icon: 'saved', title: t('settings.rows.meals.title'), status: null, isVisible: true },
         {
           to: '/settings/data',
-          icon: Database,
+          icon: 'storage',
           title: t('settings.rows.data.title'),
           status: t('settings.rows.data.status'),
           isVisible: true,
@@ -463,7 +449,7 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
       rows: [
         {
           to: '/settings/about',
-          icon: Info,
+          icon: 'info',
           title: t('settings.rows.about.title'),
           status: t('settings.rows.about.status', { version: facts.version }),
           isVisible: true,
@@ -517,7 +503,7 @@ export default function SettingsIndex() {
   });
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       {groups.map((group) => (
         <SettingsGroup key={group.label} label={group.label}>
           {group.rows.map((row) => (

@@ -20,7 +20,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
@@ -80,7 +80,7 @@ export default function SharedPatientDiary() {
   }, [grantorAccountId, session.account]);
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="mx-auto max-w-2xl space-y-6">
       <Button asChild variant="outline" size="sm">
         <Link to="/shared">{t('sharing.clinician.back')}</Link>
       </Button>
@@ -96,13 +96,13 @@ export default function SharedPatientDiary() {
         </Card>
       )}
 
-      {session.account !== null && result === null && <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />}
+      {session.account !== null && result === null && <BrandIcon name="loader" className="h-5 w-5 animate-spin" />}
 
       {result !== null && result.status === 'unavailable' && (
         <p className="text-sm text-muted-foreground">{t('sharing.clinician.gone')}</p>
       )}
       {result !== null && result.status === 'undecryptable' && (
-        <p className="text-sm text-destructive">{result.message}</p>
+        <p className="text-sm text-destructive-ink">{result.message}</p>
       )}
       {result !== null && result.status === 'opened' && <SharedDiaryView diary={result.diary} />}
     </div>

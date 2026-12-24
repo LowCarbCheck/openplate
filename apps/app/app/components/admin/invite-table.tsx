@@ -38,7 +38,8 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { SentWhen } from '#app/components/admin/day-age';
 import { FilterChips, type FilterChip } from '#app/components/admin/filter-chips';
@@ -99,7 +100,7 @@ export function InviteTable({ invites, status, onStatusChange, now, onResend, on
       <FilterChips groupLabel={t('admin.invites.statusLabel')} chips={chips} value={status} onChange={onStatusChange} />
       {/* ONE LINE, ALWAYS, like the people list's result line. */}
       <div className="flex min-h-9 items-center text-xs text-muted-foreground">
-        <output className="tabular-nums">{t('admin.invites.result', { count: shown.length })}</output>
+        <output><Figures text={t('admin.invites.result', { count: shown.length })} /></output>
       </div>
       {shown.length === 0 ?
         <p className="text-sm text-muted-foreground">{t(EMPTY_KEY[status])}</p>
@@ -184,9 +185,9 @@ function InviteRow({
             {expiry.kind === 'ended' && (
               <>
                 {' · '}
-                {t('admin.invites.expiredOn', {
+                <Figures text={t('admin.invites.expiredOn', {
                   date: formatShortDate({ iso: expiry.iso, now, language: i18n.language }),
-                })}
+                })} />
               </>
             )}
           </p>
@@ -214,7 +215,7 @@ function InviteRow({
                   pushed "Withdraw" 22 px sideways. `opacity-0`, not `invisible`, so
                   the button keeps its name for a screen reader. */}
               <span className={isBusy ? 'opacity-0' : undefined}>{t('admin.invites.resend')}</span>
-              {isBusy && <Loader2 className="absolute inset-0 m-auto h-4 w-4 animate-spin" aria-hidden="true" />}
+              {isBusy && <BrandIcon name="loader" className="absolute inset-0 m-auto h-4 w-4 animate-spin" />}
             </Button>
           )}
           {canRevoke && (

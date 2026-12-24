@@ -18,7 +18,7 @@
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, Timer } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Link } from '#app/components/link';
 import { SECTION_EYEBROW_CLASS } from '#app/components/typography';
 import { cn } from '#app/lib/utils';
@@ -64,7 +64,7 @@ export function FastStripRow({ fast, nowMs }: FastStripRowProps): ReactElement {
       to="/fasting"
       className="flex items-center gap-3 border bg-card px-3 py-2.5 shadow-sm transition-colors hover:border-primary/40 hover:bg-primary/5"
     >
-      <Timer className="size-4 shrink-0 text-primary" aria-hidden="true" />
+      <BrandIcon name="fasting" className="size-4 shrink-0 text-primary" />
       <span className="min-w-0 flex-1">
         {/*
           The `SectionEyebrow` recipe, by its exported class string rather than
@@ -75,9 +75,9 @@ export function FastStripRow({ fast, nowMs }: FastStripRowProps): ReactElement {
           went grey.
         */}
         <span className={cn('block', SECTION_EYEBROW_CLASS)}>{eyebrow}</span>
-        <span className="block truncate text-sm font-medium tabular-nums">{line}</span>
+        <span className="block truncate text-sm font-medium font-mono tabular-nums">{line}</span>
       </span>
-      <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <BrandIcon name="chevron-right" className="size-4 shrink-0 text-muted-foreground" />
     </Link>
   );
 }

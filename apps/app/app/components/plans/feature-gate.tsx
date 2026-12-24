@@ -30,7 +30,7 @@
  * Props only, apart from `t`, so every state renders in a unit test.
  */
 import type { ReactElement, ReactNode } from 'react';
-import { Lock } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
@@ -79,7 +79,7 @@ export function ClosedFeatureNote({
       className={cn('space-y-2 border bg-card p-4', className)}
     >
       <h2 id={`closed-feature-${feature}`} className="flex items-center gap-2 text-sm font-semibold">
-        <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <BrandIcon name="lock" className="size-4 shrink-0 text-muted-foreground" />
         {t('featureGate.closed.title', { feature: t(FEATURE_NAME_KEY[feature]) })}
       </h2>
       <p className="text-sm text-muted-foreground">{t('featureGate.closed.body')}</p>

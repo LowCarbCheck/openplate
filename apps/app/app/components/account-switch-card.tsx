@@ -29,7 +29,7 @@
  */
 import { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { EraseNoticeText } from '#app/components/erase-notice-text';
 import { Button } from '#app/components/ui/button';
@@ -115,7 +115,7 @@ export function AccountSwitchCard({
         <p
           data-slot="account-switch-error"
           role="alert"
-          className={cn('[grid-area:1/1] text-sm leading-relaxed text-destructive', !hasEraseFailed && 'invisible')}
+          className={cn('[grid-area:1/1] text-sm leading-relaxed text-destructive-ink', !hasEraseFailed && 'invisible')}
           inert={!hasEraseFailed}
           aria-hidden={!hasEraseFailed || undefined}
         >
@@ -138,7 +138,7 @@ export function AccountSwitchCard({
           onClick={() => void handleErase()}
         >
           {/* ALWAYS DRAWN, `invisible` when idle, so the button keeps its width. */}
-          <Loader2 className={cn('animate-spin', isErasing ? 'visible' : 'invisible')} aria-hidden="true" />
+          <BrandIcon name="loader" className={cn('animate-spin', isErasing ? 'visible' : 'invisible')} />
           {t('accountSwitch.erase')}
         </Button>
         <Button

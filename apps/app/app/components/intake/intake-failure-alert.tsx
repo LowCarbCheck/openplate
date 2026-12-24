@@ -21,7 +21,7 @@
  * claim more quietly.
  */
 import type { ReactElement, ReactNode } from 'react';
-import { Camera, Type as TypeIcon } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Alert, AlertDescription, AlertTitle } from '#app/components/ui/alert';
 
@@ -41,8 +41,8 @@ export function IntakeFailureAlert({
   return (
     <Alert>
       {subject === 'text' ?
-        <TypeIcon className="h-4 w-4" />
-      : <Camera className="h-4 w-4" />}
+        <BrandIcon name="text" className="h-4 w-4" />
+      : <BrandIcon name="camera" className="h-4 w-4" />}
       <AlertTitle>{title}</AlertTitle>
       <AlertDescription>{children}</AlertDescription>
     </Alert>

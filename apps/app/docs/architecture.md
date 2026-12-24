@@ -175,7 +175,7 @@ each one.
   keys. It sees the household name, members, and join dates. Signed-in accounts manage it at
   `/household`. [Sync](sync.md#sharing-a-kitchen-with-a-household) has the details.
 - **Hosted MCP** (`MCP_ENABLED=true`). A web AI agent reads a diary slice and proposes entries.
-  The device publishes this slice, the Agent View. The server stores it **readable**, because an
+  The device publishes this slice, the agent view. The server stores it **readable**, because an
   agent cannot read ciphertext. Digestion, urine, and symptom check-ins stay out unless added by
   the person. Agent writes sit readable on the server until the app merges them with undo at
   `/settings/mcp`. [MCP server](mcp.md#3-hosted-mcp-on-a-core-server) has the details.

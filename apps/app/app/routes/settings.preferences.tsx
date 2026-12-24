@@ -9,7 +9,7 @@
  * `app/i18n/language-prefs.ts`).
  */
 import type { MetaFunction } from 'react-router';
-import { Check } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 
 import { AwardsVisibilityToggle } from '#app/components/gamification/awards-visibility-toggle';
@@ -67,7 +67,7 @@ function LanguageRow({ code, isActive }: { code: LanguageCode; isActive: boolean
     >
       {/* The language is named in its own language, never translated. */}
       <span lang={code}>{LANGUAGE_LABELS[code]}</span>
-      {isActive && <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />}
+      {isActive && <BrandIcon name="check" className="h-4 w-4 shrink-0 text-primary" />}
     </button>
   );
 }
@@ -78,7 +78,7 @@ export default function SettingsPreferences() {
   const active: LanguageCode = isLanguageCode(raw) ? raw : DEFAULT_LANGUAGE;
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       <SettingsSection label={t('preferences.theme.title')} description={t('preferences.theme.description')}>
         <ThemeSelector />
       </SettingsSection>

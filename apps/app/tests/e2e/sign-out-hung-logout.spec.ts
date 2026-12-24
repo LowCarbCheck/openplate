@@ -66,7 +66,7 @@ async function openAccountSettings(page: Page): Promise<void> {
  */
 async function signOutAndTimeTheLeave(page: Page, leaveBudgetMs: number): Promise<number> {
   await openAccountSettings(page);
-  await page.locator('button:has(svg.lucide-log-out)').first().click();
+  await page.locator('button:has(svg[data-icon="log-out"])').first().click();
   const dialog = page.getByRole('alertdialog');
   await expect(dialog).toBeVisible();
   // THE READ HAS SETTLED when the box can be ticked, so the confirm is the real one.

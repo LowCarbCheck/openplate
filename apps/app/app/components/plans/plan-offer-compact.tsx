@@ -30,6 +30,7 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
 import { usePlanOffer } from '#app/hooks/use-plan-offer';
@@ -73,9 +74,9 @@ export function PlanOfferCompactView({ plans, placement, lead = null }: PlanOffe
       {lead !== null && <p className="text-xs text-muted-foreground">{lead}</p>}
       <p
         data-slot="plan-offer-price"
-        className={cn('text-sm font-semibold tabular-nums', fromPrice === null && 'invisible')}
+        className={cn('text-sm font-semibold', fromPrice === null && 'invisible')}
       >
-        {fromPrice === null ? EMPTY_LINE : t('plan.offer.from', { price: fromPrice })}
+        {fromPrice === null ? EMPTY_LINE : <Figures text={t('plan.offer.from', { price: fromPrice })} />}
       </p>
       <Button asChild className="w-full">
         <Link to={PLAN_PAGE_HREF}>{t('aiIntake.plansLink')}</Link>

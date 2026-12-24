@@ -15,6 +15,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '#app/lib/utils';
+import { Figures } from '#app/components/figures';
 
 export function TrialDaysLeftLine({
   daysLeft,
@@ -35,7 +36,7 @@ export function TrialDaysLeftLine({
   }
   return (
     <span className={cn('block', className)} data-slot="trial-days-left">
-      {t('account.allowance.trialDaysLeft', { count: daysLeft })}
+      <Figures text={t('account.allowance.trialDaysLeft', { count: daysLeft })} />
     </span>
   );
 }

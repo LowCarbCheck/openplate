@@ -38,7 +38,7 @@
  */
 import { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { featureNameKey } from '#app/components/plans/feature-gate';
 import { Button, buttonVariants } from '#app/components/ui/button';
@@ -57,7 +57,7 @@ const EMPTY_LINE = ' ';
 function gridClass(soldCount: number): string {
   if (soldCount >= 3) return 'grid grid-cols-1 gap-4 @3xl:grid-cols-3';
   if (soldCount === 2) return 'grid grid-cols-1 gap-4 @2xl:grid-cols-2';
-  return 'mx-auto grid max-w-xl grid-cols-1 gap-4';
+  return 'mx-auto grid max-w-2xl grid-cols-1 gap-4';
 }
 
 export interface TierListProps {
@@ -129,7 +129,7 @@ function ScanFigure({ row, isAccented }: { row: TierRowView; isAccented: boolean
         : <>
             <span
               data-slot="tier-figure"
-              className={cn('block text-5xl font-semibold leading-none tabular-nums', isAccented && 'text-primary')}
+              className={cn('block text-5xl font-semibold leading-none font-mono tabular-nums', isAccented && 'text-primary')}
             >
               {row.aiLimit}
             </span>
@@ -155,7 +155,7 @@ function FeatureList({ row }: { row: TierRowView }) {
     <span data-slot="tier-features" className="block space-y-1">
       {row.features.map((feature) => (
         <span key={feature} data-slot="tier-feature" data-feature={feature} className="flex items-start gap-2 text-sm">
-          <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <BrandIcon name="check" className="mt-0.5 size-4 shrink-0 text-primary" />
           <span className="block first-letter:uppercase">{t(featureNameKey(feature))}</span>
         </span>
       ))}
@@ -171,7 +171,7 @@ function PriceLine({ plan, isLead }: { plan: OfferPlan; isLead: boolean }) {
     <span
       data-slot="tier-price"
       data-plan-key={plan.key}
-      className={cn('block tabular-nums', isLead ? 'text-2xl font-semibold' : 'text-sm')}
+      className={cn('block font-mono tabular-nums', isLead ? 'text-2xl font-semibold' : 'text-sm')}
     >
       {t(plan.interval === 'year' ? 'plan.tiers.pricePerYear' : 'plan.tiers.pricePerMonth', {
         price: formatCents({ cents: plan.grossCents, currency: plan.currency, locale }),
@@ -239,7 +239,7 @@ function FreeStrip({ row }: { row: TierRowView }) {
       <span data-slot="tier-current" className={cn('text-xs font-medium text-primary', !row.isCurrent && 'hidden')}>
         {row.isCurrent ? t('plan.tiers.current') : EMPTY_LINE}
       </span>
-      <span data-slot="tier-limit" className="text-sm tabular-nums">
+      <span data-slot="tier-limit" className="text-sm">
         {row.aiLimit === null ?
           null
         : row.aiLimit === 0 ?
@@ -307,7 +307,7 @@ export function TierList({ rows, pickedTierId, canPick, onPick, onReveal }: Tier
                       onReveal?.();
                     }}
                   >
-                    {isPicked && <Check aria-hidden="true" />}
+                    {isPicked && <BrandIcon name="check" />}
                     {row.isCurrent ? t('plan.tiers.switchYearly') : t('plan.tiers.switchTo', { name: row.name })}
                   </Button>
                 </div>
@@ -342,7 +342,7 @@ export function TierList({ rows, pickedTierId, canPick, onPick, onReveal }: Tier
                     className: cn('h-11 w-full whitespace-normal md:h-11', isPicked && CHOSEN_PRESS_CLASS),
                   })}
                 >
-                  {isPicked && <Check className="size-4" aria-hidden="true" />}
+                  {isPicked && <BrandIcon name="check" className="size-4" />}
                   {isPicked ? t('plan.tiers.chosen', { name: row.name }) : t('plan.tiers.choose', { name: row.name })}
                 </span>
               </label>

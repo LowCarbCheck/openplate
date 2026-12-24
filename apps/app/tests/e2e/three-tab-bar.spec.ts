@@ -63,7 +63,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import { X_PROFILE_URL } from '#app/lib/brand';
+import { REPO_URL, projectSiteUrl } from '#app/lib/brand';
 
 import { BOTTOM_BAR } from './clip-baseline';
 import { EN } from './copy';
@@ -84,7 +84,7 @@ const MORE_TILE = '[data-slot="more-tile"]';
  * icon-only key before M259. A glyph rather than a name, because the key carried only an
  * `aria-label` and the door carries visible words, and one reader has to see both.
  */
-const CAMERA_CONTROL = ':is(a, button):has(svg.lucide-camera)';
+const CAMERA_CONTROL = ':is(a, button):has(svg[data-icon="camera"])';
 
 /** Half a CSS pixel: a flex row splits a phone width into boxes that end on fractional pixels. */
 const EDGE_TOLERANCE_PX = 0.5;
@@ -361,16 +361,29 @@ test('More opens a bottom sheet of six tiles under a Settings row, with no plan 
   await expect(tiles, 'six tiles, one per page the bar does not carry').toHaveCount(MORE_TILE_LABELS.length);
   const names = await tiles.evaluateAll((links) => links.map((link) => (link.textContent ?? '').trim()));
   expect(names, 'the tiles, top left to bottom right').toEqual([...MORE_TILE_LABELS]);
-  // Eight ways out in all: the six tiles, the Settings row and the X profile. Nothing else is a link in here.
-  await expect(sheet.getByRole('link'), 'the tiles, the Settings row and the X profile, and nothing else').toHaveCount(
-    MORE_TILE_LABELS.length + 2,
+  // Nine ways out in all: the six tiles, the Settings row and the two project links. Nothing else is a link in here.
+  await expect(sheet.getByRole('link'), 'the tiles, the Settings row and two links out, and nothing else').toHaveCount(
+    MORE_TILE_LABELS.length + 3,
   );
-  // THE X PROFILE is the one way out of the app. Exactly one row carries the external slot, it
-  // points at the project's profile, and it opens in a new tab. A removed row leaves a count of 0.
+  // THE TWO LINKS OUT OF THE APP, the site and the source code, each in a new tab. They stand below
+  // the tiles, side by side on one line, and each is a thumb's size although it is drawn small.
   const external = sheet.locator('[data-slot="more-external"]');
-  await expect(external, 'exactly one external row in the sheet').toHaveCount(1);
-  await expect(external, 'the external row points at the X profile').toHaveAttribute('href', X_PROFILE_URL);
-  await expect(external, 'and opens it in a new tab').toHaveAttribute('target', '_blank');
+  const ways = await external.evaluateAll((links) =>
+    links.map((link) => {
+      const { top, height } = link.getBoundingClientRect();
+      return { href: link.getAttribute('href'), target: link.getAttribute('target'), top, height };
+    }),
+  );
+  expect(ways.map(({ href, target }) => ({ href, target })), 'the site, then the source code').toEqual([
+    { href: projectSiteUrl('en', '/'), target: '_blank' },
+    { href: REPO_URL, target: '_blank' },
+  ]);
+  expect(new Set(ways.map(({ top }) => top)).size, 'both on one line').toBe(1);
+  for (const { href, height } of ways) {
+    expect(Math.round(height), `the link to ${href} is ${height} px tall`).toBeGreaterThanOrEqual(TOUCH_TARGET_PX);
+  }
+  const lowestTile = await tiles.last().evaluate((tile) => tile.getBoundingClientRect().bottom);
+  expect(ways[0]?.top ?? 0, 'the links stand below the tiles').toBeGreaterThanOrEqual(lowestTile);
 
   // SETTINGS IS IN HERE SINCE M259, the rest of the configuration is not. By name and by address,
   // so a renamed row cannot slip through either.

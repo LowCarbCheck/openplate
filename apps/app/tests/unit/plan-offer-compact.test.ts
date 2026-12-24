@@ -12,10 +12,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement, type ReactElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 
 import { withI18n } from './trends-i18n-harness';
+import { renderUnwrapped } from './unwrap-figures';
 import { PlanOfferCompactView } from '../../app/components/plans/plan-offer-compact';
 import { NoAiIntakeNotice } from '../../app/components/add/no-ai-intake-notice';
 import { isFixedByPayment } from '../../app/components/add/use-ai-connection';
@@ -29,7 +29,7 @@ const OFFER = planOfferSchema.parse(fixtureOffer);
 const CARD = 'data-slot="plan-offer-compact"';
 
 function render(element: ReactElement): string {
-  return renderToStaticMarkup(createElement(MemoryRouter, null, withI18n(element)));
+  return renderUnwrapped(createElement(MemoryRouter, null, withI18n(element)));
 }
 
 /** The class list of the price line. */

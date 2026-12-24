@@ -17,7 +17,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FieldError } from '#app/components/field-error';
-import { fastingChipClass } from '#app/components/fasting/chip-class';
+import { choiceChipClass } from '#app/lib/choice-class';
 import { SubmitButton } from '#app/components/submit-button';
 import { Label } from '#app/components/ui/label';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
@@ -108,7 +108,7 @@ export function EndFastSheet({
                   // mistake, and there is no fourth "actually, nothing" chip
                   // to tap instead.
                   onClick={() => setMood(mood === candidate ? null : candidate)}
-                  className={fastingChipClass(mood === candidate)}
+                  className={choiceChipClass(mood === candidate)}
                 >
                   {t(`fasting.end.mood.${candidate}`)}
                 </button>
@@ -129,7 +129,7 @@ export function EndFastSheet({
               // `ui/button` draw (DESIGN.md section 5). It was 16px, the old
               // card radius, which made one textarea rounder than the
               // sheet's own buttons.
-              className="w-full resize-none border border-input bg-card px-3 py-2 text-base outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-full resize-none border border-input bg-transparent dark:bg-muted/40 px-3 py-2 text-base outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             />
             <FieldError id={`${NOTE_FIELD_ID}-error`} errors={noteErrors} />
           </div>

@@ -17,7 +17,8 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExternalLink, Upload } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import { numberLocale } from '#app/i18n/date-locale';
@@ -206,7 +207,7 @@ export function YazioImportSection() {
           className="text-primary underline underline-offset-4"
         >
           {t('settings.data.yazio.guideLink')}
-          <ExternalLink className="ml-1 inline h-3 w-3 align-baseline" aria-hidden="true" />
+          <BrandIcon name="external-link" className="ml-1 inline h-3 w-3 align-baseline" />
         </a>
       </p>
       <input
@@ -227,11 +228,11 @@ export function YazioImportSection() {
         disabled={isWriting}
         onClick={() => fileInputRef.current?.click()}
       >
-        <Upload />
+        <BrandIcon name="upload" />
         {t('settings.data.yazio.pickButton')}
       </Button>
       {state.kind === 'error' && (
-        <p role="alert" data-slot="yazio-error" className="text-xs text-destructive">
+        <p role="alert" data-slot="yazio-error" className="text-xs text-destructive-ink">
           {t(ERROR_KEYS[state.error])}
         </p>
       )}
@@ -271,11 +272,11 @@ function YazioPreview({
     <div data-slot="yazio-preview" className="space-y-2">
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
         <dt className="text-muted-foreground">{t('settings.data.yazio.preview.entries')}</dt>
-        <dd data-slot="yazio-entry-count" className="tabular-nums">
+        <dd data-slot="yazio-entry-count" className="font-mono tabular-nums">
           {formatCount(report.entryCount)}
         </dd>
         <dt className="text-muted-foreground">{t('settings.data.yazio.preview.days')}</dt>
-        <dd data-slot="yazio-day-count" className="tabular-nums">
+        <dd data-slot="yazio-day-count" className="font-mono tabular-nums">
           {formatCount(report.dayCount)}
         </dd>
         {report.firstDay !== null && report.lastDay !== null && (
@@ -289,7 +290,7 @@ function YazioPreview({
         {weighInPlan !== null && (
           <>
             <dt className="text-muted-foreground">{t('settings.data.yazio.preview.weighIns')}</dt>
-            <dd data-slot="yazio-weigh-in-count" className="tabular-nums">
+            <dd data-slot="yazio-weigh-in-count" className="font-mono tabular-nums">
               {formatCount(weighInPlan.weighIns.length)}
             </dd>
           </>
@@ -297,7 +298,7 @@ function YazioPreview({
         {weighInPlan !== null && weighInPlan.firstKg !== null && weighInPlan.lastKg !== null && (
           <>
             <dt className="text-muted-foreground">{t('settings.data.yazio.preview.weightRange')}</dt>
-            <dd data-slot="yazio-weight-range" className="tabular-nums">
+            <dd data-slot="yazio-weight-range" className="font-mono tabular-nums">
               {t('settings.data.yazio.preview.weightRangeValue', {
                 first: formatKg(weighInPlan.firstKg),
                 last: formatKg(weighInPlan.lastKg),
@@ -308,7 +309,7 @@ function YazioPreview({
       </dl>
       {preview.overlapDays > 0 && (
         <p data-slot="yazio-overlap" className="text-xs text-muted-foreground">
-          {t('settings.data.yazio.overlap', { count: preview.overlapDays })}
+          <Figures text={t('settings.data.yazio.overlap', { count: preview.overlapDays })} />
         </p>
       )}
       {skippedReasons.map((reason) => (
@@ -318,12 +319,12 @@ function YazioPreview({
       ))}
       {weightSkippedCount > 0 && (
         <p data-slot="yazio-weight-skipped" className="text-xs text-muted-foreground">
-          {t('settings.data.yazio.skipped.implausibleWeight', { count: weightSkippedCount })}
+          <Figures text={t('settings.data.yazio.skipped.implausibleWeight', { count: weightSkippedCount })} />
         </p>
       )}
       {weighInPlan !== null && weighInPlan.alreadyLoggedDays > 0 && (
         <p data-slot="yazio-weight-already-logged" className="text-xs text-muted-foreground">
-          {t('settings.data.yazio.skipped.weightAlreadyLogged', { count: weighInPlan.alreadyLoggedDays })}
+          <Figures text={t('settings.data.yazio.skipped.weightAlreadyLogged', { count: weighInPlan.alreadyLoggedDays })} />
         </p>
       )}
       {!hasAnythingToWrite(preview) && (

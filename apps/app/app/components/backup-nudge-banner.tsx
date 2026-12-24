@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Download, X } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
 import { hasServerCopyOfTheDiary, shouldShowBackupNudge } from '#app/lib/backup-nudge';
@@ -74,9 +75,9 @@ export function BackupNudgeBanner({
         className,
       )}
     >
-      <Download className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <BrandIcon name="download" className="mt-0.5 h-4 w-4 shrink-0" />
       <span className="flex-1">
-        {message}{' '}
+        <Figures text={message} />{' '}
         <Link to="/settings/data#your-data" className="underline underline-offset-2 hover:no-underline">
           {t('banners.backupExportNow')}
         </Link>
@@ -87,7 +88,7 @@ export function BackupNudgeBanner({
         onClick={() => setIsDismissed(true)}
         className="shrink-0 p-0.5 text-accent-amber/70 hover:text-accent-amber"
       >
-        <X className="h-4 w-4" />
+        <BrandIcon name="close" className="h-4 w-4" />
       </button>
     </output>
   );

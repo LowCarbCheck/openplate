@@ -77,7 +77,7 @@ export function InsightsTabStrip({
       role="tablist"
       aria-label={t('trends.title')}
       data-slot="insights-tab-strip"
-      className="grid grid-cols-4 gap-1 border bg-card p-1 @3xl:w-fit @3xl:[grid-template-columns:repeat(4,minmax(8rem,1fr))]"
+      className="grid grid-cols-4 gap-1 border bg-card p-1"
     >
       {INSIGHTS_TABS.map((tab) => {
         const isActive = tab === active;
@@ -94,8 +94,8 @@ export function InsightsTabStrip({
               // Turkish ones need more than a quarter of a 360px phone, and a
               // navigation label that ends in an ellipsis is a navigation
               // label nobody can read. They wrap, or they hyphenate.
-              'hyphens-auto break-words text-xs font-medium leading-tight transition-colors',
-              isActive ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+              'hyphens-auto break-words text-xs font-medium leading-tight transition-colors sm:text-sm',
+              isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
             )}
           >
             {t(TAB_LABEL_KEYS[tab])}

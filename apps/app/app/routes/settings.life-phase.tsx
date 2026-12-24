@@ -36,7 +36,7 @@ import { todayInTimezone } from '#app/lib/user-days';
 import { redirectWithLocalToast } from '#app/lib/client-toast';
 import { trackGoalsSaved } from '#app/lib/matomo-events';
 import { cn } from '#app/lib/utils';
-import { settingsChipClass } from '#app/components/settings/chip-class';
+import { choiceChipClass } from '#app/lib/choice-class';
 import {
   getLocalBodyMetrics,
   getLocalProfileGoals,
@@ -139,11 +139,11 @@ export async function clientAction({ request }: Route.ClientActionArgs) {
  * It used to be a SECOND copy of the recipe, which is how a chip on this page
  * slowly stops looking like a chip on `/settings/profile`; M243 spec 06 made
  * the neutral fill a decision in one place, so this file reads
- * `settingsChipClass` and adds only the pointer, because these chips are
+ * `choiceChipClass` and adds only the pointer, because these chips are
  * labels wrapping a radio rather than buttons (DESIGN.md sections 2 and 11).
  */
 function chipClass(isSelected: boolean): string {
-  return cn(settingsChipClass(isSelected), 'cursor-pointer');
+  return cn(choiceChipClass(isSelected), 'cursor-pointer');
 }
 
 function LifePhaseSection({ metrics, today }: { metrics: BodyMetrics; today: string }) {
@@ -234,7 +234,7 @@ export default function SettingsLifePhase({ loaderData }: Route.ComponentProps) 
   const { bodyMetrics, today } = loaderData;
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       {/* KEYED off the stored record, for the same reason the body metrics card
           is: the chips and the dates are seeded once from the store, so only a
           remount can show what a save just wrote. The key moves when the STORE

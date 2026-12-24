@@ -90,7 +90,7 @@ describe('the availability notice', () => {
     // the iOS instructions travel through `<Trans>` with two emphasised
     // fragments spliced in, so the catalog string never appears verbatim, and
     // the wording belongs to wordsmith rather than to this test.
-    assert.ok(markup.includes('lucide-share'), markup);
+    assert.ok(markup.includes('data-icon="share"'), markup);
   });
 
   it('the control: the same controls on a ready page draw no install step', () => {
@@ -102,7 +102,7 @@ describe('the availability notice', () => {
         }),
       ),
     );
-    assert.equal(markup.includes('lucide-share'), false, markup);
+    assert.equal(markup.includes('data-icon="share"'), false, markup);
   });
 });
 

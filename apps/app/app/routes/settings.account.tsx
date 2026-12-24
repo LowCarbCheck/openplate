@@ -32,7 +32,8 @@ import type { FormEvent } from 'react';
 import { useLoaderData } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import { Loader2, LogOut, RefreshCw, Trash2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { CONFIG } from '#app/config';
 import { DeleteAccountNotes } from '#app/components/delete-account-notes';
@@ -178,7 +179,7 @@ export default function SettingsAccount() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       {/* The operator's notice, above everything: it is the one message on
           this page that did not come from us, and it may be the only warning
           somebody gets that their instance is moving or closing. */}
@@ -387,7 +388,7 @@ function IdentityCard({
         </div>
         {message !== null && <FormMessageLine message={message} />}
         <Button type="submit" className="h-11 w-full sm:w-auto" disabled={isBusy}>
-          {isBusy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+          {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
           {t('account.name.save')}
         </Button>
       </form>
@@ -489,7 +490,7 @@ function AllowanceCard({
           snapshot's quota already in it, so nothing below it moves. A scan
           trial has no window to restart, so it draws none. */}
       {allowance.limit > 0 && trialScans === null && resetLine !== null && (
-        <p className="text-sm text-muted-foreground">{resetLine}</p>
+        <p className="text-sm text-muted-foreground"><Figures text={resetLine} /></p>
       )}
       {/* THE DATE, BESIDE THE NUMBER IT BOUNDS. A DATE and not a phrase: "in
           3 days" is a sentence baked in one language and computed against
@@ -499,8 +500,8 @@ function AllowanceCard({
       {expiresAt !== null && (
         <p className="text-sm text-muted-foreground">
           {door.kind === 'allowance-ended' ?
-            t('account.allowance.expired', { date: formatNumericDate(expiresAt, i18n.language) })
-          : t('account.allowance.expires', { date: formatNumericDate(expiresAt, i18n.language) })}
+            <Figures text={t('account.allowance.expired', { date: formatNumericDate(expiresAt, i18n.language) })} />
+          : <Figures text={t('account.allowance.expires', { date: formatNumericDate(expiresAt, i18n.language) })} />}
         </p>
       )}
       {/* THE SENTENCE THAT USED TO NAME A PERSON WHO MAY NOT EXIST. On an
@@ -611,7 +612,7 @@ function InviteFormCard({ invitesLeft }: { invitesLeft: number }) {
       {/* The count is the second line the header used to carry, and a section
           takes one description, so it opens the box instead. */}
       <p className="text-sm text-muted-foreground">
-        {invitesLeft === 0 ? t('account.invites.none') : t('account.invites.left', { left: invitesLeft })}
+        {invitesLeft === 0 ? t('account.invites.none') : <Figures text={t('account.invites.left', { left: invitesLeft })} />}
       </p>
       <form className="space-y-3" onSubmit={(event) => void handleSubmit(event)}>
         <div className="space-y-2">
@@ -630,7 +631,7 @@ function InviteFormCard({ invitesLeft }: { invitesLeft: number }) {
         {/* DISABLED AT ZERO, and still refused by the service if a client
             believed otherwise: `invitesLeft` is drawn, never trusted. */}
         <Button type="submit" className="h-11 w-full sm:w-auto" disabled={isBusy || invitesLeft === 0}>
-          {isBusy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+          {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
           {t('account.invites.send')}
         </Button>
       </form>
@@ -693,7 +694,7 @@ function ChangePasswordCard() {
       {message !== null && <FormMessageLine message={message} />}
       {!isOpen ?
         <Button type="button" variant="outline" className="h-11 w-full sm:w-auto" onClick={() => setIsOpen(true)}>
-          <RefreshCw className="h-4 w-4" aria-hidden="true" /> {t('account.password.open')}
+          <BrandIcon name="key" className="h-4 w-4" /> {t('account.password.open')}
         </Button>
       : <form {...getFormProps(form)} className="space-y-4">
           <div className="space-y-2">
@@ -715,7 +716,7 @@ function ChangePasswordCard() {
           />
           <div className="flex flex-col gap-2 sm:flex-row">
             <Button type="submit" className="h-11" disabled={isBusy}>
-              {isBusy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
               {t('account.password.submit')}
             </Button>
             <Button type="button" variant="ghost" className="h-11" onClick={() => setIsOpen(false)}>
@@ -781,7 +782,7 @@ function DangerZoneCard({ accountEmail, plansAvailable }: { accountEmail: string
           visible. `data-diary` names which of the two sentences is on screen,
           so a browser check can tell them apart without pinning wording. */}
       <Button type="button" variant="outline" className="h-11 w-full sm:w-auto" onClick={() => openSignOutDialog()}>
-        <LogOut className="h-4 w-4" aria-hidden="true" /> {t('account.signOut.cta')}
+        <BrandIcon name="log-out" className="h-4 w-4" /> {t('account.signOut.cta')}
       </Button>
       <p className="text-xs text-muted-foreground" data-diary={signOutClosesTheDiary ? 'account' : 'device'}>
         {signOutClosesTheDiary ? t('account.signOut.noteManaged') : t('account.signOut.note')}
@@ -790,7 +791,7 @@ function DangerZoneCard({ accountEmail, plansAvailable }: { accountEmail: string
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button type="button" variant="destructive" className="h-11 w-full sm:w-auto">
-            <Trash2 className="h-4 w-4" aria-hidden="true" /> {t('account.delete.cta')}
+            <BrandIcon name="trash" className="h-4 w-4" /> {t('account.delete.cta')}
           </Button>
         </AlertDialogTrigger>
         <AlertDialogContent>
@@ -814,7 +815,7 @@ function DangerZoneCard({ accountEmail, plansAvailable }: { accountEmail: string
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isBusy}>{t('sync.cancel')}</AlertDialogCancel>
             <Button variant="destructive" disabled={isBusy || passphrase === ''} onClick={() => void handleDelete()}>
-              {isBusy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
               {t('account.delete.confirmCta')}
             </Button>
           </AlertDialogFooter>

@@ -118,6 +118,13 @@
     "at": "2026-09-14",
     "it": "Attivi"
   },
+  "0167b3d83ef201ba": {
+    "en": "Open <file>{{place}}</file> and paste the second block into the file. If the file lists other servers, add only the <name>{{name}}</name> section. Replace both <file>/path/to/</file> parts with your own paths, then restart <name>{{app}}</name>.",
+    "path": "common:mcpSettings.guide.steps.pasteWithPaths",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Apri <file>{{place}}</file> e incolla il secondo blocco nel file. Se il file elenca altri server, aggiungi solo la sezione <name>{{name}}</name>. Sostituisci entrambe le parti <file>/path/to/</file> con i tuoi percorsi, poi riavvia <name>{{app}}</name>."
+  },
   "017f20fd22a03976": {
     "en": "Paste a key manually instead",
     "path": "common:oauth.callback.manualInstead",
@@ -135,9 +142,9 @@
   "01a1fd0e49c017f9": {
     "en": "Eating and targets",
     "path": "common:settings.groups.nutrition",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
-    "it": "Alimentazione e obiettivi"
+    "it": "Alimentazione e digiuno"
   },
   "01a79c9f22e2f515": {
     "en": "Their key has changed",
@@ -152,6 +159,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "La tua chiave pubblica"
+  },
+  "020ea746a957d8b5": {
+    "en": "The program reads the backup file on your computer. It sends nothing to openplate.",
+    "path": "common:mcpSettings.facts.bridge",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il programma legge il tuo file di backup e aggiunge voci solo in quel file. Il diario in questa app non cambia."
   },
   "021217ce375f0977": {
     "en": "Anything they already viewed may remain on their device.",
@@ -208,6 +222,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-04",
     "it": "Non è stato possibile preparare quella foto su questo dispositivo. Scattala in formato JPEG, oppure scegli un'altra foto."
+  },
+  "027fd43866adbcf6": {
+    "en": "Check-in",
+    "path": "common:mcpSettings.inbox.kinds.body_checkin",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Check-in"
   },
   "0284e38b28a6db40": {
     "en": "Restoring…",
@@ -391,6 +412,13 @@
     "at": "2026-09-14",
     "it": "Un macronutriente sconosciuto per una voce non aggiunge nulla al totale di quel giorno, quindi un totale basso può indicare dati sconosciuti invece di poco cibo consumato. Allo studio viene indicato di leggere il conteggio delle voci accanto a ogni totale."
   },
+  "0430e624b40db109": {
+    "en": "Dairy",
+    "path": "common:patterns.signals.dairy",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Latticini"
+  },
   "0474c34b04198857": {
     "en": "Applied",
     "path": "common:scan.review.match.applied",
@@ -496,6 +524,13 @@
     "at": "2026-09-14",
     "it": "Scegline uno o entrambi, oppure registra semplicemente ciò che mangi. Puoi modificarlo in qualsiasi momento nelle Impostazioni."
   },
+  "0533ed7c1afa1b5c": {
+    "en": "Read the shared pantry",
+    "path": "common:mcpSettings.tokens.scopeWords.pantryRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere la dispensa nella copia"
+  },
   "0538aef05225f141": {
     "en": "Leave out then retest",
     "path": "common:experiments.modes.retest",
@@ -513,9 +548,9 @@
   "05654ad50be05d33": {
     "en": "Allergies",
     "path": "common:household.tabs.allergies",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Allergie"
+    "it": "Profili"
   },
   "057c23a6d15cab39": {
     "en": "today",
@@ -523,6 +558,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-10",
     "it": "oggi"
+  },
+  "0587005c3d8e8262": {
+    "en": "Open <file>{{file}}</file> on your computer. Create the file if it does not exist.",
+    "path": "common:mcpSettings.guide.steps.openFile",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Apri <file>{{file}}</file> sul tuo computer. Crea il file se non esiste."
   },
   "058bf3b9d6e00040": {
     "en": "Analyzing your plate…",
@@ -548,9 +590,9 @@
   "05d559ba57632d30": {
     "en": "{{title}}, that one is yours now.",
     "path": "common:awards.note",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-18",
-    "it": "{{title}}, adesso questo è tuo."
+    "it": "Nuovo nei tuoi progressi: {{title}}"
   },
   "05e48bfdcc349351": {
     "en": "Name is required",
@@ -593,6 +635,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-05",
     "it": "Un giorno esaurito di scansioni IA ora rimanda ai piani, se disponibili."
+  },
+  "06b47064ed369d8b": {
+    "en": "\"What did I eat yesterday, and how much protein was in it?\"",
+    "path": "common:mcpSettings.guide.tryIt.vault",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "\"Cosa ho mangiato ieri e quante proteine c'erano?\""
   },
   "06ba4b71275b28f4": {
     "en": "Fiber",
@@ -642,6 +691,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Generazioni di chiavi memorizzate: {{generations}}. Viene tentata ciascuna di esse quando si apre un contributo, così nulla di ciò che è stato sigillato con una chiave precedente va perso."
+  },
+  "0749c4bb7ff9cdfb": {
+    "en": "For example: evening dairy",
+    "path": "common:experiments.subjectPlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Per esempio: latticini serali"
   },
   "076c4b8449e9ba84": {
     "en": "No entries logged this week yet.",
@@ -769,6 +825,13 @@
     "at": "2026-09-30",
     "it": "Un'istanza chiusa può reindirizzare le proprie persone a un nuovo indirizzo."
   },
+  "082bf6d20d16741e": {
+    "en": "You have no calorie goal yet. Set one below to see a bar.",
+    "path": "common:settings.mainGoal.noTargetHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Non hai ancora un obiettivo calorico. Impostane uno sotto per vedere una barra."
+  },
   "0843bb8c4a6a226f": {
     "en": "Outline: total carbs, the gap is fiber and sugar alcohols",
     "path": "common:trends.legend.totalCarbs",
@@ -804,6 +867,13 @@
     "at": "2026-09-14",
     "it": "Nutrienti"
   },
+  "08b7f034e969a5df": {
+    "en": "Read every line before you trust it with a day of your eating. Fork it, change it, ship it in something of your own. The license asks for the copyright notice and nothing else.",
+    "path": "common:landing.features.source.body",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Leggi ogni riga prima di affidarle una giornata della tua alimentazione. Creane un fork, modificalo, distribuiscilo in un tuo progetto. La licenza richiede solo la nota di copyright."
+  },
   "08c347bbeffebe97": {
     "en": "The Goals tab now shows how often you met each goal.",
     "path": "releases:v0_35_0.added.05",
@@ -817,6 +887,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-20",
     "it": "Aggiunte"
+  },
+  "08fbe7df0f65cb2e": {
+    "en": "Draft changes to your own pantry for your approval",
+    "path": "common:mcpSettings.tokens.scopeWords.pantryWrite",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Preparare bozze di modifiche alla tua dispensa da approvare"
   },
   "090c82971e61b219": {
     "en": "products.json is missing. Pick it together with days.json.",
@@ -1056,6 +1133,20 @@
     "at": "2026-09-14",
     "it": "Se quell'indirizzo può essere invitato, l'invito è in arrivo. Rispondiamo sempre nello stesso modo, così nessuno può usare questa funzione per scoprire chi è già registrato."
   },
+  "0a9b01f6d6dd01b0": {
+    "en": "Write inbox",
+    "path": "common:mcpSettings.inbox.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Posta delle scritture"
+  },
+  "0a9da35400ce2b63": {
+    "en": "Manage family vault",
+    "path": "common:labelCheck.manageHouseholdLink",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Gestisci la cassaforte di famiglia"
+  },
   "0aa2773c87949a89": {
     "en": "Sent in the address: {{parameters}}.",
     "path": "common:research.join.queryString.parameters",
@@ -1090,6 +1181,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Persone con cui condividi"
+  },
+  "0ac4afccfef97aaa": {
+    "en": "A food lookup sends the food's name to lowcarbcheck.org. Nothing goes to openplate.",
+    "path": "common:mcpSettings.facts.bridgeLookup",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Una ricerca invia il nome dell'alimento a lowcarbcheck.org. Nulla viene inviato a openplate."
   },
   "0ac9a3ad551dcade": {
     "en": "Checking what fits...",
@@ -1224,6 +1322,20 @@
     "at": "2026-10-01",
     "it": "ricette"
   },
+  "0bd0a61751b4f942": {
+    "en": "Your synced diary is encrypted. The operator of the server keeps a backup key for password resets, and that key lets the operator read your diary.",
+    "path": "common:mcpSettings.facts.recovery",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il tuo diario sincronizzato è cifrato. Il gestore del server conserva una chiave di backup per reimpostare la password, e quella chiave gli consente di leggere il tuo diario."
+  },
+  "0be2b24d84be2e31": {
+    "en": "Stored in this encrypted household vault, without an account or email. If you publish an agent view for AI agents, it includes this profile.",
+    "path": "common:household.allergies.dependentHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Archiviato in questa cassaforte di famiglia cifrata, senza account né email. Gli agenti IA lo vedono solo se un adulto include i profili familiari nella propria vista agente."
+  },
   "0be36769d1701f27": {
     "en": "Create an API key in the <providerLink>{{provider}} console</providerLink>.",
     "path": "common:settingsAi.quickstart.step2",
@@ -1280,6 +1392,13 @@
     "at": "2026-12-22",
     "it": "Permessi"
   },
+  "0c8669fe76e68cf0": {
+    "en": "A single token cannot access both the diary and the family vault.",
+    "path": "common:mcpSettings.tokens.scopeMixError",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un singolo token non può accedere contemporaneamente al diario e alla cassaforte di famiglia."
+  },
   "0c93e15fbea8efef": {
     "en": "The fingerprint they read out",
     "path": "common:sharing.grant.fingerprintLabel",
@@ -1300,6 +1419,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Oppure metti una stella al codice sorgente su GitHub, con licenza MIT"
+  },
+  "0ca13e8ac879ae57": {
+    "en": "Treat it like a password: never share it or commit it to a repository.",
+    "path": "common:mcpSettings.guide.tokenIsSecret",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Trattalo come una password: non condividerlo mai e non salvarlo in un repository."
   },
   "0ca9264e6a98698f": {
     "en": "Widerruf bestätigen",
@@ -1391,6 +1517,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-22",
     "it": "Info su openplate"
+  },
+  "0e018edd6ef34ca3": {
+    "en": "A token never opens both. A family vault token reads the pantry in the copy, even your own. It cannot read your diary.",
+    "path": "common:mcpSettings.tokens.familyBoundaryHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token non apre mai entrambi. Un token per la cassaforte di famiglia legge la dispensa nella copia, anche la tua. Non può leggere il tuo diario."
   },
   "0e12e84a78cadc30": {
     "en": "71 and over",
@@ -1504,6 +1637,13 @@
     "at": "2026-09-14",
     "it": "Il numero di inviti rimasti."
   },
+  "0ef85f4156645a8f": {
+    "en": "Read the pantry in the copy",
+    "path": "common:mcpSettings.tokens.scopeWords.pantryRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere la dispensa nella copia"
+  },
   "0f12e73b2ae6c084": {
     "en": "Photo identification will stop working until you reconnect a provider.",
     "path": "common:settingsAi.disconnect.stops",
@@ -1580,6 +1720,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Questo server non ha una corsia di ricerca, quindi non è stato ritirato nulla. Stai ancora contribuendo qui."
+  },
+  "0fc27605b3e63eb3": {
+    "en": "Meal",
+    "path": "common:mcpSettings.inbox.kinds.meal",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Pasto"
   },
   "0fd0a17361ef94b0": {
     "en": "Large ({{grams}} g)",
@@ -1679,6 +1826,13 @@
     "at": "2026-09-14",
     "it": "Questo link di invito non sembra corretto"
   },
+  "10d2f0ca43daceb9": {
+    "en": "A token opens either your personal diary or the family vault, never both.",
+    "path": "common:mcpSettings.facts.tokens",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token apre il tuo diario oppure la cassaforte di famiglia, mai entrambi."
+  },
   "10e20d0c9ff1ca8b": {
     "en": "Administrators",
     "path": "common:admin.filter.views.administrators",
@@ -1727,6 +1881,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-22",
     "it": "Nessuna voce in sospeso nella posta in arrivo scritture."
+  },
+  "1112139e229aa266": {
+    "en": "Create a separate token for each app so you can revoke them individually.",
+    "path": "common:mcpSettings.tokens.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Crea un token separato per ogni app, così puoi revocarli singolarmente."
+  },
+  "11153a9d38296251": {
+    "en": "ChatGPT cannot run local programs. Use it for food lookups, or pick another app for offline access.",
+    "path": "common:mcpSettings.guide.unsupported.chatgptLocal",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "ChatGPT non può eseguire programmi locali. Usalo per cercare alimenti, oppure scegli un'altra app per l'accesso offline."
   },
   "112366af51611141": {
     "en": "This server has limits.",
@@ -1811,6 +1979,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "La tua foto viene letta una volta per identificare cosa c'è nel piatto, e non viene conservata. In seguito resta solo su questo dispositivo, così puoi rivederla nella voce del diario. Puoi disattivare questa opzione o cancellarla in qualsiasi momento sotto Dati e backup nelle impostazioni."
+  },
+  "11e3d9500ba1ddc1": {
+    "en": "Read your meals and goals",
+    "path": "common:mcpSettings.tokens.scopeWords.diaryRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere i tuoi pasti"
   },
   "11eb828c2a240873": {
     "en": "Recover your diary · openplate",
@@ -2001,6 +2176,13 @@
     "at": "2026-09-14",
     "it": "Questo link appartiene a un'altra istanza di openplate. Aprilo lì."
   },
+  "137410a8371243f5": {
+    "en": "Share pantry items, family recipes, a shopping list, and family profiles with up to 6 adults.",
+    "path": "common:household.intro",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Condividi elementi della dispensa, ricette di famiglia, una lista della spesa e i profili familiari con un massimo di 6 adulti."
+  },
   "1379585e7ce7943a": {
     "en": "Join {{name}}",
     "path": "common:connectGateway.confirm.join",
@@ -2176,6 +2358,13 @@
     "at": "2026-09-14",
     "it": "{{value}} g carboidrati netti"
   },
+  "14dfeec63e899ffb": {
+    "en": "Up to {{max}} adult accounts. Removing an adult immediately rotates the key of the family vault.",
+    "path": "common:household.members.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Fino a {{max}} account adulti. La rimozione di un adulto ruota immediatamente la chiave della cassaforte di famiglia."
+  },
   "14ed89177f09aa9f": {
     "en": "This data is PSEUDONYMISED, not anonymous: each participant is a stable pseudonym rather than a name, and anyone holding a second dataset about the same people may be able to re-identify them by joining on it.",
     "path": "common:research.export.pseudonymisedNotice",
@@ -2232,12 +2421,26 @@
     "at": "2026-09-14",
     "it": "Disconnettiti prima di cambiare provider."
   },
+  "1592809ac270edb5": {
+    "en": "Publish agent view",
+    "path": "common:mcpSettings.agentView.publish",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Pubblica la vista agente"
+  },
   "1598c706bd099dea": {
     "en": "The \"today\" shortcut on a past day fits the date bar again.",
     "path": "releases:v0_45_0.fixed.05",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-23",
     "it": "La scorciatoia \"oggi\" in un giorno passato rientra di nuovo nella barra della data."
+  },
+  "159c55229a728ed9": {
+    "en": "Read family names, allergies, and life phase",
+    "path": "common:mcpSettings.tokens.scopeWords.householdRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere i profili familiari inclusi"
   },
   "15ad7e2c464e8c40": {
     "en": "Calories",
@@ -2323,6 +2526,13 @@
     "at": "2026-09-18",
     "it": "Primo digiuno"
   },
+  "1687cb6a496dd5a8": {
+    "en": "A local program reads your backup file and can add entries to it. No openplate server is used.",
+    "path": "common:mcpSettings.guide.sources.local.body",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un programma locale legge il tuo file di backup e può aggiungervi voci. Non viene utilizzato alcun server openplate."
+  },
   "16b369ae0a9fbd69": {
     "en": "This instance",
     "path": "common:settingsAi.provider.managed",
@@ -2393,6 +2603,13 @@
     "at": "2026-09-24",
     "it": "Voci da aggiungere"
   },
+  "175edc057ae5dce0": {
+    "en": "A token for \"{{diary}}\" can read meals, experiments, and included check-ins. A token for \"{{family}}\" can read the pantry, and included family profiles and recipes. The permissions you pick set the limit.",
+    "path": "common:mcpSettings.agentView.contents.readers",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token per \"{{diary}}\" può leggere i pasti, gli esperimenti e i check-in inclusi. Un token per \"{{family}}\" può leggere la dispensa, e i profili familiari e le ricette inclusi. Le autorizzazioni scelte fissano il limite."
+  },
   "17629b70eed5550e": {
     "en": "May contain celery",
     "path": "common:cautions.mayContain.celery",
@@ -2442,6 +2659,13 @@
     "at": "2026-12-21",
     "it": "5 · Pezzi morbidi"
   },
+  "17ecee1cd56dcff5": {
+    "en": "Dissolve family vault",
+    "path": "common:household.dissolve.confirm",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Sciogli la cassaforte di famiglia"
+  },
   "17f1b3642448fb89": {
     "en": "Backup imported. Your diary now includes the imported data.",
     "path": "common:settings.data.importSuccess",
@@ -2466,9 +2690,9 @@
   "18134c2d90b9e4f4": {
     "en": "from your targets",
     "path": "common:diary.drilldown.derivedTag",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
-    "it": "dai tuoi obiettivi"
+    "it": "calcolato"
   },
   "18170aef1d4fda7d": {
     "en": "Pregnant or breastfeeding?",
@@ -2603,6 +2827,13 @@
     "at": "2026-10-10",
     "it": "Prima i meno recenti"
   },
+  "190ff876285e7dfb": {
+    "en": "Account #{{id}} will lose access immediately and the family vault will be re-encrypted under key version {{nextVersion}} for remaining members only.",
+    "path": "common:household.members.removeDialogBody",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "L'account #{{id}} perderà l'accesso immediatamente e la cassaforte di famiglia sarà nuovamente cifrata con la versione della chiave {{nextVersion}} solo per i membri rimanenti."
+  },
   "1914b6dbd13d29f2": {
     "en": "Your macros by weight",
     "path": "common:trends.split.titleGrams",
@@ -2673,6 +2904,13 @@
     "at": "2026-09-21",
     "it": "Non hai ancora salvato un pasto."
   },
+  "19c811d85c12c0fc": {
+    "en": "This vault holds shared pantry items, recipes, shopping lists, and family allergy profiles under a key of its own. Your personal meals, weight, fasts, and daily check-ins never enter this vault. Any adult in it can choose to include its pantry, recipes, and profiles in a copy for their own AI agents. The server can read that copy.",
+    "path": "common:household.privacy.body",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Questa cassaforte contiene gli elementi condivisi della dispensa, le ricette, le liste della spesa e i profili familiari sotto una chiave propria. I tuoi pasti personali, il peso, i digiuni e i controlli giornalieri non entrano mai in questa cassaforte. Ogni adulto che ne fa parte può scegliere di includere dispensa, ricette e profili in una copia per i propri agenti IA. Il server può leggere quella copia."
+  },
   "19dbaeafd3b99129": {
     "en": "{{value}} calories",
     "path": "common:entry.preview.calories",
@@ -2728,6 +2966,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Invia piccoli numeri arrotondati: un pasto, le sue calorie arrotondate a 50 e le proteine a 5 g, una foto e un breve segnale di digiuno in corso mentre digiuni. Mai il cibo, l'ora, la foto o i tuoi obiettivi. Il segnale di digiuno resta collegato al tuo account per 30 minuti, poi viene eliminato."
+  },
+  "1a6d0e826886f8e4": {
+    "en": "Your watchlist",
+    "path": "common:labelCheck.watchListHeading",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "La tua lista da monitorare"
   },
   "1a74aa38e5af5c68": {
     "en": "Build {{label}}",
@@ -2806,6 +3051,13 @@
     "at": "2026-09-23",
     "it": "Inserisci il tuo indirizzo email. Ti invieremo un'email con il link per creare il tuo account."
   },
+  "1b46bb2fc92aa202": {
+    "en": "Entries drafted by your agent wait here until you add them to this device.",
+    "path": "common:mcpSettings.inbox.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Le voci preparate dal tuo agente attendono qui finché non le aggiungi a questo dispositivo. Le modifiche alla dispensa vanno nella tua, mai in quella condivisa."
+  },
   "1b7086579f17fba8": {
     "en": "Personal symptoms",
     "path": "common:checkIn.symptomsLabel",
@@ -2819,6 +3071,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Zuccheri"
+  },
+  "1b79868b25e8e74b": {
+    "en": "Entries logged by your agent wait here until you import them to this device.",
+    "path": "common:mcpSettings.inbox.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Le voci preparate dal tuo agente attendono qui finché non le aggiungi a questo dispositivo. Le modifiche alla dispensa vanno nella tua, mai in quella condivisa."
   },
   "1b7c18961bec8ccc": {
     "en": "Calcium",
@@ -2890,6 +3149,13 @@
     "at": "2026-12-22",
     "it": "Ingredienti (separati da virgola o a capo)"
   },
+  "1bad05a621e9bf59": {
+    "en": "A local program reads a backup file on your machine. No openplate server is used.",
+    "path": "common:mcpSettings.guide.sources.local.body",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un programma locale legge il tuo file di backup e può aggiungervi voci. Non viene utilizzato alcun server openplate."
+  },
   "1bae64cd8d8f0b41": {
     "en": "Sent: {{sent}}, came back: {{cameBack}}",
     "path": "common:admin.activityMail.stats.kind",
@@ -2903,6 +3169,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Nuova password"
+  },
+  "1bd6c4b2e6995787": {
+    "en": "Fine-tune per 100 g",
+    "path": "common:entry.edit.fineTune",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Regola per 100 g"
   },
   "1bdafe25a177beac": {
     "en": "packs",
@@ -2953,6 +3226,13 @@
     "at": "2026-11-02",
     "it": "scansione IA a settimana"
   },
+  "1c2387dc93bff165": {
+    "en": "The program cannot read digestion, urine, and symptom check-ins until you add --include-checkins to the command. It can still add new ones to the file.",
+    "path": "common:mcpSettings.facts.bridgeCheckins",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il programma non può leggere i check-in per digestione, urina e sintomi finché non aggiungi --include-checkins al comando. Può comunque aggiungerne di nuovi nel file."
+  },
   "1c2f4c4ebbf4bcdb": {
     "en": "The check could not load. Reload the page, or turn off a blocker for this page.",
     "path": "common:signUp.captchaUnavailable",
@@ -2987,6 +3267,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-29",
     "it": "La prova gratuita ora termina dopo le scansioni gratuite o dopo i giorni stabiliti, a seconda di quale condizione si verifichi per prima."
+  },
+  "1c83db6205ec6b9b": {
+    "en": "Read your check-ins",
+    "path": "common:mcpSettings.tokens.scopeWords.checkinsRead",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Leggere i tuoi check-in"
   },
   "1cc8bec09b557ab5": {
     "en": "Dependency fixes clear the open security alerts.",
@@ -3085,6 +3372,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Connessione a {{name}} stabilita."
+  },
+  "1d26c91a1367718f": {
+    "en": "calculated",
+    "path": "common:diary.drilldown.derivedTag",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "calcolato"
   },
   "1d33a9657ea2cf09": {
     "en": "{{day}}, {{value}} of {{goal}} g protein, goal reached",
@@ -3310,6 +3604,13 @@
     "at": "2026-09-14",
     "it": "Usa {{kcal}} kcal al giorno (leggermente attivo)"
   },
+  "1f3f8fe6497c4486": {
+    "en": "Added {{count}} entry to this device.",
+    "path": "common:mcpSettings.inbox.mergedNotice_one",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Aggiunta {{count}} voce a questo dispositivo."
+  },
   "1f5ecf8a704760d1": {
     "en": "Add an item",
     "path": "common:pantry.review.addLine",
@@ -3345,6 +3646,13 @@
     "at": "2026-09-14",
     "it": "{{count}} pasto"
   },
+  "1fb289c6fb971758": {
+    "en": "Tokens",
+    "path": "common:mcpSettings.tokens.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Token"
+  },
   "1fb482cd3dab4199": {
     "en": "30-day summary",
     "path": "common:summary.title",
@@ -3365,6 +3673,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Completamento in corso…"
+  },
+  "1fc5b302d2b8aca1": {
+    "en": "\"What did I eat yesterday? Log 100 g of avocado for today.\"",
+    "path": "common:mcpSettings.guide.tryIt.vault",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "\"Cosa ho mangiato ieri e quante proteine c'erano?\""
   },
   "1fcfb2952f37d0f9": {
     "en": "{{value}} so far, {{count}} entries",
@@ -3387,6 +3702,13 @@
     "at": "2026-09-14",
     "it": "Invia di nuovo"
   },
+  "201a938e1a54eb7f": {
+    "en": "You can also choose \"{{choice}}\" above. It works with {{app}}.",
+    "path": "common:mcpSettings.guide.offlineInstead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Puoi anche scegliere \"{{choice}}\" qui sopra. Funziona con {{app}}."
+  },
   "201eb8e1c5245f0e": {
     "en": "Completed experiments",
     "path": "common:experiments.completedHeading",
@@ -3401,12 +3723,26 @@
     "at": "2026-09-14",
     "it": "Cosa mangi non compare su quelle pagine. Il tuo diario viene cifrato su questo dispositivo prima che ne parta qualsiasi copia, quindi non può essere letto lì."
   },
+  "2061d1b64a7cc4a0": {
+    "en": "Family vault",
+    "path": "common:mcpSettings.tokens.familyHousehold",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Cassaforte famiglia"
+  },
   "208241e2aafdba2f": {
     "en": "Working out the foods…",
     "path": "common:scan.analyzing.analyzingText",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Riconoscimento degli alimenti in corso…"
+  },
+  "20892854a5e49a23": {
+    "en": "My openplate data",
+    "path": "common:mcpSettings.guide.sources.vault.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "I miei dati openplate"
   },
   "20a3aad24f8d3ac0": {
     "en": "This attempt is recorded in your usage.",
@@ -3442,6 +3778,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-01",
     "it": "Impossibile raggiungere il server centrale. Il tuo diario è al sicuro su questo dispositivo e si aggiornerà più tardi."
+  },
+  "21042b1cb9e2b782": {
+    "en": "Read your experiments",
+    "path": "common:mcpSettings.tokens.scopeWords.experimentsRead",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Leggere i tuoi esperimenti"
   },
   "210c31833757ece7": {
     "en": "German legal headings fit a phone.",
@@ -3513,6 +3856,13 @@
     "at": "2026-09-29",
     "it": "Le pagine di recesso e annullamento spiegano il significato delle rispettive intestazioni in tedesco."
   },
+  "216902483c2ec869": {
+    "en": "Eating and fasting",
+    "path": "common:settings.groups.nutrition",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Alimentazione e digiuno"
+  },
   "2169d8a62f18df9f": {
     "en": "Administrator",
     "path": "common:admin.role.admin",
@@ -3526,6 +3876,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Le tue voci sono state ripristinate dal tuo account. Non è stato eliminato nulla."
+  },
+  "217e1104405d1ca8": {
+    "en": "Delete agent view",
+    "path": "common:mcpSettings.agentView.delete",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Elimina la vista agente"
   },
   "217f8382dbdd9203": {
     "en": "Reload",
@@ -3999,9 +4356,9 @@
   "26836297f433f062": {
     "en": "Check off items as anyone in the household picks them up.",
     "path": "common:household.shopping.description",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Spunta gli elementi man mano che qualcuno nel nucleo domestico li acquista."
+    "it": "Spunta gli elementi man mano che qualcuno in famiglia li acquista."
   },
   "26a8e53ba8cada79": {
     "en": "Revoked",
@@ -4020,7 +4377,7 @@
   "26ec0122a418a9df": {
     "en": "per 100g: {{summary}}",
     "path": "common:add.results.per100g",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
     "it": "per 100g: {{summary}}"
   },
@@ -4121,6 +4478,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Ultimo controllo"
+  },
+  "27f88a3f6c4019d3": {
+    "en": "Manage agent access",
+    "path": "common:mcpSettings.vaultAccess",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Gestisci l'accesso degli agenti"
   },
   "2802b607f430ffb5": {
     "en": "{{count}} day of AI scans left in your trial.",
@@ -4258,9 +4622,9 @@
   "294ff3e1e6a17667": {
     "en": "Another family member updated the vault. Reloaded the latest version.",
     "path": "common:household.errors.conflict",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Un altro membro della famiglia ha aggiornato la cassaforte. Ricaricata l'ultima versione."
+    "it": "Un altro membro della famiglia ha aggiornato la cassaforte di famiglia. Ricaricata l'ultima versione."
   },
   "2950778ac02eca76": {
     "en": "Your usual fast. The timer preselects it, and a usual start time gives you a one-tap start at that hour.",
@@ -4325,6 +4689,13 @@
     "at": "2026-10-01",
     "it": "Il server IA che hai connesso non legge la dispensa, né da foto né da testo."
   },
+  "2a0a59478fcfa46d": {
+    "en": "For example: maltitol",
+    "path": "common:labelCheck.watchListPlaceholder",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Per esempio: maltitolo"
+  },
   "2a2d189ef64f22ef": {
     "en": "Remove {{name}}?",
     "path": "common:meals.removeTitle",
@@ -4345,6 +4716,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "{{date}}:{{atLeast}} {{value}} calorie{{estimate}}"
+  },
+  "2a6d052240c46307": {
+    "en": "Shared pantry, recipes, shopping list, and family profiles",
+    "path": "common:settings.rows.household.status",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Dispensa condivisa, ricette, lista della spesa e profili familiari"
   },
   "2a7a923b19d23f41": {
     "en": "They are signed out on every device and cannot sign in again until you bring them back. Their diary is kept.",
@@ -4381,12 +4759,26 @@
     "at": "2026-09-14",
     "it": "riferimento"
   },
+  "2afaa952ec3ab90c": {
+    "en": "This server has hosted MCP turned off. Public and offline access still work.",
+    "path": "common:mcpSettings.unavailable",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Questo server ha disattivato l'hosting di MCP. L'accesso pubblico e offline continua a funzionare."
+  },
   "2b0246f2500ab927": {
     "en": "left of {{target}}",
     "path": "common:diary.hero.kcalLeftOf",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "rimanenti di {{target}}"
+  },
+  "2b09f685ab52cf4c": {
+    "en": "Experiment day",
+    "path": "common:mcpSettings.inbox.kinds.experiment_day",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Giorno dell'esperimento"
   },
   "2b2bbc46fcfae7e7": {
     "en": "Enter a food name and how much of it, either per 100 g, or per serving exactly as printed on the label.",
@@ -4416,12 +4808,26 @@
     "at": "2026-09-23",
     "it": "Istruzioni e modulo di recesso"
   },
+  "2b480c940e7532f9": {
+    "en": "Include the family profiles of {{name}}",
+    "path": "common:labelCheck.householdToggleLabel",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Includi i profili familiari di {{name}}"
+  },
   "2b48b7556ec2ba03": {
     "en": "Save goals",
     "path": "common:goals.save",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Salva obiettivi"
+  },
+  "2b5723ccaab584a6": {
+    "en": "Settings file",
+    "path": "common:mcpSettings.guide.blocks.config",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "File delle impostazioni"
   },
   "2b81cce37379a353": {
     "en": "Fasting",
@@ -4538,9 +4944,9 @@
   "2c8695de84210a8f": {
     "en": "Publish Agent View",
     "path": "common:mcpSettings.agentView.publish",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Pubblica Agent View"
+    "it": "Pubblica la vista agente"
   },
   "2ca78ce196194271": {
     "en": "Your AI provider is out of credit",
@@ -4548,6 +4954,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Il credito del tuo provider IA è esaurito"
+  },
+  "2cf6a89b3e851afe": {
+    "en": "Agent entries are now in your diary.",
+    "path": "common:mcpSettings.inbox.undoPrompt",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Le voci dell'agente si trovano ora nel tuo diario."
   },
   "2d251922979fc75c": {
     "en": "Add servings",
@@ -4815,6 +5228,13 @@
     "at": "2026-09-14",
     "it": "Registrato oggi: {{weight}} {{unit}}."
   },
+  "309e4f7736224a26": {
+    "en": "Experiments: titles and status",
+    "path": "common:mcpSettings.agentView.contents.experiments",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Esperimenti: titoli, tipo e stato"
+  },
   "30b2aef398746a7d": {
     "en": "Your diary is encrypted on your device. We also hold a recovery key, so we can read your diary. We do not read diaries in normal operation.",
     "path": "common:signUp.whatHappens.diary",
@@ -4881,16 +5301,23 @@
   "317bbacfc0ffc619": {
     "en": "Shared meal ideas everyone in the household can cook from.",
     "path": "common:household.recipes.description",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Idee per i pasti condivise da cui chiunque nel nucleo domestico può cucinare."
+    "it": "Idee per i pasti condivise da cui tutta la famiglia può cucinare."
   },
   "318295ec27a5932e": {
     "en": "Family allergies and children",
     "path": "common:household.allergies.title",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Allergie della famiglia e bambini"
+    "it": "Profili familiari"
+  },
+  "31cbd607fef3a643": {
+    "en": "ChatGPT cannot send tokens yet and cannot open your vault. Use it for food lookups, or pick another app for vault access.",
+    "path": "common:mcpSettings.guide.unsupported.chatgptVault",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "ChatGPT non può ancora inviare token e non può aprire i tuoi dati. Usalo per cercare alimenti, oppure scegli un'altra app per i tuoi dati."
   },
   "31d3af82e7bf77bb": {
     "en": "Dismiss this message",
@@ -4909,9 +5336,9 @@
   "31df141a21a3a6d7": {
     "en": "Off by default. Leave off unless you want your connected AI to read daily body check-ins.",
     "path": "common:mcpSettings.agentView.includeCheckinsHint",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Disattivato per impostazione predefinita. Lascialo disattivato a meno che tu non voglia che l'IA connessa legga i check-in corporei giornalieri."
+    "it": "Disattivato per impostazione predefinita. Aggiunge i tuoi check-in giornalieri degli ultimi 30 giorni."
   },
   "3207b01d12d28013": {
     "en": "The What's new card no longer jumps when the pulse tile loads.",
@@ -4954,6 +5381,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-28",
     "it": "Connettiti con OpenRouter indica che richiede HTTPS se la pagina è in semplice HTTP."
+  },
+  "32b117bb98adc4f9": {
+    "en": "Show the steps anyway",
+    "path": "common:mcpSettings.guide.showStepsAnyway",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Mostra comunque i passaggi"
   },
   "32c577b81000f923": {
     "en": "Going over a goal is a number in amber. It is never a mark against you.",
@@ -5010,6 +5444,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Collega tu stesso un fornitore di IA: OpenRouter, Mistral, Anthropic, o qualsiasi endpoint compatibile con OpenAI. La chiave resta su questo dispositivo e la foto va direttamente dal tuo browser a loro. Ti addebiteranno loro i costi invece di noi."
+  },
+  "337727150add60f6": {
+    "en": "A token opens either your personal diary or the family kitchen, never both.",
+    "path": "common:mcpSettings.facts.tokens",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token apre il tuo diario oppure la cassaforte di famiglia, mai entrambi."
   },
   "3392302ceb8e47c5": {
     "en": "Those two passwords don't match.",
@@ -5200,6 +5641,13 @@
     "at": "2026-12-21",
     "it": "Check-in giornaliero"
   },
+  "351ea9e7dc94fa74": {
+    "en": "No server",
+    "path": "common:mcpSettings.guide.sources.local.tag",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Funziona in locale"
+  },
   "353b271fbce9d3f0": {
     "en": "One-time setup",
     "path": "common:landing.setup.eyebrow",
@@ -5213,6 +5661,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Le ultime 13 settimane. Più il quadrato è scuro, più obiettivi hai raggiunto quel giorno."
+  },
+  "3577ba0745fa43d7": {
+    "en": "A token never opens both. A family kitchen token cannot read your diary.",
+    "path": "common:mcpSettings.tokens.familyBoundaryHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token non apre mai entrambi. Un token per la cassaforte di famiglia legge la dispensa nella copia, anche la tua. Non può leggere il tuo diario."
   },
   "3598065d9cc00030": {
     "en": "This device has stored openplate data before, but the copy in this browser is empty right now. Your diary is also held on the server for this instance, encrypted on your device before it was uploaded. Sign in again and this device brings it back.",
@@ -5368,6 +5823,13 @@
     "at": "2026-09-18",
     "it": "Hai aggiunto qualcosa alla dispensa."
   },
+  "375655243cec0aae": {
+    "en": "Download the program once using the first block. It requires <figure>Node.js 24</figure> and pnpm.",
+    "path": "common:mcpSettings.guide.steps.getCode",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Scarica il programma una sola volta usando il primo blocco. Richiede Node.js <figure>24</figure> e pnpm."
+  },
   "3769618f18f7f370": {
     "en": "The provider did not answer. Try again in a minute.",
     "path": "common:admin.aiBudget.unavailable",
@@ -5431,6 +5893,13 @@
     "at": "2026-09-14",
     "it": "Impossibile condividere. Non è stato modificato nulla."
   },
+  "3807cc0e540bba3d": {
+    "en": "Which app do you use?",
+    "path": "common:mcpSettings.guide.clientQuestion",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Quale app usi?"
+  },
   "3816a7467daf9e71": {
     "en": "Paste it below and scan your first plate.",
     "path": "common:settingsAi.quickstart.step3",
@@ -5455,9 +5924,16 @@
   "383fd3d32e20be74": {
     "en": "Your watch-list",
     "path": "common:labelCheck.watchListHeading",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-21",
     "it": "La tua lista da monitorare"
+  },
+  "386b07f8fa5c88e1": {
+    "en": "Needs a token",
+    "path": "common:mcpSettings.guide.sources.vault.tag",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Richiede un token"
   },
   "389e3ac4b99c8c65": {
     "en": "{{count}} of these days already has entries in your diary. After the import, it'll show both your entries and the imported entries. Nothing is merged or replaced.",
@@ -5493,6 +5969,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Privacy"
+  },
+  "38cee3a9f8e1063a": {
+    "en": "per 100 g: {{summary}}",
+    "path": "common:scan.review.match.per100g",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "per 100 g: {{summary}}"
   },
   "390fafd0f1944a30": {
     "en": "What was agreed to",
@@ -5574,9 +6057,9 @@
   "39d1ad07e371bc8d": {
     "en": "Creates a new encrypted household vault wrapped to your key. You can invite up to 5 more adults.",
     "path": "common:household.create.description",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Crea una nuova cassaforte cifrata per il nucleo familiare, protetta con la tua chiave. Puoi invitare fino ad altri 5 adulti."
+    "it": "Crea una nuova cassaforte di famiglia cifrata, protetta con la tua chiave. Puoi invitare fino ad altri 5 adulti."
   },
   "39d5ca76ff6164a7": {
     "en": "Dark",
@@ -5641,6 +6124,20 @@
     "at": "2026-09-14",
     "it": "{{value}} oltre"
   },
+  "3aabae7d41eb1253": {
+    "en": "Run the command below. It saves and tests the connection.",
+    "path": "common:mcpSettings.guide.steps.runCommand",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Esegui il comando qui sotto. Salva e verifica la connessione."
+  },
+  "3aacf1b7602eb74b": {
+    "en": "Create token",
+    "path": "common:mcpSettings.tokens.createButton",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Crea token"
+  },
   "3aae1aee8d50fbfd": {
     "en": "How many plate photos they may have read each day. 0 turns it off.",
     "path": "common:admin.invite.allowanceHint",
@@ -5676,6 +6173,13 @@
     "at": "2026-09-14",
     "it": "Salvate, non è stato possibile verificare la chiave in questo momento."
   },
+  "3b15711ee5fb088e": {
+    "en": "Daily calorie goal",
+    "path": "common:onboarding.kcal.requiredLabel",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Obiettivo calorico giornaliero"
+  },
   "3b1835a3bbd661c7": {
     "en": "Set a target weight",
     "path": "common:trends.weight.stat.setTarget",
@@ -5686,9 +6190,9 @@
   "3b1e3ae76a59414a": {
     "en": "Dissolve household",
     "path": "common:household.dissolve.button",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Sciogli nucleo familiare"
+    "it": "Sciogli la cassaforte di famiglia"
   },
   "3b2c96a70fc6aa8e": {
     "en": "pieces",
@@ -5710,6 +6214,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Alimento"
+  },
+  "3b830c14f5cc9ade": {
+    "en": "A token opens either your diary or the family vault, never both.",
+    "path": "common:mcpSettings.facts.tokens",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token apre il tuo diario oppure la cassaforte di famiglia, mai entrambi."
   },
   "3b895221f753719f": {
     "en": "You have used today's AI scans. Try again tomorrow, or see the plans.",
@@ -5851,12 +6362,19 @@
     "at": "2026-12-21",
     "it": "Copia un riepilogo in markdown di 30 giorni per la tua chat IA, oppure stampa un resoconto descrittivo di 30 giorni."
   },
+  "3cd3321b9df5a652": {
+    "en": "Enter a name and pick at least one permission.",
+    "path": "common:mcpSettings.tokens.createNeeds",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Inserisci un nome e scegli almeno un permesso."
+  },
   "3cde5ad3aea14280": {
     "en": "Entries submitted by your AI agent wait here until you merge them into your device store.",
     "path": "common:mcpSettings.inbox.description",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Le voci inviate dal tuo agente IA restano qui in attesa finché non le unisci nell'archivio del tuo dispositivo."
+    "it": "Le voci preparate dal tuo agente attendono qui finché non le aggiungi a questo dispositivo. Le modifiche alla dispensa vanno nella tua, mai in quella condivisa."
   },
   "3cf86f13c5ce0b34": {
     "en": "Your daily catch-up · openplate",
@@ -5878,6 +6396,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-20",
     "it": "Novità"
+  },
+  "3d1eb26cb9b372d5": {
+    "en": "Drafted entries wait in the write inbox. You review and add them, and you can undo additions with one tap.",
+    "path": "common:mcpSettings.facts.writes",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Le voci preparate restano in attesa nella posta delle scritture. Puoi esaminarle e aggiungerle, e puoi annullare le aggiunte con un tocco."
   },
   "3d2c80ccd23f42b2": {
     "en": "Recipes · openplate",
@@ -6005,6 +6530,13 @@
     "at": "2026-09-14",
     "it": "Accedi come {{name}}"
   },
+  "3e7d6dfe2de40889": {
+    "en": "Draft experiment days for your approval",
+    "path": "common:mcpSettings.tokens.scopeWords.experimentsWrite",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Preparare bozze di giorni di esperimento da approvare"
+  },
   "3e98f1da1f46a055": {
     "en": "Check packaged ingredients against these profiles in Label check",
     "path": "common:household.allergies.openLabelCheck",
@@ -6103,6 +6635,13 @@
     "at": "2026-09-17",
     "it": "Autorità europea per la sicurezza alimentare (EFSA)"
   },
+  "3fc08df410cca094": {
+    "en": "The company that runs your agent receives all data the agent reads.",
+    "path": "common:mcpSettings.guide.providerReads",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "L'azienda che gestisce il tuo agente riceve tutti i dati letti dall'agente."
+  },
   "3fc5603927dbc03a": {
     "en": "All",
     "path": "common:admin.invites.status.all",
@@ -6138,6 +6677,20 @@
     "at": "2026-09-14",
     "it": "Analizza"
   },
+  "3ff903728fd41195": {
+    "en": "\"What are the macros of 200 g of cooked lentils?\"",
+    "path": "common:mcpSettings.guide.tryIt.public",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "\"Quali sono i macro di 200 g di lenticchie cotte?\""
+  },
+  "4002074e78b867cd": {
+    "en": "Terminal",
+    "path": "common:mcpSettings.guide.blocks.terminal",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Terminale"
+  },
   "401248540517feaf": {
     "en": "Only you see this, and it is never part of a food lookup.",
     "path": "common:lifePhase.description",
@@ -6159,6 +6712,13 @@
     "at": "2026-09-14",
     "it": "Impossibile inviare l'invito. Riprova tra poco."
   },
+  "40396966e8283675": {
+    "en": "Treat this like a password and copy it now. The app will not show it again.",
+    "path": "common:mcpSettings.tokens.copyOnceWarning",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Tratta questo valore come una password e copialo ora. Non potrai più vederlo dopo aver lasciato questa pagina."
+  },
   "405e5c3d905b16d9": {
     "en": "The photo you shared",
     "path": "common:scan.setup.sharedPhotoAlt",
@@ -6173,6 +6733,20 @@
     "at": "2026-09-14",
     "it": "Digestione in corso"
   },
+  "408c0834ff0d23d1": {
+    "en": "Paste an ingredients list to scan against your allergens, life phase, and watchlist.",
+    "path": "common:labelCheck.subtitle",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Incolla un elenco di ingredienti per confrontarlo con allergeni, fase della vita e lista degli elementi da monitorare."
+  },
+  "40b81c885fa716cf": {
+    "en": "A token for \"{{diary}}\" can read meals, experiments, and included check-ins. A token for \"{{family}}\" can read the pantry and the family profiles. The permissions you pick set the limit. Shared recipes are not in the copy yet.",
+    "path": "common:mcpSettings.agentView.contents.readers",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token per \"{{diary}}\" può leggere i pasti, gli esperimenti e i check-in inclusi. Un token per \"{{family}}\" può leggere la dispensa, e i profili familiari e le ricette inclusi. Le autorizzazioni scelte fissano il limite."
+  },
   "40c09da3308037cd": {
     "en": "Dismiss backup reminder",
     "path": "common:banners.backupDismiss",
@@ -6186,6 +6760,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Non è ancora iniziato nulla, quindi non viene registrato niente nella cronologia."
+  },
+  "40e3d2d13d3889e2": {
+    "en": "Sign in with a synced account to create a token for your vault.",
+    "path": "common:mcpSettings.needsSession",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Accedi con un account sincronizzato per creare un token per i tuoi dati."
   },
   "40ecc66822b9ccb3": {
     "en": "Copied {{name}}",
@@ -6243,6 +6824,13 @@
     "at": "2026-09-14",
     "it": "Questa app non ha i permessi per comunicare con quel gateway"
   },
+  "41320c1eba7e85e3": {
+    "en": "The text below contains your token.",
+    "path": "common:mcpSettings.guide.textHoldsToken",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il testo qui sotto contiene il tuo token."
+  },
   "413cd5b45fd0358b": {
     "en": "Remove {{name}}",
     "path": "common:household.removeItem",
@@ -6288,9 +6876,9 @@
   "41b6ec33dac02ce9": {
     "en": "Member removed and household key rotated to v{{keyVersion}}.",
     "path": "common:household.messages.memberRemoved",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Membro rimosso e chiave del nucleo familiare ruotata alla v{{keyVersion}}."
+    "it": "Membro rimosso. La chiave della cassaforte di famiglia è ora v{{keyVersion}}."
   },
   "41cb119a93c9595e": {
     "en": "The desktop sidebar no longer jumps when an administrator's role loads.",
@@ -6421,9 +7009,9 @@
   "43960c78e98e0b2f": {
     "en": "Ingredients visible to everyone in this household.",
     "path": "common:household.pantry.description",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Ingredienti visibili a tutti i membri del nucleo domestico."
+    "it": "Ingredienti visibili a tutti i membri di questa cassaforte di famiglia."
   },
   "439edf5c265a3f30": {
     "en": "Pantry",
@@ -6460,6 +7048,13 @@
     "at": "2026-09-14",
     "it": "Le tue parole vanno direttamente al tuo provider di IA, che le converte in voci da controllare prima di salvare qualsiasi elemento."
   },
+  "43e207812deeb963": {
+    "en": "{{count}} days",
+    "path": "common:experiments.durationDays_other",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "{{count}} giorni"
+  },
   "43f034015d7953ce": {
     "en": "Cold-smoked fish, avoid in pregnancy",
     "path": "common:cautions.pregnancy.smoked-fish",
@@ -6487,6 +7082,27 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Non ora"
+  },
+  "43f77f8900bc6bbf": {
+    "en": "A token for \"{{diary}}\" reads the meals and experiments. A token for \"{{family}}\" reads the pantry and the family profiles. Shared recipes are not in the copy yet.",
+    "path": "common:mcpSettings.agentView.contents.readers",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token per \"{{diary}}\" può leggere i pasti, gli esperimenti e i check-in inclusi. Un token per \"{{family}}\" può leggere la dispensa, e i profili familiari e le ricette inclusi. Le autorizzazioni scelte fissano il limite."
+  },
+  "43fc6bd33d5b512c": {
+    "en": "Save a backup file under <backup>Data & backup</backup>.",
+    "path": "common:mcpSettings.guide.steps.exportBackup",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Salva un file di backup in <backup>Dati e backup</backup>."
+  },
+  "4405f684c3f31fcf": {
+    "en": "A copy that the server can read, so your agents can read it too. It updates only when you publish it again.",
+    "path": "common:mcpSettings.agentView.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Una copia che il server può leggere, così possono leggerla anche i tuoi agenti. Si aggiorna solo quando la pubblichi di nuovo."
   },
   "440c1d47e2972d25": {
     "en": "Contains sesame",
@@ -6677,6 +7293,13 @@
     "at": "2026-09-14",
     "it": "Carboidrati"
   },
+  "45a00a2d7ef7d8e0": {
+    "en": "Agent view published.",
+    "path": "common:mcpSettings.agentView.publishedNotice",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Vista agente pubblicata."
+  },
   "45c0593f412bc81c": {
     "en": "Stocked pantry",
     "path": "common:awards.explorer.pantry.edit.title",
@@ -6715,9 +7338,9 @@
   "462acc421d296625": {
     "en": "Edit in profile",
     "path": "common:labelCheck.editAllergensLink",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-21",
-    "it": "Modifica nel profilo"
+    "it": "Modifica in \"Su di te\""
   },
   "462c3284e3b90ad9": {
     "en": "Vertrag widerrufen",
@@ -6747,12 +7370,26 @@
     "at": "2026-10-10",
     "it": "{{count}} inviti, dai più recenti"
   },
+  "465f709e8f19c231": {
+    "en": "Creates a new encrypted family vault wrapped to your key. You can invite up to 5 more adults.",
+    "path": "common:household.create.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Crea una nuova cassaforte di famiglia cifrata, protetta con la tua chiave. Puoi invitare fino ad altri 5 adulti."
+  },
   "466611e5d876e7c8": {
     "en": "Disconnect",
     "path": "common:settingsAi.disconnect.button",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Disconnetti"
+  },
+  "467aff37235ea3b4": {
+    "en": "{{app}} calls the address from its own servers. The address must be reachable from the internet.",
+    "path": "common:mcpSettings.guide.callsFromTheCloud",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "{{app}} chiama l'indirizzo dai propri server. L'indirizzo deve essere raggiungibile da internet."
   },
   "4683f7672edce268": {
     "en": "No meal",
@@ -6802,6 +7439,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Hai dimenticato la password?"
+  },
+  "46e7ab1c94cd3579": {
+    "en": "Stool",
+    "path": "common:checkIn.recentStool",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Feci"
   },
   "471ccd0293deb9e2": {
     "en": "May be unpasteurised, avoid in pregnancy",
@@ -6858,6 +7502,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Inserisci un'ora valida"
+  },
+  "47dd59e54b3caf59": {
+    "en": "Last used {{date}}",
+    "path": "common:mcpSettings.tokens.lastUsed",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Ultimo utilizzo {{date}}"
   },
   "47f4f52a9c0b7aa1": {
     "en": "Go to sign in",
@@ -6978,6 +7629,13 @@
     "at": "2026-09-14",
     "it": "Le stime dalle foto per questo account sono attive fino al {{date}}."
   },
+  "4961078b62bebe1d": {
+    "en": "Server URL",
+    "path": "common:mcpSettings.guide.blocks.serverUrl",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "URL del server"
+  },
   "49689f5e10503111": {
     "en": "Lightest in this day's log, as a share of the reference amount.",
     "path": "common:nutrients.snapshot.gapsLeadDay",
@@ -7047,6 +7705,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Inserisci una data valida"
+  },
+  "4a18a10297e68d1a": {
+    "en": "Added {{count}} entries to this device.",
+    "path": "common:mcpSettings.inbox.mergedNotice_other",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Aggiunte {{count}} voci a questo dispositivo."
   },
   "4a1bb88047be9fc5": {
     "en": "openplate, a food tracker only you can read",
@@ -7299,6 +7964,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-07",
     "it": "La quota IA può essere calcolata a settimana, e l'app indica quando si ripristina."
+  },
+  "4c63877a3aef349c": {
+    "en": "Nothing is waiting.",
+    "path": "common:mcpSettings.inbox.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Nessun elemento in attesa."
   },
   "4c7b99428402919b": {
     "en": "Open Insights",
@@ -7573,6 +8245,13 @@
     "at": "2026-09-14",
     "it": "Chi ha configurato questa istanza openplate esegue anche un'IA per l'analisi dei piatti. Collegala con un tocco, senza creare account, senza chiavi da recuperare e senza costi. Le tue foto passano direttamente da questo dispositivo a tale endpoint, e da nessun'altra parte."
   },
+  "4efb3adf2bdb7adb": {
+    "en": "Reads the diary data you share below and drafts meal logs for your approval.",
+    "path": "common:mcpSettings.guide.sources.vault.body",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Legge i dati del diario che condividi qui sotto e prepara bozze di registrazioni dei pasti da approvare."
+  },
   "4f226b37c9d62e75": {
     "en": "Photo scanning is optional. It connects to an AI service you set up yourself, like OpenAI. That connection stays on this device too, just like your diary.",
     "path": "common:onboarding.firstFood.keyNote",
@@ -7615,6 +8294,13 @@
     "at": "2026-09-14",
     "it": "Non sei collegato"
   },
+  "4f7c69e47d89ca21": {
+    "en": "Stored in this encrypted household vault, without an account or email. AI agents see it only if an adult includes family profiles in their agent view.",
+    "path": "common:household.allergies.dependentHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Archiviato in questa cassaforte di famiglia cifrata, senza account né email. Gli agenti IA lo vedono solo se un adulto include i profili familiari nella propria vista agente."
+  },
   "4f82cfb0547d5f44": {
     "en": "Shared since {{at}}",
     "path": "common:sharing.clinician.sharedSince",
@@ -7628,6 +8314,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Continua senza un account"
+  },
+  "4f9049e3523dd2ad": {
+    "en": "Version {{version}} · MIT License",
+    "path": "common:settings.rows.about.status",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Versione {{version}} · Licenza MIT"
   },
   "4f96a125b9d5d82b": {
     "en": "This invitation is for the server at {{linkOrigin}}. This openplate has no account server set up. Open the invitation in the openplate that uses that server.",
@@ -7656,6 +8349,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Collega un'IA per leggere le tue foto. La foto viene inviata solo a quella IA."
+  },
+  "4fc5a83640ca9468": {
+    "en": "Token revoked.",
+    "path": "common:mcpSettings.tokens.revokedNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Token revocato."
   },
   "4fd00b7ad05e16fd": {
     "en": "Not estimated by the model",
@@ -7744,9 +8444,9 @@
   "5058bbb2c3f4ab0e": {
     "en": "No household allergy profiles yet.",
     "path": "common:household.allergies.empty",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Nessun profilo di allergie del nucleo familiare presente."
+    "it": "Nessun profilo familiare presente."
   },
   "5066efdf1aed23dc": {
     "en": "openplate {{version}} is available",
@@ -7790,12 +8490,26 @@
     "at": "2026-10-01",
     "it": "I suoi controlli per allergie e gravidanza sono parziali."
   },
+  "50e283e37837d721": {
+    "en": "Member removed. The key of the family vault is now v{{keyVersion}}.",
+    "path": "common:household.messages.memberRemoved",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Membro rimosso. La chiave della cassaforte di famiglia è ora v{{keyVersion}}."
+  },
   "50e63d5e912131c6": {
     "en": "Welcome to openplate",
     "path": "common:meta.onboarding",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Ti diamo il benvenuto su openplate"
+  },
+  "50f3d91742096315": {
+    "en": "Experiments: titles, type, and status",
+    "path": "common:mcpSettings.agentView.contents.experiments",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Esperimenti: titoli, tipo e stato"
   },
   "5101a57af3fd6726": {
     "en": "Your AI scans are used up",
@@ -7859,6 +8573,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-28",
     "it": "Le pagine dell'account indicano che gli account richiedono HTTPS."
+  },
+  "5159bf6063a3093b": {
+    "en": "Let Claude, ChatGPT, Cursor, or your own agent look up foods, read shared data, and draft meals. MCP is the open standard these apps use to connect.",
+    "path": "common:mcpSettings.intro",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Consenti a Claude, ChatGPT, Cursor o a un tuo agente di cercare alimenti, leggere i dati condivisi e preparare i pasti. MCP è lo standard aperto utilizzato da queste app per connettersi."
   },
   "515b0f1ad96dcbaf": {
     "en": "Weigh-ins from YAZIO",
@@ -7940,7 +8661,7 @@
   "521c03dc23d868a8": {
     "en": "Daily calorie target (optional)",
     "path": "common:onboarding.kcal.label",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
     "it": "Obiettivo calorico giornaliero (facoltativo)"
   },
@@ -8014,6 +8735,13 @@
     "at": "2026-09-14",
     "it": "Data"
   },
+  "52f698a416c0f69f": {
+    "en": "Offline on my computer",
+    "path": "common:mcpSettings.guide.sources.local.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Offline sul mio computer"
+  },
   "52fdd68408c34f08": {
     "en": "Log a weigh-in",
     "path": "common:dashboard.weight.link",
@@ -8045,9 +8773,9 @@
   "5372a927569a0698": {
     "en": "Opted-in Agent View",
     "path": "common:mcpSettings.agentView.title",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Agent View abilitata"
+    "it": "Vista agente"
   },
   "537cbd20fa63c46b": {
     "en": "Sending",
@@ -8154,6 +8882,13 @@
     "at": "2026-09-14",
     "it": "Account"
   },
+  "544e64fcbecc04c4": {
+    "en": "Runs locally",
+    "path": "common:mcpSettings.guide.sources.local.tag",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Funziona in locale"
+  },
   "549685a5d4784221": {
     "en": "Digestion tags",
     "path": "common:checkIn.giTagsLabel",
@@ -8174,6 +8909,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-29",
     "it": "Solo su invito"
+  },
+  "54bbc6969e216ef4": {
+    "en": "Dissolve family vault",
+    "path": "common:household.dissolve.button",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Sciogli la cassaforte di famiglia"
   },
   "54bc1a62d858f20a": {
     "en": "Something went wrong setting up your account. Nothing was saved, you're safe to try again.",
@@ -8245,6 +8987,13 @@
     "at": "2026-09-14",
     "it": "Registra un pasto in pochi secondi"
   },
+  "553340b4a28f28d6": {
+    "en": "In the second block, replace both <file>/path/to/</file> parts with your own paths. Then run it.",
+    "path": "common:mcpSettings.guide.steps.runWithPaths",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Nel secondo blocco, sostituisci entrambe le parti <file>/path/to/</file> con i tuoi percorsi ed eseguilo. Per un altro agente stdio, sostituiscile nel terzo blocco e inseriscilo come comando del server."
+  },
   "555d8b56271b9bf2": {
     "en": "Deletes itself on {{date}}",
     "path": "common:admin.feedback.deletesAt",
@@ -8280,6 +9029,13 @@
     "at": "2026-09-17",
     "it": "Ricette"
   },
+  "55a2113b8331d0bc": {
+    "en": "Published {{date}}",
+    "path": "common:mcpSettings.agentView.publishedAt",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Pubblicato il {{date}}"
+  },
   "55c3458de13eb373": {
     "en": "Sent today",
     "path": "common:admin.invites.sentToday",
@@ -8307,6 +9063,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "{{count}} alimento"
+  },
+  "55e6d36719755018": {
+    "en": "No family profiles yet.",
+    "path": "common:household.allergies.empty",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Nessun profilo familiare presente."
   },
   "55e9a5aa4330338e": {
     "en": "Search foods",
@@ -8497,6 +9260,13 @@
     "at": "2026-09-14",
     "it": "Prima di un digiuno lungo"
   },
+  "5763fbc4c91c2bc2": {
+    "en": "Goals · openplate",
+    "path": "common:meta.nutrition",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Obiettivi · openplate"
+  },
   "579e1c4491a5da66": {
     "en": "One of those files isn't a YAZIO export. Pick only days.json and products.json.",
     "path": "common:settings.data.yazio.error.unrecognised",
@@ -8538,6 +9308,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-19",
     "it": "Il tuo diario, e tutto ciò che hai già registrato, risiede su questo dispositivo e funziona anche senza connessione. Anche il server conserva una copia cifrata. Questa singola pagina non è ancora caricabile: o è nuova per questo dispositivo, oppure deve accedere a Internet (come per la scansione di una foto). Riprova quando sarai di nuovo online."
+  },
+  "57fd9c4a2d580213": {
+    "en": "Could not update the members of the family vault.",
+    "path": "common:household.errors.memberFailed",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Impossibile aggiornare i membri della cassaforte di famiglia."
   },
   "5802940f1bb541f4": {
     "en": "Count my visits",
@@ -8612,7 +9389,7 @@
   "586221bf837dfbdb": {
     "en": "Paste an ingredients list to scan against your allergens, life phase, and watch-list.",
     "path": "common:labelCheck.subtitle",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-21",
     "it": "Incolla un elenco di ingredienti per confrontarlo con allergeni, fase della vita e lista degli elementi da monitorare."
   },
@@ -8643,6 +9420,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-19",
     "it": "Questo dispositivo non ha potuto verificare cosa ha raggiunto il server. Se cancelli, potresti perdere le modifiche presenti solo qui."
+  },
+  "58baca00c1710b12": {
+    "en": "Profiles",
+    "path": "common:household.tabs.allergies",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Profili"
   },
   "58d31f8e39e72923": {
     "en": "Model is required",
@@ -8696,9 +9480,9 @@
   "590be2dc8344df23": {
     "en": "Shared kitchen only. Personal diaries stay private.",
     "path": "common:household.privacy.title",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Solo cucina condivisa. I diari personali rimangono privati."
+    "it": "Solo la cassaforte di famiglia è condivisa. Il tuo diario resta privato."
   },
   "591b04b4999c4271": {
     "en": "Schema tier: {{tier}}",
@@ -8763,12 +9547,26 @@
     "at": "2026-09-14",
     "it": "Il link rimane valido per"
   },
+  "59cd3901a46a9d73": {
+    "en": "Clear search",
+    "path": "common:add.search.clear",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Cancella la ricerca"
+  },
   "59de296a4a07bcc9": {
     "en": "Leaving does not give you a new identity. If you join this study again you present the same pseudonym, so anyone who kept an old copy could link the two.",
     "path": "common:research.withdrawal.samePseudonymOnRejoin",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "L'uscita non ti assegna una nuova identità. Se partecipi di nuovo a questo studio presenti lo stesso pseudonimo, quindi chiunque abbia conservato una vecchia copia potrebbe collegare i due profili."
+  },
+  "59e21fe4e1aa96a8": {
+    "en": "Your own pantry: item names and amounts",
+    "path": "common:mcpSettings.agentView.contents.pantry",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Una dispensa, la tua: nomi e quantità"
   },
   "59ffce2b01407e8b": {
     "en": "Notifications are off.",
@@ -8882,6 +9680,13 @@
     "at": "2026-09-23",
     "it": "Prova gratuita ({{count}} scansione)"
   },
+  "5af14bf690556c3d": {
+    "en": "Let a dietitian or doctor read your diary. It stays encrypted on the way: they get a copy of your key sealed to theirs, and sharing gives the server nothing new to read.",
+    "path": "common:sharing.intro",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Consenti a un dietista o a un medico di leggere il tuo diario. Resta cifrato durante il tragitto: ricevono una copia della tua chiave sigillata con la loro, e la condivisione non fornisce al server nulla di nuovo da leggere."
+  },
   "5afe0a1d82a23c7b": {
     "en": "How did it go?",
     "path": "common:fasting.end.moodLabel",
@@ -8909,6 +9714,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-23",
     "it": "Questa pagina è cambiata. Rileggila e spunta entrambe le caselle."
+  },
+  "5b5dee3954d17fa9": {
+    "en": "ChatGPT cannot send tokens yet and cannot open your data. Use it for food lookups, or pick another app for your data.",
+    "path": "common:mcpSettings.guide.unsupported.chatgptVault",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "ChatGPT non può ancora inviare token e non può aprire i tuoi dati. Usalo per cercare alimenti, oppure scegli un'altra app per i tuoi dati."
   },
   "5b9b7b21943cd49d": {
     "en": "Read only. You cannot change anything here.",
@@ -8945,6 +9757,13 @@
     "at": "2026-09-14",
     "it": "Collega un fornitore di IA per registrare un pasto intero con una sola frase. La ricerca funziona anche senza."
   },
+  "5bf6e1df7dc901b8": {
+    "en": "Paste the server URL and select <name>{{action}}</name>.",
+    "path": "common:mcpSettings.guide.steps.pasteServerUrl",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Incolla l'URL del server e seleziona <name>{{action}}</name>."
+  },
   "5bf77b742a9dd7a9": {
     "en": "Loading…",
     "path": "common:onboarding.loading",
@@ -8972,6 +9791,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Vitamina D"
+  },
+  "5c44d7236c79bef0": {
+    "en": "License",
+    "path": "common:about.licence",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Licenza"
   },
   "5c4d8760f553bdf5": {
     "en": "Ketosis",
@@ -9112,6 +9938,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "riferimento, aggiungi la data di nascita"
+  },
+  "5d828b45c4ac3c4a": {
+    "en": "Share your diary with a dietitian",
+    "path": "common:settings.rows.sharing.status",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Condividi il tuo diario con un dietista"
   },
   "5da980ebeb7b82c3": {
     "en": "No ads, and no tracking of your diary",
@@ -9277,9 +10110,9 @@
   "5ef250ea66452f6c": {
     "en": "Dissolve household",
     "path": "common:household.dissolve.confirm",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Sciogli nucleo familiare"
+    "it": "Sciogli la cassaforte di famiglia"
   },
   "5f00e41a2aec6e2c": {
     "en": "Soybeans",
@@ -9287,6 +10120,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-21",
     "it": "Soia"
+  },
+  "5f201351e3fc3b42": {
+    "en": "Check off items as anyone in the family picks them up.",
+    "path": "common:household.shopping.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Spunta gli elementi man mano che qualcuno in famiglia li acquista."
   },
   "5f52a66a3946e185": {
     "en": "Optional. Shown to you, and to an administrator.",
@@ -9449,6 +10289,13 @@
     "at": "2026-12-21",
     "it": "3 · Con crepe"
   },
+  "60af7bbba8b8bdc5": {
+    "en": "Done",
+    "path": "common:mcpSettings.audit.outcomes.ok",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Completato"
+  },
   "60f44ffc14720c93": {
     "en": "A new account no longer reads \"No photos\" in the admin people list.",
     "path": "releases:v0_68_1.fixed.01",
@@ -9483,6 +10330,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Report"
+  },
+  "6106a984d49d52cb": {
+    "en": "Meals of the last 30 days: names, amounts, and macros",
+    "path": "common:mcpSettings.agentView.contents.meals",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Pasti degli ultimi 30 giorni: nomi, quantità e macro"
   },
   "61282cb9fc5fb26c": {
     "en": "You cancelled. Your access runs to {{date}} and then stops.",
@@ -9610,6 +10464,13 @@
     "at": "2026-09-14",
     "it": "Salvataggio in corso…"
   },
+  "6274b2cd11c215f1": {
+    "en": "openplate cannot read this entry. You can dismiss it.",
+    "path": "common:mcpSettings.inbox.unreadable",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "openplate non può leggere questa voce. Puoi ignorarla."
+  },
   "628103a8f5a45c25": {
     "en": "A few more days and this becomes a chart.",
     "path": "common:trends.chart.sparseHint",
@@ -9617,12 +10478,26 @@
     "at": "2026-09-14",
     "it": "Ancora qualche giorno e questo diventerà un grafico."
   },
+  "62a2d76524528a8a": {
+    "en": "Pantry",
+    "path": "common:mcpSettings.inbox.kinds.pantry",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Dispensa"
+  },
   "62a490d4e926eb2c": {
     "en": "Moderate",
     "path": "common:onboarding.carbPreset.moderate.label",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Moderato"
+  },
+  "62ac4fcc1e7b98af": {
+    "en": "Caffeine in the afternoon or evening",
+    "path": "common:patterns.signals.caffeine",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Caffeina nel pomeriggio o alla sera"
   },
   "62bb296a35c0aebe": {
     "en": "Send an invitation by email. Whoever you invite gets their own account on this instance, with its own diary.",
@@ -9665,6 +10540,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "A questa connessione manca un URL di base. Apri le impostazioni IA e inseriscine uno, oppure passa a OpenRouter."
+  },
+  "6345c3974de4f022": {
+    "en": "Add {{count}} entry to my device",
+    "path": "common:mcpSettings.inbox.mergeAll_one",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Aggiungi {{count}} voce al mio dispositivo"
   },
   "63676050ae4bba11": {
     "en": "Studies you contribute to, what each one receives, and how to leave.",
@@ -9820,6 +10702,20 @@
     "at": "2026-10-10",
     "it": "nessun limite impostato"
   },
+  "648a3b2703b1c08e": {
+    "en": "Read shared recipes (none in the copy yet)",
+    "path": "common:mcpSettings.tokens.scopeWords.recipesRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere le ricette condivise"
+  },
+  "649d662ee0317809": {
+    "en": "Agent View",
+    "path": "common:mcpSettings.agentView.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Vista agente"
+  },
   "64a1d9191620b304": {
     "en": "Email address",
     "path": "common:declarations.withdraw.emailLabel",
@@ -9890,6 +10786,13 @@
     "at": "2026-09-14",
     "it": "Hai chiuso la pagina di pagamento. Non è stato addebitato nulla."
   },
+  "6549e58c5322671b": {
+    "en": "per 100 g: {{summary}}",
+    "path": "common:add.results.per100g",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "per 100g: {{summary}}"
+  },
   "6560979331752c1a": {
     "en": "Net carbs (above) = Carbs minus any sugar alcohols. Fiber is already left out of Carbs here, as on EU labels.",
     "path": "common:entry.netCarbsFormulaAvailable",
@@ -9925,6 +10828,13 @@
     "at": "2026-09-14",
     "it": "Foto al giorno"
   },
+  "65d67d987a924d31": {
+    "en": "Too few logged foods include figures for these items. There is no meaningful total to show.",
+    "path": "common:nutrients.coverage.groupedDetail",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Troppo pochi alimenti registrati includono dati per queste voci. Non c'è un totale significativo da mostrare."
+  },
   "65d9ccdf8aa8c689": {
     "en": "in {{duration}}",
     "path": "common:fasting.chip.startsIn",
@@ -9959,6 +10869,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Sopra il limite di riferimento. Questo valore è un massimo da non superare, non una quantità da raggiungere."
+  },
+  "6639d25e56e63102": {
+    "en": "Run the second block with your two paths. Any agent supporting stdio takes this command.",
+    "path": "common:mcpSettings.guide.steps.runWithPaths",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Nel secondo blocco, sostituisci entrambe le parti <file>/path/to/</file> con i tuoi percorsi ed eseguilo. Per un altro agente stdio, sostituiscile nel terzo blocco e inseriscilo come comando del server."
+  },
+  "664628dfffe8f976": {
+    "en": "Before you save or run it, replace <token>the placeholder</token> with your own token.",
+    "path": "common:mcpSettings.guide.replaceToken",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il testo qui sotto contiene un segnaposto. Sostituisci <token>il segnaposto</token> con il tuo token prima di salvare o eseguire il comando."
   },
   "66482ff4787e2f84": {
     "en": "Create an account",
@@ -10001,6 +10925,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Notifiche"
+  },
+  "669af62e009904cb": {
+    "en": "{{count}} day",
+    "path": "common:experiments.durationDays_one",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "{{count}} giorno"
+  },
+  "66a067154c1de69b": {
+    "en": "Manage vault access",
+    "path": "common:mcpSettings.vaultAccess",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Gestisci l'accesso degli agenti"
   },
   "66a1e02d91c1eea7": {
     "en": "A ring on your diary shows what's left of today.",
@@ -10086,6 +11024,13 @@
     "at": "2026-09-14",
     "it": "Si installa sul tuo telefono"
   },
+  "68284e9560c89681": {
+    "en": "In the second block, replace both <file>/path/to/</file> parts with your own paths and run it. For any other stdio agent, do the same with the third block.",
+    "path": "common:mcpSettings.guide.steps.runWithPaths",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Nel secondo blocco, sostituisci entrambe le parti <file>/path/to/</file> con i tuoi percorsi ed eseguilo. Per un altro agente stdio, sostituiscile nel terzo blocco e inseriscilo come comando del server."
+  },
   "68385527d583742b": {
     "en": "Yesterday in numbers",
     "path": "common:catchUp.yesterdayHeading",
@@ -10103,9 +11048,16 @@
   "68584c9f6adaf134": {
     "en": "Deletes the shared household vault and all member keys from the server. Personal diaries are not affected.",
     "path": "common:household.dissolve.body",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Elimina dal server la cassaforte condivisa del nucleo familiare e tutte le chiavi dei membri. I diari personali non vengono modificati."
+    "it": "Elimina dal server la cassaforte di famiglia condivisa e tutte le chiavi dei membri. I diari personali non vengono modificati."
+  },
+  "685d53b1db737074": {
+    "en": "A single token cannot access both the diary and the family kitchen.",
+    "path": "common:mcpSettings.tokens.scopeMixError",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un singolo token non può accedere contemporaneamente al diario e alla cassaforte di famiglia."
   },
   "6882f22907058d79": {
     "en": "You have read the note for fasts of 24 hours or more.",
@@ -10162,6 +11114,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "L'insulina cala e il corpo inizia a usare gli zuccheri accumulati nel fegato."
+  },
+  "68ef16e68824f247": {
+    "en": "Your member key for the family vault",
+    "path": "common:household.identity.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "La tua chiave di membro della cassaforte di famiglia"
   },
   "6915b2af41e4464a": {
     "en": "{{appName}} by <lcc>lowcarbcheck.org</lcc>, a food tracker only you can read",
@@ -10331,12 +11290,26 @@
     "at": "2026-09-14",
     "it": "Scegli un provider IA"
   },
+  "6a7d942fa6079826": {
+    "en": "A token never opens both. A family vault token cannot read your diary.",
+    "path": "common:mcpSettings.tokens.familyBoundaryHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token non apre mai entrambi. Un token per la cassaforte di famiglia legge la dispensa nella copia, anche la tua. Non può leggere il tuo diario."
+  },
   "6a97f494c01c3491": {
     "en": "The gateway didn't answer. Check the address, or ask the person who invited you whether it is running.",
     "path": "common:connectGateway.unreachable.body",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Il gateway non ha risposto. Controlla l'indirizzo, oppure chiedi alla persona che ti ha invitato se è in esecuzione."
+  },
+  "6a9fc93bc3ab18ac": {
+    "en": "Common gut watchlist terms",
+    "path": "common:labelCheck.suggestedHeading",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Termini comuni da monitorare per l'intestino"
   },
   "6aa1338a0066e0fe": {
     "en": "Signing in…",
@@ -10365,6 +11338,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Questo server non conosce lo studio indicato, quindi non è stato inviato nulla."
+  },
+  "6ad3220c99a1d0e0": {
+    "en": "Sugar alcohols (polyols)",
+    "path": "common:patterns.signals.polyols",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Polioli (alcoli dello zucchero)"
   },
   "6adc2536418e1231": {
     "en": "net carbs to spend today",
@@ -10471,6 +11451,13 @@
     "at": "2026-09-14",
     "it": "Continua"
   },
+  "6c17019e8d8d9128": {
+    "en": "What an agent can and cannot do",
+    "path": "common:mcpSettings.facts.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Cosa può fare e cosa non può fare un agente"
+  },
   "6c1e38476e89a974": {
     "en": "Loading…",
     "path": "common:profile.loading",
@@ -10544,9 +11531,9 @@
   "6cb53ae6332892dc": {
     "en": "Family vault",
     "path": "common:settings.rows.household.title",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Cassaforte di famiglia"
+    "it": "Cassaforte famiglia"
   },
   "6cb60b4780f4c0f2": {
     "en": "Account created",
@@ -10582,6 +11569,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-01",
     "it": "openplate non contiene pubblicità. Questa istanza conta le visite alle pagine con una propria istanza di Matomo senza cookie. Non registra quali funzionalità usi. Non riceve mai informazioni su cosa mangi, quanto pesi o cosa registri. Il tuo diario viene cifrato su questo dispositivo prima che una copia raggiunga il server. Quando esegui openplate in autonomia, l'unica cosa conteggiata è la richiesta da parte del tuo server della versione più recente. Puoi disattivare questa opzione."
+  },
+  "6ceb279a6ba0a989": {
+    "en": "One pantry, your own: item names and amounts",
+    "path": "common:mcpSettings.agentView.contents.pantry",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Una dispensa, la tua: nomi e quantità"
   },
   "6d19db99e474fed2": {
     "en": "Your diary is kept in step across every device you sign in on.",
@@ -10926,6 +11920,13 @@
     "at": "2026-09-14",
     "it": "Questa voce non aveva un nome."
   },
+  "70c8d6a19877d7f6": {
+    "en": "Entries drafted by your agent wait here until you add them to this device. Pantry changes go into your own pantry, never into the shared one.",
+    "path": "common:mcpSettings.inbox.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Le voci preparate dal tuo agente attendono qui finché non le aggiungi a questo dispositivo. Le modifiche alla dispensa vanno nella tua, mai in quella condivisa."
+  },
   "70d8a93507099c49": {
     "en": "Goals",
     "path": "common:trends.tabs.goals",
@@ -11027,9 +12028,9 @@
   "71a8e09abcfd83a6": {
     "en": "Profile allergens",
     "path": "common:labelCheck.profileAllergensLabel",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-21",
-    "it": "Allergeni del profilo"
+    "it": "I tuoi allergeni"
   },
   "71aec914a7e0b2f3": {
     "en": "Study {{studyAccountId}}",
@@ -11051,6 +12052,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Scegli un file di backup"
+  },
+  "71d4093abce52946": {
+    "en": "Download the program once using the first block. It requires Node.js 24 and pnpm.",
+    "path": "common:mcpSettings.guide.steps.getCode",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Scarica il programma una sola volta usando il primo blocco. Richiede Node.js <figure>24</figure> e pnpm."
   },
   "71d59a5443d59eea": {
     "en": "Show it again next time",
@@ -11094,6 +12102,13 @@
     "at": "2026-09-14",
     "it": "Condiviso. Hai verificato:"
   },
+  "71fb448f8ff9ab7e": {
+    "en": "Agent view deleted from the server.",
+    "path": "common:mcpSettings.agentView.deletedNotice",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Vista agente eliminata dal server."
+  },
   "72207a0ad067c144": {
     "en": "Delete my account",
     "path": "common:healthConsent.deleteAccount",
@@ -11111,9 +12126,9 @@
   "723eac7661bd3d47": {
     "en": "Share pantry items, family recipes, a shopping list, and allergy profiles with up to 6 adults.",
     "path": "common:household.intro",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Condividi elementi della dispensa, ricette di famiglia, una lista della spesa e i profili delle allergie con un massimo di 6 adulti."
+    "it": "Condividi elementi della dispensa, ricette di famiglia, una lista della spesa e i profili familiari con un massimo di 6 adulti."
   },
   "72450d93a0071c98": {
     "en": "almonds",
@@ -11206,6 +12221,13 @@
     "at": "2026-09-14",
     "it": "Nessun obiettivo impostato"
   },
+  "731ceaca77982800": {
+    "en": "Only if you turn it on",
+    "path": "common:mcpSettings.agentView.optionsTitle",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Solo se lo attivi"
+  },
   "73220e1d40057227": {
     "en": "No entry",
     "path": "common:trends.legend.noEntry",
@@ -11219,6 +12241,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Non è stato possibile identificare gli alimenti. Prova a indicare ciascun alimento e la relativa quantità, come 3 uova, 2 fette di pane tostato."
+  },
+  "73504c11fb13b2bf": {
+    "en": "Your diary key never leaves this device. No agent and no server ever gets it.",
+    "path": "common:mcpSettings.facts.key",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un agente non riceve mai la chiave del tuo diario."
   },
   "735f12a41a6b8a42": {
     "en": "Checked a moment ago. The next check is allowed at {{when}}.",
@@ -11262,12 +12291,19 @@
     "at": "2026-09-14",
     "it": "In openplate non ci sono strumenti di analisi, pubblicità o pixel di tracciamento. Nulla di ciò che fai nell'app viene conteggiato, e nessun dato correlato viene inviato altrove."
   },
+  "73cb15f17b315bd3": {
+    "en": "Open <name>{{place}}</name> and choose <name>{{action}}</name>.",
+    "path": "common:mcpSettings.guide.steps.openThenChoose",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Apri <name>{{place}}</name> e scegli <name>{{action}}</name>."
+  },
   "73cfeb3a459de4b6": {
     "en": "Could not update household membership.",
     "path": "common:household.errors.memberFailed",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Impossibile aggiornare l'appartenenza al nucleo familiare."
+    "it": "Impossibile aggiornare i membri della cassaforte di famiglia."
   },
   "73e117fb9d711ab6": {
     "en": "Revoked",
@@ -11310,6 +12346,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Indietro"
+  },
+  "74359b4a73a790fc": {
+    "en": "Goals",
+    "path": "common:nutrition.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Obiettivi"
   },
   "7443fb4ccea17afd": {
     "en": "The date picker and every printed date follow the app language.",
@@ -11377,9 +12420,9 @@
   "74abdf29aea8bb0a": {
     "en": "Refresh Agent View",
     "path": "common:mcpSettings.agentView.refresh",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Aggiorna Agent View"
+    "it": "Pubblica di nuovo"
   },
   "74b376210342d762": {
     "en": "Send this to someone who wants to share their diary with you, or let them scan it off your screen.",
@@ -11437,6 +12480,13 @@
     "at": "2026-12-22",
     "it": "Impossibile aggiornare l'appartenenza ({{reason}})."
   },
+  "755c41bb712ad71b": {
+    "en": "Include the shared pantry and recipes",
+    "path": "common:mcpSettings.agentView.includeSharedLabel",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Includi la dispensa e le ricette condivise"
+  },
   "7560d6eca0254d20": {
     "en": "No account with that number on this server. Nothing was shared.",
     "path": "common:sharing.grant.unknownGrantee",
@@ -11451,6 +12501,13 @@
     "at": "2026-09-18",
     "it": "Usa l'app per un giorno e sbloccherai il primo traguardo."
   },
+  "7589d4a0e935fe9f": {
+    "en": "This vault holds shared pantry items, recipes, shopping lists, and family profiles under a key of its own. Your personal meals, weight, fasts, and daily check-ins never enter this vault. Any adult in it can choose to include its pantry, recipes, and profiles in a copy for their own AI agents. The server can read that copy.",
+    "path": "common:household.privacy.body",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Questa cassaforte contiene gli elementi condivisi della dispensa, le ricette, le liste della spesa e i profili familiari sotto una chiave propria. I tuoi pasti personali, il peso, i digiuni e i controlli giornalieri non entrano mai in questa cassaforte. Ogni adulto che ne fa parte può scegliere di includere dispensa, ricette e profili in una copia per i propri agenti IA. Il server può leggere quella copia."
+  },
   "7593d93dacb70e00": {
     "en": "This removes the saved meal. Anything you've already logged from it stays in your diary.",
     "path": "common:meals.removeDescription",
@@ -11464,6 +12521,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Appena aggiunto"
+  },
+  "75a2722b796663c1": {
+    "en": "Shared meal ideas everyone in the family can cook from.",
+    "path": "common:household.recipes.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Idee per i pasti condivise da cui tutta la famiglia può cucinare."
+  },
+  "75a883016de1a23f": {
+    "en": "This app cannot reach openplate at this address. It calls over the internet, but the address is local or lacks https. Use Cursor, Goose or OpenClaw on your computer instead.",
+    "path": "common:mcpSettings.guide.addressIsLocal",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "{{app}} non può raggiungere openplate a questo indirizzo. La chiamata passa da internet, ma l'indirizzo è locale o privo di https. Usa invece Cursor, Goose o OpenClaw sul tuo computer."
   },
   "75ab72846cab11d4": {
     "en": "How to export from YAZIO",
@@ -11492,6 +12563,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-18",
     "it": "Primo piatto"
+  },
+  "75d0d395c1f63726": {
+    "en": "Paste the second block into <file>{{place}}</file>. If the file lists other servers, add only the <name>{{name}}</name> section. Replace both <file>/path/to/</file> parts with your own paths, then restart <name>{{app}}</name>.",
+    "path": "common:mcpSettings.guide.steps.pasteWithPaths",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Apri <file>{{place}}</file> e incolla il secondo blocco nel file. Se il file elenca altri server, aggiungi solo la sezione <name>{{name}}</name>. Sostituisci entrambe le parti <file>/path/to/</file> con i tuoi percorsi, poi riavvia <name>{{app}}</name>."
   },
   "75d66d3c0bdeea9c": {
     "en": "Join a study",
@@ -11555,6 +12633,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Amministrazione"
+  },
+  "767c9d96df6627c7": {
+    "en": "Every call from an agent, excluding content.",
+    "path": "common:mcpSettings.audit.description",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Tutte le chiamate da parte di un agente, escluso il contenuto."
   },
   "767ca675749bdc02": {
     "en": "AI estimated",
@@ -11636,9 +12721,9 @@
   "77243c287f0486ac": {
     "en": "Agent Write Inbox",
     "path": "common:mcpSettings.inbox.title",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Posta in arrivo scritture agente"
+    "it": "Posta delle scritture"
   },
   "773b331186af74b5": {
     "en": "Shared pantry",
@@ -11744,6 +12829,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Cosa hai mangiato"
+  },
+  "77f7a4306a0fc631": {
+    "en": "Denied",
+    "path": "common:mcpSettings.audit.outcomes.denied",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Negato"
   },
   "78084a8100d55ce7": {
     "en": "{{count}} serving",
@@ -11871,6 +12963,13 @@
     "at": "2026-09-14",
     "it": "Caricamento in corso"
   },
+  "7956a1326ba6c91f": {
+    "en": "Paste the second block into <file>{{place}}</file> and supply your two paths. Then restart <name>{{app}}</name>.",
+    "path": "common:mcpSettings.guide.steps.pasteWithPaths",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Apri <file>{{place}}</file> e incolla il secondo blocco nel file. Se il file elenca altri server, aggiungi solo la sezione <name>{{name}}</name>. Sostituisci entrambe le parti <file>/path/to/</file> con i tuoi percorsi, poi riavvia <name>{{app}}</name>."
+  },
   "795ad2cdbb4e82b1": {
     "en": "openplate now carries a cancellation page and a withdrawal page that need no login.",
     "path": "releases:v0_38_0.added.01",
@@ -11902,9 +13001,9 @@
   "7997647b7dedd413": {
     "en": "Household kitchen token",
     "path": "common:mcpSettings.tokens.familyHousehold",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Token per la cucina del nucleo domestico"
+    "it": "Cassaforte famiglia"
   },
   "79b80614a98e3603": {
     "en": "Paste the whole link, exactly as you received it.",
@@ -12102,6 +13201,13 @@
     "at": "2026-09-14",
     "it": "Scarica il diario (CSV)"
   },
+  "7b5cbb5adea97a5b": {
+    "en": "No account",
+    "path": "common:mcpSettings.guide.sources.public.tag",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Nessun account"
+  },
   "7b633984ee5b1dac": {
     "en": "Your data stays yours. You can <exportLink>export your diary</exportLink> or <deleteLink>delete your account</deleteLink> at any time, with or without a plan.",
     "path": "common:paywall.data",
@@ -12164,6 +13270,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-29",
     "it": "I tuoi {{count}} giorni gratuiti sono terminati"
+  },
+  "7c0498d6246498d5": {
+    "en": "One pantry, the shared one: item names and amounts",
+    "path": "common:mcpSettings.agentView.contents.sharedPantry",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Una dispensa, quella condivisa: nomi e quantità"
   },
   "7c0a385ae4ac0367": {
     "en": "Expires in {{count}} day",
@@ -12311,6 +13424,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Digiuno rimosso."
+  },
+  "7d8f7425cc14a317": {
+    "en": "Compares your check-ins with what you ate before them. This is record keeping, not medical advice.",
+    "path": "common:patterns.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Confronta i tuoi controlli con quello che hai mangiato prima. È un registro, non un parere medico."
   },
   "7d9220bbb5ae2ce6": {
     "en": "Sign in to your account, or create one with your email address.",
@@ -12557,6 +13677,13 @@
     "at": "2026-09-28",
     "it": "Usa prima le tue scansioni IA gratuite"
   },
+  "7f78c738030be51d": {
+    "en": "Digestion, urine, and symptom check-ins stay out until you add --include-checkins to the command.",
+    "path": "common:mcpSettings.facts.bridgeCheckins",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il programma non può leggere i check-in per digestione, urina e sintomi finché non aggiungi --include-checkins al comando. Può comunque aggiungerne di nuovi nel file."
+  },
   "7f929b2e7211680c": {
     "en": "Your plan has not been read yet.",
     "path": "common:plan.unknown",
@@ -12605,6 +13732,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "{{value}} g di carboidrati"
+  },
+  "7feda9e477e62944": {
+    "en": "In <name>{{app}}</name>, open <name>{{place}}</name> and select <name>{{action}}</name>.",
+    "path": "common:mcpSettings.guide.steps.inAppChoose",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "In <name>{{app}}</name>, apri <name>{{place}}</name> e seleziona <name>{{action}}</name>."
   },
   "7ff41717e6d982c7": {
     "en": "{{count}} photo a day",
@@ -12661,6 +13795,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "it": "Osservazioni sulle urine"
+  },
+  "80c0e5ad1763ca93": {
+    "en": "Urine",
+    "path": "common:checkIn.recentUrine",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Urina"
   },
   "80c604c26675209b": {
     "en": "Photograph your plate or choose an image",
@@ -12738,6 +13879,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Hai registrato il tuo primo alimento. Non c'è altro da configurare, continua così."
+  },
+  "816e14930ecbe071": {
+    "en": "Family kitchen",
+    "path": "common:mcpSettings.tokens.familyHousehold",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Cassaforte famiglia"
   },
   "81718e527415e38a": {
     "en": "typed meals",
@@ -12864,6 +14012,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Questo calcola i carboidrati netti: fibre e polialcoli sono già sottratti, lo stesso valore tracciato dal tuo diario. Scegli un punto di partenza comune qui sotto, oppure inserisci la tua quantità in grammi."
+  },
+  "82c2a599cacb777c": {
+    "en": "Activity log",
+    "path": "common:mcpSettings.audit.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Registro delle attività"
   },
   "82e4b92819d3329b": {
     "en": "Pick any food or habit, flip a coin for test vs control days, and count your own check-ins.",
@@ -13022,9 +14177,9 @@
   "841e7b40c4041b03": {
     "en": "Connect Claude, ChatGPT, Gemini, or your own agent over hosted MCP while keeping your master diary key on your device.",
     "path": "common:mcpSettings.intro",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Collega Claude, ChatGPT, Gemini o il tuo agente tramite MCP ospitato, mantenendo la chiave master del diario sul tuo dispositivo."
+    "it": "Consenti a Claude, ChatGPT, Cursor o a un tuo agente di cercare alimenti, leggere i dati condivisi e preparare i pasti. MCP è lo standard aperto utilizzato da queste app per connettersi."
   },
   "8425b9a8ea0b9e96": {
     "en": "Saved meals · openplate",
@@ -13053,6 +14208,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-04",
     "it": "Alcuni record possono rimanere per un certo periodo, ad esempio backup, copie delle email inviate a te e record che il gestore deve conservare per legge. L'<privacy>informativa sulla privacy</privacy> li elenca."
+  },
+  "843fac97bf61c1e1": {
+    "en": "Read shared recipes",
+    "path": "common:mcpSettings.tokens.scopeWords.recipesRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere le ricette condivise"
+  },
+  "84549e964a790ed1": {
+    "en": "Claude does not offer \"{{section}}\" to every account yet. If you lack it, use Cursor, Goose or OpenClaw for your vault.",
+    "path": "common:mcpSettings.guide.headerFieldMissing",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Claude non offre ancora \"{{section}}\" a tutti gli account. Se non è presente nel tuo, usa Cursor, Goose o OpenClaw per i tuoi dati."
   },
   "84566ad98e6814f1": {
     "en": "Ways to add food",
@@ -13123,6 +14292,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Estrai la coorte"
+  },
+  "84984b7cdfab764b": {
+    "en": "The text below has a placeholder. Replace <token>the placeholder</token> with your own token before you save or run it.",
+    "path": "common:mcpSettings.guide.replaceToken",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il testo qui sotto contiene un segnaposto. Sostituisci <token>il segnaposto</token> con il tuo token prima di salvare o eseguire il comando."
   },
   "84b0dca8e0e9a50f": {
     "en": "Meal",
@@ -13229,6 +14405,13 @@
     "at": "2026-09-14",
     "it": "Si è verificato un errore durante il completamento della connessione con OpenRouter. Riprova tra poco."
   },
+  "861ae8bdf28ccb33": {
+    "en": "Agent view",
+    "path": "common:mcpSettings.agentView.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Vista agente"
+  },
   "863978dfb5e3e62d": {
     "en": "Family recipes",
     "path": "common:household.recipes.title",
@@ -13249,6 +14432,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Se esiste un account associato a questo indirizzo, il link sta arrivando."
+  },
+  "86675af7d65f1f9c": {
+    "en": "Include family profiles",
+    "path": "common:mcpSettings.agentView.includeProfilesLabel",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Includi i profili familiari"
   },
   "8674804e117d0a17": {
     "en": "Back to the list",
@@ -13312,6 +14502,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Alimenti recenti"
+  },
+  "86e3e908e2622898": {
+    "en": "Deletes the shared family vault and all member keys from the server. Personal diaries are not affected.",
+    "path": "common:household.dissolve.body",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Elimina dal server la cassaforte di famiglia condivisa e tutte le chiavi dei membri. I diari personali non vengono modificati."
   },
   "86f75573c43ce763": {
     "en": "Your browser can receive notifications. Turn them on below.",
@@ -13439,6 +14636,13 @@
     "at": "2026-11-06",
     "it": "La scheda delle email di promemoria conta le persone correttamente in ogni lingua."
   },
+  "87f577d463f48ee3": {
+    "en": "Name of the family vault",
+    "path": "common:household.create.nameLabel",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Nome della cassaforte di famiglia"
+  },
   "8803cc7bbd6bf469": {
     "en": "This month: {{cost}} · {{scans}}",
     "path": "common:settingsAi.usage.thisMonth",
@@ -13502,12 +14706,33 @@
     "at": "2026-09-14",
     "it": "Corrispondenza approssimativa"
   },
+  "888a48938fc8f499": {
+    "en": "Let Claude, ChatGPT, Cursor, or your own agent look up foods, read shared data, and log meals. MCP is the open standard these apps use to connect.",
+    "path": "common:mcpSettings.intro",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Consenti a Claude, ChatGPT, Cursor o a un tuo agente di cercare alimenti, leggere i dati condivisi e preparare i pasti. MCP è lo standard aperto utilizzato da queste app per connettersi."
+  },
+  "88b4a2cff8538278": {
+    "en": "Read your meals",
+    "path": "common:mcpSettings.tokens.scopeWords.diaryRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere i tuoi pasti"
+  },
   "88fdb5233f2a3447": {
     "en": "Loading",
     "path": "common:admin.person.activityLoading",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Caricamento in corso"
+  },
+  "89140d1d9b96ff33": {
+    "en": "Publish the Agent View",
+    "path": "common:mcpSettings.guide.vault.publishView",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Pubblica la vista agente"
   },
   "8926a6cf68da7311": {
     "en": "The signed-out header fits a phone on a managed instance.",
@@ -13670,6 +14895,13 @@
     "at": "2026-09-14",
     "it": "Ancora {{value}} g di margine"
   },
+  "8aa878b901301944": {
+    "en": "Your photo is sent directly to your own AI provider to identify what's on your plate. Afterward it's kept only on this device (not on openplate's server) so you can see it again on the entry. You can turn that off or clear it anytime under Data & backup in settings.",
+    "path": "common:scan.capture.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "La tua foto viene inviata direttamente al tuo provider di IA per identificare cosa c'è nel piatto. In seguito resta memorizzata solo su questo dispositivo (non sul server di openplate) così puoi vederla nella voce del diario. Puoi disattivare questa funzione o eliminarla in qualsiasi momento sotto Dati e backup nelle impostazioni."
+  },
   "8aa8e37a747a1052": {
     "en": "Photo estimates for this account ended on {{date}}. You can still add food without a photo.",
     "path": "common:scan.setup.managedMissing.expired",
@@ -13733,6 +14965,13 @@
     "at": "2026-09-14",
     "it": "Il tuo diario, e tutto ciò che hai già registrato, risiede su questo dispositivo e funziona anche senza connessione. Il server conserva una copia cifrata che non può leggere, perché la chiave non lascia mai questo dispositivo. Solo questa pagina non è ancora caricabile: o è nuova per questo dispositivo, oppure deve raggiungere internet (come per scansionare una foto). Riprova non appena sei di nuovo online."
   },
+  "8b3a4dd9640f0656": {
+    "en": "Ingredients visible to everyone in this family vault.",
+    "path": "common:household.pantry.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Ingredienti visibili a tutti i membri di questa cassaforte di famiglia."
+  },
   "8b3c284e7a24e5d4": {
     "en": "chicken breast",
     "path": "common:catchUp.foods.chickenBreast",
@@ -13743,9 +14982,9 @@
   "8b455fc52443e093": {
     "en": "Your household member key",
     "path": "common:household.identity.title",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "La tua chiave membro del nucleo familiare"
+    "it": "La tua chiave di membro della cassaforte di famiglia"
   },
   "8b6555c5d92ff421": {
     "en": "Name or nickname",
@@ -13789,6 +15028,13 @@
     "at": "2026-10-04",
     "it": "Cosa succede ai tuoi dati"
   },
+  "8bca3b8fe073473d": {
+    "en": "Name",
+    "path": "common:mcpSettings.tokens.labelField",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Nome"
+  },
   "8bccfd968180b6bb": {
     "en": "Your food logs, your own foods, weigh-ins and goals have all reached the server.",
     "path": "common:signOut.unsent.allSent",
@@ -13796,12 +15042,26 @@
     "at": "2026-09-19",
     "it": "I tuoi registri alimentari, i tuoi alimenti, le pesate e gli obiettivi hanno tutti raggiunto il server."
   },
+  "8bce4d37faeeb315": {
+    "en": "Add your height, year of birth and sex, plus a weigh-in, and we can suggest a starting number.",
+    "path": "common:goals.kcal.suggestionUnavailable",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Inserisci altezza, anno di nascita e sesso, insieme a una pesata, e potremo suggerirti un valore iniziale."
+  },
   "8bd094de1cc0bad2": {
     "en": "Use this openplate's AI",
     "path": "common:settingsAi.preset.connect",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Usa l'IA di questa istanza openplate"
+  },
+  "8bd45d03296bc055": {
+    "en": "Pantry: item names and amounts",
+    "path": "common:mcpSettings.agentView.contents.pantry",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Una dispensa, la tua: nomi e quantità"
   },
   "8bdd199fb8ca6746": {
     "en": "Photograph your plate",
@@ -13953,9 +15213,9 @@
   "8cd4943141f479e9": {
     "en": "This vault holds shared pantry items, recipes, shopping lists, and family allergy profiles under a separate household key. Your personal meals, weight, fasts, and daily check-ins never enter this vault.",
     "path": "common:household.privacy.body",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Questa cassaforte contiene gli elementi condivisi della dispensa, le ricette, le liste della spesa e i profili delle allergie della famiglia sotto una chiave del nucleo familiare separata. I tuoi pasti personali, il peso, i digiuni e i controlli giornalieri non entrano mai in questa cassaforte."
+    "it": "Questa cassaforte contiene gli elementi condivisi della dispensa, le ricette, le liste della spesa e i profili familiari sotto una chiave propria. I tuoi pasti personali, il peso, i digiuni e i controlli giornalieri non entrano mai in questa cassaforte. Ogni adulto che ne fa parte può scegliere di includere dispensa, ricette e profili in una copia per i propri agenti IA. Il server può leggere quella copia."
   },
   "8cd7b2dd78e01426": {
     "en": "The German line for a food logged on a past day ends on one period.",
@@ -14111,6 +15371,13 @@
     "at": "2026-09-14",
     "it": "Il nome che vedranno"
   },
+  "8e2330c544557279": {
+    "en": "Family vault in the copy",
+    "path": "common:mcpSettings.agentView.householdField",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Cassaforte di famiglia nella copia"
+  },
   "8e3a34e4a78ce0df": {
     "en": "Delete it",
     "path": "common:account.delete.confirmCta",
@@ -14194,6 +15461,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Vai all'account"
+  },
+  "8ee39562bd35d46b": {
+    "en": "Download the program once using the first block. It requires Node.js <figure>24</figure> and pnpm.",
+    "path": "common:mcpSettings.guide.steps.getCode",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Scarica il programma una sola volta usando il primo blocco. Richiede Node.js <figure>24</figure> e pnpm."
   },
   "8f0e86389dd4e414": {
     "en": "Cramps",
@@ -14426,6 +15700,13 @@
     "at": "2026-09-14",
     "it": "Di solito i motivi sono pochi:"
   },
+  "9185fdf0ad89c3cc": {
+    "en": "Touch or move across the chart to read a day.",
+    "path": "common:trends.weight.pointCaptionIdle",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Tocca o scorri il grafico per leggere il valore di un giorno."
+  },
   "9190c2e481b92179": {
     "en": "AI provider",
     "path": "common:settings.rows.ai.title",
@@ -14443,9 +15724,9 @@
   "91a39cabadf8944b": {
     "en": "Add your height and sex below, or log a weight, and we can suggest an amount.",
     "path": "common:goals.protein.suggestionUnavailable",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
-    "it": "Inserisci la tua altezza e il sesso qui sotto, oppure registra una pesata, e potremo suggerirti una quantità."
+    "it": "Inserisci altezza e sesso, oppure registra una pesata, e potremo suggerirti una quantità."
   },
   "91ad3529dc2145d0": {
     "en": "Photos parsed",
@@ -14457,9 +15738,9 @@
   "91bf35279ef04171": {
     "en": "Personal and household scopes can never be combined in one token, preventing cross-member prompt injection.",
     "path": "common:mcpSettings.tokens.familyBoundaryHint",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Gli ambiti personali e del nucleo domestico non possono mai essere combinati in un unico token, prevenendo prompt injection tra i membri."
+    "it": "Un token non apre mai entrambi. Un token per la cassaforte di famiglia legge la dispensa nella copia, anche la tua. Non può leggere il tuo diario."
   },
   "91c88d600bd44838": {
     "en": "You're already viewing today",
@@ -14488,6 +15769,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-20",
     "it": "È disponibile una versione più recente"
+  },
+  "91f8b8081afb1673": {
+    "en": "AI agents (MCP)",
+    "path": "common:settings.rows.mcp.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Agenti IA (MCP)"
   },
   "91fbea2536148908": {
     "en": "Add",
@@ -14555,9 +15843,9 @@
   "924881a0cc517cbb": {
     "en": "Copy this token now. It is shown only once.",
     "path": "common:mcpSettings.tokens.copyOnceWarning",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Copia questo token adesso. Viene mostrato una sola volta."
+    "it": "Tratta questo valore come una password e copialo ora. Non potrai più vederlo dopo aver lasciato questa pagina."
   },
   "925452a625de68a6": {
     "en": "Diary · openplate",
@@ -14621,6 +15909,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "it": "Elimina esperimento"
+  },
+  "93293489770e174a": {
+    "en": "Stored in this encrypted family vault, without an account or email. AI agents see it only if an adult includes family profiles in their agent view.",
+    "path": "common:household.allergies.dependentHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Archiviato in questa cassaforte di famiglia cifrata, senza account né email. Gli agenti IA lo vedono solo se un adulto include i profili familiari nella propria vista agente."
   },
   "934bf9fb84ead48a": {
     "en": "{{count}} people asked for reminders.",
@@ -14713,6 +16008,13 @@
     "at": "2026-09-14",
     "it": "Scopri di più"
   },
+  "944a8980ba7a8d73": {
+    "en": "Food lookup",
+    "path": "common:mcpSettings.guide.sources.public.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Ricerca alimenti"
+  },
   "9474018c172c4f69": {
     "en": "Continue to the app",
     "path": "common:connectGateway.inviteInvalid.continue",
@@ -14730,7 +16032,7 @@
   "949e640d1a3ce5a1": {
     "en": "Fine-tune per 100g",
     "path": "common:entry.edit.fineTune",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
     "it": "Regola per 100 g"
   },
@@ -14797,6 +16099,13 @@
     "at": "2026-10-04",
     "it": "Il pulsante di disconnessione in Impostazioni non dichiara più di disconnetterti ovunque."
   },
+  "95700d4de2b4d842": {
+    "en": "Paste the text below. If the file lists other servers, add only the <name>{{name}}</name> section.",
+    "path": "common:mcpSettings.guide.steps.pasteBlock",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Incolla il testo qui sotto. Se il file elenca altri server, aggiungi solo la sezione <name>{{name}}</name>."
+  },
   "9577ed444748a2a3": {
     "en": "The fasting history, the Insights charts and their filters fit a phone.",
     "path": "releases:v0_36_0.fixed.13",
@@ -14842,9 +16151,9 @@
   "95f680922e366ad2": {
     "en": "Server-side Agent View deleted immediately.",
     "path": "common:mcpSettings.agentView.deletedNotice",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Agent View lato server eliminata immediatamente."
+    "it": "Vista agente eliminata dal server."
   },
   "9605164dfb36deb3": {
     "en": "Use offline Copy for my AI instead",
@@ -14863,7 +16172,7 @@
   "960ca58d2ae88982": {
     "en": "Daily calorie target",
     "path": "common:onboarding.kcal.requiredLabel",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
     "it": "Obiettivo calorico giornaliero"
   },
@@ -14986,6 +16295,13 @@
     "at": "2026-09-14",
     "it": "Allattamento, {{count}} mesi"
   },
+  "972d154ebe532990": {
+    "en": "Always in the copy",
+    "path": "common:mcpSettings.agentView.contents.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Sempre nella copia"
+  },
   "972d90f8f0a73047": {
     "en": "No meal set",
     "path": "common:trends.meals.noMealSet",
@@ -15084,12 +16400,26 @@
     "at": "2026-09-19",
     "it": "Analisi"
   },
+  "97bf96a8f072a834": {
+    "en": "Publish the agent view",
+    "path": "common:mcpSettings.guide.vault.publishView",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Pubblica la vista agente"
+  },
+  "97c27ee4bd9a7c0a": {
+    "en": "Enter the name <name>{{name}}</name> and paste the server URL.",
+    "path": "common:mcpSettings.guide.steps.nameAndUrl",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Inserisci il nome <name>{{name}}</name> e incolla l'URL del server."
+  },
   "97c562d0e2b0503d": {
     "en": "Agent View published.",
     "path": "common:mcpSettings.agentView.publishedNotice",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Agent View pubblicata."
+    "it": "Vista agente pubblicata."
   },
   "97d179afb7d7a781": {
     "en": "Everything you have logged is sealed again with a new key, and everyone you still share with gets a fresh sealed copy. You will get a new recovery code, and the old one stops working.",
@@ -15301,6 +16631,13 @@
     "at": "2026-09-14",
     "it": "Digiuno da {{duration}}, apri il timer"
   },
+  "996a7d2d5cc9b759": {
+    "en": "Read your own pantry",
+    "path": "common:mcpSettings.tokens.scopeWords.pantryRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere la dispensa nella copia"
+  },
   "99743a1c22e7d403": {
     "en": "Another account can no longer open a diary left on a managed device.",
     "path": "releases:v0_63_0.fixed.14",
@@ -15363,6 +16700,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-07",
     "it": "Fino a {{count}} scansioni IA a settimana."
+  },
+  "99f4d5f4087770f5": {
+    "en": "Create a token",
+    "path": "common:mcpSettings.guide.vault.createToken",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Crea un token"
   },
   "99f58c571d8e721c": {
     "en": "Reading your items...",
@@ -15486,9 +16830,9 @@
   "9aed735c396e5208": {
     "en": "Family vault · openplate",
     "path": "common:meta.household",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Cassaforte di famiglia · openplate"
+    "it": "Cassaforte famiglia · openplate"
   },
   "9af101127e5b6e39": {
     "en": "An organization runs this instance for you. Whoever administers it can open your account and see all of this:",
@@ -15524,6 +16868,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "es. 24"
+  },
+  "9b398be809da4cb7": {
+    "en": "Copy includes your real token, even while it is hidden.",
+    "path": "common:mcpSettings.guide.copyHasToken",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "La copia contiene il tuo token reale, anche quando è nascosto."
   },
   "9b4d3cee10e01345": {
     "en": "You verified {{pinned}} before; this link carries {{offered}}. That happens when someone makes a new key, and it also happens when someone swaps one. Do the check again with them, out loud, before you go on.",
@@ -15706,6 +17057,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-02",
     "it": "Il tuo diario rimane nel tuo account. Questo dispositivo lo nasconde fino a quando non accedi di nuovo."
+  },
+  "9d174f4cf849c13c": {
+    "en": "Looks up foods, totals meals, and checks ingredient lists. It never sees your diary.",
+    "path": "common:mcpSettings.guide.sources.public.body",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Cerca alimenti, calcola i totali dei pasti e controlla gli elenchi degli ingredienti. Non vede mai il tuo diario."
   },
   "9d25f26d04cd2a09": {
     "en": "Account {{accountId}}",
@@ -15896,6 +17254,13 @@
     "at": "2026-09-14",
     "it": "Questo è ciò che lo studio vede di te. Indicalo se chiedi a un ricercatore di confermare che il tuo ritiro è stato rispettato."
   },
+  "9f3a49b4d915ab15": {
+    "en": "Set authentication to <name>{{option}}</name>, accept the warning, and select <name>{{action}}</name>.",
+    "path": "common:mcpSettings.guide.steps.noAuthCreate",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Imposta l'autenticazione su <name>{{option}}</name>, accetta l'avviso e seleziona <name>{{action}}</name>."
+  },
   "9f400f618a32c6d8": {
     "en": "You changed these numbers, so they’re your own now. They started from our food database: the credit below is for that original data.",
     "path": "common:entry.provenance.adapted.note",
@@ -15923,6 +17288,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Mese"
+  },
+  "9f74214e91b71aec": {
+    "en": "Off by default. Leave off unless you want your agent to read daily check-ins.",
+    "path": "common:mcpSettings.agentView.includeCheckinsHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Disattivato per impostazione predefinita. Aggiunge i tuoi check-in giornalieri degli ultimi 30 giorni."
   },
   "9f84f84f2c208b30": {
     "en": "Contains lupin",
@@ -15994,6 +17366,13 @@
     "at": "2026-10-02",
     "it": "Mostra le novità"
   },
+  "a06ba291bf4e5ca1": {
+    "en": "Off by default. Adds the names, allergies, child status, and pregnancy or breastfeeding of everyone with a profile in the family vault.",
+    "path": "common:mcpSettings.agentView.includeProfilesHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Disattivato per impostazione predefinita. Aggiunge, per ogni profilo della cassaforte di famiglia, nome, allergie, se si tratta di un minore, e gravidanza o allattamento."
+  },
   "a06bea6ea544c96e": {
     "en": "Cancel",
     "path": "common:entry.edit.cancel",
@@ -16063,6 +17442,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-30",
     "it": "Si azzera ogni giorno"
+  },
+  "a0e1fca098b8abc5": {
+    "en": "Undone. Entries removed from this device.",
+    "path": "common:mcpSettings.inbox.undoneNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Operazione annullata. Voci rimosse da questo dispositivo."
   },
   "a10c43cc5d4f25a4": {
     "en": "The order page now says what happens to your data above the payment boxes.",
@@ -16141,6 +17527,13 @@
     "at": "2026-09-14",
     "it": "circa {{cents}}¢ a foto"
   },
+  "a1a06ba823719e5d": {
+    "en": "AI and scanning",
+    "path": "common:settings.groups.scanning",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "IA e scansione"
+  },
   "a1a07720ae0a4089": {
     "en": "Cancel",
     "path": "common:settings.photos.cancel",
@@ -16182,6 +17575,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Questa impostazione è definita dal tuo amministratore."
+  },
+  "a20b414b144aee23": {
+    "en": "Any other stdio agent",
+    "path": "common:mcpSettings.guide.blocks.anyAgent",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Qualsiasi altro agente stdio"
+  },
+  "a23798ab613d2277": {
+    "en": "Alcohol",
+    "path": "common:patterns.signals.alcohol",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Alcol"
   },
   "a23a716700ebfaad": {
     "en": "A short email when a release is worth your time. Nothing else, and you can unsubscribe from any of them.",
@@ -16277,9 +17684,9 @@
   "a2ff2390db55e4a3": {
     "en": "Publishes the last 30 days of meals, pantry items, active experiments, and household allergies for your connected agent.",
     "path": "common:mcpSettings.agentView.description",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Pubblica gli ultimi 30 giorni di pasti, articoli della dispensa, esperimenti attivi e allergie del nucleo domestico per il tuo agente connesso."
+    "it": "Una copia che il server può leggere, così possono leggerla anche i tuoi agenti. Si aggiorna solo quando la pubblichi di nuovo."
   },
   "a309421720a41385": {
     "en": "Allergens",
@@ -16294,6 +17701,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Nome del pasto"
+  },
+  "a32d11d62a3c37d6": {
+    "en": "Token created.",
+    "path": "common:mcpSettings.tokens.createdNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Token creato."
   },
   "a330b9dc0279df0b": {
     "en": "{{name}} can no longer access your diary through openplate.",
@@ -16350,6 +17764,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Le stime tramite IA sono disattivate"
+  },
+  "a374a79dfb80708c": {
+    "en": "No agent activity yet.",
+    "path": "common:mcpSettings.audit.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Nessuna attività dell'agente al momento."
   },
   "a38084b9f60651b4": {
     "en": "Removed {{name}}.",
@@ -16631,6 +18052,13 @@
     "at": "2026-09-14",
     "it": "Questo lo rimuove dai tuoi alimenti. Tutto ciò che hai già registrato con esso rimane nel tuo diario."
   },
+  "a5c1db5989bcbde5": {
+    "en": "Header value",
+    "path": "common:mcpSettings.guide.blocks.authHeader",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Valore dell'intestazione"
+  },
   "a5cf26073bbf732b": {
     "en": "This month's security fixes are in the app's libraries.",
     "path": "releases:v0_70_1.fixed.01",
@@ -16693,6 +18121,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Facoltativo. Viaggia nel link, quindi consideralo come un dato che dichiari su di te, non come una prova."
+  },
+  "a689799d7ed55f38": {
+    "en": "Read household allergies",
+    "path": "common:mcpSettings.tokens.scopeWords.householdRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere i profili familiari inclusi"
   },
   "a693abb2296c48b8": {
     "en": "Something went wrong while saving on this device. Nothing is lost. Try again.",
@@ -17086,6 +18521,20 @@
     "at": "2026-09-22",
     "it": "Proteine"
   },
+  "aa39a733500bb202": {
+    "en": "Draft meals for your approval",
+    "path": "common:mcpSettings.tokens.scopeWords.diaryWrite",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Preparare bozze di pasti da approvare"
+  },
+  "aa4673dfc804401c": {
+    "en": "Under <name>{{section}}</name>, select <name>{{header}}</name> and paste the header value. Then select <name>{{action}}</name>.",
+    "path": "common:mcpSettings.guide.steps.addHeader",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "In <name>{{section}}</name>, seleziona <name>{{header}}</name> e incolla il valore dell'intestazione. Poi seleziona <name>{{action}}</name>."
+  },
   "aa48cdb0c1812a32": {
     "en": "When the cancellation should take effect",
     "path": "common:declarations.cancel.timingLabel",
@@ -17142,6 +18591,13 @@
     "at": "2026-12-21",
     "it": "Salvataggio in corso…"
   },
+  "aae204b502d6df05": {
+    "en": "Eating style and daily goals",
+    "path": "common:settings.rows.nutrition.status",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Stile alimentare e obiettivi"
+  },
   "aaebf01e2e3dbcb7": {
     "en": "Adding…",
     "path": "common:add.manual.submitPending",
@@ -17155,6 +18611,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "it": "Affaticamento"
+  },
+  "ab119827ad2169b1": {
+    "en": "Today",
+    "path": "common:diary.hero.eyebrow",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Oggi"
   },
   "ab1a0dc770b571d2": {
     "en": "Includes AI estimates",
@@ -17198,12 +18661,26 @@
     "at": "2026-09-21",
     "it": "Le schede in Analisi, nella bacheca e in Digiuno seguono ora un ordine chiaro."
   },
+  "ab672e0e7cd956b3": {
+    "en": "In the second block, replace both <file>/path/to/</file> parts with your own paths and run it. For another stdio agent, replace them in the third block and enter it as the server command.",
+    "path": "common:mcpSettings.guide.steps.runWithPaths",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Nel secondo blocco, sostituisci entrambe le parti <file>/path/to/</file> con i tuoi percorsi ed eseguilo. Per un altro agente stdio, sostituiscile nel terzo blocco e inseriscilo come comando del server."
+  },
   "ab6ad544e3d0fbdc": {
     "en": "Up to {{max}} adult accounts. Removing an adult immediately rotates the household key.",
     "path": "common:household.members.description",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Fino a {{max}} account adulti. La rimozione di un adulto ruota immediatamente la chiave del nucleo familiare."
+    "it": "Fino a {{max}} account adulti. La rimozione di un adulto ruota immediatamente la chiave della cassaforte di famiglia."
+  },
+  "ab79737e0f28a89d": {
+    "en": "0 to 12 hours before",
+    "path": "common:patterns.windows.short",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Da 0 a 12 ore prima"
   },
   "abaf5af95034fc78": {
     "en": "The page you're looking for doesn't exist.",
@@ -17211,6 +18688,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "La pagina che cerchi non esiste."
+  },
+  "abb872703990996a": {
+    "en": "Family profiles",
+    "path": "common:household.allergies.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Profili familiari"
   },
   "abf2ec378752daa6": {
     "en": "The photo and the figures are kept for {{days}} days and are then deleted.",
@@ -17436,6 +18920,13 @@
     "at": "2026-09-20",
     "it": "Una nuova schermata elenca le operazioni che hai svolto con l'app."
   },
+  "adf824c25e22ad58": {
+    "en": "AI agents (MCP)",
+    "path": "common:mcpSettings.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Agenti IA (MCP)"
+  },
   "adf981b45f4dcd92": {
     "en": "Your consent was not saved. Check your connection and try again.",
     "path": "common:healthConsent.failed",
@@ -17456,6 +18947,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-01",
     "it": "Cosa hai a casa. Fotografa uno scaffale."
+  },
+  "ae9e80963c0c4f57": {
+    "en": "The food lookup receives only the words your agent sends. It cannot open your diary.",
+    "path": "common:mcpSettings.facts.lookup",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "La ricerca degli alimenti riceve solo le parole inviate dal tuo agente. Non può aprire il tuo diario."
   },
   "aea73a7009f31ca5": {
     "en": "Everything stored for {{email}} is removed and cannot be brought back. The diary on this device stays.",
@@ -17513,12 +19011,26 @@
     "at": "2026-09-19",
     "it": "Media a 7 giorni"
   },
+  "af1c1aefe90997e4": {
+    "en": "Daily calorie goal (optional)",
+    "path": "common:onboarding.kcal.label",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Obiettivo calorico giornaliero (facoltativo)"
+  },
   "af32ca072c54780d": {
     "en": "What counts as using the app, and what the record survives.",
     "path": "releases:v0_34_0.added.04",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-20",
     "it": "Cosa conta come utilizzo dell'app, e a cosa resiste lo storico."
+  },
+  "af536deccea2bac5": {
+    "en": "The server can read the agent view you publish. The rest of your diary stays encrypted.",
+    "path": "common:mcpSettings.guide.serverReadsView",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il server può leggere la vista agente che pubblichi. Nessun agente può leggere il resto del tuo diario."
   },
   "af55bf05b1803621": {
     "en": "Signing you up…",
@@ -17646,6 +19158,20 @@
     "at": "2026-09-30",
     "it": "{{name}}, apri menu"
   },
+  "b082598239406995": {
+    "en": "AI agents (MCP) · openplate",
+    "path": "common:meta.mcp",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Agenti IA (MCP) · openplate"
+  },
+  "b097b8aca6e99d84": {
+    "en": "What it opens",
+    "path": "common:mcpSettings.tokens.familyLabel",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Cosa apre"
+  },
   "b09b8b6047637931": {
     "en": "Reference values",
     "path": "common:admin.settings.title",
@@ -17670,16 +19196,16 @@
   "b0b7c94a7ccaf551": {
     "en": "Move across the chart to read a day.",
     "path": "common:trends.weight.pointCaptionIdle",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
-    "it": "Scorri sul grafico per leggere il valore di un giorno."
+    "it": "Tocca o scorri il grafico per leggere il valore di un giorno."
   },
   "b0ce868ce97498a9": {
     "en": "Create encrypted household",
     "path": "common:household.create.submit",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Crea nucleo familiare cifrato"
+    "it": "Crea cassaforte di famiglia"
   },
   "b0d0a078cf18fb29": {
     "en": "Cancel",
@@ -17968,6 +19494,20 @@
     "at": "2026-09-14",
     "it": "Registra ora"
   },
+  "b2dfb1a4f1c481dc": {
+    "en": "Undo",
+    "path": "common:mcpSettings.inbox.undoButton",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Annulla"
+  },
+  "b2f4a830f5ef3d35": {
+    "en": "Connect your AI agent",
+    "path": "common:mcpSettings.guide.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Collega il tuo agente IA"
+  },
   "b2fe5abc4f90dc28": {
     "en": "Check now",
     "path": "common:about.updates.checkNow",
@@ -18066,6 +19606,13 @@
     "at": "2026-09-14",
     "it": "Foto del piatto"
   },
+  "b4159fb6707a2e79": {
+    "en": "Draft check-ins for your approval",
+    "path": "common:mcpSettings.tokens.scopeWords.checkinsWrite",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Preparare bozze di check-in da approvare"
+  },
   "b418fbd941983117": {
     "en": "A tier chosen on the website now survives the sign-up letter.",
     "path": "releases:v0_65_0.added.01",
@@ -18150,12 +19697,26 @@
     "at": "2026-09-14",
     "it": "Scegli un obiettivo quando vuoi"
   },
+  "b4fa2a9375972435": {
+    "en": "Copy this token now. It will not be shown again.",
+    "path": "common:mcpSettings.tokens.copyOnceWarning",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Tratta questo valore come una password e copialo ora. Non potrai più vederlo dopo aver lasciato questa pagina."
+  },
   "b50a68a5579f898f": {
     "en": "Last 13 weeks",
     "path": "common:trends.weight.stat.change",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Ultime 13 settimane"
+  },
+  "b518c7d4da4ab398": {
+    "en": "The copy holds one family vault. Every family vault token reads this one.",
+    "path": "common:mcpSettings.agentView.householdHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "La copia contiene una sola cassaforte di famiglia. Ogni token per una cassaforte di famiglia legge questa."
   },
   "b545ede953f3baf9": {
     "en": "Every goal below is optional. Set what helps and leave the rest blank. Clearing a field removes that goal; nothing here is a hard rule, just numbers to aim for.",
@@ -18177,6 +19738,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "~{{grams}} g"
+  },
+  "b55b5231af5bfb94": {
+    "en": "Write Inbox",
+    "path": "common:mcpSettings.inbox.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Posta delle scritture"
   },
   "b565eac2dd94d252": {
     "en": "The invitation could not be created.",
@@ -18220,12 +19788,26 @@
     "at": "2026-09-18",
     "it": "Seconda porzione"
   },
+  "b5bc29a524555565": {
+    "en": "No tokens yet.",
+    "path": "common:mcpSettings.tokens.empty",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Nessun token presente."
+  },
   "b5e9945cb60501bf": {
     "en": "Preparing your photo…",
     "path": "common:scan.capture.preparing",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Preparazione della foto…"
+  },
+  "b5ffc1054392c3d8": {
+    "en": "Not used yet",
+    "path": "common:mcpSettings.tokens.neverUsed",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Non ancora utilizzato"
   },
   "b60b719db7f9efcc": {
     "en": "A base URL is required for a self-hosted / local endpoint.",
@@ -18339,6 +19921,13 @@
     "at": "2026-12-21",
     "it": "Cronologia giornaliera"
   },
+  "b6ea8ea710d43f93": {
+    "en": "Token created. It is inserted under \"Connect your AI agent\".",
+    "path": "common:mcpSettings.tokens.createdNotice",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Token creato. È inserito sotto \"Connetti il tuo agente IA\"."
+  },
   "b6f27d6a5b78134b": {
     "en": "Signs this device out of your account. Your diary stays in your account, and this device shows it again after you sign in.",
     "path": "common:account.signOut.noteManaged",
@@ -18373,6 +19962,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-24",
     "it": "{{count}} porzioni di ricette saltate: le ricette non includono i pesi degli ingredienti."
+  },
+  "b76c3be6dfd55324": {
+    "en": "Refresh agent view",
+    "path": "common:mcpSettings.agentView.refresh",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Pubblica di nuovo"
   },
   "b77c67744a5df277": {
     "en": "{{count}} reports about wrong estimates have not been sent yet. If you erase, you will lose them.",
@@ -18415,6 +20011,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Fai una foto"
+  },
+  "b7dd09b5851611f7": {
+    "en": "Family vault ownership transferred.",
+    "path": "common:household.messages.ownerTransferred",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Proprietà della cassaforte di famiglia trasferita."
   },
   "b7df157db65171a5": {
     "en": "About you · openplate",
@@ -18485,6 +20088,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "La ricerca di nuovi alimenti richiede una connessione, riprende quando ti riconnetti."
+  },
+  "b849e1be1efa0ed9": {
+    "en": "Publish again",
+    "path": "common:mcpSettings.agentView.refresh",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Pubblica di nuovo"
   },
   "b8511af45b262d28": {
     "en": "Sign in",
@@ -18594,10 +20204,9 @@
   "b999627364bcf35a": {
     "en": "Family vault",
     "path": "common:household.title",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Cassaforte di famiglia",
-    "translation": "Archivio famiglia"
+    "it": "Cassaforte famiglia"
   },
   "b99a020b598ba289": {
     "en": "voice entry",
@@ -18872,6 +20481,13 @@
     "at": "2026-09-14",
     "it": "Salvataggio…"
   },
+  "bc70ebd90044e095": {
+    "en": "Failed",
+    "path": "common:mcpSettings.audit.outcomes.error",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Non riuscito"
+  },
   "bc7c232053f4f906": {
     "en": "Every hosted MCP tool call is logged here without storing sensitive notes.",
     "path": "common:mcpSettings.audit.description",
@@ -18921,6 +20537,13 @@
     "at": "2026-09-30",
     "it": "Gli account con IA gratuita la mantengono anche al termine di un piano a pagamento."
   },
+  "bd21f1596503f611": {
+    "en": "New in your record: {{title}}",
+    "path": "common:awards.note",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Nuovo nei tuoi progressi: {{title}}"
+  },
   "bd314707be0b1417": {
     "en": "The account could not be deleted.",
     "path": "common:admin.delete.failed",
@@ -18955,6 +20578,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-10",
     "it": "Qualsiasi etichetta"
+  },
+  "bdafb5e3dcd808ac": {
+    "en": "The published copy still has other choices. Publish again to apply yours.",
+    "path": "common:mcpSettings.agentView.copyDiffers",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "La copia pubblicata contiene ancora altre scelte. Pubblica di nuovo per applicare le tue."
   },
   "bdc37ca577614cae": {
     "en": "What this study can open, with every withdrawal already purged.",
@@ -19046,6 +20676,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-21",
     "it": "Può contenere solfiti"
+  },
+  "be91f83b4b44b615": {
+    "en": "Only the family vault is shared. Your diary stays private.",
+    "path": "common:household.privacy.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Solo la cassaforte di famiglia è condivisa. Il tuo diario resta privato."
   },
   "bea2b4bf0859ceda": {
     "en": "Contributing to a study goes through sync, and whoever runs this openplate has not set it up.",
@@ -19236,6 +20873,13 @@
     "at": "2026-10-10",
     "it": "Questa settimana"
   },
+  "c09969f2d1cfe1ad": {
+    "en": "Little fiber or fluid",
+    "path": "common:patterns.signals.fiber",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Poche fibre o pochi liquidi"
+  },
   "c09a7b7ec917866b": {
     "en": "Couldn't identify any foods in that description. Try naming each food and how much of it.",
     "path": "common:scan.errors.noFoodsText",
@@ -19250,12 +20894,26 @@
     "at": "2026-09-22",
     "it": "Notifiche ora mostra il messaggio di domani anche se non puoi attivare le notifiche."
   },
+  "c0fcbf3d91a0f898": {
+    "en": "My vault",
+    "path": "common:mcpSettings.guide.sources.vault.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "I miei dati openplate"
+  },
   "c11e3c5196b3a833": {
     "en": "Your studies could not be loaded.",
     "path": "common:research.loadFailed",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Impossibile caricare i tuoi studi."
+  },
+  "c127413dc0b2ee3d": {
+    "en": "Add the allergies of adults and children. Children never get accounts or email addresses.",
+    "path": "common:household.allergies.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Aggiungi le allergie di adulti e minori. I minori non ricevono mai account o indirizzi email."
   },
   "c127f305fe86108d": {
     "en": "Your goal: ",
@@ -19319,6 +20977,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "La ricerca si è interrotta momentaneamente. Riprova {{when}}. I tuoi alimenti recenti e salvati continuano a funzionare qui sotto."
+  },
+  "c1bc6643f403b10a": {
+    "en": "Off by default. Adds your daily check-ins of the last 30 days.",
+    "path": "common:mcpSettings.agentView.includeCheckinsHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Disattivato per impostazione predefinita. Aggiunge i tuoi check-in giornalieri degli ultimi 30 giorni."
   },
   "c1bd1df95f201fa0": {
     "en": "Fat",
@@ -19418,6 +21083,13 @@
     "at": "2026-09-14",
     "it": "Password dell'account dello studio"
   },
+  "c269c36454241724": {
+    "en": "Edit in About you",
+    "path": "common:labelCheck.editAllergensLink",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Modifica in \"Su di te\""
+  },
   "c26cc7c8bc9879c2": {
     "en": "What you have at home. Photograph a shelf, or write the list.",
     "path": "common:pantry.lead",
@@ -19470,9 +21142,9 @@
   "c2f70d425d55399a": {
     "en": "Include {{name}} allergy profiles",
     "path": "common:labelCheck.householdToggleLabel",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Includi i profili allergie di {{name}}"
+    "it": "Includi i profili familiari di {{name}}"
   },
   "c30fbd59ab3db18f": {
     "en": "Install {{appName}}",
@@ -19487,6 +21159,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-10",
     "it": "obiettivo {{value}}"
+  },
+  "c329ce43d6704f67": {
+    "en": "Create family vault",
+    "path": "common:household.create.submit",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Crea cassaforte di famiglia"
   },
   "c33abf5462863b27": {
     "en": "Logged {{name}}, {{count}} foods.",
@@ -19571,6 +21250,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Ancora {{value}} g di proteine"
+  },
+  "c41f5b8eb90c1631": {
+    "en": "12 to 48 hours before",
+    "path": "common:patterns.windows.long",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Da 12 a 48 ore prima"
   },
   "c429da3be693cc48": {
     "en": "Plan",
@@ -19722,16 +21408,16 @@
   "c5d4ea389b733c16": {
     "en": "Common gut watch-list terms",
     "path": "common:labelCheck.suggestedHeading",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-21",
     "it": "Termini comuni da monitorare per l'intestino"
   },
   "c5da5d303646f0ef": {
     "en": "Eating and targets",
     "path": "common:nutrition.title",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-22",
-    "it": "Dieta e obiettivi"
+    "it": "Obiettivi"
   },
   "c5f7a744e9578ca6": {
     "en": "up to {{value}} g more",
@@ -19845,6 +21531,20 @@
     "at": "2026-12-21",
     "it": "Riepilogo di 30 giorni · openplate"
   },
+  "c73b96a3f1e67659": {
+    "en": "These steps fail from this address. The app calls openplate over the internet, but this address is local or lacks https. Use Cursor, Goose or OpenClaw on your computer instead.",
+    "path": "common:mcpSettings.guide.addressIsLocal",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "{{app}} non può raggiungere openplate a questo indirizzo. La chiamata passa da internet, ma l'indirizzo è locale o privo di https. Usa invece Cursor, Goose o OpenClaw sul tuo computer."
+  },
+  "c750c514b1d38810": {
+    "en": "Open a terminal on the computer running <name>{{app}}</name>.",
+    "path": "common:mcpSettings.guide.steps.openTerminal",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Apri un terminale sul computer in cui è in esecuzione <name>{{app}}</name>."
+  },
   "c756d027defc05de": {
     "en": "Per 100 g",
     "path": "common:add.manual.per100g",
@@ -19879,6 +21579,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Preferenze"
+  },
+  "c77ddce91b363908": {
+    "en": "Save the file and restart <name>{{app}}</name>.",
+    "path": "common:mcpSettings.guide.steps.saveRestart",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Salva il file e riavvia <name>{{app}}</name>."
   },
   "c77e3d06e6749be0": {
     "en": "The add screens share one switcher and keep what you started.",
@@ -19921,6 +21628,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-11-06",
     "it": "Email di promemoria"
+  },
+  "c7fcb0229217ee58": {
+    "en": "Draft pantry changes for your approval",
+    "path": "common:mcpSettings.tokens.scopeWords.pantryWrite",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Preparare bozze di modifiche alla tua dispensa da approvare"
   },
   "c8328ad593a96ed6": {
     "en": "Merged items from your AI agent into local storage.",
@@ -19971,6 +21685,13 @@
     "at": "2026-09-14",
     "it": "Qualcuno ti ha inviato un link per permetterti di condividere il tuo diario con lui."
   },
+  "c88fc161b802224b": {
+    "en": "Add {{count}} entries to my device",
+    "path": "common:mcpSettings.inbox.mergeAll_other",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Aggiungi {{count}} voci al mio dispositivo"
+  },
   "c89eceb2d030e84a": {
     "en": "Weight unit",
     "path": "common:onboarding.weight.unitToggleLabel",
@@ -19991,6 +21712,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-22",
     "it": "Rendi proprietario"
+  },
+  "c8d1dc910f8e66eb": {
+    "en": "Insert my new token into the text below",
+    "path": "common:mcpSettings.guide.fillToken",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Inserisci il mio nuovo token nel testo seguente"
   },
   "c8eec08f9367212e": {
     "en": "{{count}} recipe portion skipped: its recipe has no ingredient weights.",
@@ -20054,6 +21782,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Non ora"
+  },
+  "c9806cad19173433": {
+    "en": "Hide",
+    "path": "common:mcpSettings.tokens.hide",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Nascondi"
   },
   "c988dc91a1d0c285": {
     "en": "Suspend {{email}}?",
@@ -20153,6 +21888,13 @@
     "at": "2026-09-24",
     "it": "Mantieni le voci di YAZIO"
   },
+  "ca6ba167dc2e6c1f": {
+    "en": "Digestion, urine, and symptom check-ins stay private by default. They require your consent below and a token with the checkins:read permission.",
+    "path": "common:mcpSettings.facts.checkins",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Le registrazioni su digestione, urina e sintomi restano private per impostazione predefinita. Richiedono il tuo consenso qui sotto e un token con il permesso checkins:read."
+  },
   "ca8b25027c9bb1c3": {
     "en": "What you have at home. Write the list.",
     "path": "common:pantry.leadWords",
@@ -20198,9 +21940,9 @@
   "cb464b4e0ae1d897": {
     "en": "Sign in with a synced account to configure hosted MCP tokens and Agent View.",
     "path": "common:mcpSettings.needsSession",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Accedi con un account sincronizzato per configurare i token MCP ospitati e la vista agente."
+    "it": "Accedi con un account sincronizzato per creare un token per i tuoi dati."
   },
   "cb6478022de7aadd": {
     "en": "jetzt kündigen",
@@ -20300,6 +22042,20 @@
     "at": "2026-09-14",
     "it": "Questa è una stima, calcolata in base a {{basis}}. Inserisci una quantità personalizzata se ne hai una."
   },
+  "cc99bcc9c3692534": {
+    "en": "Read the pantry",
+    "path": "common:mcpSettings.tokens.scopeWords.pantryRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere la dispensa nella copia"
+  },
+  "cca145f75f1b25b8": {
+    "en": "Leave sign-in at <name>{{option}}</name> and select <name>{{action}}</name>.",
+    "path": "common:mcpSettings.guide.steps.confirmNoSignIn",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Lascia l'accesso su <name>{{option}}</name> e seleziona <name>{{action}}</name>."
+  },
   "cca3256f62408587": {
     "en": "Mustard",
     "path": "common:allergens.name.mustard",
@@ -20310,9 +22066,9 @@
   "ccb571af16b779c9": {
     "en": "Family Kitchen",
     "path": "common:household.create.namePlaceholder",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Cucina di famiglia"
+    "it": "La nostra famiglia"
   },
   "ccb9da0029898bd4": {
     "en": "Eating style",
@@ -20356,6 +22112,13 @@
     "at": "2026-10-10",
     "it": "Un'istanza spostata non indirizza mai un browser verso un altro host."
   },
+  "cd3040cc478a0704": {
+    "en": "Agent View deleted from the server.",
+    "path": "common:mcpSettings.agentView.deletedNotice",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Vista agente eliminata dal server."
+  },
   "cd3da96493510279": {
     "en": "Signed-in people can now reach the legal pages from Settings.",
     "path": "releases:v0_63_0.fixed.02",
@@ -20363,12 +22126,26 @@
     "at": "2026-10-04",
     "it": "Chi ha effettuato l'accesso può ora raggiungere le pagine legali da Impostazioni."
   },
+  "cd54f85e74693621": {
+    "en": "This app calls the address from its own servers. The address must be reachable from the internet.",
+    "path": "common:mcpSettings.guide.callsFromTheCloud",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "{{app}} chiama l'indirizzo dai propri server. L'indirizzo deve essere raggiungibile da internet."
+  },
   "cd5c8321442632e3": {
     "en": "Download, import, photos on this device",
     "path": "common:settings.rows.data.status",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Download, importazione, foto su questo dispositivo"
+  },
+  "cd7ba586f83ed367": {
+    "en": "Off by default. Adds pantry items with amounts, and recipes with ingredients and notes. Other adults may have added to them too. The shared pantry then replaces your own in the copy.",
+    "path": "common:mcpSettings.agentView.includeSharedHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Disattivato per impostazione predefinita. Aggiunge gli articoli della dispensa con le quantità, e le ricette con ingredienti e note. Anche altri adulti possono avervi contribuito. Nella copia la dispensa condivisa sostituisce allora la tua."
   },
   "cd9d63d4098d0942": {
     "en": "{{hours}} h",
@@ -20432,6 +22209,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Dillo a voce"
+  },
+  "ce3be32f02949a2d": {
+    "en": "The AI company that runs your agent receives everything the agent reads. Its privacy rules cover that data.",
+    "path": "common:mcpSettings.facts.provider",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "L'azienda di intelligenza artificiale che gestisce il tuo agente riceve tutto ciò che l'agente legge. Le sue regole sulla privacy coprono tali dati."
   },
   "ce46f53d5679dbde": {
     "en": "Too many requests from this network. Try again in {{count}} minute.",
@@ -20502,6 +22286,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-28",
     "it": "{{count}} scansioni con IA gratuite. Nessuna carta richiesta."
+  },
+  "cef28bd870d3a3ba": {
+    "en": "This vault holds shared pantry items, recipes, shopping lists, and family allergy profiles under a separate household key. Your personal meals, weight, fasts, and daily check-ins never enter this vault. Any adult in it can choose to include its pantry, recipes, and profiles in a copy for their own AI agents. The server can read that copy.",
+    "path": "common:household.privacy.body",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Questa cassaforte contiene gli elementi condivisi della dispensa, le ricette, le liste della spesa e i profili familiari sotto una chiave propria. I tuoi pasti personali, il peso, i digiuni e i controlli giornalieri non entrano mai in questa cassaforte. Ogni adulto che ne fa parte può scegliere di includere dispensa, ricette e profili in una copia per i propri agenti IA. Il server può leggere quella copia."
   },
   "cef99b34736b2c00": {
     "en": "EU style (carbs already exclude fibre)",
@@ -20677,6 +22468,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Fase di vita"
+  },
+  "d0cf9c69145d3cd1": {
+    "en": "Paste the second block into <file>{{place}}</file> and replace both <file>/path/to/</file> parts with your own paths. Then restart <name>{{app}}</name>.",
+    "path": "common:mcpSettings.guide.steps.pasteWithPaths",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Apri <file>{{place}}</file> e incolla il secondo blocco nel file. Se il file elenca altri server, aggiungi solo la sezione <name>{{name}}</name>. Sostituisci entrambe le parti <file>/path/to/</file> con i tuoi percorsi, poi riavvia <name>{{app}}</name>."
   },
   "d0cfcd6eac907454": {
     "en": "No date yet. Until you add one we use the largest reference amount for this answer.",
@@ -20881,6 +22679,13 @@
     "at": "2026-11-06",
     "it": "{{count}} persona ha richiesto i promemoria."
   },
+  "d20ba3ac1266b478": {
+    "en": "net carbs per 100 g",
+    "path": "common:diary.chips.dotKey",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "carboidrati netti per 100 g"
+  },
   "d21a2dde561a6557": {
     "en": "Snack",
     "path": "common:diary.meals.snack",
@@ -20923,12 +22728,26 @@
     "at": "2026-09-19",
     "it": "Raggiunto in {{met}} su {{rated}} giorni"
   },
+  "d2714320adc835f9": {
+    "en": "Show",
+    "path": "common:mcpSettings.tokens.show",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Mostra"
+  },
   "d279ece2d5442637": {
     "en": "This instance offers no AI.",
     "path": "common:admin.aiBudget.noAi",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-30",
     "it": "Questa istanza non offre alcuna IA."
+  },
+  "d283911766146faa": {
+    "en": "Sign in with a synced account to create a token for your data.",
+    "path": "common:mcpSettings.needsSession",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Accedi con un account sincronizzato per creare un token per i tuoi dati."
   },
   "d289098551673bed": {
     "en": "No invitation has been sent yet.",
@@ -21013,6 +22832,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Impossibile caricare l'elenco."
+  },
+  "d361c725dd9362ac": {
+    "en": "In <name>{{app}}</name>, open <name>{{place}}</name> and paste the second block into the file it shows. If the file lists other servers, add only the <name>{{name}}</name> section. Replace both <file>/path/to/</file> parts with your own paths, then restart <name>{{app}}</name>.",
+    "path": "common:mcpSettings.guide.steps.pasteFromMenu",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "In <name>{{app}}</name>, apri <name>{{place}}</name> e incolla il secondo blocco nel file indicato. Se il file elenca altri server, aggiungi solo la sezione <name>{{name}}</name>. Sostituisci entrambe le parti <file>/path/to/</file> con i tuoi percorsi, poi riavvia <name>{{app}}</name>."
   },
   "d36403580f42fd94": {
     "en": "Overview",
@@ -21122,9 +22948,9 @@
   "d4316346de108f94": {
     "en": "Your photo is sent directly to your own AI provider to identify what's on your plate. Afterward it's kept only on this device (not on openplate's server) so you can see it again on the entry, turn that off or clear it anytime under Data & backup in settings.",
     "path": "common:scan.capture.description",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
-    "it": "La tua foto viene inviata direttamente al tuo provider di IA per identificare cosa c'è nel piatto. In seguito resta memorizzata solo su questo dispositivo (non sul server di openplate) così puoi vederla nella voce del diario, puoi disattivare questa funzione o eliminarla in qualsiasi momento sotto Dati e backup nelle impostazioni."
+    "it": "La tua foto viene inviata direttamente al tuo provider di IA per identificare cosa c'è nel piatto. In seguito resta memorizzata solo su questo dispositivo (non sul server di openplate) così puoi vederla nella voce del diario. Puoi disattivare questa funzione o eliminarla in qualsiasi momento sotto Dati e backup nelle impostazioni."
   },
   "d43867fd56948463": {
     "en": "net carbs left today",
@@ -21308,6 +23134,13 @@
     "at": "2026-09-14",
     "it": "Inviami un nuovo link"
   },
+  "d5568bc354cfcff1": {
+    "en": "A copy of the last 30 days that the server can read: meals, pantry, active experiments, and family allergies. It updates only when you publish it again.",
+    "path": "common:mcpSettings.agentView.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Una copia che il server può leggere, così possono leggerla anche i tuoi agenti. Si aggiorna solo quando la pubblichi di nuovo."
+  },
   "d55f347b30c60850": {
     "en": "A refused sync or scan now opens the consent screen.",
     "path": "releases:v0_52_0.changed.01",
@@ -21364,6 +23197,13 @@
     "at": "2026-10-07",
     "it": "Hai esaurito le scansioni IA di questa settimana. Saranno di nuovo disponibili {{weekday}} alle {{time}}."
   },
+  "d60291ec45a048af": {
+    "en": "\"What did I eat yesterday?\"",
+    "path": "common:mcpSettings.guide.tryIt.local",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "\"Cosa ho mangiato ieri?\""
+  },
   "d6097bdeb74edd76": {
     "en": "Sesame",
     "path": "common:allergens.name.sesame",
@@ -21406,6 +23246,27 @@
     "at": "2026-09-14",
     "it": "C'è solo una pesata finora, per calcolare una tendenza ne servono altre."
   },
+  "d65c2304b91fd8a2": {
+    "en": "Connect Claude, ChatGPT, or Cursor to your food data",
+    "path": "common:settings.rows.mcp.status",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Collega Claude, ChatGPT o Cursor ai tuoi dati alimentari"
+  },
+  "d65ff8b18a6e13e6": {
+    "en": "A token for \"{{diary}}\" can read meals, experiments, and included check-ins. A token for \"{{family}}\" can read your own pantry and the family profiles. The permissions you pick set the limit. The shared pantry and shared recipes are not in the copy yet.",
+    "path": "common:mcpSettings.agentView.contents.readers",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token per \"{{diary}}\" può leggere i pasti, gli esperimenti e i check-in inclusi. Un token per \"{{family}}\" può leggere la dispensa, e i profili familiari e le ricette inclusi. Le autorizzazioni scelte fissano il limite."
+  },
+  "d675d5283be13204": {
+    "en": "An agent never gets the key to your diary.",
+    "path": "common:mcpSettings.facts.key",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un agente non riceve mai la chiave del tuo diario."
+  },
   "d6976b0d448486c1": {
     "en": "{{count}} free AI scan. No card needed.",
     "path": "common:signupOffer.scans_one",
@@ -21427,6 +23288,13 @@
     "at": "2026-09-14",
     "it": "Aggiunto {{name}}"
   },
+  "d6d03f1639e9023c": {
+    "en": "Logged entries wait in the Write Inbox. You review and add them, and you can undo additions with one tap.",
+    "path": "common:mcpSettings.facts.writes",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Le voci preparate restano in attesa nella posta delle scritture. Puoi esaminarle e aggiungerle, e puoi annullare le aggiunte con un tocco."
+  },
   "d6de9b869680d12b": {
     "en": "Tomorrow morning it would say:",
     "path": "common:settings.notifications.catchUp.preview",
@@ -21440,6 +23308,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Impostazioni · openplate"
+  },
+  "d6f47e0c8e8d55da": {
+    "en": "An agent reads only the Agent View you publish. The server can read that view too, because agents cannot read encrypted data.",
+    "path": "common:mcpSettings.facts.agentView",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un agente legge solo la vista agente che pubblichi. Anche il server può leggere quella vista, perché gli agenti non possono leggere i dati cifrati."
   },
   "d6f8d85ce050b4cb": {
     "en": "Fat",
@@ -21482,6 +23357,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-24",
     "it": "Le pagine non si spostano più quando il relativo tipo di carattere viene caricato in ritardo."
+  },
+  "d72ee0264a22ef17": {
+    "en": "This style needs a daily calorie goal.",
+    "path": "common:onboarding.kcal.errors.required",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Questo stile richiede un obiettivo calorico giornaliero."
   },
   "d7344bd747de095d": {
     "en": "The name you chose, if you chose one.",
@@ -21612,7 +23494,7 @@
   "d8aee92cc587feb6": {
     "en": "This style needs a daily calorie target.",
     "path": "common:onboarding.kcal.errors.required",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
     "it": "Questo stile richiede un obiettivo calorico giornaliero."
   },
@@ -21773,7 +23655,7 @@
   "da827e842f0e6993": {
     "en": "Eating style and targets",
     "path": "common:settings.rows.nutrition.status",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
     "it": "Stile alimentare e obiettivi"
   },
@@ -21805,6 +23687,13 @@
     "at": "2026-09-14",
     "it": "Non torna? Vedi altre corrispondenze"
   },
+  "dae5180ec19bcb28": {
+    "en": "Remove member and rotate the key of the family vault?",
+    "path": "common:household.members.removeDialogTitle",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Rimuovere il membro e ruotare la chiave della cassaforte di famiglia?"
+  },
   "dae5bd020f17091f": {
     "en": "Current weight",
     "path": "common:onboarding.weight.current",
@@ -21829,9 +23718,9 @@
   "db09d75cfb0b9965": {
     "en": "Shared pantry, recipes, shopping list, and family allergies",
     "path": "common:settings.rows.household.status",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Dispensa condivisa, ricette, lista della spesa e allergie della famiglia"
+    "it": "Dispensa condivisa, ricette, lista della spesa e profili familiari"
   },
   "db1929f477af67a2": {
     "en": "skyr",
@@ -21853,6 +23742,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Registrati insieme"
+  },
+  "db3d3cd1f1a15242": {
+    "en": "Your diary key never leaves this device. No agent or server can access it.",
+    "path": "common:mcpSettings.facts.key",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un agente non riceve mai la chiave del tuo diario."
   },
   "db4e9bc81c3d38d5": {
     "en": "tofu",
@@ -21958,6 +23854,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "30 giorni"
+  },
+  "dc2158fb87730582": {
+    "en": "What may the agent access?",
+    "path": "common:mcpSettings.guide.sourceQuestion",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "A cosa può accedere l'agente?"
   },
   "dc43944565f62e94": {
     "en": "Used today",
@@ -22190,6 +24093,13 @@
     "at": "2026-09-14",
     "it": "Quando un digiuno raggiunge l'obiettivo"
   },
+  "de6f8e9a2f9edcc9": {
+    "en": "Comfortable",
+    "path": "common:checkIn.gutComfortHigh",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Comodo"
+  },
   "de98bcf9852bc785": {
     "en": "Expires in {{count}} days",
     "path": "common:admin.invites.expiresIn_other",
@@ -22214,9 +24124,9 @@
   "dec9230a3acf67b5": {
     "en": "Add adult members or parent-owned dependent child profiles. Children never get accounts or email addresses.",
     "path": "common:household.allergies.description",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Aggiungi membri adulti o profili di minori a carico gestiti dai genitori. I minori non ricevono mai account o indirizzi email."
+    "it": "Aggiungi le allergie di adulti e minori. I minori non ricevono mai account o indirizzi email."
   },
   "deed50468b2de4b2": {
     "en": "The instance can hold a food database key, and says so when the database refuses.",
@@ -22231,6 +24141,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Le tue stime da foto sono esaurite"
+  },
+  "df289967d0f9f95b": {
+    "en": "Another family member updated the family vault. Reloaded the latest version.",
+    "path": "common:household.errors.conflict",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un altro membro della famiglia ha aggiornato la cassaforte di famiglia. Ricaricata l'ultima versione."
+  },
+  "df363df1f9865d3e": {
+    "en": "An agent reads only the agent view you publish. The server can read that view too, because agents cannot read encrypted data.",
+    "path": "common:mcpSettings.facts.agentView",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un agente legge solo la vista agente che pubblichi. Anche il server può leggere quella vista, perché gli agenti non possono leggere i dati cifrati."
   },
   "df3b79d3f95faab8": {
     "en": "Docs and prose call the server core, not sync.",
@@ -22270,9 +24194,9 @@
   "dfb9aa2b4966b3e5": {
     "en": "Today so far",
     "path": "common:diary.hero.eyebrow",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
-    "it": "Finora oggi"
+    "it": "Oggi"
   },
   "dfcf9abd990c85a1": {
     "en": "Painful",
@@ -22305,9 +24229,16 @@
   "dfe9388c2a9465c4": {
     "en": "You have no calorie target yet. Set one below to see a bar.",
     "path": "common:settings.mainGoal.noTargetHint",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-22",
     "it": "Non hai ancora un obiettivo calorico. Impostane uno sotto per vedere una barra."
+  },
+  "dff645f11e3915de": {
+    "en": "Uncomfortable",
+    "path": "common:checkIn.gutComfortLow",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Scomodo"
   },
   "dff805b1818aa0be": {
     "en": "from {{hours}} h",
@@ -22319,9 +24250,9 @@
   "dff8294d8c0d8416": {
     "en": "Eating and targets · openplate",
     "path": "common:meta.nutrition",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
-    "it": "Alimentazione e obiettivi · openplate"
+    "it": "Obiettivi · openplate"
   },
   "e00c6f89ec814f63": {
     "en": "AI Settings",
@@ -22399,6 +24330,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Proteine {{value}} g"
+  },
+  "e0908a4c86f89011": {
+    "en": "Your allergens",
+    "path": "common:labelCheck.profileAllergensLabel",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "I tuoi allergeni"
   },
   "e09388039c624fb0": {
     "en": "Withdraw",
@@ -22641,9 +24579,9 @@
   "e2b04cec7774c3a4": {
     "en": "Personal and household scopes cannot be combined in the same token.",
     "path": "common:mcpSettings.tokens.scopeMixError",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Gli ambiti personali e quelli del nucleo familiare non possono essere combinati nello stesso token."
+    "it": "Un singolo token non può accedere contemporaneamente al diario e alla cassaforte di famiglia."
   },
   "e2b6556946f7850b": {
     "en": "Name",
@@ -22665,6 +24603,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Si rinnova il {{date}} fino all'eventuale disdetta."
+  },
+  "e2f79afed3b67a17": {
+    "en": "Add your height and sex, or log a weight, and we can suggest an amount.",
+    "path": "common:goals.protein.suggestionUnavailable",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Inserisci altezza e sesso, oppure registra una pesata, e potremo suggerirti una quantità."
   },
   "e30910c0c4219db9": {
     "en": "What happens when",
@@ -22715,6 +24660,13 @@
     "at": "2026-09-21",
     "it": "Questo dato non sembra un indirizzo email valido."
   },
+  "e3b0491dd9bbe658": {
+    "en": "{{app}} cannot reach openplate at this address. It calls over the internet, but the address is local or lacks https. Use Cursor, Goose or OpenClaw on your computer instead.",
+    "path": "common:mcpSettings.guide.addressIsLocal",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "{{app}} non può raggiungere openplate a questo indirizzo. La chiamata passa da internet, ma l'indirizzo è locale o privo di https. Usa invece Cursor, Goose o OpenClaw sul tuo computer."
+  },
   "e3b3ffe24c1a711b": {
     "en": "Plate photos stay where they are. They are never part of a sync blob.",
     "path": "common:landing.sync.photos",
@@ -22763,6 +24715,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "{{count}} alimento"
+  },
+  "e3ec9137e70c310f": {
+    "en": "Only the family vault is shared. Personal diaries stay private.",
+    "path": "common:household.privacy.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Solo la cassaforte di famiglia è condivisa. Il tuo diario resta privato."
   },
   "e3f0d190021269a1": {
     "en": "Version {{version}} · MIT licence",
@@ -22855,6 +24814,13 @@
     "at": "2026-09-30",
     "it": "Il tag di immagine \"latest\" ora fa riferimento alla versione più recente."
   },
+  "e50de911727a6854": {
+    "en": "Create my member key",
+    "path": "common:household.identity.generate",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Crea la mia chiave di membro"
+  },
   "e519f99fdc8a9f3d": {
     "en": "What do you want to test?",
     "path": "common:experiments.subjectLabel",
@@ -22868,6 +24834,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "es. 2000"
+  },
+  "e5356d52ffc161fa": {
+    "en": "What the copy contains",
+    "path": "common:mcpSettings.agentView.contents.title",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Sempre nella copia"
   },
   "e53ac28f37651122": {
     "en": "You are signed in, but your diary has not arrived yet.",
@@ -22995,6 +24968,13 @@
     "at": "2026-09-14",
     "it": "es. {{value}}"
   },
+  "e64426f2a7e8586f": {
+    "en": "The program reads your backup file and adds entries only to that file. The diary in this app does not change.",
+    "path": "common:mcpSettings.facts.bridge",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il programma legge il tuo file di backup e aggiunge voci solo in quel file. Il diario in questa app non cambia."
+  },
   "e64631f089a936de": {
     "en": "This server does not do {{tasks, list}}.",
     "path": "common:settingsAi.capabilities.tasks",
@@ -23029,6 +25009,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-17",
     "it": "Registra {{count}} di {{servings}} porzioni"
+  },
+  "e67ea85e57747196": {
+    "en": "Treat this like a password and copy it now. You cannot see it again after you leave this page.",
+    "path": "common:mcpSettings.tokens.copyOnceWarning",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Tratta questo valore come una password e copialo ora. Non potrai più vederlo dopo aver lasciato questa pagina."
   },
   "e6869905f81996ff": {
     "en": "AI scans a week",
@@ -23275,6 +25262,13 @@
     "at": "2026-11-06",
     "it": "Salvataggio in corso"
   },
+  "e870d1811a845534": {
+    "en": "The shared pantry: item names and amounts",
+    "path": "common:mcpSettings.agentView.contents.sharedPantry",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Una dispensa, quella condivisa: nomi e quantità"
+  },
   "e88dd7ce9062ca20": {
     "en": "your height and sex",
     "path": "common:goals.protein.basis.height",
@@ -23296,12 +25290,19 @@
     "at": "2026-09-14",
     "it": "Sei offline. I giorni recenti sono consultabili; i nuovi inserimenti si sincronizzano quando ti riconnetti."
   },
+  "e8a77c662ff06127": {
+    "en": "Then ask your agent:",
+    "path": "common:mcpSettings.guide.tryIt.lead",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Poi chiedi al tuo agente:"
+  },
   "e8b1445c23865122": {
     "en": "Stored inside this encrypted household vault only. No child account or email.",
     "path": "common:household.allergies.dependentHint",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Archiviato solo all'interno di questa cassaforte crittografata del nucleo familiare. Nessun account o email per i minori."
+    "it": "Archiviato in questa cassaforte di famiglia cifrata, senza account né email. Gli agenti IA lo vedono solo se un adulto include i profili familiari nella propria vista agente."
   },
   "e8b761baf58e38c2": {
     "en": "Coin flip (50/50)",
@@ -23334,9 +25335,9 @@
   "e900f29499ef62f9": {
     "en": "Add your height, year of birth and sex below, plus a weigh-in, and we can suggest a starting number.",
     "path": "common:goals.kcal.suggestionUnavailable",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
-    "it": "Inserisci la tua altezza, l'anno di nascita e il sesso qui sotto, insieme a una pesata, e potremo suggerirti un valore iniziale."
+    "it": "Inserisci altezza, anno di nascita e sesso, insieme a una pesata, e potremo suggerirti un valore iniziale."
   },
   "e90428def9962aed": {
     "en": "There is already an account for {{email}}. Sign in with the password you chose.",
@@ -23429,6 +25430,13 @@
     "at": "2026-09-14",
     "it": "Termina questo digiuno"
   },
+  "e99b1151aaf6b40a": {
+    "en": "Go to setup steps",
+    "path": "common:mcpSettings.tokens.openGuide",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Vai ai passaggi di configurazione"
+  },
   "e9a219e1bb7c3efa": {
     "en": "A refused feature now shows the same note instead of an error.",
     "path": "releases:v0_64_0.changed.02",
@@ -23463,6 +25471,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Impostazioni del digiuno salvate."
+  },
+  "e9fd9f4a08de9ad9": {
+    "en": "Read the included family profiles",
+    "path": "common:mcpSettings.tokens.scopeWords.householdRead",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Leggere i profili familiari inclusi"
   },
   "ea2355944f4609d4": {
     "en": "Queueing…",
@@ -23898,6 +25913,13 @@
     "at": "2026-09-14",
     "it": "Il tuo piano è pagato e attivo."
   },
+  "ee3e900a83fb2aab": {
+    "en": "Wheat or gluten",
+    "path": "common:patterns.signals.wheat",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Grano o glutine"
+  },
   "ee42fd4f1875362a": {
     "en": "Add, Scan and Describe now nest under one address, /add.",
     "path": "releases:v0_39_0.changed.01",
@@ -23932,6 +25954,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "{{count}} uova"
+  },
+  "eeaea801f01a0099": {
+    "en": "Claude does not offer \"{{section}}\" to every account yet. If you lack it, use Cursor, Goose or OpenClaw for your data.",
+    "path": "common:mcpSettings.guide.headerFieldMissing",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Claude non offre ancora \"{{section}}\" a tutti gli account. Se non è presente nel tuo, usa Cursor, Goose o OpenClaw per i tuoi dati."
   },
   "eeb781f508bdad0e": {
     "en": "Higher accuracy for tricky plates",
@@ -24143,6 +26172,13 @@
     "at": "2026-12-22",
     "it": "Cassaforte di famiglia cifrata creata."
   },
+  "f07a55574e752d8e": {
+    "en": "Add allergy profiles for adults and children. Children never get accounts or email addresses.",
+    "path": "common:household.allergies.description",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Aggiungi le allergie di adulti e minori. I minori non ricevono mai account o indirizzi email."
+  },
   "f07c6e230c608d91": {
     "en": "You can pick a main goal, the number the diary shows first.",
     "path": "releases:v0_40_0.added.01",
@@ -24212,6 +26248,20 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-23",
     "it": "Valori stimati"
+  },
+  "f1522b291749fb60": {
+    "en": "To do",
+    "path": "common:mcpSettings.guide.vault.todo",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Da fare"
+  },
+  "f1593afbc62fffa7": {
+    "en": "This shows what happened together, not what caused it. Speak with a clinician if symptoms persist.",
+    "path": "common:patterns.notCause",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Mostra ciò che è avvenuto insieme, non la causa. Parla con un medico se i sintomi persistono."
   },
   "f184037a91c89400": {
     "en": "Over your calorie goal",
@@ -24286,9 +26336,9 @@
   "f233bfc82f7486a1": {
     "en": "Remove member and rotate household key?",
     "path": "common:household.members.removeDialogTitle",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Rimuovere il membro e ruotare la chiave del nucleo familiare?"
+    "it": "Rimuovere il membro e ruotare la chiave della cassaforte di famiglia?"
   },
   "f23499e556d2b016": {
     "en": "Open preferences",
@@ -24303,6 +26353,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-20",
     "it": "Le tue chiavi di condivisione e di ricerca non fanno parte di questo controllo. Se cancelli, potresti perderle, quindi esporta prima un file di backup: le include."
+  },
+  "f24eb038840fc010": {
+    "en": "Logged before {{badExposed}} of {{badTotal}} uncomfortable days, and before {{normalExposed}} of {{normalTotal}} normal days. A coin-flip self-experiment shows you whether it holds.",
+    "path": "common:patterns.counts",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Registrato prima di {{badExposed}} giorni difficili su {{badTotal}} e prima di {{normalExposed}} giorni normali su {{normalTotal}}. Un esperimento a testa o croce ti mostra se si conferma."
   },
   "f252bc59883a86f6": {
     "en": "Send the email",
@@ -24416,6 +26473,13 @@
     "at": "2026-09-14",
     "it": "Un altro dei tuoi dispositivi ha modificato questa condivisione poco fa. Riprova."
   },
+  "f319524863120cc8": {
+    "en": "Off by default. Adds pantry items with amounts, and recipes with ingredients and notes. Other adults added to them too. The shared pantry then replaces your own in the copy.",
+    "path": "common:mcpSettings.agentView.includeSharedHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Disattivato per impostazione predefinita. Aggiunge gli articoli della dispensa con le quantità, e le ricette con ingredienti e note. Anche altri adulti possono avervi contribuito. Nella copia la dispensa condivisa sostituisce allora la tua."
+  },
   "f31bafbd7f99a1ce": {
     "en": "The food database is unavailable, so these numbers are estimates rather than curated values.",
     "path": "common:scan.review.foodDbUnavailable",
@@ -24426,16 +26490,23 @@
   "f32337d6a6f94bb9": {
     "en": "Household ownership transferred.",
     "path": "common:household.messages.ownerTransferred",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Proprietà del nucleo familiare trasferita."
+    "it": "Proprietà della cassaforte di famiglia trasferita."
   },
   "f325f84156ea9ae9": {
     "en": "Account #{{id}} will lose access immediately and the household vault will be re-encrypted under key version {{nextVersion}} for remaining members only.",
     "path": "common:household.members.removeDialogBody",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "L'account #{{id}} perderà l'accesso immediatamente e la cassaforte del nucleo familiare sarà nuovamente cifrata con la versione della chiave {{nextVersion}} solo per i membri rimanenti."
+    "it": "L'account #{{id}} perderà l'accesso immediatamente e la cassaforte di famiglia sarà nuovamente cifrata con la versione della chiave {{nextVersion}} solo per i membri rimanenti."
+  },
+  "f32f6e7a0ad4c15c": {
+    "en": "Done",
+    "path": "common:mcpSettings.guide.vault.done",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Fatto"
   },
   "f3470b13d646d412": {
     "en": "Loading check-ins…",
@@ -24538,9 +26609,16 @@
   "f435d2dd5877a4c2": {
     "en": "Household name",
     "path": "common:household.create.nameLabel",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Nome del nucleo familiare"
+    "it": "Nome della cassaforte di famiglia"
+  },
+  "f44922a0996c0c5d": {
+    "en": "Our family",
+    "path": "common:household.create.namePlaceholder",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "La nostra famiglia"
   },
   "f4585f499932b262": {
     "en": "A study sent you a link. Joining it needs the fingerprint printed in its consent materials.",
@@ -24583,6 +26661,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Impossibile raggiungere il server"
+  },
+  "f49969e3b2a6880d": {
+    "en": "A token never opens both. This prevents shared recipes from exposing private diaries.",
+    "path": "common:mcpSettings.tokens.familyBoundaryHint",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Un token non apre mai entrambi. Un token per la cassaforte di famiglia legge la dispensa nella copia, anche la tua. Non può leggere il tuo diario."
   },
   "f4b3ce7d4cfb9813": {
     "en": "AI settings · openplate",
@@ -24639,6 +26724,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "it": "Salva check-in"
+  },
+  "f55186e2763edaa0": {
+    "en": "The server can read the agent view you publish. No agent can read the rest of your diary.",
+    "path": "common:mcpSettings.guide.serverReadsView",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Il server può leggere la vista agente che pubblichi. Nessun agente può leggere il resto del tuo diario."
   },
   "f55abeb5370bff17": {
     "en": "Lunch",
@@ -25063,9 +27155,9 @@
   "f97f9e3e8a942821": {
     "en": "Manage family",
     "path": "common:labelCheck.manageHouseholdLink",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Gestisci famiglia"
+    "it": "Gestisci la cassaforte di famiglia"
   },
   "f9855847b135b30e": {
     "en": "openplate just counts the hours. It doesn't give medical advice.",
@@ -25077,9 +27169,9 @@
   "f99411e3614e1664": {
     "en": "Create my household key",
     "path": "common:household.identity.generate",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Crea la mia chiave del nucleo familiare"
+    "it": "Crea la mia chiave di membro"
   },
   "f9ac5e0ecd582e6c": {
     "en": "Sharing a diary needs sync, and whoever runs this openplate has not set it up. Nothing here can be used.",
@@ -25200,6 +27292,13 @@
     "at": "2026-09-17",
     "it": "g"
   },
+  "faa72f9763e8d89e": {
+    "en": "MIT License",
+    "path": "common:chrome.licence",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Licenza MIT"
+  },
   "fab9ccd6138c0e10": {
     "en": "Remove {{name}} from favorites",
     "path": "common:entry.favorite.remove",
@@ -25238,7 +27337,7 @@
   "fb0459da544a99a7": {
     "en": "per 100g: {{summary}}",
     "path": "common:scan.review.match.per100g",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-09-14",
     "it": "per 100 g: {{summary}}"
   },
@@ -25277,6 +27376,13 @@
     "at": "2026-10-04",
     "it": "Cosa succede ai tuoi dati"
   },
+  "fb49d05923b31776": {
+    "en": "openplate could not open the family vault. Nothing was published.",
+    "path": "common:mcpSettings.agentView.householdUnavailable",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "openplate non è riuscito ad aprire la cassaforte di famiglia. Non è stato pubblicato nulla."
+  },
   "fb4bb0d543ad632c": {
     "en": "This reset link is used up, and your old password still works. After the erase, ask for a new link.",
     "path": "common:accountSwitch.resetSpent",
@@ -25311,6 +27417,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-07",
     "it": "Hai esaurito le scansioni IA di questa settimana. Saranno di nuovo disponibili all'inizio della prossima settimana."
+  },
+  "fba00debfec1ef4a": {
+    "en": "License",
+    "path": "common:chrome.licenceShort",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Licenza"
   },
   "fba7d22f0c001a02": {
     "en": "Their last update: {{at}}",
@@ -25718,6 +27831,13 @@
     "at": "2026-10-10",
     "it": "Scade oggi"
   },
+  "ff64fe2c96ed5a08": {
+    "en": "My diary",
+    "path": "common:mcpSettings.tokens.familyPersonal",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-23",
+    "it": "Il mio diario"
+  },
   "ff66e3db94770dd9": {
     "en": "If you have no backup",
     "path": "common:recover.noBackupHeading",
@@ -25767,12 +27887,19 @@
     "at": "2026-09-14",
     "it": "Al momento il provider sta limitando la frequenza delle richieste. Attendi un momento e riprova."
   },
+  "ffdca8bb11ceaa86": {
+    "en": "Family profiles, once you have opened the family vault on this device: names, allergies, child status, and pregnancy or breastfeeding",
+    "path": "common:mcpSettings.agentView.contents.family",
+    "model": "hand-written",
+    "at": "2026-12-23",
+    "it": "Profili familiari, dopo che hai aperto l'archivio famiglia su questo dispositivo: nomi, allergie, se si tratta di un minore, e gravidanza o allattamento"
+  },
   "ffdd62cad985b70a": {
     "en": "Delete Agent View",
     "path": "common:mcpSettings.agentView.delete",
-    "model": "google/gemini-3.8-flash",
+    "model": "hand-written",
     "at": "2026-12-22",
-    "it": "Elimina Agent View"
+    "it": "Elimina la vista agente"
   },
   "ffe7eaa729681f88": {
     "en": "A carb limit and a calorie goal",

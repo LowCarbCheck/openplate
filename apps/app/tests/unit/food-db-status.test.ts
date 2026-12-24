@@ -32,7 +32,7 @@ import { createServer, type Server } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 
 import { withI18n } from './trends-i18n-harness';
@@ -293,7 +293,7 @@ function renderReview(foodDb: { ok: boolean; reason: null } | undefined): string
     typedText: null,
   });
   const router = createMemoryRouter([{ path: '/add/photo', element: withI18n(element) }], { initialEntries: ['/add/photo'] });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 describe('the review card says so, quietly', () => {

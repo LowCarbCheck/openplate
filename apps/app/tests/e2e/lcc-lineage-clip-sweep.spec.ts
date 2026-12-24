@@ -2,11 +2,11 @@
  * What the wider face clips, listed for a person to read (M243 spec 08).
  *
  * THE QUESTION. Victor Mono is a flat 0.6 em per character. Inter is proportional. A mixed-case
- * German string is 13 to 31 percent wider in the new face, and the app has roughly 63 `truncate`
+ * German string is 13 to 31 percent wider in Victor Mono, and the app has roughly 63 `truncate`
  * and `overflow-hidden` sites, most of them holding text nobody chose in advance: food names,
  * translated titles, a version number. A page-level `scrollWidth` of 390 cannot see any of it.
- * This sweep reads every clipping box on every first-visit screen, in the app's own face and
- * again in Inter, in the SAME page, and writes down what got worse.
+ * This sweep reads every clipping box on every first-visit screen, as built and again with the
+ * structure roles in Inter (`clip-baseline.ts`), in the SAME page, and writes down what got worse.
  *
  * A REPORT, NOT A VERDICT. Almost everything found here is a fact for the operator to weigh, so it
  * goes to `test-results/lcc-lineage-clip-report.json` and this spec does not fail on it. Exactly
@@ -24,8 +24,9 @@
  * languages without visiting a route; this sweep is the check that the title a route draws is one
  * of those strings, in the real page.
  *
- * THE TAB LABELS ARE STILL HELD AGAINST INTER. A label fails the run when it is newly clipped, or
- * wraps onto a second line, in Victor Mono and not in Inter.
+ * THE TAB LABELS MUST FIT TOO. Since 2026-12-23 a tab label is in Inter, the body face, so the
+ * comparison with the baseline says nothing about it on its own. A label fails the run when it is
+ * clipped or wraps onto a second line as built, and also when the baseline shows it got worse.
  *
  * HOW THE TWO FACES ARE COMPARED. `clip-baseline.ts` injects the Inter stack at runtime and
  * explains why that is one custom property. It reads the same DOM twice, so the only thing that
@@ -83,7 +84,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { z } from 'zod';
 
 import type { LanguageCode } from '../../app/i18n/language-prefs';
-import { BODY_STACK, HEADER_TITLE_FIT_WIDTHS_PX, PROSE_STACK } from '../design-contract';
+import { HEADER_TITLE_FIT_WIDTHS_PX, MONO_STACK, PROSE_STACK } from '../design-contract';
 import {
   clipRowSchema,
   compareClips,
@@ -93,6 +94,7 @@ import {
   readBothFaces,
   readClips,
   settleFonts,
+  tabLabelOverflows,
   waitForQuiet,
   type ClipRead,
 } from './clip-baseline';
@@ -259,7 +261,7 @@ type Report = z.infer<typeof reportSchema>;
 function readReport(): Report {
   const empty: Report = {
     generatedAt: new Date().toISOString(),
-    bodyStack: BODY_STACK,
+    bodyStack: MONO_STACK,
     interStack: PROSE_STACK,
     widths: [...WIDTHS],
     locales: [],
@@ -300,6 +302,8 @@ interface SweepResult {
   rows: ReportRow[];
   /** Tab label rows that got worse than in Inter: the comparative hard claim. */
   hard: ReportRow[];
+  /** Tab labels cut or wrapped as built, on any page: the absolute hard claim. */
+  tabOverflows: string[];
   /** Header titles that do not fit, at the widths the fit rule holds: the absolute hard claim. */
   titleOverflows: TitleOverflow[];
   /** Pages read. */
@@ -431,6 +435,9 @@ async function sweepRoutes({
       into.pagesRead += 1;
       into.rows.push(...rows);
       into.hard.push(...hardViolations(rows));
+      into.tabOverflows.push(
+        ...tabLabelOverflows(mono).map((reading) => `${route} at ${width}px: "${reading.text}" on ${reading.lines} line(s)`),
+      );
       if (isFitWidth(width)) {
         for (const reading of headerTitleOverflows(mono)) {
           into.titleOverflows.push({
@@ -538,6 +545,7 @@ for (const locale of LOCALES) {
       rows: [],
       hard: [],
       titleOverflows: [],
+      tabOverflows: [],
       pagesRead: 0,
       titlesRead: 0,
       tabLabelsRead: 0,
@@ -584,7 +592,8 @@ for (const locale of LOCALES) {
       (row) =>
         `${row.route} at ${row.viewport}px: ${row.role} "${row.text}" ${row.kind}, mono clips ${row.mono.clip}px on ${row.mono.lines} line(s), Inter ${row.inter.clip}px on ${row.inter.lines}`,
     );
-    expect(labels, `${locale}: a bottom bar label is newly clipped in Victor Mono`).toEqual([]);
+    expect(labels, `${locale}: a bottom bar label is newly clipped`).toEqual([]);
+    expect(result.tabOverflows, `${locale}: a bottom bar label is cut or wraps`).toEqual([]);
 
     const titles = partitionKnownOverflows({
       found: result.titleOverflows,
@@ -647,6 +656,12 @@ test('CONTROL: the sweep lists a known overflow, and the hard claims fail on a t
     'the comparative claim must flag the clipped tab label, and nothing else',
   ).toEqual(['tab-label']);
   expect(violations[0]?.text.startsWith('illl'), 'and the flagged row must be the injected control').toBe(true);
+
+  // The absolute rule sees the clipped label too.
+  expect(
+    tabLabelOverflows(mono).map((reading) => reading.text.startsWith('illl')),
+    'the tab fit rule must flag the injected label, and only it',
+  ).toEqual([true]);
 
   // The title control trips the fit rule, and the real header title beside it does not.
   const overflowing = headerTitleOverflows(mono);

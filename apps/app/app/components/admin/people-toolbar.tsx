@@ -36,10 +36,13 @@
  */
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Search } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
+import { ClearSearchButton } from '#app/components/clear-search-button';
 import { FilterChips, type FilterChip } from '#app/components/admin/filter-chips';
 import { Input } from '#app/components/ui/input';
+import { NativeSelect } from '#app/components/ui/native-select';
 import { Label } from '#app/components/ui/label';
 import {
   EMPTY_PEOPLE_FILTER,
@@ -102,19 +105,24 @@ export function PeopleToolbar({ filter, onFilterChange, labels, counts, shown, t
         <div className="min-w-0 basis-full space-y-1 sm:flex-1 sm:basis-48">
           <Label htmlFor="admin-people-search">{t('admin.filter.searchLabel')}</Label>
           <div className="relative">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
+            <BrandIcon name="search"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="admin-people-search"
               ref={searchRef}
               type="search"
               autoComplete="off"
-              className="h-11 pl-9 pr-9 md:h-11"
+              className="h-11 pl-9 pr-11 md:h-11"
               placeholder={t('admin.filter.searchPlaceholder')}
               value={filter.query}
               onChange={(event) => onFilterChange({ ...filter, query: event.target.value })}
+            />
+            <ClearSearchButton
+              isEmpty={filter.query === ''}
+              onClear={() => {
+                onFilterChange({ ...filter, query: '' });
+                searchRef.current?.focus();
+              }}
             />
             <kbd
               aria-hidden="true"
@@ -130,9 +138,9 @@ export function PeopleToolbar({ filter, onFilterChange, labels, counts, shown, t
         {labels.length > 0 && (
           <div className="min-w-0 flex-1 space-y-1 sm:w-44 sm:flex-none">
             <Label htmlFor="admin-people-label">{t('admin.filter.labelLabel')}</Label>
-            <select
+            <NativeSelect
               id="admin-people-label"
-              className="h-11 w-full border border-input bg-background px-3 text-sm"
+              className="md:h-11"
               value={labelOptionValue(filter.label)}
               onChange={(event) => onFilterChange({ ...filter, label: readLabelOption(event.target.value, labels) })}
             >
@@ -143,15 +151,15 @@ export function PeopleToolbar({ filter, onFilterChange, labels, counts, shown, t
                 </option>
               ))}
               <option value={NONE_OPTION}>{t('admin.filter.labelNone')}</option>
-            </select>
+            </NativeSelect>
           </div>
         )}
 
         <div className="min-w-0 flex-1 space-y-1 sm:w-48 sm:flex-none">
           <Label htmlFor="admin-people-sort">{t('admin.filter.sortLabel')}</Label>
-          <select
+          <NativeSelect
             id="admin-people-sort"
-            className="h-11 w-full border border-input bg-background px-3 text-sm"
+            className="md:h-11"
             value={filter.sort}
             onChange={(event) => onFilterChange({ ...filter, sort: readSort(event.target.value) })}
           >
@@ -160,7 +168,7 @@ export function PeopleToolbar({ filter, onFilterChange, labels, counts, shown, t
                 {t(SORT_LABEL_KEY[sort])}
               </option>
             ))}
-          </select>
+          </NativeSelect>
         </div>
       </div>
 
@@ -176,7 +184,7 @@ export function PeopleToolbar({ filter, onFilterChange, labels, counts, shown, t
           tree) while nothing is filtered. Adding it when the first filter
           landed would have moved the list by a line on the first keystroke. */}
       <div className="flex min-h-9 items-center justify-between gap-2 text-xs text-muted-foreground">
-        <output className="tabular-nums">{t('admin.filter.result', { shown, total })}</output>
+        <output><Figures text={t('admin.filter.result', { shown, total })} /></output>
         <button
           type="button"
           className={`py-2 text-primary underline-offset-2 hover:underline ${isPeopleFiltered(filter) ? '' : 'invisible'}`}

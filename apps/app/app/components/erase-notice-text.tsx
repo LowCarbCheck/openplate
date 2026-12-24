@@ -12,6 +12,7 @@
  * count is interpolated only into a line that exists because the count is not
  * zero (`erase-notice.ts`, "Empty is a sentence, not a zero").
  */
+import { Figures } from '#app/components/figures';
 import { useTranslation } from 'react-i18next';
 
 import type { EraseNoticeLine } from '#app/lib/sync/erase-notice';
@@ -35,13 +36,13 @@ export function EraseNoticeText({ line }: { line: EraseNoticeLine }) {
   if (line.kind === 'unsent-changes') {
     return (
       <span data-erase-line={line.kind} data-count={line.count}>
-        {t('signOut.unsent.changes', { count: line.count })}
+        <Figures text={t('signOut.unsent.changes', { count: line.count })} />
       </span>
     );
   }
   return (
     <span data-erase-line={line.kind} data-count={line.count}>
-      {t('signOut.unsent.reports', { count: line.count })}
+      <Figures text={t('signOut.unsent.reports', { count: line.count })} />
     </span>
   );
 }

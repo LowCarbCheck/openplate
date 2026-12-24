@@ -13,7 +13,8 @@
  * owner-private compartment — and lets this screen be rendered in a test.
  */
 import { useTranslation } from 'react-i18next';
-import { Printer } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
+import { Figures } from '#app/components/figures';
 import { displayFoodName } from '#app/lib/food-name';
 import { Button } from '#app/components/ui/button';
 
@@ -75,7 +76,7 @@ export function SharedDiaryView({ diary }: { diary: SharedDiary }) {
           </p>
         </div>
         <Button type="button" variant="outline" size="sm" className="print:hidden" onClick={() => window.print()}>
-          <Printer className="h-4 w-4" aria-hidden="true" />
+          <BrandIcon name="print" className="h-4 w-4" />
           {t('summary.print')}
         </Button>
       </header>
@@ -85,13 +86,14 @@ export function SharedDiaryView({ diary }: { diary: SharedDiary }) {
           <p className="font-medium">
             {t('summary.periodLabel', { from: summary30.fromDayKey, to: summary30.toDayKey })}
           </p>
-          <p className="text-xs text-muted-foreground tabular-nums">
-            {summary30.daysWithMeals}d meals · {summary30.daysWithCheckins}d check-ins
+          <p className="text-xs text-muted-foreground">
+            <Figures text={`${summary30.daysWithMeals}d meals · ${summary30.daysWithCheckins}d check-ins`} />
           </p>
         </div>
-        <p className="text-xs text-muted-foreground tabular-nums">
-          {t('summary.avgMacros')}: {summary30.avgKcalPerLoggedDay} kcal, {summary30.avgNetCarbsGPerLoggedDay}g net carbs,{' '}
-          {summary30.avgProteinGPerLoggedDay}g protein, {summary30.avgFiberGPerLoggedDay}g fiber
+        <p className="text-xs text-muted-foreground">
+          <Figures
+            text={`${t('summary.avgMacros')}: ${summary30.avgKcalPerLoggedDay} kcal, ${summary30.avgNetCarbsGPerLoggedDay}g net carbs, ${summary30.avgProteinGPerLoggedDay}g protein, ${summary30.avgFiberGPerLoggedDay}g fiber`}
+          />
         </p>
         {summary30.daysWithCheckins > 0 && (
           <div className="grid gap-2 border-t border-border pt-2 text-xs text-muted-foreground sm:grid-cols-2">
@@ -125,14 +127,14 @@ export function SharedDiaryView({ diary }: { diary: SharedDiary }) {
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-sm font-medium">{day.dayKey}</p>
               <p className="text-sm text-muted-foreground">
-                {t('sharing.clinician.dayNetCarbs', { grams: Math.round(day.netCarbs) })}
+                <Figures text={t('sharing.clinician.dayNetCarbs', { grams: Math.round(day.netCarbs) })} />
               </p>
             </div>
             <ul className="mt-2 space-y-1">
               {day.entries.map((entry) => (
                 <li key={entry.id} className="flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
                   <span className="min-w-0 truncate">{displayFoodName(entry, i18n.language)}</span>
-                  <span>{t('sharing.clinician.entryGrams', { grams: Math.round(entry.quantityGrams) })}</span>
+                  <span><Figures text={t('sharing.clinician.entryGrams', { grams: Math.round(entry.quantityGrams) })} /></span>
                 </li>
               ))}
             </ul>

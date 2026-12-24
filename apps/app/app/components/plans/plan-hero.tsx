@@ -53,7 +53,7 @@ export function PlanMeter({ meter }: { meter: HeroMeter | null }) {
       aria-hidden={meter === null}
       className={cn('flex flex-col gap-2', meter === null && 'invisible')}
     >
-      <p data-slot="plan-meter-sentence" className="min-h-10 text-sm font-medium tabular-nums @2xl:min-h-5">
+      <p data-slot="plan-meter-sentence" className="min-h-10 text-sm font-medium @2xl:min-h-5">
         {sentence ?? EMPTY_LINE}
       </p>
       <div

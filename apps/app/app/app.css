@@ -20,8 +20,8 @@
    So the next face is this one: a fixed-width font the device already has, scaled to Victor Mono's
    width and given Victor Mono's line metrics. Every glyph is then as wide as Victor Mono's and every
    line box as tall, so a line breaks at the same character in both faces and the swap moves no box.
-   It sits right after Victor Mono in the body and brand stacks, before Inter, so a proportional
-   face is never painted first.
+   It sits right after Victor Mono in every mono role (titles, labels, figures, the wordmark), so a
+   proportional face is never painted there first.
 
    THE NUMBERS, read from the font files with fontTools. Victor Mono (units per em 1000): every
    glyph advances 600, ascent 1100, descent 250, line gap 0, at every weight. Liberation Mono,
@@ -38,8 +38,8 @@
    Sans Mono (Android). Last Menlo and DejaVu Sans Mono, which advance 1233/2048, 0.33% wider: a
    line of 40 characters at 14 px comes out 1.1 px longer, far closer than any proportional face.
    Each is named twice where its full name and its PostScript name differ, because a platform
-   matches `local()` against either. A device with none of them skips this face and paints Inter,
-   which is the state before this rule.
+   matches `local()` against either. A device with none of them skips this face and paints its own
+   monospace face, which is the state before this rule.
 
    A bold face of its own from 600 up, so the browser never draws a synthetic bold, which is not
    guaranteed to keep the advance. */
@@ -71,6 +71,60 @@
   line-gap-override: 0%;
 }
 
+/* THE SAME IDEA FOR INTER, which is the reading face since 2026-12-23.
+
+   Inter is proportional, so no local face can match every glyph. What a local face can match is the
+   LINE BOX, exactly, and the average width of a line of this app's own copy, closely. Arial,
+   Helvetica, Liberation Sans, Arimo and Roboto are near enough to one another for one set of numbers.
+
+   THE NUMBERS, read with fontTools over 300 characters of this app's English and German copy.
+   Inter: ascent 0.96875, descent 0.24121, line gap 0. Its average advance is 0.4781 em at weight
+   400, 0.4827 at 500, 0.4873 at 600. Liberation Sans is 0.4474 regular and 0.4798 bold.
+     size-adjust      = 0.4781 / 0.4474 = 106.87% (regular), 0.4827 / 0.4474 = 107.89% (medium,
+                        from the same regular face), 0.4873 / 0.4798 = 101.58% (bold)
+     ascent-override  = 96.875% / size-adjust
+     descent-override = 24.121% / size-adjust
+     line-gap-override = 0% */
+@font-face {
+  font-family: 'Inter Fallback';
+  font-style: normal;
+  font-weight: 100 400;
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'),
+    local('Helvetica'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 106.87%;
+  ascent-override: 90.65%;
+  descent-override: 22.57%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  font-style: normal;
+  font-weight: 500;
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'),
+    local('Helvetica'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 107.89%;
+  ascent-override: 89.79%;
+  descent-override: 22.36%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  font-style: normal;
+  font-weight: 600 900;
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'),
+    local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Roboto Bold'),
+    local('Roboto-Bold');
+  size-adjust: 101.58%;
+  ascent-override: 95.37%;
+  descent-override: 23.75%;
+  line-gap-override: 0%;
+}
+
 @theme {
   /* Square corners everywhere (operator decision, 2026-09-22): every derived radius resolves to
      0, so a component that still asks Tailwind's default scale for `rounded-lg` or `rounded-md`
@@ -86,27 +140,31 @@
   --radius-2xl: var(--radius);
   --radius-3xl: var(--radius);
 
-  --font-sans: 'Inter Variable', sans-serif;
-  --font-mono: 'Victor Mono Variable', 'Victor Mono Fallback', monospace;
+  /* THE FONT ROLES (operator decision, 2026-12-23). Two faces, split by what the text is FOR. A
+     screen asks for a role, never for a face, so a change of taste is an edit here and not a sweep.
 
-  /* The three font ROLES. A screen asks for a role, never for a face, so a taste
-     reversal is one line here and not a sweep of the tree.
+     READING is Inter.
+       body:  the app's voice, on <body>. Descriptions, helper text, inputs and their labels, meal and
+              food names, list rows, buttons, dialogs, alerts.
+       prose: long-form reading, on the legal pages and on `.prose`.
+       sans:  Tailwind's own name for the same stack, for a component that opts out of a mono role.
 
-     body:  the app's voice, on <body>. Victor Mono first. Until its file has
-            arrived, and for a glyph it lacks, `Victor Mono Fallback` (declared
-            above) is next: a local face as wide as Victor Mono, so the swap
-            moves nothing. A glyph neither has is offered to Inter, whose subsets
-            carry a few more, and only then to the device's own monospace face.
-            To put the WHOLE app back in Inter, change this one line to
-            'Inter Variable', sans-serif.
-     prose: long-form reading, on the legal pages and on `.prose`. Inter.
-     brand: the wordmark, and only the wordmark. Victor Mono, set at its lowest
-            weight by the `Wordmark` component, with the same fallback face
-            behind it. It was Fraunces, a self-hosted
-            serif, until 2026-09-21. Exposed as the `font-display` Tailwind
-            utility, which the `Wordmark` component owns. */
-  --font-body: 'Victor Mono Variable', 'Victor Mono Fallback', 'Inter Variable', ui-monospace, monospace;
-  --font-prose: 'Inter Variable', sans-serif;
+     STRUCTURE is Victor Mono, and nothing else is.
+       title: h1 to h3, a card title, the page title in the header. The base layer sets the three
+              heading elements; `CardTitle` and the dialog titles ask for it by class.
+       label: a section eyebrow, a table header, a category tag, a step number.
+       mono:  a figure (always with `tabular-nums`), a date in a column, code, a URL, a token.
+       brand: the wordmark, and only the wordmark. Exposed as the `font-display` Tailwind utility,
+              which the `Wordmark` component owns and sets at the face's lowest weight.
+
+     A sentence that holds a number is READING: its words stay in Inter, and `Figures` sets the number
+     in the mono face. `tests/unit/font-roles.test.ts` holds that line. */
+  --font-sans: 'Inter Variable', 'Inter Fallback', sans-serif;
+  --font-body: 'Inter Variable', 'Inter Fallback', sans-serif;
+  --font-prose: 'Inter Variable', 'Inter Fallback', sans-serif;
+  --font-mono: 'Victor Mono Variable', 'Victor Mono Fallback', ui-monospace, monospace;
+  --font-title: 'Victor Mono Variable', 'Victor Mono Fallback', ui-monospace, monospace;
+  --font-label: 'Victor Mono Variable', 'Victor Mono Fallback', ui-monospace, monospace;
   --font-brand: 'Victor Mono Variable', 'Victor Mono Fallback', ui-monospace, monospace;
   --font-display: var(--font-brand);
 
@@ -146,6 +204,17 @@
   --color-accent-foreground: hsl(var(--accent-foreground));
 
   --color-destructive: hsl(var(--destructive));
+  --color-destructive-ink: hsl(var(--destructive-ink));
+  /* Tailwind's green, pulled into this palette: the "low" of the carb traffic
+     light and every success line. The stock green is a pure, brighter hue that
+     no other colour here comes near (operator review, 2026-12-23). */
+  --color-green-50: hsl(158 40% 95%);
+  --color-green-100: hsl(158 36% 88%);
+  --color-green-400: hsl(156 44% 62%);
+  --color-green-500: hsl(159 52% 38%);
+  --color-green-700: hsl(161 64% 25%);
+  --color-green-800: hsl(163 64% 19%);
+  --color-green-900: hsl(166 50% 14%);
   --color-destructive-foreground: hsl(var(--destructive-foreground));
 
   --color-border: hsl(var(--border));
@@ -256,23 +325,24 @@
     --accent: 192 30% 91%;
     --accent-foreground: 200 20% 14%;
     --destructive: 0 72% 45%;
+    --destructive-ink: 0 72% 42%; /* the red of WORDS; `--destructive` is the red of a filled button */
     --destructive-foreground: 192 50% 98.5%;
     --border: 192 22% 85%;
-    --input: 192 22% 85%;
+    --input: 192 12% 53%; /* the edge of a field, 3.3:1 on the card and 3.1:1 on the page (WCAG 1.4.11) */
     --ring: 179 92% 25%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --sidebar-background: 192 30% 97%;
-    --sidebar-foreground: 197 14% 30%;
-    --sidebar-primary: 179 92% 25%;
+    --sidebar-background: 192 28% 87%;
+    --sidebar-foreground: 200 20% 14%;
+    --sidebar-primary: 179 92% 21%;
     --sidebar-primary-foreground: 192 50% 98.5%;
-    --sidebar-accent: 192 30% 91%;
-    --sidebar-accent-foreground: 200 20% 14%;
-    --sidebar-border: 192 22% 86%;
-    --sidebar-ring: 179 92% 25%;
+    --sidebar-accent: 192 50% 98.5%;
+    --sidebar-accent-foreground: 200 18% 8%;
+    --sidebar-border: 192 20% 72%;
+    --sidebar-ring: 179 92% 21%;
 
     /* Brand/macro accent tokens (M129/01). Each is its OWN token even where
        hues coincide — a future accent retune must never silently recolor a
@@ -410,22 +480,23 @@
     --adherence-3: 172 56% 42%;
     --adherence-4: 172 70% 52%;
     --destructive: 0 70% 45%;
+    --destructive-ink: 2 88% 73%; /* red words on a dark card: the fill's red measured 2.9:1 there */
     --destructive-foreground: 180 12% 97%;
-    --border: 192 16% 17%;
-    --input: 192 16% 17%;
+    --border: 192 16% 19%; /* 1.36:1 on the card, the same faint edge a light card has (1.34:1) */
+    --input: 192 10% 41%; /* the edge of a field, 3.3:1 on the card */
     --ring: 172 70% 52%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --sidebar-background: 192 20% 8.5%;
-    --sidebar-foreground: 190 12% 88%;
+    --sidebar-background: 192 18% 14.5%;
+    --sidebar-foreground: 180 12% 94%;
     --sidebar-primary: 172 70% 52%;
     --sidebar-primary-foreground: 187 90% 8%;
-    --sidebar-accent: 192 18% 15%;
+    --sidebar-accent: 192 18% 25%;
     --sidebar-accent-foreground: 180 12% 97%;
-    --sidebar-border: 192 16% 15%;
+    --sidebar-border: 192 14% 33%;
     --sidebar-ring: 172 70% 52%;
   }
 }
@@ -439,6 +510,83 @@
 @layer base {
   * {
     @apply border-border;
+  }
+  /* A field that holds a figure shows it in the mono face, like every other
+     figure (DESIGN.md section 4). Its hint is words, so the hint stays in Inter. */
+  input[inputmode='numeric'],
+  input[inputmode='decimal'],
+  input[type='number'] {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  input[inputmode='numeric']::placeholder,
+  input[inputmode='decimal']::placeholder,
+  input[type='number']::placeholder {
+    font-family: var(--font-body);
+  }
+  /* A box and a dot to tick, drawn by us. The browser's own are a filled grey
+     square in dark, which reads as switched off, and rounded in light. The edge
+     is a figure ink, 3:1 or more on every ground. A screen that wants another
+     size sets `size-*`; a hidden one keeps its `sr-only`. */
+  input[type='checkbox'],
+  input[type='radio'] {
+    appearance: none;
+    display: inline-grid;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    place-content: center;
+    border: 1px solid hsl(var(--muted-foreground));
+    background-color: transparent;
+    color: hsl(var(--primary-foreground));
+  }
+  input[type='radio'] {
+    border-radius: 50%;
+  }
+  input[type='checkbox']::before,
+  input[type='radio']::before {
+    width: 0.625rem;
+    height: 0.625rem;
+    background-color: currentcolor;
+    content: '';
+    transform: scale(0);
+  }
+  input[type='checkbox']::before {
+    clip-path: polygon(14% 44%, 0 60%, 42% 98%, 100% 20%, 84% 6%, 40% 68%);
+  }
+  input[type='radio']::before {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+  }
+  input[type='checkbox']:checked,
+  input[type='radio']:checked {
+    border-color: hsl(var(--primary));
+    background-color: hsl(var(--primary));
+  }
+  input[type='checkbox']:checked::before,
+  input[type='radio']:checked::before {
+    transform: scale(1);
+  }
+  input[type='checkbox']:focus-visible,
+  input[type='radio']:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  input[type='checkbox']:disabled,
+  input[type='radio']:disabled {
+    opacity: 0.5;
+  }
+  /* Forced colours repaint every background, so the drawn tick would vanish. */
+  @media (forced-colors: active) {
+    input[type='checkbox'],
+    input[type='radio'] {
+      appearance: auto;
+    }
+  }
+  /* The browser's own clear button in a search box: `ClearSearchButton` draws ours. */
+  input[type='search']::-webkit-search-cancel-button {
+    appearance: none;
   }
   body {
     @apply bg-background text-foreground;
@@ -455,27 +603,71 @@
  * the page. (M129 soul pass: the sidebar was the single largest neutral-grey
  * surface left on screen and was the main reason the brand tint "didn't
  * register" — a 240°-hue rail next to a 192°-hue page reads as a bug.)
+ *
+ * THE MENU HAS A SURFACE OF ITS OWN (2026-12-24). The operator, on the restyled
+ * app: "the background is the same as the main wrappers making it hard to read."
+ * The rail was one or two points of lightness from the page. It is now a deeper
+ * panel in the light theme and a raised one in the dark theme, and the row or
+ * tile on it is lifted (`--sidebar-accent`). The sidebar, the phone's More sheet
+ * and the avatar menu all stand on it (`.surface-menu` below).
+ * `tests/unit/menu-surface-contrast.test.ts` measures the step and the ink.
  */
 :root {
-  --sidebar: hsl(192 30% 97%);
-  --sidebar-foreground: hsl(197 14% 30%);
-  --sidebar-primary: hsl(179 92% 25%);
+  --sidebar: hsl(192 28% 87%);
+  --sidebar-foreground: hsl(200 20% 14%);
+  --sidebar-primary: hsl(179 92% 21%);
   --sidebar-primary-foreground: hsl(192 50% 98.5%);
-  --sidebar-accent: hsl(192 30% 91%);
-  --sidebar-accent-foreground: hsl(200 20% 14%);
-  --sidebar-border: hsl(192 22% 86%);
-  --sidebar-ring: hsl(179 92% 25%);
+  --sidebar-accent: hsl(192 50% 98.5%);
+  --sidebar-accent-foreground: hsl(200 18% 8%);
+  --sidebar-border: hsl(192 20% 72%);
+  --sidebar-ring: hsl(179 92% 21%);
 }
 
 .dark {
-  --sidebar: hsl(192 20% 8.5%);
-  --sidebar-foreground: hsl(190 12% 88%);
+  --sidebar: hsl(192 18% 14.5%);
+  --sidebar-foreground: hsl(180 12% 94%);
   --sidebar-primary: hsl(172 70% 52%);
   --sidebar-primary-foreground: hsl(187 90% 8%);
-  --sidebar-accent: hsl(192 18% 15%);
+  --sidebar-accent: hsl(192 18% 25%);
   --sidebar-accent-foreground: hsl(180 12% 97%);
-  --sidebar-border: hsl(192 16% 15%);
+  --sidebar-border: hsl(192 14% 33%);
   --sidebar-ring: hsl(172 70% 52%);
+}
+
+/*
+ * What the shared pieces read when they stand on the menu surface. A menu draws
+ * separators, quiet words and teal glyphs with the same utilities a page does,
+ * and the page's values are picked for a lighter ground: teal words fell to
+ * 3.9:1 on this panel. Redefining the tokens here keeps those pieces unchanged.
+ * The fill and the ink themselves are `bg-sidebar text-sidebar-foreground`.
+ *
+ * EACH COLOUR IS DERIVED AGAIN HERE. The first `@theme` block is not inline, so
+ * `--color-primary` is resolved once, on the root, and a utility under this
+ * class would inherit the page's value however `--primary` is set below.
+ */
+.surface-menu {
+  --color-primary: hsl(var(--primary));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-border: hsl(var(--border));
+
+  --primary: 179 92% 21%;
+  --muted: 192 24% 81%;
+  --muted-foreground: 197 16% 31%;
+  --accent: 192 50% 98.5%;
+  --accent-foreground: 200 18% 8%;
+  --border: 192 20% 72%;
+}
+
+.dark .surface-menu {
+  --primary: 172 70% 52%;
+  --muted: 192 16% 21%;
+  --muted-foreground: 190 12% 74%;
+  --accent: 192 18% 25%;
+  --accent-foreground: 180 12% 97%;
+  --border: 192 14% 33%;
 }
 
 @theme inline {
@@ -505,6 +697,23 @@
      only push the sidebar and the content 15 px inward for no reason. */
   html {
     scrollbar-gutter: stable;
+    /* The browser draws a dark scrollbar in a warm grey of its own. These are the
+       palette's: the track is the header's colour, so a page that scrolls and one
+       that does not end in the same strip. */
+    scrollbar-color: hsl(var(--input)) hsl(var(--card));
+  }
+  /* The room the gutter keeps shows the colour of the root and nothing else: no
+     element can draw into it, and a gradient on the root does not reach it. In
+     the page colour it cut the app header off 15 px before the edge of the
+     window on every page too short to scroll. In the header's colour the strip
+     reads as the empty track of a scrollbar, which is what a longer page shows
+     there. The body then has to fill the window itself, because its colour no
+     longer spreads to the root. */
+  html:has([data-slot='app-header']) {
+    background-color: hsl(var(--card));
+  }
+  html:has([data-slot='app-header']) body {
+    min-height: 100dvh;
   }
   /* The gutter above makes Radix's scroll lock take the scrollbar's room a
      second time. While a dialog, sheet, menu or select is open,
@@ -529,9 +738,9 @@
     margin-right: 0 !important;
   }
   body {
-    /* Anti-aliased text reads crisper on both faces, Victor Mono on the body
-       (see root.tsx) and Inter where a page opts back into the sans, so it is
-       safe to apply globally. */
+    /* Anti-aliased text reads crisper on both faces, Inter for reading and
+       Victor Mono for titles, labels and figures, so it is safe to apply
+       globally. */
     @apply bg-background text-foreground antialiased;
     /* Victor Mono draws -> and <= and similar pairs as joined ligatures, and
        people type exactly those in food names. A ligature would redraw what
@@ -539,9 +748,43 @@
        one declaration here covers the whole app. */
     font-variant-ligatures: none;
   }
+  /* The title and label roles, on the elements that ARE a title or a label. In
+     the base layer, so a component that has a reason can still ask for another
+     role with a class. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-title);
+  }
+  th {
+    font-family: var(--font-label);
+  }
 }
 
 @layer components {
+  /*
+   * A figure inside a sentence (`app/components/figures.tsx`), one step heavier
+   * than the words around it. Victor Mono draws thinner strokes than Inter at the
+   * same weight, so at an equal one the numbers of a sentence, the part a person
+   * compares, looked like its faintest part. Every weight of Victor Mono has the
+   * same width, so the step moves nothing. A title or a label is Victor Mono
+   * throughout and keeps one weight.
+   */
+  .figure-inline {
+    font-weight: 500;
+  }
+  :is(.font-medium, strong) .figure-inline {
+    font-weight: 600;
+  }
+  :is(.font-semibold, .font-bold) .figure-inline {
+    font-weight: 700;
+  }
+  .font-normal .figure-inline {
+    font-weight: 500;
+  }
+  :is(h1, h2, h3, th, .font-title, .font-label, .font-mono) .figure-inline {
+    font-weight: inherit;
+  }
   /*
    * The three surfaces that mark a hero, an empty panel and the landing
    * backdrop. All three keep their names and the one-hero rule keeps its
@@ -626,14 +869,13 @@
     background-image: radial-gradient(60% 55% at 50% 38%, hsl(var(--muted)) 0%, transparent 72%);
   }
 
-  /* Long-form reading stays in Inter. The body face is Victor Mono, and a
-     monospace paragraph at 16px in a 358px column measures about 35 characters
-     per line, which is below the readable floor; the German terms page also
-     grows by 27 percent. lowcarbcheck.org does the same thing from the other
-     side: seven of its densest route containers opt back into the sans face.
-     `.prose` is the typography plugin's class, which sets no family of its
-     own, so this is the only place the choice is made. It asks for the prose
-     role, so the legal pages and any other reading surface move together. */
+  /* Long-form reading asks for the prose role, which is Inter like the body.
+     It stays a role of its own, so the legal pages can move without the app and
+     the app without them. A monospace paragraph at 16px in a 358px column
+     measures about 35 characters per line, which is below the readable floor.
+     `.prose` is the typography plugin's class, which sets no family of its own,
+     so this is the only place the choice is made. Its headings keep the title
+     role from the base layer. */
   .prose {
     font-family: var(--font-prose);
   }

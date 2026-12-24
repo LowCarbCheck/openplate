@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Trash2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { fromKg, type WeightUnit } from '#app/lib/weight-units';
@@ -56,7 +56,7 @@ export function WeightEntryList({ entries, deleteIntent, weightUnit }: WeightEnt
         <li key={entry.id} className="flex items-center justify-between py-2 text-sm">
           <span className="text-muted-foreground">{_formatDay(entry.measuredAt, dayFormat)}</span>
           <span className="flex items-center gap-3">
-            <span className="font-medium tabular-nums">
+            <span className="font-medium font-mono tabular-nums">
               {formatMacroNumberIn(i18n.language, fromKg(entry.weightKg, weightUnit))} {weightUnit}
             </span>
             <ConfirmAction
@@ -68,7 +68,7 @@ export function WeightEntryList({ entries, deleteIntent, weightUnit }: WeightEnt
                   className="size-11 shrink-0"
                   aria-label={t('trends.weight.deleteLabel', { date: entry.measuredAt })}
                 >
-                  <Trash2 className="text-muted-foreground" />
+                  <BrandIcon name="trash" className="text-muted-foreground" />
                 </Button>
               }
               title={t('trends.weight.deleteTitle')}

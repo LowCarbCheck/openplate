@@ -1,3 +1,4 @@
+import { CHOICE_PICKED_CLASS } from '#app/lib/choice-class';
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
@@ -5,15 +6,25 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '#app/lib/utils';
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all cursor-pointer disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        // A disabled primary button turns into a quiet grey one with words that
+        // still read. Half-transparent teal measured 2.1:1 in light.
+        default:
+          'bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100',
         destructive:
           'bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
+        // The door to something that cannot be taken back: red words in a red
+        // hairline, so it is never mistaken for the quiet button beside it.
+        // The filled `destructive` stays for the last step, in the dialog.
+        'destructive-outline':
+          'border border-destructive/40 bg-background text-destructive-ink shadow-xs hover:bg-destructive/10 focus-visible:ring-destructive/20 dark:bg-transparent',
         outline:
-          'border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50',
+          'border border-muted-foreground/45 bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-muted/40 dark:hover:bg-muted/70',
+        // The option that is set, in a row of buttons that switch something. Ink, like every picked chip.
+        picked: `border ${CHOICE_PICKED_CLASS} shadow-xs`,
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
         link: 'text-primary underline-offset-4 hover:underline',

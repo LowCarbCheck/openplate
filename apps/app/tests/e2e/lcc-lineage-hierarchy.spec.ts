@@ -86,19 +86,10 @@ interface TitleRead {
   describedPx: number | null;
 }
 
-/**
- * Every card title in `main`, except the three door cards on the Overview.
- *
- * The doors are navigation rows whose title is a deliberate `text-sm` label (`data-slot`
- * `insights-door-card`), and the design contract lets a caller override the default. Naming the
- * exemption by its slot keeps this claim about the DEFAULT without guessing which titles were set
- * by hand.
- */
+/** Every card title in `main`. */
 async function readTitles(page: Page): Promise<TitleRead[]> {
   return page.locator('main [data-slot="card-title"]').evaluateAll((titles) =>
-    titles
-      .filter((title) => title.closest('[data-slot="insights-door-card"]') === null)
-      .map((title) => {
+    titles.map((title) => {
         const next = title.nextElementSibling;
         const described =
           next !== null && (next.textContent ?? '').trim() !== '' ? parseFloat(getComputedStyle(next).fontSize) : null;

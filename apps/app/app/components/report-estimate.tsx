@@ -37,7 +37,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { publishStatus } from '#app/lib/status';
-import { MessageSquareWarning } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import {
@@ -125,7 +125,7 @@ export function ReportEstimate({ userId, logId, logBatchId, entry }: ReportEstim
         className="h-11 w-full text-muted-foreground"
         onClick={() => setIsOpen(true)}
       >
-        <MessageSquareWarning className="h-4 w-4" /> {t('entry.report.button')}
+        <BrandIcon name="feedback" className="h-4 w-4" /> {t('entry.report.button')}
       </Button>
       <AlertDialogContent>
         <AlertDialogHeader>

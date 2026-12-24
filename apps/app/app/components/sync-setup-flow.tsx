@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { getFormProps, getInputProps, useForm } from '@conform-to/react';
 import type { Submission } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
@@ -454,7 +454,7 @@ function GeneratingStep() {
 
   return (
     <output className="flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground">
-      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+      <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
       {t('sync.setup.generating')}
     </output>
   );
@@ -478,7 +478,7 @@ function CompleteStep() {
 
   return (
     <p className="flex items-center gap-2 text-sm text-primary">
-      <Check className="h-4 w-4" /> {t('sync.setup.complete')}
+      <BrandIcon name="check" className="h-4 w-4" /> {t('sync.setup.complete')}
     </p>
   );
 }

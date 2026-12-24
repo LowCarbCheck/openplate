@@ -19,7 +19,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import { Loader2, Stethoscope } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
@@ -108,7 +108,7 @@ export default function SharedIndex() {
   }
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="mx-auto max-w-2xl space-y-6">
       <ShareIdentityCard identity={identity} onGenerate={() => void handleGenerate()} isBusy={isBusy} />
 
       {/* The connect link (M160/08), shown only once there is a key to put in
@@ -121,13 +121,13 @@ export default function SharedIndex() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Stethoscope className="h-5 w-5 text-primary" aria-hidden="true" /> {t('sharing.clinician.title')}
+            <BrandIcon name="clinician" className="h-5 w-5 text-primary" /> {t('sharing.clinician.title')}
           </CardTitle>
           <CardDescription>{t('sharing.clinician.description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          {error !== null && <p className="text-sm text-destructive">{error}</p>}
-          {state.status === 'loading' && <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />}
+          {error !== null && <p className="text-sm text-destructive-ink">{error}</p>}
+          {state.status === 'loading' && <BrandIcon name="loader" className="h-5 w-5 animate-spin" />}
           {state.status === 'signed-out' && (
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">{t('sharing.needsSession')}</p>

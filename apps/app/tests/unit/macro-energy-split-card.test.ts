@@ -10,7 +10,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 
 import { withI18n } from './trends-i18n-harness';
 import { MacroEnergySplitCard, MacroEnergySplitView } from '../../app/components/trends/macro-energy-split-card';
@@ -46,12 +46,12 @@ function gapDay(date: string): TrendDay {
 
 /** The card's markup for `days`. */
 function render(days: readonly TrendDay[], isWeekly = false): string {
-  return renderToStaticMarkup(withI18n(createElement(MacroEnergySplitCard, { days, isWeekly })));
+  return renderUnwrapped(withI18n(createElement(MacroEnergySplitCard, { days, isWeekly })));
 }
 
 /** The card's markup for `days` on a chosen basis. */
 function renderOn(basis: 'kcal' | 'grams', days: readonly TrendDay[]): string {
-  return renderToStaticMarkup(
+  return renderUnwrapped(
     withI18n(createElement(MacroEnergySplitView, { days, isWeekly: false, basis, onBasisChange: () => undefined })),
   );
 }

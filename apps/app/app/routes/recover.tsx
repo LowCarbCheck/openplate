@@ -35,7 +35,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Upload } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import type { Route } from './+types/recover';
 import { Link } from '#app/components/link';
@@ -135,11 +136,11 @@ function RestoreFromBackup() {
         disabled={status === 'restoring'}
         onClick={() => fileInputRef.current?.click()}
       >
-        <Upload />
+        <BrandIcon name="upload" />
         {status === 'restoring' ? t('recover.restoring') : t('recover.restoreButton')}
       </Button>
       {status === 'failed' && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive-ink">
           {t('recover.restoreError')}
         </p>
       )}
@@ -165,7 +166,7 @@ export default function Recover() {
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 text-foreground">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <AlertTriangle className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
+          <BrandIcon name="alert" className="h-6 w-6 text-muted-foreground" />
           <CardTitle data-slot="recover-title" className="text-balance">
             {t('recover.title')}
           </CardTitle>
@@ -185,7 +186,7 @@ export default function Recover() {
             </Button>
           )}
           {firstDataLabel !== null && (
-            <p className="text-sm text-muted-foreground">{t('recover.firstDataAt', { date: firstDataLabel })}</p>
+            <p className="text-sm text-muted-foreground"><Figures text={t('recover.firstDataAt', { date: firstDataLabel })} /></p>
           )}
           <div className="space-y-2 border-t pt-4">
             <h2 className="text-sm font-medium text-balance">{t('recover.restoreHeading')}</h2>

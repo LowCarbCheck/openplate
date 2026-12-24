@@ -114,7 +114,7 @@ function LogWeightForm({ todayWeightKg, weightUnit }: { todayWeightKg: number | 
         // characters, so the extra width costs the row nothing it was using,
         // and only the hint shrinks: a typed weight stays at the field's size,
         // which is what keeps iOS from zooming the page on focus.
-        className="h-11 w-36 tabular-nums placeholder:text-sm sm:h-9"
+        className="h-11 w-36 font-mono tabular-nums placeholder:text-sm sm:h-9"
       />
       <span className="text-sm text-muted-foreground">{weightUnit}</span>
       <input type="hidden" name={fields.weightKg.name} value={weightKgForSubmit} />
@@ -203,7 +203,7 @@ export function WeightProgressCard({
         />
 
         <div className="space-y-1.5">
-          <p className="min-h-[1.25rem] text-xs tabular-nums text-muted-foreground">
+          <p className="min-h-[1.25rem] text-xs text-muted-foreground">
             {readout ?? t('trends.weight.pointCaptionIdle')}
           </p>
           <p className="text-xs text-muted-foreground">{t('trends.weight.caption')}</p>

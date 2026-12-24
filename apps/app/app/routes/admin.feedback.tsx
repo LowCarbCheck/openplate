@@ -35,7 +35,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLoaderData } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import type { Route } from './+types/admin.feedback';
 import { CONFIG } from '#app/config';
@@ -137,7 +138,7 @@ export default function AdminFeedback() {
   if (queue.kind === 'loading') {
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
         {t('admin.feedback.loading')}
       </p>
     );
@@ -162,10 +163,10 @@ export default function AdminFeedback() {
     <Card>
       <CardHeader>
         <CardTitle>{t('admin.feedback.title')}</CardTitle>
-        <CardDescription>{t('admin.feedback.body', { days: retentionDays })}</CardDescription>
+        <CardDescription><Figures text={t('admin.feedback.body', { days: retentionDays })} /></CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
-        {didDeleteFail && <p className="text-sm text-destructive">{t('admin.feedback.deleteFailed')}</p>}
+        {didDeleteFail && <p className="text-sm text-destructive-ink">{t('admin.feedback.deleteFailed')}</p>}
         <FeedbackQueue
           reports={queue.reports}
           retentionDays={retentionDays}

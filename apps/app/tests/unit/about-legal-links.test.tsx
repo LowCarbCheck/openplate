@@ -132,7 +132,9 @@ describe('the About screen on an instance whose content folder holds the legal p
       return (found?.[1] ?? '').split(/\s+/);
     });
     for (const tokens of classLists) {
-      assert.ok(tokens.includes('min-h-13'), `a legal row has no 52 px floor: ${tokens.join(' ')}`);
+      // The floor is 52 px, `min-h-13`. A taller row passes too.
+      const heights = tokens.flatMap((token) => /^min-h-(\d+)$/.exec(token)?.[1] ?? []).map((units) => Number(units) * 4);
+      assert.ok(Math.max(0, ...heights) >= 52, `a legal row has no 52 px floor: ${tokens.join(' ')}`);
       assert.equal(
         tokens.some((token) => /(?:^|:)rounded/.test(token)),
         false,

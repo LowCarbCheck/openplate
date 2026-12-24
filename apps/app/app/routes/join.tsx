@@ -59,7 +59,7 @@
 import { useEffect, useState } from 'react';
 import type { MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountSwitchCard } from '#app/components/account-switch-card';
 import { AccountsNeedHttps } from '#app/components/accounts-need-https';
@@ -489,7 +489,7 @@ function LoadingCard() {
   const { t } = useTranslation();
   return (
     <CardContent className="flex flex-col items-center gap-3 py-8 text-center" aria-busy="true">
-      <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-hidden="true" />
+      <BrandIcon name="loader" className="h-5 w-5 animate-spin text-muted-foreground" />
       <p className="text-sm text-muted-foreground">{t('join.working')}</p>
     </CardContent>
   );
@@ -635,7 +635,7 @@ function SignedInElsewhereCard({
           void onSignOut().catch(() => setIsSigningOut(false));
         }}
       >
-        {isSigningOut && <Loader2 className="animate-spin" aria-hidden="true" />}
+        {isSigningOut && <BrandIcon name="loader" className="animate-spin" />}
         {t('join.signedInElsewhere.signOut')}
       </Button>
     </CardContent>

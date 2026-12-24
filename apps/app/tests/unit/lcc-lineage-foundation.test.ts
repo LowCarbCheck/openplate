@@ -1,6 +1,6 @@
 /**
- * The foundation of the lowcarbcheck restyle (M243 spec 01): the whole app speaks in
- * Victor Mono, long-form prose stays in Inter, and the page has a graph-paper utility.
+ * The foundation of the lowcarbcheck restyle (M243 spec 01): the font roles and a graph-paper
+ * utility. Since 2026-12-23 reading text is Inter and structure text is Victor Mono.
  *
  * Every rule below is read out of the source text, not rendered, because it is a
  * sentence about a few files: `app/root.tsx`, `app/app.css`, and the legal routes with the one
@@ -9,10 +9,10 @@
  * the painted face off a real page. This file is the cheap half that fails in a second,
  * before a build.
  *
- * ── THREE FONT ROLES, ONE LINE EACH ──
+ * ── FONT ROLES, ONE LINE EACH ──
  * A screen asks for a role (`font-body`, `font-prose`, `font-display`), never for a face.
- * `--font-body` is the one line that decides whether the whole app is in Victor Mono or in
- * Inter, and the face names live nowhere else, so this file pins the roles and then pins
+ * `--font-body` is the one line that decides the face of all reading text,
+ * and the face names live nowhere else, so this file pins the roles and then pins
  * that no rule outside them names a face.
  *
  * ── EVERY ASSERTION HAS A CONTROL ──
@@ -44,7 +44,11 @@ import {
   HERO_BAND_FADE_END_PX,
   HERO_BAND_SOLID_PX,
   HERO_GRID_LINE_ALPHA,
+  INTER_FALLBACK,
+  LABEL_STACK,
+  MONO_STACK,
   PROSE_STACK,
+  TITLE_STACK,
   VICTOR_MONO_FALLBACK,
 } from '../design-contract';
 
@@ -244,13 +248,17 @@ describe('the body face', () => {
   });
 });
 
-describe('the three font roles', () => {
-  it('declares the body role once, as Victor Mono, its fallback, then Inter, then the device monospace', () => {
+describe('the font roles', () => {
+  it('declares the body role once, as Inter, its fallback, then the device sans', () => {
     assert.equal(bodyRoleIs({ css: APP_CSS, stack: BODY_STACK }), true, `--font-body must be exactly: ${BODY_STACK}`);
   });
 
-  it('declares the prose role as Inter and the brand role as Victor Mono, the wordmark\'s', () => {
+  it('declares prose as Inter, and title, label, mono and brand as Victor Mono', () => {
     assert.deepEqual(valuesOf({ css: APP_CSS, property: '--font-prose' }), [PROSE_STACK]);
+    assert.deepEqual(valuesOf({ css: APP_CSS, property: '--font-sans' }), [BODY_STACK]);
+    assert.deepEqual(valuesOf({ css: APP_CSS, property: '--font-title' }), [TITLE_STACK]);
+    assert.deepEqual(valuesOf({ css: APP_CSS, property: '--font-label' }), [LABEL_STACK]);
+    assert.deepEqual(valuesOf({ css: APP_CSS, property: '--font-mono' }), [MONO_STACK]);
     assert.deepEqual(valuesOf({ css: APP_CSS, property: '--font-brand' }), [BRAND_STACK]);
   });
 
@@ -258,16 +266,29 @@ describe('the three font roles', () => {
     assert.deepEqual(valuesOf({ css: APP_CSS, property: '--font-display' }), ['var(--font-brand)']);
   });
 
-  it('lets no rule outside the roles set a face: the only font-family declaration is .prose', () => {
+  it('lets no rule name a face: every font-family declaration reads a role', () => {
     const families = valuesOf({ css: withoutFontFaces(APP_CSS), property: 'font-family' });
-    assert.deepEqual(families, ['var(--font-prose)']);
+    // The figure fields and their placeholder, h1 to h3, then th, in the base layer, then `.prose`.
+    assert.deepEqual(families, [
+      'var(--font-mono)',
+      'var(--font-body)',
+      'var(--font-title)',
+      'var(--font-label)',
+      'var(--font-prose)',
+    ]);
   });
 
-  it('declares only the fallback face the stacks name, with every metric override, in its @font-face blocks', () => {
+  it('declares only the two fallback faces the stacks name, with every metric override, in its @font-face blocks', () => {
     const bodies = fontFaceBodiesOf(APP_CSS);
-    assert.equal(bodies.length, 2, 'one regular and one bold face of the fallback');
+    // One regular and one bold face of each fallback, and a medium one of Inter, whose letters get
+    // wider with the weight. Victor Mono's do not.
+    assert.deepEqual(
+      bodies.flatMap((body) => valuesOf({ css: body, property: 'font-family' })),
+      [VICTOR_MONO_FALLBACK, VICTOR_MONO_FALLBACK, INTER_FALLBACK, INTER_FALLBACK, INTER_FALLBACK].map(
+        (family) => `'${family}'`,
+      ),
+    );
     for (const body of bodies) {
-      assert.deepEqual(valuesOf({ css: body, property: 'font-family' }), [`'${VICTOR_MONO_FALLBACK}'`]);
       for (const descriptor of ['size-adjust', 'ascent-override', 'descent-override', 'line-gap-override']) {
         assert.equal(valuesOf({ css: body, property: descriptor }).length, 1, `the fallback face needs ${descriptor}`);
       }
@@ -284,11 +305,11 @@ describe('the three font roles', () => {
     assert.equal(bodyTurnsLigaturesOff(APP_CSS), true);
   });
 
-  it('CONTROL: an Inter-first stack, a doubled declaration, a comment-only line and a ligature-on body all answer no', () => {
+  it('CONTROL: a mono stack, a doubled declaration, a comment-only line and a ligature-on body all answer no', () => {
     assert.equal(
-      bodyRoleIs({ css: `@theme { --font-body: 'Inter Variable', sans-serif; }`, stack: BODY_STACK }),
+      bodyRoleIs({ css: `@theme { --font-body: ${MONO_STACK}; }`, stack: BODY_STACK }),
       false,
-      'a body role that flipped to Inter must fail',
+      'a body role that flipped back to Victor Mono must fail',
     );
     assert.equal(
       bodyRoleIs({ css: `@theme { --font-body: ${BODY_STACK}; --font-body: ${BODY_STACK}; }`, stack: BODY_STACK }),
@@ -433,7 +454,7 @@ describe('the legal pages', () => {
   });
 
   it('gives the content <article> container the font-prose token', () => {
-    assert.equal(articleAsksForProseRole(CONTENT_ARTICLE), true, "legal pages would render in the body's monospace");
+    assert.equal(articleAsksForProseRole(CONTENT_ARTICLE), true, 'legal pages would not ask for the prose role');
   });
 
   it('CONTROL: the old container, a face token and a responsive-only container answer no', () => {

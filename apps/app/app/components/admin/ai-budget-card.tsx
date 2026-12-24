@@ -96,12 +96,12 @@ function KeyLayout({ t, line }: { t: Translate; line: AiKeyBudgetLine }): ReactE
     : t('admin.aiBudget.noLimit');
   return (
     <div className="space-y-2">
-      <p className="text-2xl font-semibold tabular-nums">{leftLabel}</p>
+      <p className="text-2xl font-semibold font-mono tabular-nums">{leftLabel}</p>
       {line.kind === 'limited' ?
         <Bar percent={line.leftPercent} />
       : <div className="invisible h-2" aria-hidden="true" />}
       <p className="text-xs text-muted-foreground">{resetText(t, line.reset)}</p>
-      <p className="text-xs tabular-nums text-muted-foreground">{spentText(t, line)}</p>
+      <p className="text-xs text-muted-foreground">{spentText(t, line)}</p>
     </div>
   );
 }
@@ -124,7 +124,7 @@ function CapacityCell({
     <div className="space-y-1">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="space-y-1">
-        <span className="block text-sm tabular-nums">{value}</span>
+        <span className="block text-sm font-mono tabular-nums">{value}</span>
         {line.usedPercent === null ?
           <div className="invisible h-2" aria-hidden="true" />
         : <Bar percent={line.usedPercent} />}

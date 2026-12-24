@@ -51,7 +51,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { publishStatus } from '#app/lib/status';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { CopyableLink } from '#app/components/admin/invite-result';
 import { NotAnAdministratorCard } from '#app/components/admin/not-an-administrator';
@@ -201,7 +201,7 @@ export default function AdminPersonPage() {
   if (state.kind === 'loading') {
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
         {t('admin.people.loading')}
       </p>
     );

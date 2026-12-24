@@ -465,7 +465,7 @@ async function recordInstallNoteHeights(page: Page): Promise<void> {
       const found = document.querySelector(selector);
       // The footnote is the box that draws the download icon; on the other
       // steps the same place holds a form, which is not read.
-      const node = found?.querySelector('svg[class*="lucide-download"]') ? found : null;
+      const node = found?.querySelector('svg[data-icon="download"]') ? found : null;
       if (node === watched) return;
       if (watched !== null) resize.unobserve(watched);
       watched = node;
@@ -685,7 +685,7 @@ for (const screen of MEASURED_SCREENS) {
       // A desktop Chrome decides the app is installable while the step is on
       // screen: the plain sentence becomes the offer with its button.
       const reading = await watch(page, 'the install prompt arriving', () => fireInstallPrompt(page));
-      await expect(page.locator('main button:has(svg[class*="lucide-download"])')).toBeVisible();
+      await expect(page.locator('main button:has(svg[data-icon="download"])')).toBeVisible();
       expectNoShift(reading, 'install prompt');
       expect(await readCardBottom(page), 'the card grew when the install offer arrived').toBe(cardBottom);
       const heights = await readInstallNoteHeights(page);
@@ -716,13 +716,13 @@ for (const screen of MEASURED_SCREENS) {
         await settleAnimations(page);
         // The first paint knows nothing of the device; an effect then finds
         // an iPhone and swaps in the Safari instructions.
-        await expect(page.locator('main svg[class*="lucide-share"]')).toBeVisible();
+        await expect(page.locator('main svg[data-icon="share"]')).toBeVisible();
         const cardBottom = await readCardBottom(page);
         expectNoShift(
           await watch(page, 'the install prompt arriving', () => fireInstallPrompt(page)),
           'install prompt',
         );
-        await expect(page.locator('main button:has(svg[class*="lucide-download"])')).toBeVisible();
+        await expect(page.locator('main button:has(svg[data-icon="download"])')).toBeVisible();
         expect(await readCardBottom(page), 'the card grew when the install offer arrived').toBe(cardBottom);
         const heights = await readInstallNoteHeights(page);
         expect(heights.length, 'the recorder must have seen the footnote').toBeGreaterThan(0);

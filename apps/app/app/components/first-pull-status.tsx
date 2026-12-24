@@ -12,7 +12,7 @@
  * session is open, and only the download failed.
  */
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import type { FirstPullPhase } from '#app/hooks/use-first-pull';
@@ -26,7 +26,7 @@ export function FirstPullStatus({ phase, onRetry }: { phase: FirstPullVisiblePha
   if (phase.status === 'pulling') {
     return (
       <div className="flex flex-col items-center gap-3 py-6 text-center" aria-busy="true">
-        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+        <BrandIcon name="loader" className="h-5 w-5 animate-spin text-muted-foreground" />
         <p className="text-sm text-muted-foreground">{t('signIn.pulling')}</p>
       </div>
     );

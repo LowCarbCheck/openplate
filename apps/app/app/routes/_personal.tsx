@@ -379,7 +379,7 @@ export default function PersonalLayout() {
   }
 
   return (
-    <AppWrapper title={title} backTo={backTo}>
+    <AppWrapper title={title} backTo={backTo} isWideColumn={handle?.isWideColumn}>
       {/* Flushes queued offline writes on app start / reconnect / focus; renders nothing. */}
       <OutboxSyncController />
       {/* Drives E2EE sync on boot / reconnect / after local writes; renders

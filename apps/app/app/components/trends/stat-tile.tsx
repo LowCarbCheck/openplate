@@ -15,12 +15,13 @@
  * stretched the two tiles beside it to match. A stat that has no figure yet
  * does not get a tile: the caller says why in one line under the row.
  *
- * ── A ROW ON A PHONE, THREE COLUMNS FROM 560px ───────────────────────────
+ * ── ONE COLUMN ON A PHONE, THREE FROM 560px ──────────────────────────────
  * Three tiles across a phone leave about 75px of content each, and a signed
- * figure with its unit does not fit that at 20px. So below 560px a tile is one
- * row, label left and figure right, and from 560px the tiles stand side by
- * side with the label on top. The tiles draw no radius, corners are square
- * app-wide (DESIGN.md section 5).
+ * figure with its unit does not fit that at 20px. So below 560px the tiles
+ * stand under each other. The label is always on top, on a line of its own:
+ * beside the figure it broke "Net carbs" in two and squeezed the note. On a
+ * phone the note shares the figure's line, so three tiles stay short. The
+ * tiles draw no radius, corners are square app-wide (DESIGN.md section 5).
  */
 import type { HTMLAttributes, ReactNode } from 'react';
 
@@ -30,8 +31,11 @@ import { cn } from '#app/lib/utils';
 /** The grid a run of tiles sits in. */
 export const STAT_GRID_CLASS = 'grid grid-cols-1 gap-2 min-[560px]:grid-cols-3';
 
-/** A stat figure: the loudest thing in its tile, and lined up digit under digit. */
-export const STAT_FIGURE_CLASS = 'text-xl font-semibold tabular-nums';
+/**
+ * A stat figure: the loudest thing in its tile, and lined up digit under digit.
+ * A mono space is as wide as a digit, so the gap before the unit is pulled in.
+ */
+export const STAT_FIGURE_CLASS = 'text-xl font-semibold font-mono tabular-nums [word-spacing:-0.35em]';
 
 /** The unit beside a figure, and the note under one. */
 export const STAT_UNIT_CLASS = 'text-sm font-normal text-muted-foreground';
@@ -52,13 +56,13 @@ export function StatTile({ label, children, className, ...rest }: StatTileProps)
     <div
       data-slot="stat-tile"
       className={cn(
-        'flex min-h-11 items-center justify-between gap-3 border bg-card p-3 min-[560px]:block',
+        'min-h-11 border bg-card p-3',
         className,
       )}
       {...rest}
     >
-      <p className={cn(SECTION_EYEBROW_CLASS, 'min-[560px]:mb-1')}>{label}</p>
-      <div className="min-w-0 text-right min-[560px]:text-left">{children}</div>
+      <p className={cn(SECTION_EYEBROW_CLASS, 'mb-1')}>{label}</p>
+      <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 min-[560px]:block">{children}</div>
     </div>
   );
 }

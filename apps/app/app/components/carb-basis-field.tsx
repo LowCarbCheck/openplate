@@ -18,6 +18,7 @@
  * meant a US label and took the fibre out of an EU pack's carbs a second time.
  */
 import type { CarbBasis } from '#app/lib/net-carbs';
+import { CHOICE_PICKED_CLASS } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
 
 /** "Automatic" submits as this value; `parseCarbBasis` treats it (and any other unrecognised text) as unstated. */
@@ -25,8 +26,8 @@ export const CARB_BASIS_AUTOMATIC_VALUE = '';
 
 /** Border/fill for a chip by selection state — the same convention `onboarding.tsx`'s `chipClass` uses. */
 function chipClass(isSelected: boolean): string {
-  if (isSelected) return 'border-primary bg-primary text-primary-foreground';
-  return 'border-border hover:border-teal-300 dark:hover:border-teal-600';
+  if (isSelected) return CHOICE_PICKED_CLASS;
+  return 'border-border hover:border-primary/40';
 }
 
 /**

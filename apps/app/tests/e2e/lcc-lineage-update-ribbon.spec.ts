@@ -9,7 +9,7 @@
  * At 320 px the French and Italian rows also pushed the document wider than the phone. The ribbon
  * is now allowed to wrap onto a second row (`update-ribbon.tsx` records why), and both keys are 44 px.
  *
- * WHAT IS ASSERTED, IN EVERY SHIPPED LANGUAGE, AT 360 AND 390 PX, IN VICTOR MONO AND IN INTER
+ * WHAT IS ASSERTED, IN EVERY SHIPPED LANGUAGE, AT 360 AND 390 PX, AS BUILT AND IN INTER THROUGHOUT
  *
  * 1. The whole sentence is drawn: no ellipsis, nothing wider than its box, and the version number
  *    sits inside the visible part of the page.
@@ -19,9 +19,9 @@
  *    today (a 20 px sentence line and a 44 px key row, with 8 px of padding), so the bound is 90.
  * 5. The key really dismisses. A tap on it hides the ribbon and remembers the version.
  *
- * TWO FACES, BECAUSE THE PROBLEM IS THE FACE. Both are read in the same page: the Victor Mono read
- * first, then the Inter baseline injected by `clip-baseline.ts`, so the ribbon is shown to fit in
- * the face it was built for and the face it replaced.
+ * TWO READS, BECAUSE THE PROBLEM WAS THE FACE. Since 2026-12-23 the sentence is in Inter as built.
+ * The second read sets every structure role to Inter too (`clip-baseline.ts`), so anything the
+ * ribbon still draws in Victor Mono is shown to fit in both.
  *
  * THE SERVICE WORKER IS BLOCKED, because `page.route` cannot answer a request a service worker
  * makes. The update store polls `/api/update-status`, and this spec answers it with a release newer
@@ -130,9 +130,12 @@ async function readRibbon(page: Page): Promise<RibbonReading | null> {
     const text = sentence.textContent ?? '';
     const style = getComputedStyle(sentence);
 
-    // The version's own rectangle, over exactly its characters in the sentence's text node.
-    const node = sentence.firstChild;
-    const start = text.indexOf(version);
+    // The version's own rectangle, over exactly its characters. The version is a figure, so it may
+    // stand in an element of its own (`Figures`): the reader looks for the text node that holds it.
+    const walker = document.createTreeWalker(sentence, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+    while (node !== null && !(node.textContent ?? '').includes(version)) node = walker.nextNode();
+    const start = (node?.textContent ?? '').indexOf(version);
     let isVersionSeen = false;
     if (node !== null && start >= 0) {
       const range = document.createRange();
@@ -207,7 +210,7 @@ async function openWithRibbon(page: Page, width: number): Promise<void> {
   await waitForQuiet(page);
 }
 
-test('the update ribbon keeps its version and two 44 px keys in Victor Mono and in Inter, in all six languages', async ({
+test('the update ribbon keeps its version and two 44 px keys as built and in Inter throughout, in all six languages', async ({
   page,
 }) => {
   test.setTimeout(240_000);
@@ -225,23 +228,23 @@ test('the update ribbon keeps its version and two 44 px keys in Victor Mono and 
       const where = `${locale} at ${width}px`;
 
       const mono = await readRibbon(page);
-      expect(mono, `${where}: the ribbon must be readable in Victor Mono`).not.toBeNull();
+      expect(mono, `${where}: the ribbon must be readable as built`).not.toBeNull();
       if (mono !== null) {
         readings += 1;
-        problems.push(...problemsWith(mono).map((problem) => `${where} in Victor Mono: ${problem}`));
+        problems.push(...problemsWith(mono).map((problem) => `${where} as built: ${problem}`));
       }
 
       await useInterBaseline(page);
       const inter = await readRibbon(page);
-      expect(inter, `${where}: the ribbon must be readable in Inter`).not.toBeNull();
+      expect(inter, `${where}: the ribbon must be readable in Inter throughout`).not.toBeNull();
       if (inter !== null) {
         readings += 1;
-        problems.push(...problemsWith(inter).map((problem) => `${where} in Inter: ${problem}`));
+        problems.push(...problemsWith(inter).map((problem) => `${where} in Inter throughout: ${problem}`));
       }
     }
   }
 
-  // NON-VACUITY: every language, both widths, both faces.
+  // NON-VACUITY: every language, both widths, both reads.
   expect(readings, 'the ribbon must have been read in every language, width and face').toBe(
     LOCALES.length * WIDTHS.length * 2,
   );

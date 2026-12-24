@@ -28,7 +28,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 
 import { withI18n } from './trends-i18n-harness';
@@ -58,6 +57,7 @@ import enCommon from '../../app/i18n/locales/en/common.json';
 import { SELF_HOSTING_DOCS_URL } from '../../app/lib/brand';
 import type { PaywallNotice } from '../../app/lib/plans/plan-gate';
 import type { PaymentConfirmation, PaymentReturnDoor } from '../../app/lib/plans/payment-return';
+import { renderUnwrapped } from './unwrap-figures';
 
 /** An instance whose handshake says a biller stands behind it. */
 const SELLING: InstanceDescriptor = {
@@ -138,7 +138,7 @@ function render(state: PlanReadState, overrides: RenderOverrides = {}): string {
         isOrdering: overrides.busy === 'order',
       }
     : null;
-  return renderToStaticMarkup(
+  return renderUnwrapped(
     createElement(
       MemoryRouter,
       null,

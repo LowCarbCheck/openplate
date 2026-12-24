@@ -1,4 +1,4 @@
-import { Download, Share } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Trans, useTranslation } from 'react-i18next';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
@@ -34,7 +34,7 @@ export function InstallAffordanceAction({ affordance, promptInstall }: InstallAf
         onClick={() => void promptInstall()}
         className="h-11 w-full justify-center sm:h-10 sm:w-auto"
       >
-        <Download />
+        <BrandIcon name="download" />
         {t('install.action', { appName: APP_NAME })}
       </Button>
     );
@@ -43,7 +43,7 @@ export function InstallAffordanceAction({ affordance, promptInstall }: InstallAf
   if (affordance === 'ios-instructions') {
     return (
       <div className="flex items-start gap-2 text-sm text-muted-foreground">
-        <Share className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <BrandIcon name="share" className="mt-0.5 h-4 w-4 shrink-0" />
         <p>
           {/* Two emphasised fragments name literal Safari UI, so they must
               travel with the sentence rather than be spliced around it. */}
@@ -88,7 +88,7 @@ export function InstallCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Download className="h-5 w-5" /> {t('install.title', { appName: APP_NAME })}
+          <BrandIcon name="download" className="h-5 w-5" /> {t('install.title', { appName: APP_NAME })}
         </CardTitle>
         <CardDescription>{t('install.description', { appName: APP_NAME })}</CardDescription>
       </CardHeader>

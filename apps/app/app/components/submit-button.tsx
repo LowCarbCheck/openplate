@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Button } from '#app/components/ui/button';
 
 type ButtonProps = React.ComponentProps<typeof Button>;
@@ -19,7 +19,7 @@ interface SubmitButtonProps extends ButtonProps {
 export function SubmitButton({ pending, pendingLabel, children, disabled, ...props }: SubmitButtonProps) {
   return (
     <Button type="submit" disabled={disabled || pending} aria-busy={pending} {...props}>
-      {pending && <Loader2 className="animate-spin" />}
+      {pending && <BrandIcon name="loader" className="animate-spin" />}
       {pending ? (pendingLabel ?? children) : children}
     </Button>
   );

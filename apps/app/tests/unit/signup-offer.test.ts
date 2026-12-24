@@ -13,12 +13,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { createInstance } from 'i18next';
 import { I18nextProvider } from 'react-i18next';
 import { z } from 'zod';
 
 import { SignupOffer, type SignupOfferProps } from '../../app/components/plans/signup-offer';
+import { renderUnwrapped } from './unwrap-figures';
 
 /** The keys this file reads, so a renamed key fails here on load. */
 const offerCatalogSchema = z.looseObject({
@@ -56,7 +56,7 @@ function render(language: 'en' | 'fr', props: SignupOfferProps): string {
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
   });
-  return renderToStaticMarkup(createElement(I18nextProvider, { i18n }, createElement(SignupOffer, props)));
+  return renderUnwrapped(createElement(I18nextProvider, { i18n }, createElement(SignupOffer, props)));
 }
 
 /** Figures that are nobody's price. */

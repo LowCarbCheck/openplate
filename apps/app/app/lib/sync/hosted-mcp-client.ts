@@ -162,6 +162,50 @@ const bodyCheckinInboxPayloadSchema = z.object({
   note: z.string().max(400).nullable().optional(),
 });
 
+/** One food of a queued meal, with its place in the meal: the same food can be in it twice. */
+interface ReadableInboxFood {
+  position: number;
+  name: string;
+  grams: number;
+  kcal: number | null;
+}
+
+/** What a queued write says, for the person who has to decide about it. */
+export type ReadableInboxItem =
+  | { status: 'meal'; dayKey: string; foods: ReadableInboxFood[] }
+  | { status: 'pantry'; names: string[] }
+  | { status: 'body_checkin'; dayKey: string }
+  | { status: 'unreadable' };
+
+/**
+ * Reads a queued write with the same schemas the merge uses, so the list never
+ * promises an entry the merge would then skip.
+ */
+export function readInboxItem(item: Pick<HostedMcpInboxItem, 'kind' | 'payload'>): ReadableInboxItem {
+  if (item.kind === 'meal') {
+    const parsed = mealInboxPayloadSchema.safeParse(item.payload);
+    if (!parsed.success) return { status: 'unreadable' };
+    const foods = parsed.data.items.map(({ name, grams, kcal }, index) => ({
+      position: index + 1,
+      name,
+      grams,
+      kcal: kcal ?? null,
+    }));
+    return { status: 'meal', dayKey: parsed.data.dayKey, foods };
+  }
+  if (item.kind === 'pantry') {
+    const parsed = pantryInboxPayloadSchema.safeParse(item.payload);
+    if (!parsed.success) return { status: 'unreadable' };
+    return { status: 'pantry', names: parsed.data.items.map((row) => row.name) };
+  }
+  if (item.kind === 'body_checkin') {
+    const parsed = bodyCheckinInboxPayloadSchema.safeParse(item.payload);
+    if (!parsed.success) return { status: 'unreadable' };
+    return { status: 'body_checkin', dayKey: parsed.data.dayKey };
+  }
+  return { status: 'unreadable' };
+}
+
 /**
  * Merges pending hosted MCP Write Inbox items into the local snapshot and
  * returns the exact added IDs so the user can undo an agent batch in one tap.

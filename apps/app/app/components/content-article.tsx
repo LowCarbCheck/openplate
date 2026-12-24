@@ -30,6 +30,7 @@
  * first paint and moves nothing when the app hydrates.
  */
 import { Fragment, createElement, type ReactNode } from 'react';
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
 
@@ -202,7 +203,7 @@ export function ContentArticle({
       )}
       {hasUpdatedLine && (
         <P variant="subtle" className="mb-8">
-          {t('content.lastUpdated', { date: formatContentDate({ isoDate: updated, language: i18n.language }) })}
+          <Figures text={t('content.lastUpdated', { date: formatContentDate({ isoDate: updated, language: i18n.language }) })} />
         </P>
       )}
       <ContentBlocks blocks={blocks} hasLead />

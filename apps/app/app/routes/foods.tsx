@@ -168,7 +168,7 @@ export default function Foods({ loaderData }: Route.ComponentProps) {
   const { foods } = loaderData;
 
   return (
-    <div className="mx-auto max-w-xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-4">
       {/* No own heading: the app chrome already renders this route's title
           from `handle.title` — see `settings.data.tsx` for the same pattern. */}
       <p className="text-sm text-muted-foreground">{t('add.custom.description')}</p>

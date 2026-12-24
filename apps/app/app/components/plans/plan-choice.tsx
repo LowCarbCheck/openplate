@@ -132,7 +132,7 @@ export function PlanChoice({ plans, selectedKey, onSelect, name = 'plan', placem
                 <span id={`${id}-name`} className="flex-1 text-sm font-medium">
                   {t(INTERVAL_NAME_KEY[card.interval])}
                 </span>
-                <span id={`${id}-price`} data-slot="plan-price" className="text-sm font-semibold tabular-nums">
+                <span id={`${id}-price`} data-slot="plan-price" className="text-sm font-semibold font-mono tabular-nums">
                   {t(PRICE_LINE_KEY[card.interval], { price: card.price })}
                 </span>
               </span>
@@ -140,7 +140,7 @@ export function PlanChoice({ plans, selectedKey, onSelect, name = 'plan', placem
                 id={`${id}-equivalent`}
                 data-slot="plan-monthly-equivalent"
                 className={cn(
-                  'block pl-6 text-xs text-muted-foreground tabular-nums',
+                  'block pl-6 text-xs text-muted-foreground',
                   card.monthlyEquivalent === null && 'invisible',
                 )}
               >
@@ -151,7 +151,7 @@ export function PlanChoice({ plans, selectedKey, onSelect, name = 'plan', placem
               <span
                 id={`${id}-saving`}
                 data-slot="plan-saving"
-                className={cn('block pl-6 text-xs font-medium tabular-nums', card.saving === null && 'invisible')}
+                className={cn('block pl-6 text-xs font-medium', card.saving === null && 'invisible')}
               >
                 {card.saving === null ? EMPTY_LINE : t('plan.choice.saving', { saving: card.saving })}
               </span>

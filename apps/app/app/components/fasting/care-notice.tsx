@@ -16,6 +16,7 @@
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Figures } from '#app/components/figures';
 import { Button } from '#app/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
 
@@ -47,9 +48,9 @@ export function CareSheet({ isOpen, onOpenChange, onUnderstood }: CareSheetProps
         </SheetHeader>
 
         <div className="space-y-3 px-4 pb-4">
-          <p className="text-sm text-muted-foreground">{t('fasting.care.who')}</p>
+          <p className="text-sm text-muted-foreground"><Figures text={t('fasting.care.who')} /></p>
           <p className="text-sm text-muted-foreground">{t('fasting.care.stop')}</p>
-          <p className="text-sm text-muted-foreground">{t('fasting.care.water')}</p>
+          <p className="text-sm text-muted-foreground"><Figures text={t('fasting.care.water')} /></p>
           <Button type="button" className="h-11 w-full sm:h-9 sm:w-auto" onClick={onUnderstood}>
             {t('fasting.care.understood')}
           </Button>

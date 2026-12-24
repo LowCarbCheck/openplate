@@ -1,4 +1,4 @@
-import { WifiOff } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 import { useOnlineStatus } from '#app/lib/service-worker';
 import { cn } from '#app/lib/utils';
@@ -21,7 +21,7 @@ export function OfflineBanner({ message, className }: { message?: string; classN
         className,
       )}
     >
-      <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <BrandIcon name="wifi-off" className="h-4 w-4 shrink-0" />
       {/* Callers that pass a surface-specific `message` own translating it —
           this default is the only copy this component itself owns. */}
       <span>{message ?? t('banners.offlineDefault')}</span>

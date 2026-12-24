@@ -54,16 +54,17 @@ export function FilterChips<Id extends string>({ groupLabel, chips, value, onCha
               onClick={() => onChange(chip.id)}
               className={`inline-flex h-9 shrink-0 items-center gap-1.5 border px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring ${
                 isPressed ?
-                  'border-primary bg-primary/10 text-primary'
-                : `border-input text-muted-foreground hover:text-foreground ${chip.count === 0 ? 'opacity-50' : ''}`
+                  CHOICE_PICKED_CLASS
+                : `border-muted-foreground/45 text-muted-foreground hover:text-foreground ${chip.count === 0 ? 'opacity-50' : ''}`
               }`}
             >
               {chip.label}
-              <span className={`tabular-nums ${isPressed ? 'text-primary' : 'text-foreground'}`}>{chip.count}</span>
+              <span className={`font-mono tabular-nums ${isPressed ? 'text-background' : 'text-foreground'}`}>{chip.count}</span>
             </button>
           );
         })}
       </div>
     </fieldset>
   );
-}
+}import { CHOICE_PICKED_CLASS } from '#app/lib/choice-class';
+

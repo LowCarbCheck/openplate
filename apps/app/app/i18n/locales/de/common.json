@@ -180,7 +180,8 @@
         "greekYogurt": "Griechischer Joghurt",
         "rice": "Reis"
       },
-      "throttled": "Die Suche macht eine kurze Pause. Versuche es {{when}} erneut. Deine zuletzt verwendeten und gespeicherten Lebensmittel funktionieren unten weiterhin."
+      "throttled": "Die Suche macht eine kurze Pause. Versuche es {{when}} erneut. Deine zuletzt verwendeten und gespeicherten Lebensmittel funktionieren unten weiterhin.",
+      "clear": "Suche zurücksetzen"
     },
     "title": "Essen eintragen",
     "aiIntake": {
@@ -619,7 +620,8 @@
     },
     "chips": {
       "favorites": "Favoriten",
-      "quickAdd": "Schnell eintragen"
+      "quickAdd": "Schnell eintragen",
+      "dotKey": "Netto-KH pro 100 g"
     },
     "copy": {
       "all": "Alle ({{total}})",
@@ -639,7 +641,7 @@
       "netCarbsMeaning": "Netto-Kohlenhydrate = Kohlenhydrate ohne Ballaststoffe und Zuckeralkohole.",
       "fiberEnergyNote": "Der Kalorienanteil berechnet Ballaststoffe mit 2 kcal pro Gramm.",
       "noTarget": "Kein Ziel gesetzt",
-      "derivedTag": "aus deinen Zielen",
+      "derivedTag": "berechnet",
       "referenceTag": "Richtwert",
       "referenceTagDateMissing": "Richtwert, errechneten Termin eintragen",
       "referenceTagBirthDateMissing": "Richtwert, Geburtsdatum eintragen",
@@ -689,7 +691,7 @@
     "hero": {
       "absolute": "g Netto-Kohlenhydrate",
       "calories": "Kalorien",
-      "eyebrow": "Heute bisher",
+      "eyebrow": "Heute",
       "kcalLeftOf": "übrig von {{target}}",
       "kcalOverToday": "heute darüber",
       "leftOf": "g übrig von {{ceiling}}",
@@ -1125,7 +1127,7 @@
       "label": "Kalorienziel pro Tag",
       "placeholder": "z. B. 2000",
       "suggested": "{{kcal}} kcal pro Tag übernehmen (leicht aktiv)",
-      "suggestionUnavailable": "Gib unten deine Größe, dein Geburtsjahr und dein Geschlecht sowie ein Gewicht ein, damit wir dir einen Richtwert vorschlagen können."
+      "suggestionUnavailable": "Gib Größe, Geburtsjahr und Geschlecht sowie ein Gewicht an, damit wir dir einen Richtwert vorschlagen können."
     },
     "protein": {
       "basis": {
@@ -1137,7 +1139,7 @@
       "method": "Das ist ein Schätzwert, berechnet anhand von {{basis}}. Trage deinen eigenen Wert ein, wenn du einen hast.",
       "placeholder": "z. B. 100",
       "recommended": "Schätzwert nutzen ({{grams}} g)",
-      "suggestionUnavailable": "Gib unten Größe und Geschlecht an oder erfasse dein Gewicht, damit wir einen Wert vorschlagen können."
+      "suggestionUnavailable": "Gib Größe und Geschlecht an oder erfasse dein Gewicht, damit wir einen Wert vorschlagen können."
     },
     "save": "Ziele speichern",
     "saving": "Wird gespeichert…",
@@ -1264,7 +1266,7 @@
         "title": "Selbst betreiben, in einem Container"
       },
       "source": {
-        "body": "Lies jede Zeile, bevor du ihr dein Essen für einen Tag anvertraust. Forke es, ändere es, nutze es in deinem eigenen Projekt. Die Lizenz verlangt lediglich den Urheberrechtshinweis und sonst nichts.",
+        "body": "Lies jede Zeile, bevor du ihr einen Tag deiner Ernährung anvertraust. Forke sie, ändere sie, liefere sie in etwas Eigenem aus. Die Lizenz verlangt den Urheberrechtshinweis und nichts weiter.",
         "title": "Quelloffen, unter der MIT-Lizenz"
       },
       "subtitle": "Nichts davon ist ein Vorhaben. Jedes davon steht heute schon im Repository.",
@@ -1384,7 +1386,7 @@
     "photo": "Foto"
   },
   "nutrition": {
-    "title": "Ernährung und Ziele",
+    "title": "Ziele",
     "loading": "Wird geladen…"
   },
   "profile": {
@@ -1440,7 +1442,7 @@
     "landingManaged": "openplate, ein Ernährungstagebuch, das dein Tagebuch auf deinem Gerät verschlüsselt",
     "landingDescription": "Fotografiere deinen Teller oder suche nach dem, was du gegessen hast. openplate zeigt dir in Sekundenschnelle die Kohlenhydrate und vergleicht sie mit deinem festgelegten Tagesziel. Kostenlos, ohne Account, und alles, was du einträgst, bleibt auf deinem Gerät.",
     "lifePhase": "Lebensphase · openplate",
-    "nutrition": "Ernährung und Ziele · openplate",
+    "nutrition": "Ziele · openplate",
     "profile": "Über dich · openplate",
     "meals": "Gespeicherte Mahlzeiten · openplate",
     "notFound": "Seite nicht gefunden · openplate",
@@ -1477,7 +1479,7 @@
     "summary": "30-Tage-Zusammenfassung · openplate",
     "experiments": "Selbstexperimente · openplate",
     "household": "Familientresor · openplate",
-    "mcp": "KI- und MCP-Verbindungen · openplate"
+    "mcp": "KI-Agenten (MCP) · openplate"
   },
   "nav": {
     "add": "Hinzufügen",
@@ -1513,8 +1515,8 @@
     },
     "coverage": {
       "notEnoughData": "Zu wenig Daten",
-      "notEnoughDataDetail": "Nur {{share}} von dem, was du in diesem Zeitraum erfasst hast, enthält Angaben dazu. Daher gibt es keine aussagekräftige Gesamtsumme.",
-      "why": "Nur Lebensmittel aus der LowCarbCheck-Datenbank enthalten Angaben zu Vitaminen und Mineralstoffen. Von der KI geschätzte Teller und selbst eingetragene Lebensmittel enthalten keine, daher zählen sie zu dem, was du gegessen hast, aber nicht zu den messbaren Werten."
+      "why": "Nur Lebensmittel aus der LowCarbCheck-Datenbank enthalten Angaben zu Vitaminen und Mineralstoffen. Von der KI geschätzte Teller und selbst eingetragene Lebensmittel enthalten keine, daher zählen sie zu dem, was du gegessen hast, aber nicht zu den messbaren Werten.",
+      "groupedDetail": "Zu wenige erfasste Lebensmittel enthalten Werte für diese Einträge. Es gibt keine aussagekräftige Gesamtsumme."
     },
     "hero": {
       "addDetails": "Trag dein Geburtsjahr und dein biologisches Geschlecht ein, dann erscheinen hier Referenzwerte, die zu dir passen. Bis dahin wird nichts angenommen.",
@@ -2340,8 +2342,8 @@
     },
     "groups": {
       "profile": "Über dich",
-      "nutrition": "Ernährung und Ziele",
-      "scanning": "Scannen und KI",
+      "nutrition": "Essen und Fasten",
+      "scanning": "KI und Scannen",
       "appearance": "Erscheinungsbild und Sprache",
       "account": "Konto und Tarif",
       "lists": "Meine Listen und Daten",
@@ -2388,7 +2390,7 @@
       },
       "sharing": {
         "title": "Teilen",
-        "status": "Dein Tagebuch mit einer Beratung teilen"
+        "status": "Teile dein Tagebuch mit einer Ernährungsfachkraft"
       },
       "sync": {
         "notSetUp": "Nicht eingerichtet",
@@ -2418,11 +2420,11 @@
       },
       "household": {
         "title": "Familientresor",
-        "status": "Gemeinsame Vorratskammer, Rezepte, Einkaufsliste und Familienallergien"
+        "status": "Gemeinsame Vorratskammer, Rezepte, Einkaufsliste und Familienprofile"
       },
       "mcp": {
-        "title": "KI- und MCP-Verbindungen",
-        "status": "Aktivierte Agentenansicht, berechtigungseingeschränkte Token und Schreib-Posteingang"
+        "title": "KI-Agenten (MCP)",
+        "status": "Claude, ChatGPT oder Cursor mit deinen Lebensmitteldaten verbinden"
       }
     },
     "style": {
@@ -2698,7 +2700,7 @@
       "label": "Ein Lebenszeichen teilen"
     },
     "title": "Teilen",
-    "intro": "Gib Ernährungsberatern oder Ärzten Lesezugriff auf dein Tagebuch. Bei der Übertragung bleibt es verschlüsselt: Sie erhalten eine Kopie deines Schlüssels, versiegelt mit ihrem eigenen, und durch das Teilen erfährt der Server nichts Neues.",
+    "intro": "Lass eine Ernährungsfachkraft oder einen Arzt dein Tagebuch lesen. Es bleibt bei der Übertragung verschlüsselt: Sie erhalten eine Kopie deines Schlüssels, die mit ihrem Schlüssel versiegelt ist, und das Teilen liefert dem Server keine neuen lesbaren Daten.",
     "unavailable": "Dieser Core-Server bietet kein Teilen an. Hier ist nichts aktiviert, und es wurde nichts gesendet.",
     "needsSession": "Fürs Teilen brauchst du dein Passwort. Melde dich zuerst auf diesem Gerät an.",
     "needsSessionCta": "Zum Konto",
@@ -3149,7 +3151,7 @@
         "raw": "auf der Waage",
         "trend": "Trend"
       },
-      "pointCaptionIdle": "Fahr über das Diagramm, um einen Tag abzulesen.",
+      "pointCaptionIdle": "Tippe oder fahr über das Diagramm, um einen Tag abzulesen.",
       "singleEntry": "Bisher einmal gewogen, für einen Trend braucht es noch ein paar Einträge mehr.",
       "stat": {
         "atTarget": "Am Ziel",
@@ -4032,7 +4034,7 @@
     },
     "hide": "Serien und Auszeichnungen ausblenden",
     "hideDescription": "Die App führt die Übersicht trotzdem weiter, sie zeigt sie nur nicht mehr an.",
-    "note": "{{title}}, das gehört jetzt dir.",
+    "note": "Neu in deiner Übersicht: {{title}}",
     "explorer": {
       "log": {
         "food": {
@@ -4320,7 +4322,11 @@
     "delete": "Check-in löschen",
     "deleted": "Check-in entfernt.",
     "toPatterns": "Muster, die einen Test wert sind",
-    "toExperiments": "Selbstexperimente"
+    "toExperiments": "Selbstexperimente",
+    "gutComfortLow": "Unbequem",
+    "gutComfortHigh": "Bequem",
+    "recentStool": "Stuhl",
+    "recentUrine": "Urin"
   },
   "labelCheck": {
     "title": "Etikettenprüfung",
@@ -4335,15 +4341,15 @@
     "matchedRule": "{{rule}} (Treffer bei \"{{term}}\")",
     "watchListHeading": "Deine Beobachtungsliste",
     "watchListDescription": "Füge weitere Zutaten hinzu, die du meidest, wie etwa Zuckeralkohole oder Inulin.",
-    "watchListPlaceholder": "Zutat als Suchbegriff hinzufügen (zum Beispiel Maltit)",
+    "watchListPlaceholder": "Zum Beispiel: Maltit",
     "addTerm": "Hinzufügen",
     "suggestedHeading": "Häufige Begriffe der Darm-Beobachtungsliste",
-    "profileAllergensLabel": "Allergene im Profil",
+    "profileAllergensLabel": "Deine Allergene",
     "profileAllergensNone": "Keine festgelegt",
-    "editAllergensLink": "Im Profil bearbeiten",
+    "editAllergensLink": "Unter „Über dich“ bearbeiten",
     "disclaimer": "Deterministischer Textabgleich auf diesem Gerät. Dies ist keine Garantie für medizinische Sicherheit oder Allergenfreiheit.",
-    "householdToggleLabel": "Allergieprofile von {{name}} einbeziehen",
-    "manageHouseholdLink": "Familie verwalten"
+    "householdToggleLabel": "Familienprofile von {{name}} einbeziehen",
+    "manageHouseholdLink": "Familientresor verwalten"
   },
   "summary": {
     "title": "30-Tage-Übersicht",
@@ -4370,7 +4376,7 @@
     "loading": "Selbstexperimente werden geladen…",
     "newHeading": "Persönlichen Test starten",
     "subjectLabel": "Was möchtest du testen?",
-    "subjectPlaceholder": "Zum Beispiel: Milchprodukte am Abend, Sorbit-Kaugummis, später Kaffee",
+    "subjectPlaceholder": "Zum Beispiel: Milchprodukte am Abend",
     "modeLabel": "Zeitplan",
     "modes": {
       "coin_flip": "Münzwurf (50/50)",
@@ -4389,11 +4395,28 @@
     "markComplete": "Abschließen",
     "delete": "Experiment löschen",
     "copyResult": "Zusammenfassung kopieren",
-    "copied": "Kopiert"
+    "copied": "Kopiert",
+    "durationDays_one": "{{count}} Tag",
+    "durationDays_other": "{{count}} Tage"
   },
   "patterns": {
     "heading": "Muster, die einen Test wert sind",
+    "description": "Vergleicht deine Check-ins mit dem, was du davor gegessen hast. Das ist eine Aufzeichnung, kein medizinischer Rat.",
     "worthTestingBadge": "Einen Selbsttest wert",
+    "counts": "Erfasst vor {{badExposed}} von {{badTotal}} unangenehmen Tagen und vor {{normalExposed}} von {{normalTotal}} normalen Tagen. Ein Selbstversuch mit Münzwurf zeigt dir, ob es sich bestätigt.",
+    "notCause": "Das zeigt, was zusammen auftrat, nicht die Ursache. Sprich mit medizinischem Fachpersonal, wenn Beschwerden anhalten.",
+    "signals": {
+      "polyols": "Zuckeralkohole (Polyole)",
+      "dairy": "Milchprodukte",
+      "wheat": "Weizen oder Gluten",
+      "alcohol": "Alkohol",
+      "caffeine": "Koffein am Nachmittag oder Abend",
+      "fiber": "Wenig Ballaststoffe oder Flüssigkeit"
+    },
+    "windows": {
+      "short": "0 bis 12 Stunden davor",
+      "long": "12 bis 48 Stunden davor"
+    },
     "insufficient": "Erfasse Mahlzeiten und tägliche Check-ins für mindestens 14 Tage, um Zeiträume zu vergleichen (aktuell {{count}} Tage).",
     "noneStandingOut": "Kein einzelnes Lebensmittelsignal war eindeutig genug, um aktuell einen Test nahezulegen.",
     "partialCoverage": "Einigen Mahlzeiten in diesem Zeitraum fehlten vollständige Angaben zu Ballaststoffen oder Polyolen, daher ist die Erfassung unvollständig.",
@@ -4409,7 +4432,7 @@
   },
   "household": {
     "title": "Familientresor",
-    "intro": "Teile Vorräte, Familienrezepte, eine Einkaufsliste und Allergieprofile mit bis zu 6 Erwachsenen.",
+    "intro": "Teile Vorräte, Familienrezepte, eine Einkaufsliste und Familienprofile mit bis zu 6 Erwachsenen.",
     "needsSession": "Melde dich mit einem synchronisierten Konto an, um einen verschlüsselten Familientresor zu erstellen oder ihm beizutreten.",
     "needsSessionCta": "Zu den Kontoeinstellungen",
     "unavailable": "Geteilte Familientresore sind auf diesem Server nicht aktiviert.",
@@ -4426,25 +4449,25 @@
       "member": "Mitglied"
     },
     "privacy": {
-      "title": "Nur die gemeinsame Küche. Persönliche Tagebücher bleiben privat.",
-      "body": "Dieser Tresor speichert gemeinsame Vorräte, Rezepte, Einkaufslisten und Familienallergieprofile unter einem separaten Haushaltsschlüssel. Deine persönlichen Mahlzeiten, Gewichtsdaten, Fastenzeiten und täglichen Check-ins gelangen niemals in diesen Tresor."
+      "title": "Nur der Familientresor wird geteilt. Dein Tagebuch bleibt privat.",
+      "body": "Dieser Tresor speichert gemeinsame Vorräte, Rezepte, Einkaufslisten und Familienprofile unter einem eigenen Schlüssel. Deine persönlichen Mahlzeiten, Gewichtsdaten, Fastenzeiten und täglichen Check-ins gelangen niemals in diesen Tresor. Jede erwachsene Person darin kann Vorräte, Rezepte und Profile in eine Kopie für ihre eigenen KI-Agenten einbeziehen. Der Server kann diese Kopie lesen."
     },
     "create": {
       "title": "Familientresor erstellen",
-      "description": "Erstellt einen neuen verschlüsselten Haushaltstresor, der mit deinem Schlüssel geschützt ist. Du kannst bis zu 5 weitere Erwachsene einladen.",
-      "nameLabel": "Name des Haushalts",
-      "namePlaceholder": "Familienküche",
-      "submit": "Verschlüsselten Haushalt erstellen"
+      "description": "Erstellt einen neuen verschlüsselten Familientresor, der mit deinem Schlüssel geschützt ist. Du kannst bis zu 5 weitere Erwachsene einladen.",
+      "nameLabel": "Name des Familientresors",
+      "namePlaceholder": "Unsere Familie",
+      "submit": "Familientresor erstellen"
     },
     "tabs": {
       "pantry": "Vorratskammer",
       "recipes": "Rezepte",
       "shopping": "Einkaufen",
-      "allergies": "Allergien"
+      "allergies": "Profile"
     },
     "pantry": {
       "title": "Gemeinsame Vorratskammer",
-      "description": "Zutaten, die für alle in diesem Haushalt sichtbar sind.",
+      "description": "Zutaten, die für alle in diesem Familientresor sichtbar sind.",
       "namePlaceholder": "Griechischer Joghurt, Spinat, Eier...",
       "amountPlaceholder": "Menge (g)",
       "add": "Hinzufügen",
@@ -4455,7 +4478,7 @@
     },
     "recipes": {
       "title": "Familienrezepte",
-      "description": "Gemeinsame Rezeptideen, nach denen jeder im Haushalt kochen kann.",
+      "description": "Gemeinsame Rezeptideen, nach denen alle in der Familie kochen können.",
       "titleLabel": "Rezepttitel",
       "titlePlaceholder": "Ofenlachs mit Brokkoli",
       "ingredientsLabel": "Zutaten (durch Komma oder Zeilenumbruch getrennt)",
@@ -4467,19 +4490,19 @@
     },
     "shopping": {
       "title": "Gemeinsame Einkaufsliste",
-      "description": "Hake Einträge ab, sobald jemand aus dem Haushalt sie besorgt.",
+      "description": "Hake Einträge ab, sobald jemand aus der Familie sie besorgt.",
       "placeholder": "Zu kaufenden Artikel hinzufügen...",
       "add": "Hinzufügen",
       "clearChecked": "Abgehakte entfernen",
       "empty": "Deine gemeinsame Einkaufsliste ist leer."
     },
     "allergies": {
-      "title": "Familienallergien und Kinder",
-      "description": "Füge erwachsene Mitglieder oder elterlich verwaltete Kinderprofile hinzu. Kinder erhalten niemals Konten oder E-Mail-Adressen.",
+      "title": "Familienprofile",
+      "description": "Trage die Allergien von Erwachsenen und Kindern ein. Kinder erhalten niemals Konten oder E-Mail-Adressen.",
       "nameLabel": "Name oder Spitzname",
       "namePlaceholder": "Leo (Kind)",
       "dependentLabel": "Profil für abhängiges Kind",
-      "dependentHint": "Wird nur in diesem verschlüsselten Haushaltstresor gespeichert. Kein Kinderkonto und keine E-Mail.",
+      "dependentHint": "Wird in diesem verschlüsselten Familientresor gespeichert, ohne Konto und E-Mail. KI-Agenten sehen es nur, wenn eine erwachsene Person Familienprofile in ihre Agent-Ansicht einbezieht.",
       "dependentBadge": "Abhängiges Kind · kein Konto",
       "allergensLabel": "Allergene",
       "lifePhaseLabel": "Lebensphase (nur Erwachsene)",
@@ -4487,19 +4510,19 @@
       "lifePhasePregnant": "Schwanger",
       "lifePhaseLactating": "Stillend",
       "add": "Profil hinzufügen",
-      "empty": "Noch keine Haushalts-Allergieprofile vorhanden.",
+      "empty": "Noch keine Familienprofile vorhanden.",
       "noAllergens": "Keine Allergene ausgewählt",
       "openLabelCheck": "Gleiche verpackte Zutaten bei der Etikettenprüfung mit diesen Profilen ab"
     },
     "members": {
       "title": "Erwachsene Mitglieder und Schlüsselrotation",
-      "description": "Bis zu {{max}} Konten für Erwachsene. Das Entfernen eines Erwachsenen rotiert den Haushaltsschlüssel sofort.",
+      "description": "Bis zu {{max}} Konten für Erwachsene. Das Entfernen eines Erwachsenen rotiert den Schlüssel des Familientresors sofort.",
       "accountLabel": "Konto #{{id}}",
       "you": "du",
       "makeOwner": "Zum Eigentümer machen",
       "removeAndRotate": "Entfernen und Schlüssel rotieren",
-      "removeDialogTitle": "Mitglied entfernen und Haushaltsschlüssel rotieren?",
-      "removeDialogBody": "Konto #{{id}} verliert sofort den Zugriff, und der Haushaltstresor wird unter der Schlüsselversion {{nextVersion}} nur für verbleibende Mitglieder neu verschlüsselt."
+      "removeDialogTitle": "Mitglied entfernen und den Schlüssel des Familientresors rotieren?",
+      "removeDialogBody": "Konto #{{id}} verliert sofort den Zugriff, und der Familientresor wird unter der Schlüsselversion {{nextVersion}} nur für verbleibende Mitglieder neu verschlüsselt."
     },
     "invite": {
       "title": "Erwachsenes Mitglied hinzufügen",
@@ -4513,15 +4536,15 @@
       "submit": "Erwachsene Person prüfen und hinzufügen"
     },
     "dissolve": {
-      "button": "Haushalt auflösen",
+      "button": "Familientresor auflösen",
       "title": "Diesen Familientresor auflösen?",
-      "body": "Löscht den geteilten Haushaltstresor und alle Mitgliederschlüssel vom Server. Persönliche Tagebücher bleiben erhalten.",
-      "confirm": "Haushalt auflösen"
+      "body": "Löscht den geteilten Familientresor und alle Mitgliederschlüssel vom Server. Persönliche Tagebücher bleiben erhalten.",
+      "confirm": "Familientresor auflösen"
     },
     "identity": {
-      "title": "Dein Haushaltsmitgliedsschlüssel",
+      "title": "Dein Mitgliedsschlüssel für den Familientresor",
       "description": "Teile diese Details mit einer anderen erwachsenen Person, damit sie dich zu ihrem Familientresor hinzufügen kann.",
-      "generate": "Meinen Haushaltsschlüssel erstellen",
+      "generate": "Meinen Mitgliedsschlüssel erstellen",
       "accountId": "Konto-ID",
       "fingerprint": "Vorlese-Fingerabdruck",
       "publicKey": "Öffentlicher Schlüssel"
@@ -4530,88 +4553,219 @@
       "created": "Verschlüsselter Familientresor erstellt.",
       "saved": "Im verschlüsselten Familientresor gespeichert.",
       "memberAdded": "Erwachsenes Mitglied geprüft und hinzugefügt.",
-      "memberRemoved": "Mitglied entfernt und Haushaltsschlüssel auf v{{keyVersion}} rotiert.",
-      "ownerTransferred": "Haushaltseigentum übertragen.",
+      "memberRemoved": "Mitglied entfernt. Der Schlüssel des Familientresors ist jetzt v{{keyVersion}}.",
+      "ownerTransferred": "Eigentum am Familientresor übertragen.",
       "dissolved": "Familientresor aufgelöst."
     },
     "errors": {
-      "conflict": "Ein anderes Familienmitglied hat den Tresor aktualisiert. Neueste Version neu geladen.",
+      "conflict": "Ein anderes Familienmitglied hat den Familientresor aktualisiert. Neueste Version neu geladen.",
       "invalidAccountId": "Gib eine gültige numerische Konto-ID ein.",
       "invalidKey": "Dieser öffentliche Schlüssel ist kein gültiger 65-Byte-P-256-Schlüssel.",
       "fingerprintMismatch": "Der eingegebene Fingerabdruck passt nicht zu diesem öffentlichen Schlüssel. Es wurde nichts geteilt.",
       "memberConflict": "Mitgliedschaft konnte nicht aktualisiert werden ({{reason}}).",
       "missingMemberKeys": "Gepinnter öffentlicher Schlüssel fehlt auf diesem Gerät für folgende(s) Konto/Konten: {{ids}}.",
-      "memberFailed": "Haushaltsmitgliedschaft konnte nicht aktualisiert werden."
+      "memberFailed": "Die Mitglieder des Familientresors konnten nicht aktualisiert werden."
     }
   },
   "mcpSettings": {
-    "title": "MCP-Verbindungen",
-    "intro": "Verbinde Claude, ChatGPT, Gemini oder deinen eigenen Agenten über gehostetes MCP, während dein Tagebuch-Hauptschlüssel auf deinem Gerät bleibt.",
-    "needsSession": "Melde dich mit einem synchronisierten Konto an, um gehostete MCP-Token und die Agentenansicht zu konfigurieren.",
+    "title": "KI-Agenten (MCP)",
+    "intro": "Lass Claude, ChatGPT, Cursor oder deinen eigenen Agenten Lebensmittel nachschlagen, geteilte Daten lesen und Mahlzeiten entwerfen. MCP ist der offene Standard, den diese Apps für die Verbindung nutzen.",
+    "needsSession": "Melde dich mit einem synchronisierten Konto an, um ein Token für deine Daten zu erstellen.",
     "needsSessionCta": "Zu den Kontoeinstellungen",
     "copyDigestLink": "Stattdessen Offline-Kopie für meine KI verwenden",
-    "unavailable": "Gehostetes MCP ist auf diesem Server nicht aktiviert.",
+    "unavailable": "Dieser Server hat gehostetes MCP deaktiviert. Öffentlicher und Offline-Zugriff funktionieren weiterhin.",
     "retry": "Erneut versuchen",
     "copy": "Kopieren",
     "copied": "Kopiert",
     "refreshAll": "Status aktualisieren",
-    "disclosure": {
-      "title": "Offenlegung der Klartext-Agent-Ansicht",
-      "body": "Gehostetes MCP liest nur die freigegebene Agent-Ansicht, die du hier explizit veröffentlichst. Dein primärer Schlüssel für das verschlüsselte Tagebuch erreicht den MCP-Server nie. Verdauungs-, Urin- und Symptom-Einträge bleiben standardmäßig deaktiviert."
+    "guide": {
+      "title": "Deinen KI-Agenten verbinden",
+      "sourceQuestion": "Worauf darf der Agent zugreifen?",
+      "clientQuestion": "Welche App nutzt du?",
+      "sources": {
+        "public": {
+          "title": "Lebensmittelsuche",
+          "tag": "Kein Konto",
+          "body": "Sucht Lebensmittel, summiert Mahlzeiten und prüft Zutatenlisten. Dein Tagebuch sieht er nie."
+        },
+        "vault": {
+          "title": "Meine openplate-Daten",
+          "tag": "Erfordert ein Token",
+          "body": "Liest die unten von dir geteilten Tagebuch-Daten und erstellt Mahlzeiteneinträge als Entwurf zur Bestätigung."
+        },
+        "local": {
+          "title": "Offline auf meinem Computer",
+          "tag": "Läuft lokal",
+          "body": "Ein lokales Programm liest deine Sicherungsdatei und kann Einträge hinzufügen. Es wird kein openplate-Server verwendet."
+        }
+      },
+      "vault": {
+        "publishView": "Agent-Ansicht veröffentlichen",
+        "createToken": "Token erstellen",
+        "done": "Erledigt",
+        "todo": "Zu erledigen"
+      },
+      "fillToken": "Mein neues Token in den Text unten einfügen",
+      "steps": {
+        "inAppChoose": "Öffne in <name>{{app}}</name> den Bereich <name>{{place}}</name> und wähle <name>{{action}}</name>.",
+        "openThenChoose": "Öffne <name>{{place}}</name> und wähle <name>{{action}}</name>.",
+        "pasteServerUrl": "Füge die Server-URL ein und wähle <name>{{action}}</name>.",
+        "confirmNoSignIn": "Belasse die Anmeldung bei <name>{{option}}</name> und wähle <name>{{action}}</name>.",
+        "addHeader": "Wähle unter <name>{{section}}</name> die Option <name>{{header}}</name> und füge den Header-Wert ein. Wähle danach <name>{{action}}</name>.",
+        "nameAndUrl": "Gib den Namen <name>{{name}}</name> ein und füge die Server-URL ein.",
+        "noAuthCreate": "Setze die Authentifizierung auf <name>{{option}}</name>, bestätige die Warnung und wähle <name>{{action}}</name>.",
+        "openFile": "Öffne <file>{{file}}</file> auf deinem Computer. Erstelle die Datei, falls sie nicht existiert.",
+        "pasteBlock": "Füge den folgenden Text ein. Wenn die Datei bereits andere Server auflistet, füge nur den Abschnitt <name>{{name}}</name> hinzu.",
+        "saveRestart": "Speichere die Datei und starte <name>{{app}}</name> neu.",
+        "openTerminal": "Öffne ein Terminal auf dem Computer, auf dem <name>{{app}}</name> läuft.",
+        "runCommand": "Führe den folgenden Befehl aus. Er speichert und testet die Verbindung.",
+        "exportBackup": "Speichere eine Sicherungsdatei unter <backup>Daten & Sicherung</backup>.",
+        "getCode": "Lade das Programm einmal über den ersten Block herunter. Es erfordert Node.js <figure>24</figure> und pnpm.",
+        "pasteWithPaths": "Öffne <file>{{place}}</file> und füge den zweiten Block in die Datei ein. Wenn die Datei bereits andere Server auflistet, füge nur den Abschnitt <name>{{name}}</name> hinzu. Ersetze beide <file>/path/to/</file>-Teile durch deine eigenen Pfade und starte <name>{{app}}</name> neu.",
+        "pasteFromMenu": "Öffne in <name>{{app}}</name> den Menüpunkt <name>{{place}}</name> und füge den zweiten Block in die angezeigte Datei ein. Wenn die Datei bereits andere Server auflistet, füge nur den Abschnitt <name>{{name}}</name> hinzu. Ersetze beide <file>/path/to/</file>-Teile durch deine eigenen Pfade und starte <name>{{app}}</name> neu.",
+        "runWithPaths": "Ersetze im zweiten Block beide <file>/path/to/</file>-Teile durch deine eigenen Pfade und führe ihn aus. Für einen anderen stdio-Agenten ersetzt du sie im dritten Block und trägst ihn als Serverbefehl ein."
+      },
+      "replaceToken": "Der Text unten enthält einen Platzhalter. Ersetze <token>den Platzhalter</token> durch deinen eigenen Token, bevor du speicherst oder den Befehl ausführst.",
+      "blocks": {
+        "serverUrl": "Server-URL",
+        "authHeader": "Header-Wert",
+        "terminal": "Terminal",
+        "config": "Einstellungsdatei",
+        "anyAgent": "Jeder andere stdio-Agent"
+      },
+      "callsFromTheCloud": "{{app}} ruft die Adresse von eigenen Servern aus auf. Die Adresse muss aus dem Internet erreichbar sein.",
+      "tryIt": {
+        "lead": "Frage deinen Agenten anschließend:",
+        "public": "„Welche Makronährstoffe haben 200 g gekochte Linsen?“",
+        "vault": "„Was habe ich gestern gegessen, und wie viel Protein war darin?“",
+        "local": "„Was habe ich gestern gegessen?“"
+      },
+      "unsupported": {
+        "chatgptVault": "ChatGPT kann noch keine Tokens senden und deine Daten nicht öffnen. Nutze es für die Suche nach Lebensmitteln, oder wähle eine andere App für deine Daten.",
+        "chatgptLocal": "ChatGPT kann keine lokalen Programme ausführen. Nutze es für die Suche nach Lebensmitteln, oder wähle eine andere App für den Offline-Zugriff."
+      },
+      "providerReads": "Das Unternehmen, das deinen Agenten betreibt, erhält alle Daten, die der Agent liest.",
+      "addressIsLocal": "{{app}} erreicht openplate unter dieser Adresse nicht. Der Aufruf kommt aus dem Internet, aber die Adresse ist lokal oder verwendet kein https. Nutze stattdessen Cursor, Goose oder OpenClaw auf deinem Computer.",
+      "offlineInstead": "Du kannst oben auch „{{choice}}“ wählen. Das funktioniert mit {{app}}.",
+      "headerFieldMissing": "Claude bietet noch nicht für jedes Konto „{{section}}“ an. Wenn es bei dir fehlt, nutze Cursor, Goose oder OpenClaw für deine Daten.",
+      "copyHasToken": "Beim Kopieren ist dein echtes Token enthalten, auch wenn es verborgen ist.",
+      "textHoldsToken": "Der Text unten enthält dein Token.",
+      "tokenIsSecret": "Behandle es wie ein Passwort: Teile es nie und lege es in keinem Repository ab.",
+      "serverReadsView": "Der Server kann die Agent-Ansicht lesen, die du veröffentlichst. Den Rest deines Tagebuchs kann kein Agent lesen.",
+      "showStepsAnyway": "Schritte trotzdem anzeigen"
     },
-    "endpoint": {
-      "title": "Endpunkt für gehostetes MCP",
-      "description": "Streamingfähiger HTTP-Endpunkt für Claude Connectors, ChatGPT Apps oder beliebige MCP-Clients über ein bereichsbezogenes Bearer-Token."
+    "facts": {
+      "title": "Was ein Agent tun kann und was nicht",
+      "key": "Ein Agent erhält niemals den Schlüssel zu deinem Tagebuch.",
+      "recovery": "Dein synchronisiertes Tagebuch ist verschlüsselt. Die betreibende Person verwahrt einen Sicherungsschlüssel für Passwort-Zurücksetzungen. Mit diesem Schlüssel kann sie dein Tagebuch lesen.",
+      "lookup": "Die Lebensmittelsuche empfängt nur die Wörter, die dein Agent sendet. Sie kann dein Tagebuch nicht öffnen.",
+      "bridge": "Das Programm liest deine Sicherungsdatei und fügt Einträge nur in diese Datei ein. Das Tagebuch in dieser App ändert sich nicht.",
+      "bridgeLookup": "Eine Lebensmittelsuche sendet den Namen des Lebensmittels an lowcarbcheck.org. An openplate geht nichts.",
+      "bridgeCheckins": "Das Programm kann Check-ins zu Verdauung, Urin und Symptomen erst lesen, wenn du dem Befehl --include-checkins hinzufügst. Neue Check-ins kann es trotzdem in die Datei schreiben.",
+      "agentView": "Ein Agent liest nur die Agent-Ansicht, die du veröffentlichst. Der Server kann diese Ansicht ebenfalls lesen, da Agenten verschlüsselte Daten nicht lesen können.",
+      "checkins": "Verdauungs-, Urin- und Symptom-Check-ins bleiben standardmäßig privat. Sie erfordern unten deine Einwilligung sowie ein Token mit der Berechtigung checkins:read.",
+      "tokens": "Ein Token öffnet entweder dein Tagebuch oder den Familientresor, niemals beides.",
+      "writes": "Entworfene Einträge warten im Schreib-Posteingang. Du prüfst und übernimmst sie, und du kannst übernommene Einträge mit einem Fingertipp rückgängig machen.",
+      "provider": "Das KI-Unternehmen, das deinen Agenten betreibt, erhält alles, was der Agent liest. Seine Datenschutzbestimmungen gelten für diese Daten."
     },
     "agentView": {
-      "title": "Freigegebene Agent-Ansicht",
-      "description": "Veröffentlicht die Mahlzeiten der letzten 30 Tage, Vorratskammer-Einträge, aktive Experimente und Haushaltsallergien für deinen verbundenen Agenten.",
+      "title": "Agent-Ansicht",
+      "description": "Eine Kopie, die der Server lesen kann, damit deine Agenten sie lesen können. Sie aktualisiert sich nur, wenn du sie erneut veröffentlichst.",
+      "contents": {
+        "title": "Immer in der Kopie",
+        "meals": "Mahlzeiten der letzten 30 Tage: Namen, Mengen und Makros",
+        "pantry": "Eine Vorratskammer, deine eigene: Namen und Mengen",
+        "experiments": "Experimente: Titel, Art und Status",
+        "readers": "Ein Token für „{{diary}}“ kann Mahlzeiten, Experimente und freigegebene Check-ins lesen. Ein Token für „{{family}}“ kann die Vorratskammer sowie freigegebene Familienprofile und Rezepte lesen. Die gewählten Berechtigungen setzen die Grenze.",
+        "sharedPantry": "Eine Vorratskammer, die gemeinsame: Namen und Mengen"
+      },
       "statusLabel": "Aktueller Status",
       "notPublished": "Nicht veröffentlicht",
-      "publishedAt": "Veröffentlicht am {{date}} UTC",
+      "publishedAt": "Veröffentlicht am {{date}}",
       "includeCheckinsLabel": "Verdauungs-, Urin- und Symptom-Einträge einbeziehen",
-      "includeCheckinsHint": "Standardmäßig deaktiviert. Deaktiviert lassen, außer du möchtest, dass deine verbundene KI tägliche Körper-Check-ins liest.",
+      "includeCheckinsHint": "Standardmäßig deaktiviert. Fügt deine täglichen Check-ins der letzten 30 Tage hinzu.",
       "publish": "Agent-Ansicht veröffentlichen",
-      "refresh": "Agent-Ansicht aktualisieren",
+      "refresh": "Erneut veröffentlichen",
       "delete": "Agent-Ansicht löschen",
       "publishedNotice": "Agent-Ansicht veröffentlicht.",
-      "deletedNotice": "Serverseitige Agent-Ansicht sofort gelöscht."
+      "deletedNotice": "Agent-Ansicht vom Server gelöscht.",
+      "optionsTitle": "Nur wenn du es einschaltest",
+      "includeProfilesLabel": "Familienprofile einbeziehen",
+      "includeProfilesHint": "Standardmäßig deaktiviert. Fügt für alle Profile im Familientresor Namen, Allergien, ob es ein Kind ist, und Schwangerschaft oder Stillzeit hinzu.",
+      "includeSharedLabel": "Gemeinsame Vorratskammer und Rezepte einbeziehen",
+      "includeSharedHint": "Standardmäßig deaktiviert. Fügt Vorräte mit Mengen und Rezepte mit Zutaten und Notizen hinzu. Auch andere Erwachsene können daran mitgeschrieben haben. Die gemeinsame Vorratskammer ersetzt dann deine eigene in der Kopie.",
+      "householdField": "Familientresor in der Kopie",
+      "householdHint": "Die Kopie enthält einen Familientresor. Jedes Token für einen Familientresor liest diesen.",
+      "copyDiffers": "Die veröffentlichte Kopie enthält noch eine andere Auswahl. Veröffentliche erneut, um deine zu übernehmen.",
+      "householdUnavailable": "openplate konnte den Familientresor nicht öffnen. Es wurde nichts veröffentlicht."
     },
     "tokens": {
-      "title": "Bereichsbezogene MCP-Tokens",
-      "description": "Erstelle separate Tokens für persönlichen Tagebuch-Zugriff oder geteilten Haushaltsküchen-Zugriff.",
-      "labelField": "Token-Bezeichnung",
+      "title": "Tokens",
+      "description": "Erstelle für jede App ein separates Token, damit du sie einzeln widerrufen kannst.",
+      "labelField": "Name",
       "labelPlaceholder": "Mein Claude-Assistent",
-      "familyLabel": "Zugriffsgrenze",
-      "familyPersonal": "Persönliches Tagebuch-Token",
-      "familyHousehold": "Haushaltsküchen-Token",
-      "familyBoundaryHint": "Persönliche und Haushalts-Geltungsbereiche können niemals in einem Token kombiniert werden, was Prompt-Injection zwischen Haushaltsmitgliedern verhindert.",
-      "householdField": "Haushalt",
+      "familyLabel": "Was es öffnet",
+      "familyPersonal": "Mein Tagebuch",
+      "familyHousehold": "Familientresor",
+      "familyBoundaryHint": "Ein Token öffnet nie beides. Ein Token für den Familientresor liest die Vorratskammer in der Kopie, auch deine eigene. Dein Tagebuch kann es nicht lesen.",
       "scopesLabel": "Berechtigungen",
-      "createButton": "Berechtigungsspezifischen Token erstellen",
-      "copyOnceWarning": "Kopiere diesen Token jetzt. Er wird nur einmal angezeigt.",
-      "createdNotice": "Berechtigungsspezifischer MCP-Token erstellt.",
-      "revokedNotice": "Token sofort widerrufen.",
-      "scopeMixError": "Berechtigungen für Personen und Haushalte können nicht im selben Token kombiniert werden.",
-      "empty": "Noch keine gehosteten MCP-Token erstellt.",
+      "createButton": "Token erstellen",
+      "copyOnceWarning": "Behandle dies wie ein Passwort und kopiere es jetzt. Sobald du diese Seite verlässt, kannst du es nicht mehr sehen.",
+      "createdNotice": "Token erstellt.",
+      "revokedNotice": "Token widerrufen.",
+      "scopeMixError": "Ein einzelnes Token kann nicht gleichzeitig auf das Tagebuch und den Familientresor zugreifen.",
+      "empty": "Noch keine Tokens.",
       "revoked": "Widerrufen",
-      "revoke": "Widerrufen"
+      "revoke": "Widerrufen",
+      "lastUsed": "Zuletzt verwendet am {{date}}",
+      "neverUsed": "Noch nicht verwendet",
+      "show": "Anzeigen",
+      "hide": "Ausblenden",
+      "openGuide": "Zu den Einrichtungsschritten",
+      "createNeeds": "Gib einen Namen ein und wähle mindestens eine Berechtigung aus.",
+      "scopeWords": {
+        "diaryRead": "Deine Mahlzeiten lesen",
+        "diaryWrite": "Mahlzeiten vorschlagen, du bestätigst sie",
+        "checkinsRead": "Deine Check-ins lesen",
+        "checkinsWrite": "Check-ins vorschlagen, du bestätigst sie",
+        "experimentsRead": "Deine Experimente lesen",
+        "experimentsWrite": "Experimenttage vorschlagen, du bestätigst sie",
+        "pantryRead": "Die Vorratskammer in der Kopie lesen",
+        "pantryWrite": "Änderungen an deiner eigenen Vorratskammer vorschlagen, du bestätigst sie",
+        "recipesRead": "Geteilte Rezepte lesen",
+        "householdRead": "Freigegebene Familienprofile lesen"
+      }
     },
     "inbox": {
-      "title": "Agent-Schreibpostfach",
-      "description": "Einträge deines KI-Agenten warten hier, bis du sie in deinen Gerätespeicher übernimmst.",
-      "empty": "Keine ausstehenden Einträge im Schreibpostfach.",
+      "title": "Schreib-Posteingang",
+      "description": "Von deinem Agenten entworfene Einträge warten hier, bis du sie auf dieses Gerät übernimmst. Vorratsänderungen gehen in deine eigene Vorratskammer, nie in die gemeinsame.",
+      "empty": "Keine Einträge vorhanden.",
       "dismiss": "Verwerfen",
-      "mergeAll": "{{count}} Eintrag/Einträge auf mein Gerät übernehmen",
-      "mergedNotice": "{{count}} Eintrag/Einträge aus dem Schreibpostfach auf dein Gerät übernommen.",
-      "undoPrompt": "Einträge deines KI-Agenten in den lokalen Speicher übernommen.",
-      "undoButton": "Übernahme rückgängig machen",
-      "undoneNotice": "Letzte Übernahme aus dem Schreibpostfach rückgängig gemacht."
+      "mergeAll_one": "{{count}} Eintrag zu meinem Gerät hinzufügen",
+      "mergeAll_other": "{{count}} Einträge zu meinem Gerät hinzufügen",
+      "mergedNotice_one": "{{count}} Eintrag zu diesem Gerät hinzugefügt.",
+      "mergedNotice_other": "{{count}} Einträge zu diesem Gerät hinzugefügt.",
+      "undoPrompt": "Agent-Einträge befinden sich jetzt in deinem Tagebuch.",
+      "undoButton": "Rückgängig",
+      "undoneNotice": "Rückgängig gemacht. Einträge von diesem Gerät entfernt.",
+      "kinds": {
+        "meal": "Mahlzeit",
+        "pantry": "Vorratskammer",
+        "body_checkin": "Check-in",
+        "experiment_day": "Experimenttag"
+      },
+      "unreadable": "openplate kann diesen Eintrag nicht lesen. Du kannst ihn verwerfen."
     },
     "audit": {
-      "title": "Aktuelles MCP-Audit-Protokoll",
-      "description": "Jeder gehostete MCP-Tool-Aufruf wird hier protokolliert, ohne vertrauliche Notizen zu speichern.",
-      "empty": "Noch keine MCP-Tool-Aufrufe aufgezeichnet."
-    }
+      "title": "Aktivitätsprotokoll",
+      "description": "Jeder Aufruf durch einen Agenten, ohne Inhalte.",
+      "empty": "Noch keine Agentenaktivität.",
+      "outcomes": {
+        "ok": "Fertig",
+        "denied": "Abgelehnt",
+        "error": "Fehlgeschlagen"
+      }
+    },
+    "vaultAccess": "Agentenzugriff verwalten"
   }
 }

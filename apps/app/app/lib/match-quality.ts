@@ -70,9 +70,9 @@ export const matchTierLabel = {
   weak: 'Rough match',
 } satisfies Record<MatchTier, string>;
 
-/** Zinc pill classes per tier — subtle, neutral, tiered by text weight (DESIGN.md §6). */
+/** Neutral pill classes per tier: one quiet ground, tiered by the strength of the ink (DESIGN.md section 6). */
 export const matchTierChipClass = {
-  strong: 'bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300',
-  likely: 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-400',
-  weak: 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800/60 dark:text-zinc-400',
+  strong: 'bg-muted text-foreground',
+  likely: 'bg-muted text-foreground/80',
+  weak: 'bg-muted text-muted-foreground',
 } satisfies Record<MatchTier, string>;

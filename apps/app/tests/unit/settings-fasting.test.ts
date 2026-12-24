@@ -27,7 +27,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 
 import i18next from '../../app/i18n/i18n';
@@ -173,7 +173,7 @@ function renderCareCard(settings: LocalFastingSettings): string {
   const router = createMemoryRouter([{ path: '/', element: withI18n(createElement(FastingCareCard, { settings })) }], {
     initialEntries: ['/'],
   });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 describe('the care acknowledgement line', () => {

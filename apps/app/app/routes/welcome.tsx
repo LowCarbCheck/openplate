@@ -71,7 +71,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, type MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
 import { PasteInviteLink } from '#app/components/paste-invite-link';
@@ -329,7 +329,7 @@ export default function Welcome() {
           {isPastingLink && <PasteInviteLink onCancel={() => setIsPastingLink(false)} />}
           {!isPastingLink && (hint === null || !isInstanceKnown) && (
             <div className="flex justify-center py-4" aria-busy="true">
-              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+              <BrandIcon name="loader" className="h-5 w-5 animate-spin text-muted-foreground" />
               <span className="sr-only">{t('chrome.loading')}</span>
             </div>
           )}

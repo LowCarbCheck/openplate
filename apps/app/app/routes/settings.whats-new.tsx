@@ -100,7 +100,7 @@ function ReleaseBlock({ entry, isUnseen }: { entry: ReleaseEntry; isUnseen: bool
   return (
     <section data-slot="release" data-version={entry.version} className="space-y-3">
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-        <h3 className="min-w-0 text-sm font-semibold break-words tabular-nums">v{entry.version}</h3>
+        <h3 className="min-w-0 text-sm font-semibold break-words font-mono tabular-nums">v{entry.version}</h3>
         {/* A WORD, not a coloured block. The page already orders the releases
             newest first, so this only has to answer "where did I get to". */}
         {isUnseen && (
@@ -108,7 +108,7 @@ function ReleaseBlock({ entry, isUnseen }: { entry: ReleaseEntry; isUnseen: bool
             {t('whatsNew.new')}
           </span>
         )}
-        <span className="ml-auto text-xs text-muted-foreground tabular-nums">{formatDate(entry.date)}</span>
+        <span className="ml-auto text-xs text-muted-foreground font-mono tabular-nums">{formatDate(entry.date)}</span>
       </div>
       {entry.groups.map((group) => (
         <div key={group.group} className="min-w-0 space-y-1">
@@ -165,7 +165,7 @@ export default function SettingsWhatsNew(): ReactElement {
   }, []);
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       <SettingsSection label={t('whatsNew.title')}>
         {SHIPPED_RELEASES.map((entry) => (
           <ReleaseBlock key={entry.version} entry={entry} isUnseen={unseenVersions.includes(entry.version)} />

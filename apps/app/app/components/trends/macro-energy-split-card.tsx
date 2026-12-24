@@ -22,6 +22,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { Figures } from '#app/components/figures';
 import { Tooltip, TooltipContent, TooltipTrigger } from '#app/components/ui/tooltip';
 import { MACRO_SWATCH_CLASS } from '#app/components/macro-ratio-bar';
 import { dateLabelLocale } from '#app/i18n/date-locale';
@@ -126,7 +127,7 @@ function AverageSplit({ shares, t }: { shares: MacroEnergyShares; t: Translate }
         {SPLIT_ORDER.map((macro) => (
           <span key={macro} className="inline-flex items-center gap-1.5">
             <span aria-hidden="true" className={cn('h-2.5 w-2.5', MACRO_SWATCH_CLASS[macro])} />
-            {t('trends.split.share', { macro: t(MACRO_NAME_KEY[macro]), percent: Math.round(shares[macro]) })}
+            <Figures text={t('trends.split.share', { macro: t(MACRO_NAME_KEY[macro]), percent: Math.round(shares[macro]) })} />
           </span>
         ))}
       </p>
@@ -230,7 +231,7 @@ export function MacroEnergySplitView({
                     one thing that tells the rows apart cut off. */}
                     <span
                       aria-hidden="true"
-                      className="w-32 shrink-0 break-words text-xs tabular-nums text-muted-foreground"
+                      className="w-32 shrink-0 break-words text-xs font-mono tabular-nums text-muted-foreground"
                     >
                       {dateLabel}
                     </span>

@@ -289,13 +289,13 @@ describe('DayRidge, what a bar draws and what it says', () => {
   it('draws a gap day as a hollow 2px stub, not a muted fill', () => {
     const html = renderRidge(ridgeForOneDay(gapDay(TODAY), 'carb', CEILING));
 
-    assert.ok(html.includes('border-muted-foreground/30'), 'the gap stub reuses the diary strip hollow stroke');
+    assert.ok(html.includes('border-muted-foreground/60'), 'the gap stub reuses the diary strip hollow stroke');
     assert.ok(html.includes('height:2px'), 'the stub sits on the baseline at 2px');
     assert.ok(!html.includes('bg-muted"'), 'bg-muted was invisible on bg-card in both themes');
 
     // Control: the same day with a log draws a filled bar and no hollow stroke.
     const logged = renderRidge(ridgeForOneDay(loggedDay(TODAY, { netCarbs: 25 }), 'carb', CEILING));
-    assert.ok(!logged.includes('border-muted-foreground/30'));
+    assert.ok(!logged.includes('border-muted-foreground/60'));
     assert.ok(!logged.includes('height:2px'));
   });
 

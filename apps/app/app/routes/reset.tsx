@@ -50,7 +50,7 @@ import type { MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { getFormProps, useForm } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountSwitchCard } from '#app/components/account-switch-card';
 import { FieldError } from '#app/components/field-error';
@@ -212,12 +212,12 @@ export default function Reset() {
             <>
               {phase.status === 'reading' && serverUrl !== null && (
                 <output className="flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground">
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> {t('reset.working')}
+                  <BrandIcon name="loader" className="h-4 w-4 animate-spin" /> {t('reset.working')}
                 </output>
               )}
               {phase.status === 'working' && (
                 <output className="flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground">
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> {t('reset.working')}
+                  <BrandIcon name="loader" className="h-4 w-4 animate-spin" /> {t('reset.working')}
                 </output>
               )}
               {/* The pull, and its retry, in the same words `/sign-in` uses. A

@@ -99,7 +99,8 @@ export function H3({ children, className, variant = 'default', ...props }: H3Pro
 
 // --- SectionEyebrow ---
 /** The section label's whole recipe. Exported so the one inline copy (`fast-strip.tsx`) cannot drift. */
-export const SECTION_EYEBROW_CLASS = 'text-xs font-semibold uppercase tracking-wide text-muted-foreground';
+export const SECTION_EYEBROW_CLASS =
+  'font-label text-xs font-semibold uppercase tracking-wide text-muted-foreground';
 
 /**
  * The app's small section label: uppercase, lightly tracked, muted grey. One
@@ -167,9 +168,9 @@ const pVariantClasses = {
   // lines and took 84 percent of a 360 px screen, so the actual terms began
   // below the fold.
   lead: 'text-lg text-muted-foreground sm:text-xl',
-  subtle: 'text-sm text-muted-foreground',
+  subtle: 'text-sm leading-relaxed text-muted-foreground',
   small: 'text-sm font-medium leading-none',
-  muted: 'text-sm text-muted-foreground',
+  muted: 'text-sm leading-relaxed text-muted-foreground',
   meta: 'text-xs text-muted-foreground',
 } satisfies Record<PVariant, string>;
 

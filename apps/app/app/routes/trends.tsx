@@ -697,8 +697,6 @@ export default function Trends({ loaderData }: Route.ComponentProps) {
             <OverviewTabContent
               summary={rangeSummary}
               range={range}
-              slot={slot}
-              metric={metric}
               marks={marks}
               today={today}
               gamificationHidden={gamificationHidden}

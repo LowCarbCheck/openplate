@@ -315,7 +315,7 @@ test('a second photo, a typed meal, a pantry read and a recipe round each send o
   // A pantry read, kept, then one round of recipes.
   await page.goto(`${server.url}/pantry`);
   await page
-    .locator('main div.max-w-xl input[type="file"][capture]')
+    .locator('main [data-slot="pantry-page"] input[type="file"][capture]')
     .setInputFiles({ name: 'shelf.png', mimeType: 'image/png', buffer: PIXEL_PNG });
   await expect(page.getByText(EN.pantry.review.title)).toBeVisible({ timeout: 10_000 });
   await page.getByRole('button', { name: EN.pantry.review.confirm }).click();
@@ -343,7 +343,7 @@ test('a recipe round on an instance with no model says so instead of waiting', a
   // A pantry to ask about, read while the instance still names a model.
   await page.goto(`${server.url}/pantry`);
   await page
-    .locator('main div.max-w-xl input[type="file"][capture]')
+    .locator('main [data-slot="pantry-page"] input[type="file"][capture]')
     .setInputFiles({ name: 'shelf.png', mimeType: 'image/png', buffer: PIXEL_PNG });
   await expect(page.getByText(EN.pantry.review.title)).toBeVisible({ timeout: 10_000 });
   await page.getByRole('button', { name: EN.pantry.review.confirm }).click();

@@ -20,7 +20,7 @@
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sparkles } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { SETTINGS_INSET_CLASS } from '#app/components/settings/settings-section';
 import { Label } from '#app/components/ui/label';
@@ -43,7 +43,7 @@ export function WhatsNewToggle(): ReactElement {
       {/* The ROW is the target, not the 32px track. */}
       <div className="flex min-h-11 items-center justify-between gap-4">
         <Label htmlFor="whats-new-visible" className="flex items-center gap-2 text-sm font-medium">
-          <Sparkles className="h-5 w-5 text-primary" aria-hidden="true" />
+          <BrandIcon name="star" className="h-5 w-5 text-primary" />
           {t('preferences.whatsNew.label')}
         </Label>
         <Switch id="whats-new-visible" checked={isVisible} onCheckedChange={setWhatsNewVisible} />

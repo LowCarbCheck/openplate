@@ -17,10 +17,12 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
+import { NativeSelect } from '#app/components/ui/native-select';
 import { Label } from '#app/components/ui/label';
 import {
   AlertDialog,
@@ -89,15 +91,15 @@ export function PersonEditor({ person, isBusy, onCancel, onSave }: PersonEditorP
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <Label htmlFor={`role-${person.id}`}>{t('admin.role.label')}</Label>
-          <select
+          <NativeSelect
             id={`role-${person.id}`}
-            className="h-11 w-full border border-input bg-background px-3 text-sm"
+            className="md:h-11"
             value={role}
             onChange={(event) => setRole(event.target.value === 'admin' ? 'admin' : 'member')}
           >
             <option value="member">{t('admin.role.standard')}</option>
             <option value="admin">{t('admin.role.admin')}</option>
-          </select>
+          </NativeSelect>
         </div>
         <div className="space-y-1">
           <Label htmlFor={`limit-${person.id}`}>
@@ -112,7 +114,7 @@ export function PersonEditor({ person, isBusy, onCancel, onSave }: PersonEditorP
             value={limit}
             onChange={(event) => setLimit(event.target.value)}
           />
-          <p className="text-xs text-muted-foreground">{t('admin.edit.allowanceHint')}</p>
+          <p className="text-xs text-muted-foreground"><Figures text={t('admin.edit.allowanceHint')} /></p>
         </div>
         {/* THE STANDING FREE GRANT (2026-09-30), beside the paid limit above
             and always drawn: a Beta supporter's ten photos a day live here,
@@ -129,7 +131,7 @@ export function PersonEditor({ person, isBusy, onCancel, onSave }: PersonEditorP
             value={freeLimit}
             onChange={(event) => setFreeLimit(event.target.value)}
           />
-          <p className="text-xs text-muted-foreground">{t('admin.edit.freeAllowanceHint')}</p>
+          <p className="text-xs text-muted-foreground"><Figures text={t('admin.edit.freeAllowanceHint')} /></p>
         </div>
         {hasTrialScans && (
           <div className="space-y-1">
@@ -158,12 +160,12 @@ export function PersonEditor({ person, isBusy, onCancel, onSave }: PersonEditorP
             value={label}
             onChange={(event) => setLabel(event.target.value)}
           />
-          <p className="text-xs text-muted-foreground">{t('admin.edit.labelHint', { max: MAX_ACCOUNT_LABEL_LENGTH })}</p>
+          <p className="text-xs text-muted-foreground"><Figures text={t('admin.edit.labelHint', { max: MAX_ACCOUNT_LABEL_LENGTH })} /></p>
         </div>
       </div>
       <div className="flex gap-2">
         <Button type="button" size="sm" disabled={isBusy} onClick={() => onSave(edit())}>
-          {isBusy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+          {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
           {t('admin.edit.save')}
         </Button>
         <Button type="button" size="sm" variant="ghost" onClick={onCancel}>

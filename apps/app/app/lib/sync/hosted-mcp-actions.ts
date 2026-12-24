@@ -2,8 +2,8 @@
  * Hosted MCP UI actions (`/settings/mcp`, M7 Spec 04, ADR-0012).
  *
  * Manages:
- *  - Opted-in Agent View publication & deletion (check-ins OFF by default;
- *    master sync DEK never touches MCP)
+ *  - Opted-in Agent View publication & deletion (check-ins, family profiles
+ *    and the shared pantry OFF by default; master sync DEK never touches MCP)
  *  - Scoped token minting & revocation with hard personal vs household separation
  *  - Write Inbox merge into TinyBase local store with one-tap undo
  *  - Recent tool audit log display
@@ -19,6 +19,11 @@ import {
   replaceLocalPantry,
   resolveLocalTimezone,
 } from '#app/lib/local-store';
+import {
+  buildPublishedPayload,
+  takesFromHousehold,
+  type AgentViewChoice,
+} from '#app/lib/mcp/agent-view-choice';
 import { shiftDate, todayInTimezone } from '#app/lib/user-days';
 import type {
   CreateHostedMcpTokenHttpResult,
@@ -26,6 +31,7 @@ import type {
   HostedMcpAuditWireEntry,
   HostedMcpInboxWireItem,
   HostedMcpTokenSummary,
+  HouseholdSummary,
   SurfaceRead,
 } from './engine/client/http-client';
 import {
@@ -34,7 +40,7 @@ import {
   type HostedMcpInboxItem,
   type InboxMergeResult,
 } from './hosted-mcp-client';
-import { readCachedHouseholdAllergies, type HouseholdVaultPayload } from './household-vault';
+import { openHouseholdVault, type OpenedHouseholdVault } from './household-actions';
 import { markSyncPending, syncNow } from './sync-actions';
 import { getSyncVault, type SyncVault } from './sync-session';
 
@@ -93,69 +99,54 @@ export async function loadHostedMcpState(): Promise<SurfaceRead<HostedMcpState>>
   };
 }
 
+export type PublishAgentViewOutcome =
+  | SurfaceRead<{ includesCheckins: boolean; updatedAt: string }>
+  /** The family vault the person chose from is gone or closed to them. Nothing was published. */
+  | { status: 'household-unavailable' };
+
 /**
  * Builds and publishes the opted-in Agent View projection from on-device state.
- * `includeCheckins` defaults strictly to `false` (ADR-0012).
+ *
+ * The family parts are read fresh from the family vault, and the vault is opened
+ * only when the person turned one of them on. If it does not open, nothing is
+ * published: a copy that silently lacks what somebody just ticked is worse than
+ * a sentence that says so.
+ *
+ * @param input.choice - the switches, each one off unless the person turned it on (ADR-0012).
+ * @param input.household - the family vault `choice.householdId` names, or null for none.
  */
 export async function publishHostedAgentView({
-  includeCheckins = false,
-  householdVault = null,
+  choice,
+  household,
 }: {
-  includeCheckins?: boolean;
-  householdVault?: HouseholdVaultPayload | null;
-}): Promise<SurfaceRead<{ includesCheckins: boolean; updatedAt: string }>> {
+  choice: AgentViewChoice;
+  household: HouseholdSummary | null;
+}): Promise<PublishAgentViewOutcome> {
   const vault = requireVault('publishHostedAgentView');
+  const opened = takesFromHousehold(choice) ? await openChosenHousehold(household) : null;
+  if (opened?.status === 'unavailable') return { status: 'household-unavailable' };
+
   const [backup, goals] = await Promise.all([exportBackup(), getLocalProfileGoals()]);
   const today = todayInTimezone(resolveLocalTimezone(goals));
-  const fromDayKey = shiftDate(today, -30);
-
   const projection = buildAgentViewProjection({
     snapshot: backup.data,
-    fromDayKey,
-    includeCheckins,
+    fromDayKey: shiftDate(today, -30),
+    includeCheckins: choice.includesCheckins,
   });
-
-  const householdAllergies =
-    householdVault !== null
-      ? householdVault.allergyProfiles.map((profile) => ({
-          label: profile.label,
-          isDependent: profile.isDependent,
-          allergens: profile.allergens,
-          reproductiveStatus: profile.reproductiveStatus,
-        }))
-      : readCachedHouseholdAllergies()?.profiles;
-
-  interface PublishedAgentViewPayload {
-    foodLogs: typeof projection.payload.foodLogs;
-    pantryItems: typeof projection.payload.pantryItems;
-    selfExperiments: typeof projection.payload.selfExperiments;
-    bodyCheckins?: typeof projection.payload.bodyCheckins;
-    recipes?: Array<{ id: string; title: string; ingredients: string[]; notes: string | null }>;
-    householdAllergies?: typeof householdAllergies;
-  }
-
-  const payload: PublishedAgentViewPayload = { ...projection.payload };
-  if (householdVault !== null) {
-    payload.pantryItems = householdVault.pantryItems.map((item) => ({
-      name: item.name,
-      amount: item.amount,
-      unit: item.unit,
-    }));
-    payload.recipes = householdVault.recipes.map((recipe) => ({
-      id: recipe.id,
-      title: recipe.title,
-      ingredients: recipe.ingredients,
-      notes: recipe.notes,
-    }));
-  }
-  if (householdAllergies !== undefined) {
-    payload.householdAllergies = householdAllergies;
-  }
 
   return vault.http.putMcpAgentView({
-    payload,
+    payload: buildPublishedPayload({
+      projection: projection.payload,
+      choice,
+      household: opened === null ? null : { id: opened.value.household.id, vault: opened.value.payload },
+    }),
     includesCheckins: projection.includesCheckins,
   });
+}
+
+async function openChosenHousehold(household: HouseholdSummary | null): Promise<SurfaceRead<OpenedHouseholdVault>> {
+  if (household === null) return { status: 'unavailable' };
+  return openHouseholdVault(household);
 }
 
 /** Immediately deletes the server-side Agent View plaintext slice. */

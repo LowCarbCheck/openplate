@@ -22,7 +22,7 @@
  */
 import { useEffect, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BarChart3 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { SETTINGS_INSET_CLASS } from '#app/components/settings/settings-section';
 import { Label } from '#app/components/ui/label';
@@ -67,7 +67,7 @@ export function AnalyticsOptOutToggle(): ReactElement | null {
       {/* The ROW is the target, not the 32px track. */}
       <div className="flex min-h-11 items-center justify-between gap-4">
         <Label htmlFor="analytics-counting" className="flex items-center gap-2 text-sm font-medium">
-          <BarChart3 className="h-5 w-5 text-primary" aria-hidden="true" />
+          <BrandIcon name="chart" className="h-5 w-5 text-primary" />
           {t('preferences.analytics.label')}
         </Label>
         <Switch

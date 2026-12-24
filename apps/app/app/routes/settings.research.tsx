@@ -31,7 +31,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import { Loader2 } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { CONFIG } from '#app/config';
 import { Link } from '#app/components/link';
@@ -112,7 +113,7 @@ export default function SettingsResearch() {
   }, [refresh]);
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       <SettingsSection label={t('research.title')} description={t('research.intro')}>
         {/* The two caveats ride above every list state, including the empty
             one: what a study receives is pseudonymised, and a stable
@@ -121,7 +122,7 @@ export default function SettingsResearch() {
         <p className="text-sm text-muted-foreground">{t('research.caveats.pseudonymised')}</p>
         <p className="text-sm text-muted-foreground">{t('research.caveats.auxiliaryJoin')}</p>
 
-        {state.status === 'loading' && <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />}
+        {state.status === 'loading' && <BrandIcon name="loader" className="h-5 w-5 animate-spin" />}
         {state.status === 'signed-out' && <SignedOutNotice />}
         {state.status === 'unavailable' && <p className="text-sm text-muted-foreground">{t('research.unavailable')}</p>}
         {state.status === 'ready' && (
@@ -234,10 +235,10 @@ function EnrolmentCard({
         <p>
           {enrolment.server === null ?
             t('research.enrolments.neverSent')
-          : t('research.enrolments.lastSent', {
+          : <Figures text={t('research.enrolments.lastSent', {
               at: formatNumericDate(enrolment.server.updatedAt, i18n.language),
               version: enrolment.server.contributionVersion,
-            })
+            })} />
           }
         </p>
       </div>
@@ -260,7 +261,7 @@ function EnrolmentCard({
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button type="button" variant="outline" className="h-11" disabled={isBusy}>
-            {isBusy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+            {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
             {t('research.withdrawal.open')}
           </Button>
         </AlertDialogTrigger>
@@ -338,7 +339,7 @@ function SendWindowSection({ studyAccountId, onSubmitted }: { studyAccountId: nu
         isSubmitting={isSending}
         outcome={outcome}
       />
-      {failure !== null && <p className="text-sm text-destructive">{failure}</p>}
+      {failure !== null && <p className="text-sm text-destructive-ink">{failure}</p>}
     </div>
   );
 }

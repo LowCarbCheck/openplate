@@ -57,7 +57,11 @@ export async function installShiftObserver(page: Page): Promise<void> {
     const shifts: ShiftEntry[] = [];
     Object.defineProperty(window, '__noShiftEntries', { value: shifts });
     const describe = (node: Node | null | undefined): string => {
-      if (!(node instanceof Element)) return node instanceof Node ? '#text' : 'unknown';
+      if (!(node instanceof Element)) {
+        // A bare `#text` names nothing: say which words, and which element holds them.
+        if (!(node instanceof Node)) return 'unknown';
+        return `#text "${(node.textContent ?? '').trim().slice(0, 40)}" in ${node.parentElement?.className ?? ''}`;
+      }
       const slot = node.getAttribute('data-slot');
       const text = (node.textContent ?? '').trim().slice(0, 40);
       return `${node.tagName.toLowerCase()}${node.id ? `#${node.id}` : ''}${slot ? `[${slot}]` : ''} "${text}"`;

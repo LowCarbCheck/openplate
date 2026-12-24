@@ -19,7 +19,7 @@
  * leaves the device except inside the account's own encrypted compartment.
  */
 import { useTranslation } from 'react-i18next';
-import { Fingerprint, Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
@@ -41,7 +41,7 @@ export function ShareIdentityCard({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Fingerprint className="h-5 w-5 text-primary" aria-hidden="true" /> {t('sharing.identity.title')}
+          <BrandIcon name="fingerprint" className="h-5 w-5 text-primary" /> {t('sharing.identity.title')}
         </CardTitle>
         <CardDescription>{t('sharing.identity.description')}</CardDescription>
       </CardHeader>
@@ -50,20 +50,20 @@ export function ShareIdentityCard({
           <>
             <p className="text-sm text-muted-foreground">{t('sharing.identity.none')}</p>
             <Button type="button" className="h-11" disabled={isBusy} onClick={onGenerate}>
-              {isBusy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+              {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
               {t('sharing.identity.generate')}
             </Button>
           </>
         : <>
             <div className="space-y-1">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="font-label text-xs uppercase tracking-wide text-muted-foreground">
                 {t('sharing.identity.fingerprintLabel')}
               </p>
               <p className="font-mono text-lg tracking-widest">{identity.fingerprintDisplay}</p>
               <p className="text-xs text-muted-foreground">{t('sharing.identity.readAloud')}</p>
             </div>
             <div className="space-y-1">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="font-label text-xs uppercase tracking-wide text-muted-foreground">
                 {t('sharing.identity.publicKeyLabel')}
               </p>
               <p className="break-all font-mono text-xs text-muted-foreground">{identity.publicKeyBase64}</p>

@@ -13,7 +13,7 @@ recipes here instead of inventing new ones.
 
 M243 pulled the family resemblance much closer, and it is worth naming both halves.
 
-**Kept from LCC:** a monospace body voice, graph paper behind the hero, flat cards with a hairline,
+**Kept from LCC:** a monospace structure voice (titles, labels and figures), graph paper behind the hero, flat cards with a hairline,
 a grey section label, and an accent spent a countable number of times per screen. M243 spec 03 also
 kept a five-step radius ladder from LCC; the operator retired it on 2026-09-22 for square corners
 everywhere, see §5.
@@ -28,10 +28,12 @@ pre-M243 look.
 Inter, bumped the dominant card radius to `rounded-2xl`, tinted the chrome with the brand hue, and
 set every card title in the display serif over a wide-tracked teal label. The operator read that on
 a phone, called the result generic and AI generated, and asked for lowcarbcheck.org's design
-instead. That is the whole reason: a taste call by the person who owns the product, not a
-measurement. Anyone proposing Inter bodies, one radius or serif card titles again is proposing to
-reverse that decision and owes an argument of the same kind. The seams are cheap on purpose: the
-body face is one line (`--font-body` in `app/app.css`) and every number the tests read is one file
+instead. M243 then set the whole app in Victor Mono. On 2026-12-23 the operator chose again: Inter
+for reading text, and Victor Mono kept for titles, labels, figures, the wordmark and code. The
+radius and the serif stay gone. Each of these was a taste call by the person who owns the product,
+not a measurement. Anyone proposing one face for everything, a radius or serif card titles is
+proposing to reverse that decision and owes an argument of the same kind. The seams are cheap on
+purpose: each face is a role in `app/app.css` and every number the tests read is one file
 (`tests/design-contract.ts`).
 
 ---
@@ -73,11 +75,15 @@ per-token rationale comments.
 | `--card`               | `192 50% 98.5%`            | `192 18% 10%`              | card surfaces                 |
 | `--muted` / `--accent` | `192 26% 93%`              | `192 16% 15%`              | hover surfaces, subdued fills |
 | `--muted-foreground`   | `197 14% 38%`              | `190 12% 68%`              | secondary text (6:1 / 8.7:1)  |
-| `--border` / `--input` | `192 22% 85%`              | `192 16% 17%`              | hairlines                     |
+| `--border`             | `192 22% 85%`              | `192 16% 19%`              | hairlines (1.3:1 on a card)   |
+| `--input`              | `192 12% 53%`              | `192 10% 41%`              | the edge of a field (3:1)     |
+| `--sidebar`            | `192 28% 87%`              | `192 18% 14.5%`            | the menu surface              |
+| `--sidebar-accent`     | `192 50% 98.5%`            | `192 18% 25%`              | a row or tile lifted off it   |
 | `--primary`            | `179 92% 25%`              | `172 70% 52%`              | CTAs, links, active nav       |
 | `--primary-foreground` | `192 50% 98.5%`            | `187 90% 8%`               | text on primary               |
 | `--destructive`        | `0 72% 45%`                | `0 70% 45%`                | delete/disconnect             |
 | `--destructive-foreground` | `192 50% 98.5%`        | `180 12% 97%`              | text on destructive           |
+| `--destructive-ink`    | `0 72% 42%`                | `2 88% 73%`                | red words on a card or page   |
 | `--ring`               | same as `--primary`        | same as `--primary`        | focus rings                   |
 | `--accent-amber`       | `32 94% 31%` ochre         | `38 94% 62%`               | "over goal" text + ring arc   |
 | `--macro-carbs`        | `181 93% 32%`              | `172 70% 52%`              | ratio-bar fill / legend rule  |
@@ -136,8 +142,8 @@ screen's ceiling in §6:
 
 | Surface | Treatment |
 | --- | --- |
-| Section labels (meal groups, chip rows, search-result groups, drill-down blocks) | `<SectionEyebrow>`, and it is NOT brand-carrying any more: `text-xs font-semibold uppercase tracking-wide text-muted-foreground`, optional `trailingRule` hairline at `bg-border`. Exported as `SECTION_EYEBROW_CLASS` for the one inline copy (`fast-strip.tsx`). |
-| Card titles, app-wide                                                            | `text-lg font-semibold tracking-tight` in the body face, the `CardTitle` default with no per-card override. No serif, see §4.                                                                                                                                      |
+| Section labels (meal groups, chip rows, search-result groups, drill-down blocks) | `<SectionEyebrow>`, and it is NOT brand-carrying any more: `font-label text-xs font-semibold uppercase tracking-wide text-muted-foreground`, optional `trailingRule` hairline at `bg-border`. Exported as `SECTION_EYEBROW_CLASS` for the one inline copy (`fast-strip.tsx`). |
+| Card titles, app-wide                                                            | `font-title text-lg font-semibold tracking-tight`, the `CardTitle` default with no per-card override. No serif, see §4.                                                                                                                                      |
 | The wordmark in the header kicker                                                | `text-primary` on `<Wordmark>`, the product's own name.                                                                                                                                                                                                            |
 | Active bottom-nav tab                                                            | `bg-primary/5` + `text-primary` + a `after:` top rule at `bg-primary`. Three cues, so it never depends on hue alone.                                                                                                                                               |
 | The one primary action per screen                                                | the default filled `Button`. One per screen, and a secondary action is never a second filled button.                                                                                                                                                               |
@@ -193,53 +199,65 @@ and the class-recipe maps. Never inline the thresholds elsewhere. Apply wherever
 renders: curated match cards, per-food draft cards, food-log entries. Dot indicator variant:
 `h-2 w-2 rounded-full bg-green-500|yellow-400|red-500`.
 
+The green steps are not Tailwind's. `app/app.css` redefines `--color-green-*` as a quieter green at hue
+156 to 166, so a "low" tag sits beside the teal without shouting over it.
+
 ---
 
 ## 4. Typography
 
-**A screen asks for a ROLE, never for a face.** Three roles are declared in the `@theme` block of
-`app/app.css`, and they are the only names a component may use. A taste reversal is then one line
-there instead of a sweep of the tree.
+**A screen asks for a ROLE, never for a face.** The roles are declared in the `@theme` block of
+`app/app.css`. A taste reversal is then one line there instead of a sweep of the tree. Two faces are
+split by what the text is for (operator, 2026-12-23): Inter is read, Victor Mono is structure.
 
-| Role | Declares | Utility | Who asks for it |
+| Role | Token | Face | What it draws |
 | --- | --- | --- | --- |
-| `--font-body` | `'Victor Mono Variable', 'Victor Mono Fallback', 'Inter Variable', ui-monospace, monospace` | `font-body` | `<body>`, so the whole app |
-| `--font-prose` | `'Inter Variable', sans-serif` | `font-prose` | `.prose` and the four legal pages |
-| `--font-brand` | `'Victor Mono Variable', 'Victor Mono Fallback', ui-monospace, monospace` | `font-display` | the `Wordmark` component, and nothing else |
+| body | `--font-body` (`font-body`, on `<body>`) | Inter | paragraphs, descriptions, helper text, inputs and their labels, meal and food names, list rows, buttons, dialog text, alerts, settings rows, nav items |
+| prose | `--font-prose` (`font-prose`) | Inter | `.prose` and the legal pages |
+| sans | `--font-sans` (`font-sans`) | Inter | Tailwind's own name, to opt out of a mono role |
+| title | `--font-title` (`font-title`) | Victor Mono | h1 to h3 (a base rule), `CardTitle`, the header page title |
+| label | `--font-label` (`font-label`) | Victor Mono | section eyebrows, small uppercase labels, `th` (a base rule), `Badge` |
+| mono | `--font-mono` (`font-mono`) | Victor Mono | every figure (with `tabular-nums`), code, URLs, tokens |
+| brand | `--font-brand`, and its alias `--font-display` (`font-display`) | Victor Mono | the `Wordmark` component, and nothing else |
 
-Three more `--font-*` names sit in the same block and are NOT roles. `--font-sans` and `--font-mono`
-are Tailwind's own variable names, read by the `font-sans` and `font-mono` utilities; they still
-declare Inter and Victor Mono, which is how a one-off technical string can name a FACE, and no
-component in this app should need to. `--font-display` is an alias for `var(--font-brand)`, and it
-exists only so the Tailwind utility of that name resolves to the brand role.
+The stacks, as `app/app.css` writes them:
+
+- Inter (body, prose, sans): `'Inter Variable', 'Inter Fallback', sans-serif`
+- Victor Mono (title, label, mono, brand): `'Victor Mono Variable', 'Victor Mono Fallback', ui-monospace, monospace`
+
 `tests/unit/design-md-in-sync.test.ts` fails if a `--font-*` name is added to the `@theme` block and
-this document does not learn it.
+this document does not learn it. `tests/unit/font-roles.test.ts` holds who asks for which role.
 
-- **Body face: Victor Mono Variable (M243 spec 01).** The monospace voice is the single largest
-  piece of the lowcarbcheck resemblance. Inter Variable sits behind it in the stack for a glyph
-  Victor Mono lacks, then the device's own monospace.
-- **The swap to Victor Mono moves nothing (M256 spec 03).** A page painted before the Victor Mono
-  file arrives is painted in `Victor Mono Fallback`, which sits between Victor Mono and Inter in the
-  body and brand stacks. It is a `@font-face` in `app/app.css` over a fixed-width face the device
-  already has (Courier New, Liberation Mono, Cousine and a few more), with `size-adjust` and
-  line-metric overrides computed from both font files, so every glyph is as wide as Victor Mono's
-  and a line wraps at the same character in both faces. `root.tsx` also preloads the `latin` file
-  every page needs. A narrower first face once wrapped a card description on the swap and pushed
-  the card's content down 20 px. `tests/e2e/font-swap-moves-nothing.spec.ts` holds the file back
-  and requires a layout-shift total of 0. A new font file or a new face in a stack needs the same
+- **Reading text is Inter.** A monospace paragraph at 16px in a 358px column measures about 35
+  characters per line, below the readable floor. A sentence that holds a number stays in Inter. The
+  figure inside it takes a mono span, which the `Figures` component (`app/components/figures.tsx`)
+  draws: `<Figures text={t('...')} />` around the finished sentence. The span has no line height of
+  its own, so a sentence with a figure is as tall as one without. It is one weight heavier than the
+  words around it (`.figure-inline` in `app/app.css`), because Victor Mono draws the thinner stroke.
+- **A field that takes a number shows it in Victor Mono.** A base rule in `app/app.css` reads
+  `inputmode="numeric"`, `inputmode="decimal"` and `type="number"`, so no field asks for it. The
+  placeholder stays Inter.
+- **Structure is Victor Mono, and nothing else is.** It carries the resemblance to lowcarbcheck.
+  A button, an input, a label of a field and a description never ask for a mono role.
+- **A font swap moves nothing (M256 spec 03).** A page painted before a font file arrives is painted
+  in the next face of the stack. Each face has a matched local fallback, declared as `@font-face` in
+  `app/app.css` with `size-adjust` and line-metric overrides computed from the font files.
+  `Victor Mono Fallback` is a fixed-width face the device already has, so every glyph is as wide as
+  Victor Mono's. `Inter Fallback` is a proportional face (Arial, Liberation Sans, Roboto and others):
+  its line box matches exactly and its line width closely. `root.tsx` preloads the `latin` file of
+  both, Inter first. A narrower first face once wrapped a card description on the swap and pushed
+  the card's content down 20 px. `tests/e2e/font-swap-moves-nothing.spec.ts` holds both files back
+  and requires that no box moves. A word may drift by a few pixels along its own line, because no
+  fallback has the width of every Inter letter. A new font file or a new face in a stack needs the same
   treatment: a matched local fallback, and that check. Ligatures are off app-wide
   (`font-variant-ligatures: none` on `body`): Victor Mono joins `->` and `<=` into one glyph, and
   people type exactly those into food names.
-- **Long-form reading stays in Inter**, through the `prose` role. A monospace paragraph at 16px in
-  a 358px column measures about 35 characters per line, below the readable floor, and the German
-  terms page grows by 27 percent. lowcarbcheck.org does the same from the other side: seven of its
-  densest route containers opt back into the sans face.
 - **The wordmark is thin, in two colours, and it is one component.** The word "openplate" is set
   in the brand role (`--font-brand`, reached through `font-display`) by the `Wordmark` component and
   nowhere else. The recipe was decided by the operator on 2026-09-21, after judging it against the
   real fonts: Victor Mono at its lowest weight, 100, tracking `-0.03em`, "open" in brand teal and
   "plate" in the ink of the place it sits in. It was Fraunces, a display serif, from M129 until then.
-  The role still names the same Victor Mono the body uses, so the wordmark is told apart by weight
+  The role names the same Victor Mono the titles use, so the wordmark is told apart by weight
   and colour and no longer by a face of its own. It stays a role so that changing the face of the
   name is one line, and `tests/unit/wordmark-brand-role.test.ts` fails if the class appears anywhere
   else under `app/`. Monospace helps here: every letter is 0.6em wide at every weight, so Thin and
@@ -250,9 +268,8 @@ this document does not learn it.
   `tests/e2e/wordmark.spec.ts` measures it on a real page to within a pixel. The phone header's
   kicker and the landing heading have no mark beside them and do not take it.
 - **Never the brand role on a live figure.** It is weight 100, a hairline, and it belongs to a name.
-  **Keep `tabular-nums`** on every number that changes as you use the app (ring stat, macro grid,
-  gap rows, entry rows). Victor Mono is tabular by construction, so the class is redundant today; it
-  is what makes a rollback to a proportional body face safe.
+  **A figure is always `font-mono tabular-nums`** (ring stat, macro grid, gap rows, entry rows). The
+  body is proportional, so a figure without both classes does not line up in a column.
 - Fonts are **self-hosted**, Inter and Victor Mono via `@fontsource-variable/*` imports in
   `root.tsx`. There is no other font file: the 67 KB Fraunces file went with the serif. Never a Google Fonts CDN `<link>`
   (openplate is privacy-first and self-hosted, no third-party font beacons).
@@ -277,18 +294,17 @@ this document does not learn it.
     it on a device that has data, which the empty-state read in `lcc-lineage-labels.spec.ts` never saw.
   - Body: `text-sm` (default) / `text-base`
   - Meta/labels/badges: `text-xs`; muted meta: `text-xs text-muted-foreground`
-- **A card reads in tiers, and each tier looks different, not just a little smaller.** In one face
-  at three nearby sizes, size alone does not separate a label from prose, so the tiers also differ
+- **A card reads in tiers, and each tier looks different, not just a little smaller.** At three
+  nearby sizes, size alone does not separate a label from prose, so the tiers also differ
   in case, weight and grey: a title (18px, semibold, ink), a description or note (14px or 12px,
   muted, sentence case), a label (12px, semibold, muted, UPPERCASE: the section label recipe) and
-  a figure (20px, semibold, `tabular-nums`, ink). A stat is a label over a figure with an optional
+  a figure (20px, semibold, `font-mono tabular-nums`, ink). A stat is a label over a figure with an optional
   note under it, and that is `StatTile` (`app/components/trends/stat-tile.tsx`): the weight card,
   the range summary and the fasting stats all use the same label. **A stat tile holds a figure,
   never a sentence.** A stat that has no figure yet gets no tile, and one quiet line under the row
   says why. A filter group is named by the same section label, from the legend it already had.
 - Emphasis weight is `font-semibold`; `strong/b` renders 700.
-- Numbers in macro grids are the body face, which is now genuinely the mono font. Keep
-  `tabular-nums` where columns of numbers stack.
+- Numbers in macro grids are in the mono role: `font-mono tabular-nums`.
 
 ---
 
@@ -333,9 +349,12 @@ call moves and passes vacuously the day it moves and nobody notices.
   by §11 and four of them still exist, see §11. §2's hover row is the same recipe for rows and
   chips. Hover is invisible on a phone and under headless Chromium, so a layout or colour claim
   may never depend on it.)
-- Page container: `mx-auto max-w-3xl px-4 sm:px-6` for the app's focused single-column pages
-  (openplate is narrower than LCC's `max-w-7xl` content site — keep it).
+- Page container: `mx-auto max-w-3xl px-4 sm:px-6` for the public pages. A page inside the app is one
+  column of `max-w-2xl` (see _Column width_ in section 6).
 - Vertical rhythm: `space-y-6` between page sections, `space-y-4` within cards, `gap-2` label→input.
+- Two paddings, by what the box holds. A `Card` pads 24px: it carries a title and figures to read. A
+  settings inset (`SETTINGS_INSET_CLASS`) pads 16px: it carries rows, fields and code, which need the
+  width on a phone. The label over either one starts at the edge of the box.
 
 ---
 
@@ -386,8 +405,57 @@ screen painting a grid, with a second-hero control that must break both that cla
 
 ## 6. Component recipes
 
+**Icons.** The line icons come from `openplate-brand`, installed by `pnpm sync:brand-icons` into
+`app/components/brand-icons.tsx`. A screen draws `<BrandIcon name="..." />`. The set is a 24 grid with
+a stroke of 2, in `currentColor`. There is no `lucide-react` and no second icon library. An icon is
+never edited by hand here: change it in the brand repository and sync.
+
+**The parts a page is built from** (2026-12-23). A new screen takes these before it draws its own:
+
+- `PageIntro`: the first block of a sub page. The page's icon on graph paper, then one or two
+  sentences that say what the page is for.
+- `IconTile`: a 36 px square with a hairline and one icon. It opens a settings row, a door and a
+  list row. The icon is ink, never teal, so a page of rows spends none of the accent.
+- `ScreenDoor` (`app/routes/dashboard.tsx`): a card that opens another screen: tile, title, one line,
+  arrow. Two stand side by side from 640 px.
+- `EmptyPanel`: a dashed `.surface-brand-soft` panel with an icon and one sentence, where a list has
+  nothing yet.
+- `ChoiceChip`, and `choiceChipClass` (`app/lib/choice-class.ts`) for a label or a button that is not
+  one: one option in a set. **A picked option is INK, never teal.** Teal is the next thing to press,
+  and a teal chip beside a teal button asked for two presses at once. An option that is not picked
+  has the page colour and an edge stronger than a hairline. `Button` has the same look as its
+  `picked` variant.
+- A two to four way switch in a frame (kcal or g, Insights tabs, range, start now or later): the
+  active option is INK, the page colour on `--foreground`. Never an outline, which reads as focus.
+
+**Fields.** An input, a select and a text area have the card's own ground and a `--input` edge, which
+is 3:1 on the card in both themes. A hairline is a divider, not the edge of a thing to type in.
+
+**A list of editable lines** (the pantry) is ONE card with hairlines between the lines, never a card a
+line. The column names stand once at the top from `sm`. On a phone they are the hint in an empty
+field, and every field keeps its own label for a screen reader.
+
+**Marks that are not only a colour.** In the seven day strip an over-goal day is a square and an
+under-goal day a circle. An empty day in the streak grid has a ring. The weekday names above them use
+the label role. The dots on the quick-add chips have a key below them with the three limits.
+
+**Insights has no doors.** Its first tab shows figures. The other tabs are the way to the rest, so no
+card on it only repeats a tab.
+
+**Column width.** Every page is one column of `max-w-2xl`. Two pages are wide from 1280 px, the
+dashboard and Insights, at `max-w-6xl`. The date bar and the Back link start on the same line as the
+page below them. A page of `max-w-3xl` sets `isWideColumn` in its route handle, so its Back link
+follows. The dashboard puts the day on the left and the streak, the
+week and the weight on the right.
+
 **Buttons** — shadcn variants as shipped, with `default` now teal via `--primary`. Sizes unchanged.
-Pending state (see §7) is built into `SubmitButton`.
+Pending state (see §7) is built into `SubmitButton`. A disabled primary button is grey with words that
+still read, not faded teal. `destructive-outline` opens something that cannot be taken back (dissolve
+a household, revoke a token); the filled `destructive` is the last step, in the dialog. Red WORDS use
+`text-destructive-ink`: the fill's red measures 2.9:1 on a dark card.
+
+**A secret on the page.** A token opens as dots with a Show button beside it, in its own box and in
+every block that carries it. The copy button always takes the real one.
 
 **The teal budget, counted per screen (M243 spec 05b).** "Use the accent sparingly" has never
 stopped a single teal icon from being added, because no one addition is the one that breaks the
@@ -434,7 +502,7 @@ polychrome pastel chips were considered and refused.
 `FoodItem`:
 
 - Thumbnail `h-16 w-16 object-cover bg-muted`, `loading="lazy"`; container clips
-  (`overflow-hidden`). (The shipped rows still say `bg-zinc-100 dark:bg-zinc-900` here, see §11.)
+  (`overflow-hidden`).
 - Title `text-sm font-medium truncate`; source label `text-xs font-medium text-muted-foreground`.
 - Net-carb badge colored by §3; macro summary `text-xs text-muted-foreground`.
 - Outbound link `text-xs text-primary hover:underline underline-offset-4`.
@@ -471,6 +539,20 @@ with `aria-current` and the primary tint, and More is lit on those pages, the se
 included. Plan and Administration are not in it: on a phone they live in the avatar menu, which
 also keeps its Settings row.
 
+**The main menu has a surface of its own** (operator, 2026-12-24: "the background is the same as the
+main wrappers making it hard to read"). The desktop sidebar, the More sheet and the avatar menu stand
+on `--sidebar`, a deeper panel in the light theme and a raised one in the dark theme. A tile, the
+current sidebar row and a focused menu item are lifted off it with `--sidebar-accent`. Wrap such a
+panel in `.surface-menu`, which gives the shared pieces inside it (teal, quiet words, separators,
+hover) values picked for this ground. The scrim behind a sheet is black at 60 percent.
+`tests/unit/menu-surface-contrast.test.ts` holds the step between page, panel and tile at 1.2:1 and
+the words at AA or better; `tests/e2e/main-menu-surface.spec.ts` reads the painted colours.
+
+**The menu ends in two quiet links.** The project site and the source code stand under Settings in the
+sidebar and under the tiles in the More sheet: `text-xs`, muted, a line icon and the name, no fill and
+no border, in a 44 px target on a phone. On the collapsed rail they are two icons with a tooltip. One
+list, `useProjectLinks`, feeds both menus.
+
 **Two doors, one sheet.** The bar's More tab and the brand mark at the top left of the header open
 the same sheet, one instance held by `MoreSheetProvider` in `more-sheet.tsx`, and it rises from the
 bottom whichever door was tapped. Each door is a button that announces the dialog
@@ -495,16 +577,14 @@ pantry names it "Photo", because it photographs a shelf, not a plate. The strip 
 the diary's side-by-side empty states it stays inside its 288 px. `tests/e2e/strip-photo-button.spec.ts`
 checks it, the label in six languages at 360 px.
 
-**The mark wears the More dots** (M260). A 16 px round badge on the mark's bottom right corner
-draws `Ellipsis`, the More tab's glyph, in muted ink on the page background with a hairline, never
-in the brand colour. It is absolutely placed inside the mark's 44 px button and hidden from
-assistive tech, so the header does not move. `tests/e2e/mark-opens-more.spec.ts` checks it.
+**The mark is the clean logo.** It carries no badge and no dots. The small round badge of M260 is gone
+(operator, 2026-12-24: "awkward with the 3 dots"); the More tab is the door that says what it is.
+`tests/e2e/mark-opens-more.spec.ts` checks it.
 
 **Macro shares.** A macro share is by calories by default (protein and carbs at 4 kcal per gram, fat
 at 9, fibre not a segment), in the diary's "What you ate", the Insights "An average day" and "Where
 your calories come from". A two-option control (`MacroBasisToggle`, "kcal" and "g", both one fixed
-width, the active one in a 2 px foreground border and never teal, which would break `/trends`'
-ceiling) sits on the same row as the block title and switches the share to grams; the choice is a
+width, the active one filled with ink and never teal, which would break `/trends`' ceiling) sits on the same row as the block title and switches the share to grams; the choice is a
 device preference (`openplate:macro-share-basis`) that an erase keeps. The grid keeps its four cells
 in both modes, and in calorie mode the fibre cell is `invisible`, so switching moves nothing.
 
@@ -591,7 +671,7 @@ keys at 44px, instead of cutting the version number off the end.
 ## 8. Imagery
 
 - Food/plate images: `aspect-video` in cards (`object-cover`), square corners via container clip,
-  placeholder backdrop `bg-zinc-100 dark:bg-zinc-900`. Thumbnails at `h-12`–`h-16`, no radius.
+  placeholder backdrop `bg-muted`. Thumbnails at `h-12` to `h-16`, no radius.
 - The plate-photo preview (pre-upload) uses the same aspect-video card treatment; during
   identification it gets a `backdrop-blur` overlay with spinner + staged copy.
 - Plate photos are **never persisted** — previews are client-side object URLs, revoked on change.
@@ -657,18 +737,10 @@ calorie hero.
   paint the hero, the empty panel and the landing backdrop, and none of them paints the brand hue.
 - No `text-teal-*`/`bg-emerald-*`/`bg-zinc-*` literals in app code: every brand, macro and neutral
   value is a token. Colour literals belong in `app/app.css` and nowhere else.
-  **This rule is not yet true of the tree, and M243 did not fix it.** A source scan of
-  `app/**/*.{ts,tsx}` today finds about fifty zinc, teal and emerald classes across seven files.
-  The one this document used to teach is still live in three of them: `hover:border-teal-300`
-  with `dark:hover:border-teal-600` in `app/components/carb-basis-field.tsx`,
-  `app/components/add/search-result-row.tsx` and `app/routes/diary.entry.$id.tsx` (twice), which
-  is the exact pair §5's hover recipe replaces. The rest are `bg-zinc-100`, `dark:bg-zinc-800` and
-  their siblings on thumbnails and code samples, plus the emerald marks on the OpenRouter and AI
-  settings screens. Do not widen that set, and do not read this bullet as a claim that the tree
-  obeys it. `tests/unit/design-tokens.test.ts` enforces the ban for the amber family only, for the
-  stated reason that amber is the one hue whose literal is an accessibility regression rather than
-  a stylistic slip; widening the guard to the whole palette is a separate sweep, and a test that
-  failed on day one would just be deleted.
+  `tests/unit/design-tokens.test.ts` fails on the amber, neutral, teal and emerald families. It does
+  not cover green, yellow and red: `app/utils/carb-status.ts` owns those for the carb status, and
+  about twenty files still write one for a success or an error line. New code takes `destructive-ink`
+  or the carb status recipe. The urine colours on the check-in screen are samples, not interface.
 - No `font-display` or `font-brand` outside `app/components/wordmark.tsx`. The brand role is the
   product's name and nothing else (§4), and `tests/unit/wordmark-brand-role.test.ts` fails the
   build for any other file that writes either token.

@@ -271,7 +271,7 @@ test('a photographed shelf becomes a pantry, a recipe and one logged entry', asy
   // raised launcher, which photographs a plate for `/add/photo`. Scoping to
   // the page's own column picks the pantry's, since the tab bar is not in it.
   await page
-    .locator('main div.max-w-xl input[type="file"][capture]')
+    .locator('main [data-slot="pantry-page"] input[type="file"][capture]')
     .setInputFiles({ name: 'shelf.png', mimeType: 'image/png', buffer: PIXEL_PNG });
 
   await expect(page.getByText(EN.pantry.review.title)).toBeVisible();

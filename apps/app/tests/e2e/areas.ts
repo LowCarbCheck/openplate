@@ -132,6 +132,7 @@ export const PATH_RULES: ReadonlyArray<PathRule> = [
   },
   { pattern: /^app\/components\/(offline-banner|update-ribbon|whats-new-card)\b/, area: 'offline-and-updates' },
   { pattern: /^app\/components\/(wordmark)\b/, area: 'brand-and-lineage' },
+  { pattern: /^app\/components\/mcp\//, area: 'settings' },
   { pattern: /^app\/components\/(content-article)\b/, area: 'content-and-legal' },
   { pattern: /^app\/components\/(allergen-fields|eating-style-picker)\b/, area: 'onboarding' },
   { pattern: /^app\/components\/(sync-setup-flow|backup-nudge|oauth-connect|photo-cache-card)/, area: 'settings' },
@@ -158,6 +159,8 @@ export const PATH_RULES: ReadonlyArray<PathRule> = [
   { pattern: /^app\/lib\/(moved\/|update-|bundle-freshness|whats-new|service-worker)/, area: 'offline-and-updates' },
   { pattern: /^app\/lib\/(trend-|adherence-|insights-|range-summary|rolling-average|slot-stats|pattern-|self-experiments|ai-digest)/, area: 'insights' },
   { pattern: /^app\/lib\/(scan-|intake-|photo-|plate-photo|pantry-|recipe-|camera-capture-|label-check)/, area: 'scan' },
+  // The steps and the text to paste are drawn on /settings/mcp; the rest of the folder answers HTTP.
+  { pattern: /^app\/lib\/mcp\/agent-setup\.ts$/, area: 'settings' },
   { pattern: /^app\/lib\/mcp\//, area: 'none' },
   { pattern: /^app\/lib\/(onboarding|eating-style)/, area: 'onboarding' },
   { pattern: /^app\/lib\/(join-|sign-in-flow|turnstile)/, area: 'accounts-and-sign-in' },

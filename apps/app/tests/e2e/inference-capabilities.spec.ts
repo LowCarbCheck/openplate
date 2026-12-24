@@ -417,7 +417,7 @@ test('a server that reads photos and not words keeps the camera and loses only t
 async function storeOneShelfItem(page: Page): Promise<void> {
   await page.goto('/pantry');
   await page
-    .locator('main div.max-w-xl input[type="file"][capture]')
+    .locator('main [data-slot="pantry-page"] input[type="file"][capture]')
     .setInputFiles({ name: 'shelf.png', mimeType: 'image/png', buffer: PIXEL_PNG });
   await expect(page.getByText(EN.pantry.review.title)).toBeVisible();
   await page.getByRole('button', { name: EN.pantry.review.confirm }).click();

@@ -13,6 +13,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import { displayFoodName } from '#app/lib/food-name';
+import { Figures } from '#app/components/figures';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
 import type { SlotFood } from '#app/lib/slot-stats';
 import type { MealType } from '#types/enums';
@@ -49,8 +50,8 @@ export function UsualSlotFoodsCard({ slot, foods }: { slot: MealType; foods: rea
             {foods.map((food) => (
               <li key={food.key} data-slot="usual-slot-food" className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="min-w-0 truncate">{displayFoodName(food, i18n.language)}</span>
-                <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                  {t('trends.meals.usual.timesLogged', { count: food.logCount })}
+                <span className="shrink-0 text-xs text-muted-foreground">
+                  <Figures text={t('trends.meals.usual.timesLogged', { count: food.logCount })} />
                 </span>
               </li>
             ))}

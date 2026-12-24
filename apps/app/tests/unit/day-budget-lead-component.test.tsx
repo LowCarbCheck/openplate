@@ -193,11 +193,11 @@ describe("the lead's colour", () => {
   it('wears the brand and a check mark once a floor is reached, and never amber', () => {
     const met = renderLead({ protein: 82, mainGoal: 'protein', entryCount: 5 });
     assert.match(met, /data-slot="budget-lead-figure" class="[^"]*text-primary/);
-    assert.match(met, /lucide-check/, 'the reached state is colour alone');
+    assert.match(met, /data-icon="check"/, 'the reached state is colour alone');
     assert.doesNotMatch(met, /accent-amber/);
     // CONTROL: still under the floor, no check mark.
     const needed = renderLead({ protein: 54, mainGoal: 'protein', entryCount: 3 });
-    assert.doesNotMatch(needed, /lucide-check/);
+    assert.doesNotMatch(needed, /data-icon="check"/);
   });
 
   it('wears no thick left border, anywhere in the lead or the ledger', () => {

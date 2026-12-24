@@ -42,7 +42,7 @@ export const DATA_ROW_CLASS = 'flex items-center gap-2 bg-muted/40 p-3';
 export const DATA_ROW_LABEL_CLASS = 'text-sm font-medium text-muted-foreground';
 
 /** Its figure, pushed to the end and lined up digit under digit. */
-export const DATA_ROW_VALUE_CLASS = 'ml-auto text-sm font-semibold tabular-nums';
+export const DATA_ROW_VALUE_CLASS = 'ml-auto text-sm font-semibold font-mono tabular-nums';
 
 /** Its status dot, which carries the colour the row is allowed to have. */
 export const DATA_ROW_DOT_CLASS = 'size-4 shrink-0 rounded-full';
@@ -56,7 +56,7 @@ export const DATA_ROW_DOT_CLASS = 'size-4 shrink-0 rounded-full';
  * budget on a screen is the active tab, the one primary action and the links
  * (DESIGN.md section 6), and spending it on arithmetic leaves nothing to point
  * at what a person should actually do. Callers add their own `text-xs`,
- * `font-medium` and `tabular-nums`; the size and the weight are the caller's
- * business, the fill and the ink are not.
+ * `font-medium` and `font-mono tabular-nums`; the size and the weight are the
+ * caller's business, the fill and the ink are not.
  */
 export const CHIP_NEUTRAL = 'bg-muted px-2 py-0.5 text-foreground';

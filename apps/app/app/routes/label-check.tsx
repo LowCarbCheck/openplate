@@ -15,9 +15,12 @@ import { useState, type FormEvent, type ReactElement } from 'react';
 import { useRevalidator } from 'react-router';
 import type { Route } from './+types/label-check';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Info, Plus, X } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
+import { ChoiceChip } from '#app/components/choice-chip';
+import { IconTile } from '#app/components/icon-tile';
 import { Link } from '#app/components/link';
+import { PageIntro } from '#app/components/page-intro';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
@@ -125,14 +128,28 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
 
   return (
     <div data-slot="label-check-page" className="mx-auto max-w-2xl space-y-6">
+      <PageIntro icon="label-check">
+        <p>{t('labelCheck.subtitle')}</p>
+      </PageIntro>
+
       <Card>
-        <CardHeader>
-          <CardTitle>{t('labelCheck.title')}</CardTitle>
-          <CardDescription>{t('labelCheck.subtitle')}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 pt-6">
           <div className="space-y-1.5">
-            <Label htmlFor="label-ingredients">{t('labelCheck.inputLabel')}</Label>
+            {/* The clear control shares the label's row and only hides, so typing
+                the first letter moves nothing. */}
+            <div className="flex min-h-9 items-center justify-between gap-3">
+              <Label htmlFor="label-ingredients">{t('labelCheck.inputLabel')}</Label>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className={cn('-mr-3 text-muted-foreground', !hasText && 'invisible')}
+                onClick={() => setIngredientsText('')}
+              >
+                <BrandIcon name="close" className="size-4" />
+                {t('labelCheck.clear')}
+              </Button>
+            </div>
             <textarea
               id="label-ingredients"
               data-slot="label-ingredients-input"
@@ -140,20 +157,8 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
               value={ingredientsText}
               placeholder={t('labelCheck.inputPlaceholder')}
               onChange={(event) => setIngredientsText(event.target.value)}
-              className="flex w-full border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex w-full border border-input bg-transparent px-3 py-2.5 text-base leading-relaxed dark:bg-muted/40 text-foreground md:text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
-          </div>
-
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={!hasText}
-              onClick={() => setIngredientsText('')}
-            >
-              {t('labelCheck.clear')}
-            </Button>
           </div>
 
           {/* Reserved min-height box prevents layout shift when switching between idle, found, and none-found states. */}
@@ -161,21 +166,26 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
             data-slot="label-check-verdict"
             aria-live="polite"
             className={cn(
-              'min-h-[120px] border p-4',
+              'flex min-h-[96px] flex-col justify-center border p-4',
               verdict === null && 'border-border bg-muted/30',
               verdict?.kind === 'found' && 'border-destructive/50 bg-destructive/5',
               verdict?.kind === 'none_found_unchecked' && 'border-border bg-muted/40',
             )}
           >
-            {verdict === null && <p className="text-sm text-muted-foreground">{t('labelCheck.idleNotice')}</p>}
+            {verdict === null && (
+              <div className="flex items-center gap-3.5">
+                <IconTile name="label-check" size="md" className="bg-background" />
+                <p className="text-sm leading-relaxed text-muted-foreground">{t('labelCheck.idleNotice')}</p>
+              </div>
+            )}
 
             {verdict?.kind === 'found' && (
               <div className="space-y-2">
-                <p className="flex items-center gap-2 text-sm font-semibold text-destructive">
-                  <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <p className="flex items-center gap-2 text-sm font-semibold text-destructive-ink">
+                  <BrandIcon name="alert" className="h-4 w-4 shrink-0" />
                   {t('labelCheck.foundHeading')}
                 </p>
-                <ul className="list-disc space-y-1 pl-5 text-sm text-foreground">
+                <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-foreground">
                   {verdict.matches.map((match) => (
                     <li key={`${match.source}-${match.memberLabel ?? 'self'}-${match.rule}-${match.matchedTerm}`}>
                       {match.memberLabel !== null ? `${match.memberLabel}: ` : ''}
@@ -187,16 +197,14 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
             )}
 
             {verdict?.kind === 'none_found_unchecked' && (
-              <div className="space-y-1.5">
-                <p className="flex items-center gap-2 text-sm font-medium text-foreground">
-                  <Info className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  {t('labelCheck.noneFoundNotice')}
-                </p>
-              </div>
+              <p className="flex items-start gap-2 text-sm font-medium leading-relaxed text-foreground">
+                <BrandIcon name="info" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                {t('labelCheck.noneFoundNotice')}
+              </p>
             )}
           </div>
 
-          <p className="text-xs text-muted-foreground">{t('labelCheck.disclaimer')}</p>
+          <p className="text-xs leading-relaxed text-muted-foreground">{t('labelCheck.disclaimer')}</p>
         </CardContent>
       </Card>
 
@@ -206,14 +214,16 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
           <CardDescription>{t('labelCheck.watchListDescription')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-sm">
-            <div>
-              <span className="font-medium">{t('labelCheck.profileAllergensLabel')}: </span>
-              <span className="text-muted-foreground">
-                {allergens.length > 0 ? allergens.join(', ') : t('labelCheck.profileAllergensNone')}
-              </span>
+          <div className="flex items-center justify-between gap-4 border-b border-border pb-4 text-sm">
+            <div className="min-w-0 space-y-0.5">
+              <p className="font-medium">{t('labelCheck.profileAllergensLabel')}</p>
+              <p className="text-muted-foreground">
+                {allergens.length > 0 ?
+                  allergens.map((allergen) => t(`allergens.name.${allergen}`, { defaultValue: allergen })).join(', ')
+                : t('labelCheck.profileAllergensNone')}
+              </p>
             </div>
-            <Link to="/settings/profile" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+            <Link to="/settings/profile" className="shrink-0 text-sm font-medium text-primary underline-offset-4 hover:underline">
               {t('labelCheck.editAllergensLink')}
             </Link>
           </div>
@@ -221,27 +231,29 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
           {householdProfiles.length > 0 && (
             <div
               data-slot="label-check-household-box"
-              className="flex flex-wrap items-center justify-between gap-3 border border-border bg-muted/30 px-3 py-2.5 text-sm"
+              className="flex items-center gap-3 border border-border bg-muted/30 p-3 text-sm"
             >
-              <div className="space-y-0.5">
+              <IconTile name="household" className="bg-background" />
+              <div className="min-w-0 flex-1 space-y-0.5">
                 <Label htmlFor="label-check-include-household" className="text-sm font-medium">
                   {t('labelCheck.householdToggleLabel', { name: householdName ?? t('household.title') })}
                 </Label>
                 <p className="text-xs text-muted-foreground">
                   {householdProfiles.map((profile) => profile.label).join(', ')}
                 </p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Link to="/household" className="text-xs font-medium text-primary underline-offset-4 hover:underline">
+                <Link
+                  to="/household"
+                  className="inline-block text-xs font-medium text-primary underline-offset-4 hover:underline"
+                >
                   {t('labelCheck.manageHouseholdLink')}
                 </Link>
-                <Switch
-                  id="label-check-include-household"
-                  data-slot="label-check-household-switch"
-                  checked={includeHousehold}
-                  onCheckedChange={setIncludeHousehold}
-                />
               </div>
+              <Switch
+                id="label-check-include-household"
+                data-slot="label-check-household-switch"
+                checked={includeHousehold}
+                onCheckedChange={setIncludeHousehold}
+              />
             </div>
           )}
 
@@ -252,7 +264,7 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
               onChange={(event) => setNewTerm(event.target.value)}
             />
             <Button type="submit" variant="outline" className="shrink-0">
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <BrandIcon name="add" className="h-4 w-4" />
               {t('labelCheck.addTerm')}
             </Button>
           </form>
@@ -264,10 +276,10 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
                   key={term}
                   type="button"
                   onClick={() => void handleRemoveTerm(term)}
-                  className="inline-flex min-h-9 items-center gap-1.5 border border-primary bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
+                  className="inline-flex min-h-10 items-center gap-1.5 border border-primary bg-primary/10 px-3 py-1.5 text-[13px] font-medium text-primary"
                 >
                   <span>{term}</span>
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  <BrandIcon name="close" className="h-3.5 w-3.5" />
                 </button>
               ))}
             </div>
@@ -279,20 +291,14 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
               {SUGGESTED_LABEL_WATCH_TERMS.map((term) => {
                 const active = watchList.includes(term);
                 return (
-                  <button
+                  <ChoiceChip
                     key={term}
-                    type="button"
-                    aria-pressed={active}
+                    size="sm"
+                    isPressed={active}
                     onClick={() => void handleToggleSuggested(term)}
-                    className={cn(
-                      'min-h-9 border px-2.5 py-1 text-xs font-medium transition-colors',
-                      active
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border bg-background text-foreground hover:bg-muted',
-                    )}
                   >
                     {term}
-                  </button>
+                  </ChoiceChip>
                 );
               })}
             </div>

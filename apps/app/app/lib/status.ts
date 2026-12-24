@@ -35,7 +35,7 @@
  * effect, or a `clientAction`, all of which run in the browser. Do not publish
  * from a `loader` or from a component body.
  */
-import type { LucideIcon } from 'lucide-react';
+import type { BrandIconName } from '#app/components/brand-icons';
 import { useSyncExternalStore } from 'react';
 
 /** How loud the message is, and which colour and icon carry it. */
@@ -56,7 +56,7 @@ export interface StatusAction {
    * because a button beside the sentence left the German countdown about
    * 40 px at 390 px (`header-status.tsx`).
    */
-  icon?: LucideIcon;
+  icon?: BrandIconName;
 }
 
 /** What a host renders. `id` is monotone per publish, so a republish is always a new key. */

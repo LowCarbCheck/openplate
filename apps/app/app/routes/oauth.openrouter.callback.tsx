@@ -17,7 +17,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { NeedsHttpsNotice } from '#app/components/needs-https-notice';
 import { Button } from '#app/components/ui/button';
 import { useCanRunAccounts } from '#app/hooks/use-can-run-accounts';
@@ -138,7 +138,7 @@ function ConnectingCard() {
   const { t } = useTranslation();
   return (
     <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-      <Loader2 className="h-6 w-6 animate-spin text-primary" />
+      <BrandIcon name="loader" className="h-6 w-6 animate-spin text-primary" />
       <p className="text-sm text-muted-foreground">{t('oauth.callback.working')}</p>
     </CardContent>
   );
@@ -161,7 +161,7 @@ function ConnectedCard({ verified }: { verified: boolean }) {
   return (
     <CardContent className="space-y-4 py-6 text-center">
       {verified ?
-        <p className="text-sm text-emerald-600 dark:text-emerald-400">{t('oauth.callback.connectedVerified')}</p>
+        <p className="text-sm text-primary">{t('oauth.callback.connectedVerified')}</p>
       : <p className="text-sm text-muted-foreground">{t('oauth.callback.connectedUnverified')}</p>}
       <Button asChild className="h-11 w-full">
         <Link to={ADD_PHOTO_PATH}>{t('oauth.callback.goToScanning')}</Link>

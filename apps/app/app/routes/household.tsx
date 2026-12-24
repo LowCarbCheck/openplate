@@ -17,26 +17,19 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import {
-  Check,
-  Copy,
-  KeyRound,
-  Loader2,
-  Plus,
-  RefreshCw,
-  ShieldCheck,
-  ShoppingBasket,
-  Trash2,
-  UserPlus,
-  Users,
-  UtensilsCrossed,
-} from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { CONFIG } from '#app/config';
+import { ChoiceChip } from '#app/components/choice-chip';
+import { EmptyPanel } from '#app/components/empty-panel';
+import { Figures } from '#app/components/figures';
+import { IconTile } from '#app/components/icon-tile';
 import { Link } from '#app/components/link';
+import { PageIntro } from '#app/components/page-intro';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { useSyncSession } from '#app/components/sync-status';
 import { SettingsSection, SETTINGS_INSET_CLASS } from '#app/components/settings/settings-section';
+import { SectionEyebrow } from '#app/components/typography';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -51,12 +44,15 @@ import {
 import { Badge } from '#app/components/ui/badge';
 import { Button } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
+import { NativeSelect } from '#app/components/ui/native-select';
 import { Label } from '#app/components/ui/label';
 import { Switch } from '#app/components/ui/switch';
 import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
+import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { listLocalPantryItems, type ReproductiveStatus } from '#app/lib/local-store';
 import { randomUuid } from '#app/lib/uuid';
 import { ALLERGENS, type Allergen } from '#app/services/vision/schema';
+import { CHOICE_IDLE_CLASS, CHOICE_PICKED_CLASS } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
 import { describeErrorForUser } from '#app/lib/sync/error-text';
 import type { HouseholdSummary } from '#app/lib/sync/engine/client/http-client';
@@ -101,7 +97,7 @@ type HouseholdPageState =
   | { status: 'ready'; households: HouseholdSummary[]; opened: OpenedHouseholdVault };
 
 export default function HouseholdRoute(): ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const session = useSyncSession();
   const [state, setState] = useState<HouseholdPageState>({ status: 'loading' });
   const [identity, setIdentity] = useState<ShareIdentityView | null>(null);
@@ -564,16 +560,9 @@ export default function HouseholdRoute(): ReactElement {
 
   return (
     <div data-slot="household-page" className="mx-auto max-w-2xl space-y-6">
-      <div
-        data-slot="household-privacy-notice"
-        className={cn(SETTINGS_INSET_CLASS, 'flex items-start gap-3 px-4 py-3.5 text-sm')}
-      >
-        <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-        <div className="space-y-1">
-          <p className="font-medium text-foreground">{t('household.privacy.title')}</p>
-          <p className="text-muted-foreground">{t('household.privacy.body')}</p>
-        </div>
-      </div>
+      <PageIntro data-slot="household-privacy-notice" icon="household" title={t('household.privacy.title')}>
+        <p>{t('household.privacy.body')}</p>
+      </PageIntro>
 
       {feedback !== null && (
         <output
@@ -589,7 +578,7 @@ export default function HouseholdRoute(): ReactElement {
         <div
           role="alert"
           data-slot="household-error"
-          className="border border-destructive/50 bg-destructive/10 px-4 py-2.5 text-sm text-destructive"
+          className="border border-destructive/50 bg-destructive/10 px-4 py-2.5 text-sm text-destructive-ink"
         >
           {errorText}
         </div>
@@ -597,7 +586,7 @@ export default function HouseholdRoute(): ReactElement {
 
       {state.status === 'loading' && (
         <div className={cn(SETTINGS_INSET_CLASS, 'flex min-h-[180px] items-center justify-center px-4 py-8')}>
-          <Loader2 className="size-5 animate-spin text-muted-foreground" aria-hidden="true" />
+          <BrandIcon name="loader" className="size-5 animate-spin text-muted-foreground" />
         </div>
       )}
 
@@ -621,7 +610,7 @@ export default function HouseholdRoute(): ReactElement {
       {state.status === 'error' && (
         <SettingsSection label={t('household.title')}>
           <div className="space-y-3">
-            <p className="text-sm text-destructive">{state.message}</p>
+            <p className="text-sm text-destructive-ink">{state.message}</p>
             <Button type="button" variant="outline" className="h-11" onClick={() => void refresh()}>
               {t('household.retry')}
             </Button>
@@ -641,6 +630,7 @@ export default function HouseholdRoute(): ReactElement {
                   value={newHouseholdName}
                   maxLength={80}
                   placeholder={t('household.create.namePlaceholder')}
+                  required
                   onChange={(event) => setNewHouseholdName(event.target.value)}
                 />
               </div>
@@ -648,9 +638,9 @@ export default function HouseholdRoute(): ReactElement {
                 type="submit"
                 data-slot="household-create-submit"
                 className="h-auto min-h-11 max-w-full whitespace-normal py-2.5"
-                disabled={busy || newHouseholdName.trim() === ''}
+                disabled={busy}
               >
-                <Users className="size-4 shrink-0" aria-hidden="true" />
+                <BrandIcon name="household" className="size-4 shrink-0" />
                 {t('household.create.submit')}
               </Button>
             </form>
@@ -671,10 +661,10 @@ export default function HouseholdRoute(): ReactElement {
         <>
           <div className={cn(SETTINGS_INSET_CLASS, 'space-y-4 px-4 py-4')}>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="space-y-1">
-                <h1 data-slot="household-active-name" className="text-lg font-semibold text-foreground">
+              <div className="min-w-0 space-y-2">
+                <h2 data-slot="household-active-name" className="text-xl font-semibold leading-tight tracking-tight text-foreground">
                   {state.opened.household.name}
-                </h1>
+                </h2>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="secondary">
                     {t('household.memberCount', {
@@ -700,7 +690,7 @@ export default function HouseholdRoute(): ReactElement {
                 disabled={busy}
                 onClick={() => void refresh(state.opened.household.id)}
               >
-                <RefreshCw className="size-4" aria-hidden="true" />
+                <BrandIcon name="refresh" className="size-4" />
                 {t('household.refresh')}
               </Button>
             </div>
@@ -712,7 +702,7 @@ export default function HouseholdRoute(): ReactElement {
                     key={item.id}
                     type="button"
                     size="sm"
-                    variant={item.id === state.opened.household.id ? 'default' : 'outline'}
+                    variant={item.id === state.opened.household.id ? 'picked' : 'outline'}
                     onClick={() => void refresh(item.id)}
                   >
                     {item.name}
@@ -728,15 +718,17 @@ export default function HouseholdRoute(): ReactElement {
             >
               {(
                 [
-                  { id: 'pantry', label: t('household.tabs.pantry'), count: state.opened.payload.pantryItems.length },
-                  { id: 'recipes', label: t('household.tabs.recipes'), count: state.opened.payload.recipes.length },
+                  { id: 'pantry', icon: 'pantry', label: t('household.tabs.pantry'), count: state.opened.payload.pantryItems.length },
+                  { id: 'recipes', icon: 'recipes', label: t('household.tabs.recipes'), count: state.opened.payload.recipes.length },
                   {
                     id: 'shopping',
+                    icon: 'shopping-list',
                     label: t('household.tabs.shopping'),
                     count: state.opened.payload.shoppingList.length,
                   },
                   {
                     id: 'allergies',
+                    icon: 'shield-alert',
                     label: t('household.tabs.allergies'),
                     count: state.opened.payload.allergyProfiles.length,
                   },
@@ -750,14 +742,15 @@ export default function HouseholdRoute(): ReactElement {
                   data-slot={`household-tab-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    'flex min-h-11 items-center justify-between gap-2 border px-3 py-2 text-left text-xs font-medium transition-colors',
+                    'flex min-h-12 items-center gap-2 border px-3 py-2 text-left text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     activeTab === tab.id
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-background text-foreground hover:bg-muted',
+                      ? CHOICE_PICKED_CLASS
+                      : CHOICE_IDLE_CLASS,
                   )}
                 >
-                  <span>{tab.label}</span>
-                  <span className="font-mono text-[11px] opacity-80">{tab.count}</span>
+                  <BrandIcon name={tab.icon} className="size-[18px]" />
+                  <span className="min-w-0 flex-1 truncate">{tab.label}</span>
+                  <span className="font-mono text-xs tabular-nums opacity-80">{tab.count}</span>
                 </button>
               ))}
             </div>
@@ -772,7 +765,7 @@ export default function HouseholdRoute(): ReactElement {
                     value={pantryName}
                     placeholder={t('household.pantry.namePlaceholder')}
                     onChange={(event) => setPantryName(event.target.value)}
-                    className="flex-1"
+                    className="sm:flex-1"
                   />
                   <Input
                     value={pantryAmount}
@@ -782,12 +775,12 @@ export default function HouseholdRoute(): ReactElement {
                     className="sm:w-28"
                   />
                   <Button type="submit" data-slot="household-pantry-add" className="h-11 shrink-0 sm:h-10" disabled={busy}>
-                    <Plus className="size-4" aria-hidden="true" />
+                    <BrandIcon name="add" className="size-4" />
                     {t('household.pantry.add')}
                   </Button>
                 </form>
 
-                <div className="flex justify-end">
+                <div className="flex">
                   <Button
                     type="button"
                     variant="outline"
@@ -801,20 +794,18 @@ export default function HouseholdRoute(): ReactElement {
                 </div>
 
                 {state.opened.payload.pantryItems.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">{t('household.pantry.empty')}</p>
+                  <EmptyPanel icon="pantry">{t('household.pantry.empty')}</EmptyPanel>
                 ) : (
                   <ul data-slot="household-pantry-list" className="divide-y divide-border border border-border">
                     {state.opened.payload.pantryItems.map((item) => (
                       <li key={item.id} className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
-                        <span>
-                          <span className="font-medium">{item.name}</span>
-                          {item.amount !== null && (
-                            <span className="ml-2 text-xs text-muted-foreground">
-                              {item.amount}
-                              {item.unit ?? ''}
-                            </span>
-                          )}
-                        </span>
+                        <span className="min-w-0 flex-1 font-medium">{item.name}</span>
+                        {item.amount !== null && (
+                          <span className="shrink-0 font-mono text-[13px] tabular-nums text-muted-foreground">
+                            {formatMacroNumberIn(i18n.language, item.amount)}
+                            {item.unit === null ? '' : ` ${item.unit}`}
+                          </span>
+                        )}
                         <Button
                           type="button"
                           variant="ghost"
@@ -823,7 +814,7 @@ export default function HouseholdRoute(): ReactElement {
                           disabled={busy}
                           onClick={() => void handleRemovePantryItem(item.id)}
                         >
-                          <Trash2 className="size-4 text-muted-foreground" aria-hidden="true" />
+                          <BrandIcon name="trash" className="size-4 text-muted-foreground" />
                         </Button>
                       </li>
                     ))}
@@ -844,6 +835,7 @@ export default function HouseholdRoute(): ReactElement {
                       data-slot="household-recipe-title"
                       value={recipeTitle}
                       placeholder={t('household.recipes.titlePlaceholder')}
+                      required
                       onChange={(event) => setRecipeTitle(event.target.value)}
                     />
                   </div>
@@ -856,7 +848,7 @@ export default function HouseholdRoute(): ReactElement {
                       value={recipeIngredients}
                       placeholder={t('household.recipes.ingredientsPlaceholder')}
                       onChange={(event) => setRecipeIngredients(event.target.value)}
-                      className="flex w-full border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex w-full border border-input bg-transparent px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-muted/40 md:text-sm"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -872,21 +864,22 @@ export default function HouseholdRoute(): ReactElement {
                     type="submit"
                     data-slot="household-recipe-add"
                     className="h-11"
-                    disabled={busy || recipeTitle.trim() === ''}
+                    disabled={busy}
                   >
-                    <UtensilsCrossed className="size-4" aria-hidden="true" />
+                    <BrandIcon name="add" className="size-4" />
                     {t('household.recipes.add')}
                   </Button>
                 </form>
 
                 {state.opened.payload.recipes.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">{t('household.recipes.empty')}</p>
+                  <EmptyPanel icon="recipes">{t('household.recipes.empty')}</EmptyPanel>
                 ) : (
                   <ul data-slot="household-recipes-list" className="space-y-3">
                     {state.opened.payload.recipes.map((recipe) => (
                       <li key={recipe.id} className="space-y-1.5 border border-border bg-background p-3.5 text-sm">
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="font-medium text-foreground">{recipe.title}</p>
+                        <div className="flex items-center gap-3">
+                          <IconTile name="recipes" />
+                          <p className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{recipe.title}</p>
                           <Button
                             type="button"
                             variant="ghost"
@@ -895,13 +888,13 @@ export default function HouseholdRoute(): ReactElement {
                             disabled={busy}
                             onClick={() => void handleRemoveRecipe(recipe.id)}
                           >
-                            <Trash2 className="size-4 text-muted-foreground" aria-hidden="true" />
+                            <BrandIcon name="trash" className="size-4 text-muted-foreground" />
                           </Button>
                         </div>
                         {recipe.ingredients.length > 0 && (
-                          <p className="text-xs text-muted-foreground">{recipe.ingredients.join(', ')}</p>
+                          <p className="leading-relaxed text-muted-foreground">{recipe.ingredients.join(', ')}</p>
                         )}
-                        {recipe.notes !== null && <p className="text-xs text-foreground">{recipe.notes}</p>}
+                        {recipe.notes !== null && <p className="leading-relaxed text-foreground">{recipe.notes}</p>}
                       </li>
                     ))}
                   </ul>
@@ -921,13 +914,13 @@ export default function HouseholdRoute(): ReactElement {
                     onChange={(event) => setShoppingItemName(event.target.value)}
                   />
                   <Button type="submit" data-slot="household-shopping-add" className="h-11 shrink-0 sm:h-10" disabled={busy}>
-                    <ShoppingBasket className="size-4" aria-hidden="true" />
+                    <BrandIcon name="add" className="size-4" />
                     {t('household.shopping.add')}
                   </Button>
                 </form>
 
                 {state.opened.payload.shoppingList.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">{t('household.shopping.empty')}</p>
+                  <EmptyPanel icon="shopping-list">{t('household.shopping.empty')}</EmptyPanel>
                 ) : (
                   <>
                     <ul data-slot="household-shopping-list" className="divide-y divide-border border border-border">
@@ -949,7 +942,7 @@ export default function HouseholdRoute(): ReactElement {
                       ))}
                     </ul>
                     {state.opened.payload.shoppingList.some((item) => item.checked) && (
-                      <div className="flex justify-end">
+                      <div className="flex">
                         <Button
                           type="button"
                           variant="outline"
@@ -979,6 +972,7 @@ export default function HouseholdRoute(): ReactElement {
                       value={profileLabel}
                       maxLength={60}
                       placeholder={t('household.allergies.namePlaceholder')}
+                      required
                       onChange={(event) => setProfileLabel(event.target.value)}
                     />
                   </div>
@@ -999,26 +993,20 @@ export default function HouseholdRoute(): ReactElement {
                   </div>
 
                   <div className="space-y-2">
-                    <p className="text-xs font-medium text-muted-foreground">{t('household.allergies.allergensLabel')}</p>
+                    <p className="text-sm font-medium">{t('household.allergies.allergensLabel')}</p>
                     <div className="flex flex-wrap gap-2">
                       {ALLERGENS.map((allergen) => {
                         const active = profileAllergens.includes(allergen);
                         return (
-                          <button
+                          <ChoiceChip
                             key={allergen}
-                            type="button"
-                            aria-pressed={active}
+                            size="sm"
+                            isPressed={active}
                             data-slot={`household-allergen-${allergen}`}
                             onClick={() => toggleProfileAllergen(allergen)}
-                            className={cn(
-                              'min-h-9 border px-2.5 py-1 text-xs font-medium transition-colors',
-                              active
-                                ? 'border-primary bg-primary text-primary-foreground'
-                                : 'border-border bg-background text-foreground hover:bg-muted',
-                            )}
                           >
                             {t(`allergens.name.${allergen}`, { defaultValue: allergen })}
-                          </button>
+                          </ChoiceChip>
                         );
                       })}
                     </div>
@@ -1027,19 +1015,18 @@ export default function HouseholdRoute(): ReactElement {
                   {!profileIsDependent && (
                     <div className="space-y-1.5">
                       <Label htmlFor="allergy-life-phase">{t('household.allergies.lifePhaseLabel')}</Label>
-                      <select
+                      <NativeSelect
                         id="allergy-life-phase"
                         value={profileLifePhase}
                         onChange={(event) => {
                           const v = event.target.value;
                           setProfileLifePhase(v === 'pregnant' || v === 'lactating' ? v : '');
                         }}
-                        className="flex h-10 w-full border border-input bg-background px-3 py-2 text-sm text-foreground"
                       >
                         <option value="">{t('household.allergies.lifePhaseNone')}</option>
                         <option value="pregnant">{t('household.allergies.lifePhasePregnant')}</option>
                         <option value="lactating">{t('household.allergies.lifePhaseLactating')}</option>
-                      </select>
+                      </NativeSelect>
                     </div>
                   )}
 
@@ -1047,15 +1034,15 @@ export default function HouseholdRoute(): ReactElement {
                     type="submit"
                     data-slot="household-allergy-add"
                     className="h-11"
-                    disabled={busy || profileLabel.trim() === ''}
+                    disabled={busy}
                   >
-                    <Plus className="size-4" aria-hidden="true" />
+                    <BrandIcon name="add" className="size-4" />
                     {t('household.allergies.add')}
                   </Button>
                 </form>
 
                 {state.opened.payload.allergyProfiles.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">{t('household.allergies.empty')}</p>
+                  <EmptyPanel icon="child">{t('household.allergies.empty')}</EmptyPanel>
                 ) : (
                   <ul data-slot="household-allergies-list" className="space-y-2.5">
                     {state.opened.payload.allergyProfiles.map((profile) => (
@@ -1063,18 +1050,22 @@ export default function HouseholdRoute(): ReactElement {
                         key={profile.id}
                         className="flex items-start justify-between gap-3 border border-border bg-background p-3.5 text-sm"
                       >
-                        <div className="space-y-1">
+                        <IconTile name={profile.isDependent ? 'child' : 'account'} />
+                        <div className="min-w-0 flex-1 space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-medium text-foreground">{profile.label}</span>
+                            <span className="text-[15px] font-medium text-foreground">{profile.label}</span>
                             {profile.isDependent && (
                               <Badge variant="secondary">{t('household.allergies.dependentBadge')}</Badge>
                             )}
                           </div>
-                          <p className="text-xs text-muted-foreground">
-                            {profile.allergens.length > 0
-                              ? profile.allergens.join(', ')
-                              : t('household.allergies.noAllergens')}
-                          </p>
+                          <div className="flex flex-wrap gap-1.5 text-xs text-muted-foreground">
+                            {profile.allergens.length === 0 && t('household.allergies.noAllergens')}
+                            {profile.allergens.map((allergen) => (
+                              <Badge key={allergen} variant="outline">
+                                {t(`allergens.name.${allergen}`, { defaultValue: allergen })}
+                              </Badge>
+                            ))}
+                          </div>
                         </div>
                         <Button
                           type="button"
@@ -1084,7 +1075,7 @@ export default function HouseholdRoute(): ReactElement {
                           disabled={busy}
                           onClick={() => void handleRemoveAllergyProfile(profile.id)}
                         >
-                          <Trash2 className="size-4 text-muted-foreground" aria-hidden="true" />
+                          <BrandIcon name="trash" className="size-4 text-muted-foreground" />
                         </Button>
                       </li>
                     ))}
@@ -1115,19 +1106,21 @@ export default function HouseholdRoute(): ReactElement {
                   return (
                     <li
                       key={member.accountId}
-                      className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-3 text-sm"
+                      className="flex flex-wrap items-center gap-3 px-3.5 py-3 text-sm"
                     >
-                      <div className="space-y-0.5">
-                        <div className="flex items-center gap-2">
+                      <IconTile name="account" />
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="font-medium">
-                            {t('household.members.accountLabel', { id: member.accountId })}
+                            <Figures text={t('household.members.accountLabel', { id: member.accountId })} />
                             {isSelf ? ` (${t('household.members.you')})` : ''}
                           </span>
-                          <Badge variant={member.role === 'owner' ? 'default' : 'outline'}>
+                          <Badge variant={member.role === 'owner' ? 'secondary' : 'outline'}>
                             {member.role === 'owner' ? t('household.roles.owner') : t('household.roles.member')}
                           </Badge>
                         </div>
-                        <p className="font-mono text-xs text-muted-foreground">
+                        <p className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                          <BrandIcon name="key" className="size-3.5" />
                           {member.recipientKeyFingerprint.slice(0, 14)}
                         </p>
                       </div>
@@ -1180,20 +1173,24 @@ export default function HouseholdRoute(): ReactElement {
                     onSubmit={(event) => void handleInviteMember(event)}
                     className="space-y-3 border-t border-border pt-4"
                   >
-                    <p className="text-sm font-medium text-foreground">{t('household.invite.title')}</p>
-                    <p className="text-xs text-muted-foreground">{t('household.invite.description')}</p>
+                    <h3 className="text-[15px] font-semibold text-foreground">{t('household.invite.title')}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      <Figures text={t('household.invite.description')} />
+                    </p>
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="space-y-1">
+                      <div className="space-y-1.5">
                         <Label htmlFor="invite-account-id">{t('household.invite.accountIdLabel')}</Label>
                         <Input
                           id="invite-account-id"
+                          className="font-mono tabular-nums"
                           inputMode="numeric"
                           value={inviteAccountId}
                           placeholder="42"
+                          required
                           onChange={(event) => setInviteAccountId(event.target.value)}
                         />
                       </div>
-                      <div className="space-y-1">
+                      <div className="space-y-1.5">
                         <Label htmlFor="invite-label">{t('household.invite.labelField')}</Label>
                         <Input
                           id="invite-label"
@@ -1203,21 +1200,29 @@ export default function HouseholdRoute(): ReactElement {
                         />
                       </div>
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <Label htmlFor="invite-public-key">{t('household.invite.publicKeyLabel')}</Label>
                       <Input
                         id="invite-public-key"
+                        // The key is code, the hint that stands in for it is a sentence.
+                        className="font-mono placeholder:font-body md:text-[13px]"
                         value={invitePublicKey}
                         placeholder={t('household.invite.publicKeyPlaceholder')}
+                        required
                         onChange={(event) => setInvitePublicKey(event.target.value)}
                       />
                     </div>
-                    <div className="space-y-1">
-                      <Label htmlFor="invite-fingerprint">{t('household.invite.fingerprintLabel')}</Label>
+                    <div className="space-y-1.5 border border-border bg-muted/40 p-3.5">
+                      <Label htmlFor="invite-fingerprint" className="flex items-center gap-2">
+                        <BrandIcon name="shield-check" className="size-4 text-primary" />
+                        <Figures text={t('household.invite.fingerprintLabel')} />
+                      </Label>
                       <Input
                         id="invite-fingerprint"
+                        className="h-12 bg-background font-mono text-base tracking-widest"
                         value={inviteFingerprint}
                         placeholder="ABCD-EFGH-JKLM"
+                        required
                         onChange={(event) => setInviteFingerprint(event.target.value)}
                       />
                     </div>
@@ -1225,14 +1230,9 @@ export default function HouseholdRoute(): ReactElement {
                       type="submit"
                       variant="outline"
                       className="h-11"
-                      disabled={
-                        busy ||
-                        inviteAccountId.trim() === '' ||
-                        invitePublicKey.trim() === '' ||
-                        inviteFingerprint.trim() === ''
-                      }
+                      disabled={busy}
                     >
-                      <UserPlus className="size-4" aria-hidden="true" />
+                      <BrandIcon name="user-plus" className="size-4" />
                       {t('household.invite.submit')}
                     </Button>
                   </form>
@@ -1242,7 +1242,7 @@ export default function HouseholdRoute(): ReactElement {
                 <div className="border-t border-border pt-4">
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button type="button" variant="outline" size="sm" disabled={busy}>
+                      <Button type="button" variant="destructive-outline" size="sm" disabled={busy}>
                         {t('household.dissolve.button')}
                       </Button>
                     </AlertDialogTrigger>
@@ -1298,52 +1298,48 @@ function MemberIdentitySection({
     <SettingsSection label={t('household.identity.title')} description={t('household.identity.description')}>
       {identity === null ? (
         <Button type="button" variant="outline" className="h-11" disabled={busy} onClick={onGenerate}>
-          <KeyRound className="size-4" aria-hidden="true" />
+          <BrandIcon name="key" className="size-4" />
           {t('household.identity.generate')}
         </Button>
       ) : (
         <div className="space-y-3 text-sm">
-          {accountId !== null && (
-            <div className="flex items-center justify-between gap-2 border border-border bg-background px-3 py-2">
-              <span className="text-xs text-muted-foreground">{t('household.identity.accountId')}</span>
-              <span className="font-mono font-medium">{accountId}</span>
-            </div>
-          )}
-          <div className="flex items-center justify-between gap-2 border border-border bg-background px-3 py-2">
-            <div>
-              <p className="text-xs text-muted-foreground">{t('household.identity.fingerprint')}</p>
-              <p className="font-mono text-sm font-semibold">{identity.fingerprintDisplay}</p>
+          <div className="flex flex-wrap items-end justify-between gap-3 border border-border bg-muted/40 p-3.5">
+            <div className="min-w-0 space-y-1">
+              <SectionEyebrow>{t('household.identity.fingerprint')}</SectionEyebrow>
+              <p className="font-mono text-xl font-semibold leading-tight tracking-wider sm:text-2xl">
+                {identity.fingerprintDisplay}
+              </p>
             </div>
             <Button
               type="button"
               variant="outline"
               size="sm"
+              className="h-10"
               onClick={() => void onCopy('fingerprint', identity.fingerprintDisplay)}
             >
-              {copiedField === 'fingerprint' ? (
-                <Check className="size-4" aria-hidden="true" />
-              ) : (
-                <Copy className="size-4" aria-hidden="true" />
-              )}
+              <BrandIcon name={copiedField === 'fingerprint' ? 'check' : 'copy'} className="size-4" />
               {copiedField === 'fingerprint' ? t('household.copied') : t('household.copy')}
             </Button>
           </div>
-          <div className="flex items-center justify-between gap-2 border border-border bg-background px-3 py-2">
+          {accountId !== null && (
+            <div className="flex min-h-12 items-center justify-between gap-2 border border-border bg-muted/40 px-3.5 py-2">
+              <span className="text-muted-foreground">{t('household.identity.accountId')}</span>
+              <span className="font-mono text-base font-semibold tabular-nums">{accountId}</span>
+            </div>
+          )}
+          <div className="flex min-h-12 items-center justify-between gap-3 border border-border bg-muted/40 px-3.5 py-2">
             <div className="min-w-0 flex-1">
-              <p className="text-xs text-muted-foreground">{t('household.identity.publicKey')}</p>
+              <p className="text-muted-foreground">{t('household.identity.publicKey')}</p>
               <p className="truncate font-mono text-xs">{identity.publicKeyBase64}</p>
             </div>
             <Button
               type="button"
               variant="outline"
               size="sm"
+              className="h-10"
               onClick={() => void onCopy('publicKey', identity.publicKeyBase64)}
             >
-              {copiedField === 'publicKey' ? (
-                <Check className="size-4" aria-hidden="true" />
-              ) : (
-                <Copy className="size-4" aria-hidden="true" />
-              )}
+              <BrandIcon name={copiedField === 'publicKey' ? 'check' : 'copy'} className="size-4" />
               {copiedField === 'publicKey' ? t('household.copied') : t('household.copy')}
             </Button>
           </div>

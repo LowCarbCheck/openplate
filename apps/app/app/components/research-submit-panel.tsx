@@ -23,7 +23,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2, Send } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
@@ -94,8 +94,8 @@ export function ResearchSubmitPanel({
 
       <Button type="submit" className="h-11 w-full" disabled={!isSendableWindow(draft) || isSubmitting}>
         {isSubmitting ?
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
-        : <Send className="mr-2 h-4 w-4" aria-hidden="true" />}
+          <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />
+        : <BrandIcon name="send" className="mr-2 h-4 w-4" />}
         {t('research.submit.cta')}
       </Button>
 

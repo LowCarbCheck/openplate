@@ -13,7 +13,7 @@
  * NOTHING AMBER. There is no threshold here that a person can be under, so
  * there is no state for a warning colour to describe.
  */
-import type { ReactElement } from 'react';
+import { Card, CardContent } from '#app/components/ui/card';import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SECTION_EYEBROW_CLASS } from '#app/components/typography';
@@ -34,7 +34,7 @@ function StatFigure({ figure, label }: { figure: string; label: string }): React
     // bottom of the cell lines them all up whatever the label does.
     <div className="flex h-full flex-col justify-end gap-0.5">
       <dt className={SECTION_EYEBROW_CLASS}>{label}</dt>
-      <dd className="text-xl font-semibold tabular-nums">{figure}</dd>
+      <dd className="text-xl font-semibold font-mono tabular-nums">{figure}</dd>
     </div>
   );
 }
@@ -49,13 +49,17 @@ export function FastingStatsRow({ stats }: FastingStatsRowProps): ReactElement {
   const hours = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(stats.hoursLast7Days);
 
   return (
-    <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-      <StatFigure figure={String(stats.completedCount)} label={t('fasting.stats.completed')} />
-      <StatFigure figure={formatFastDuration(stats.longestMs, t)} label={t('fasting.stats.longest')} />
-      {stats.currentStreakDays >= 1 && (
-        <StatFigure figure={String(stats.currentStreakDays)} label={t('fasting.stats.streak')} />
-      )}
-      <StatFigure figure={hours} label={t('fasting.stats.week')} />
-    </dl>
+    <Card data-slot="fasting-stats">
+      <CardContent className="p-5 sm:p-6">
+        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <StatFigure figure={String(stats.completedCount)} label={t('fasting.stats.completed')} />
+          <StatFigure figure={formatFastDuration(stats.longestMs, t)} label={t('fasting.stats.longest')} />
+          {stats.currentStreakDays >= 1 && (
+            <StatFigure figure={String(stats.currentStreakDays)} label={t('fasting.stats.streak')} />
+          )}
+          <StatFigure figure={hours} label={t('fasting.stats.week')} />
+        </dl>
+      </CardContent>
+    </Card>
   );
 }

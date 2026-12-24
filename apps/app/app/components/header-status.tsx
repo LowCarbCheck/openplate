@@ -1,4 +1,4 @@
-import { AlertCircle, AlertTriangle, CheckCircle2, Info, X, type LucideIcon } from 'lucide-react';
+import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -51,7 +51,7 @@ import {
 
 /**
  * The tone colours, each taken from a class the app already paints with:
- * `text-accent-amber` is the warning token (`app.css`), `text-destructive` is
+ * `text-accent-amber` is the warning token (`app.css`), `text-destructive-ink` is
  * the error token, and the green pair is `ui/alert.tsx`'s own success text.
  * Never a hex and never a brand literal, see the workspace rule on the mark.
  */
@@ -59,15 +59,15 @@ const TONE_CLASS = {
   info: 'text-muted-foreground',
   success: 'text-green-700 dark:text-green-400',
   warning: 'text-accent-amber',
-  error: 'text-destructive',
+  error: 'text-destructive-ink',
 } satisfies Record<StatusTone, string>;
 
 const TONE_ICON = {
-  info: Info,
-  success: CheckCircle2,
-  warning: AlertTriangle,
-  error: AlertCircle,
-} as const;
+  info: 'info',
+  success: 'check-circle',
+  warning: 'alert',
+  error: 'alert-circle',
+} as const satisfies Record<StatusTone, BrandIconName>;
 
 /**
  * The sentence line's size and line height.
@@ -135,7 +135,7 @@ function StatusActionLabel({ action }: { action: StatusAction }): ReactNode {
  * keeps its 64 px. An Undo row draws no close control beside it (see
  * `isDismissable`). `tests/e2e/undo-control-look.spec.ts` measures both.
  */
-function StatusActionControl({ action, icon: ActionIcon }: { action: StatusAction; icon: LucideIcon }): ReactNode {
+function StatusActionControl({ action, icon }: { action: StatusAction; icon: BrandIconName }): ReactNode {
   return (
     <Button
       type="button"
@@ -148,7 +148,7 @@ function StatusActionControl({ action, icon: ActionIcon }: { action: StatusActio
       }}
       className="md:size-11"
     >
-      <ActionIcon aria-hidden="true" />
+      <BrandIcon name={icon} />
     </Button>
   );
 }
@@ -159,7 +159,7 @@ function StatusActionControl({ action, icon: ActionIcon }: { action: StatusActio
  */
 export function HeaderStatusRow({ status }: { status: StatusMessage }): ReactNode {
   const { t } = useTranslation();
-  const Icon = TONE_ICON[status.tone];
+  const toneIcon = TONE_ICON[status.tone];
   // An action with an icon is drawn as a control beside the sentence
   // (`StatusActionControl`); every other action is the sentence's last words.
   const ControlIcon = status.action?.icon;
@@ -242,7 +242,7 @@ export function HeaderStatusRow({ status }: { status: StatusMessage }): ReactNod
                 line leaves them (measured, 2026-09-28). The tone stays in the
                 colour, and the underlined label (or, for Undo, its icon button)
                 says there is something to do. */}
-            {status.action === null && <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
+            {status.action === null && <BrandIcon name={toneIcon} className="mt-0.5 size-4 shrink-0" />}
             <span data-slot="header-status-text" className={cn(textClampClass, 'text-balance break-words')}>
               <span data-slot="header-status-sentence">{status.text}</span>
               {status.action !== null && ControlIcon === undefined && (
@@ -278,7 +278,7 @@ export function HeaderStatusRow({ status }: { status: StatusMessage }): ReactNod
           }}
           className="flex size-11 shrink-0 items-center justify-center"
         >
-          <X className="size-4 opacity-70" aria-hidden="true" />
+          <BrandIcon name="close" className="size-4 opacity-70" />
         </button>
       )}
     </div>

@@ -107,7 +107,10 @@ describe('what the care sheet says', () => {
     for (const key of ['who', 'stop', 'water']) {
       assert.match(
         CARE_SHEET_BODY,
-        new RegExp(`<p className="text-sm text-muted-foreground">\\{t\\('fasting\\.care\\.${key}'\\)\\}</p>`),
+        // A paragraph with a number in it is wrapped in `Figures`, one without is not.
+        new RegExp(
+          `<p className="text-sm text-muted-foreground">(?:<Figures text=)?\\{t\\('fasting\\.care\\.${key}'\\)\\}(?: />)?</p>`,
+        ),
         `the sheet no longer renders a paragraph for fasting.care.${key}`,
       );
     }

@@ -15,6 +15,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
+import { Figures } from '#app/components/figures';
 import { formatMeasureIn } from '#app/lib/format-macro-number';
 import { MEAL_LABEL_KEYS } from '#app/lib/meal-choice';
 import type { SlotAverages, SlotAveragesBySlot } from '#app/lib/slot-stats';
@@ -36,14 +37,14 @@ function SlotAverageRow({ slot, averages, language }: { slot: MealType; averages
     <li data-slot="slot-average-row" data-slot-name={slot} className="space-y-1.5 border-b border-border pb-3 last:border-0 last:pb-0">
       <p className="text-sm font-medium text-foreground">{t(MEAL_LABEL_KEYS[slot])}</p>
       <p className="text-xs text-muted-foreground">
-        {t('trends.meals.averages.loggedDays', { days: averages.loggedDays, total: averages.totalDays })}
+        <Figures text={t('trends.meals.averages.loggedDays', { days: averages.loggedDays, total: averages.totalDays })} />
       </p>
       {/* One column below 400px: two columns left 13px between a label and its
           own value, so "Calories 333.4 kcal" read as one phrase, and a Turkish
           label that wrapped in three of the four blocks made the rows of the
           same card different heights. */}
       {averages.loggedDays > 0 && (
-        <dl className="grid grid-cols-1 gap-y-1.5 text-sm tabular-nums min-[400px]:grid-cols-2 min-[400px]:gap-x-4">
+        <dl className="grid grid-cols-1 gap-y-1.5 text-sm font-mono tabular-nums min-[400px]:grid-cols-2 min-[400px]:gap-x-4">
           {METRIC_ROWS.map((row) => (
             <div key={row.key} className="flex items-baseline justify-between gap-2">
               <dt className="text-xs text-muted-foreground">{t(row.labelKey)}</dt>

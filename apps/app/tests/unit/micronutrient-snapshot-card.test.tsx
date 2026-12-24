@@ -18,7 +18,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 import { MemoryRouter } from 'react-router';
 
 import { withI18n } from './trends-i18n-harness';
@@ -43,7 +43,7 @@ const READY: ReadySnapshot = {
 
 /** Draws the card inside a router and the English catalog. */
 function render(props: Partial<MicronutrientSnapshotCardProps> & { snapshot: MicronutrientSnapshot }): string {
-  return renderToStaticMarkup(
+  return renderUnwrapped(
     createElement(
       MemoryRouter,
       null,

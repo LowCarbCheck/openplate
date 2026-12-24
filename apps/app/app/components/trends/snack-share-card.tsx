@@ -47,7 +47,7 @@ export function SnackShareCard({ rows, hasEnoughWeeks }: { rows: readonly SlotSh
             const dateLabel = t('trends.chart.bar.week', { date: labelOf(row.date) });
             return (
               <li key={row.date} data-slot="snack-share-row" data-date={row.date} className="flex items-center gap-3">
-                <span aria-hidden="true" className="w-24 shrink-0 truncate text-xs tabular-nums text-muted-foreground">
+                <span aria-hidden="true" className="w-24 shrink-0 truncate text-xs font-mono tabular-nums text-muted-foreground">
                   {dateLabel}
                 </span>
                 <span className="sr-only">
@@ -61,7 +61,7 @@ export function SnackShareCard({ rows, hasEnoughWeeks }: { rows: readonly SlotSh
                   data-slot="snack-share-value"
                   data-date={row.date}
                   data-value={share ?? ''}
-                  className="w-10 shrink-0 text-right text-xs tabular-nums text-muted-foreground"
+                  className="w-10 shrink-0 text-right text-xs font-mono tabular-nums text-muted-foreground"
                 >
                   {share === null ? '—' : `${Math.round(share)}%`}
                 </span>

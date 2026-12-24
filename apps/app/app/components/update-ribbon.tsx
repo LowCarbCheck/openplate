@@ -43,7 +43,8 @@
  * without a redundant role attribute.
  */
 import { useTranslation } from 'react-i18next';
-import { ArrowUpCircle, RefreshCw, X } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { useUpdateStatus } from '#app/hooks/use-update-status';
 import { Button } from '#app/components/ui/button';
@@ -71,7 +72,7 @@ export function UpdateRibbon() {
   if (ribbon === 'newer-bundle') {
     return (
       <output className={RIBBON_CLASS}>
-        <RefreshCw className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <BrandIcon name="refresh" className="h-4 w-4 shrink-0 text-primary" />
         <span className={SENTENCE_CLASS}>{t('chrome.update.bundleReady')}</span>
         <Button
           type="button"
@@ -91,8 +92,8 @@ export function UpdateRibbon() {
 
   return (
     <output className={RIBBON_CLASS}>
-      <ArrowUpCircle className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-      <span className={SENTENCE_CLASS}>{t('chrome.update.releaseAvailable', { version: latest })}</span>
+      <BrandIcon name="update" className="h-4 w-4 shrink-0 text-primary" />
+      <span className={SENTENCE_CLASS}><Figures text={t('chrome.update.releaseAvailable', { version: latest })} /></span>
       <span className="ml-auto flex shrink-0 items-center gap-2">
         {releaseUrl !== null && (
           <a
@@ -112,7 +113,7 @@ export function UpdateRibbon() {
           aria-label={t('chrome.update.dismiss')}
           onClick={dismiss}
         >
-          <X className="h-4 w-4" aria-hidden="true" />
+          <BrandIcon name="close" className="h-4 w-4" />
         </Button>
       </span>
     </output>

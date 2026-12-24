@@ -190,7 +190,7 @@ async function overflowingElements(page: Page, selector: string): Promise<Overfl
 }
 
 /**
- * The tab strip, every card the four tabs draw (`insights-door-card`,
+ * The tab strip, every card the four tabs draw (`range-summary-card`,
  * `macro-split-card`, `slot-averages-card`, `goal-stat-card`, and so on, every
  * one of them named `*-card`), the one chart this app draws (an inline
  * `<svg>`, `trend-chart.tsx`), and the HTML bar elements built from divs
@@ -234,7 +234,7 @@ test('no Insights tab overflows a 360 px phone', async ({ page }) => {
     // so the overflow check below is measuring actual content, not an empty
     // page a broken build could also produce with zero overflowing elements.
     ////////////////////////////////////////////////////////////////////////
-    if (tab === 'overview') await expect(page.locator('[data-slot="insights-door-card"]')).not.toHaveCount(0);
+    if (tab === 'overview') await expect(page.locator('[data-slot="range-summary-card"]')).toBeVisible();
     if (tab === 'nutrition') await expect(page.locator('[data-slot="macro-split-card"]')).toBeVisible();
     if (tab === 'meals') await expect(page.locator('[data-slot="slot-averages-card"]')).toBeVisible();
     if (tab === 'goals') await expect(page.locator('[data-slot="goal-stat-card"]')).not.toHaveCount(0);

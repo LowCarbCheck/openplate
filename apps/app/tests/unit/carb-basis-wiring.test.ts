@@ -47,7 +47,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderUnwrapped } from './unwrap-figures';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 import { parseWithZod } from '@conform-to/zod/v4';
 
@@ -141,7 +141,7 @@ const noop = () => undefined;
 
 /** Surface 1: the search RESULT LIST row (per-100g badge, before selection). */
 function renderSearchResultRow(candidate: AddSearchCandidate): string {
-  return renderToStaticMarkup(createElement(SearchResultRow, { candidate, onSelect: noop }));
+  return renderUnwrapped(createElement(SearchResultRow, { candidate, onSelect: noop }));
 }
 
 /** Surface 2: the PORTION step for the same candidate. Needs a data router (`useNavigation`). */
@@ -155,7 +155,7 @@ function renderPortionStep(candidate: AddSearchCandidate): string {
     onBack: noop,
   });
   const router = createMemoryRouter([{ path: '/add/search', element }], { initialEntries: ['/add/search'] });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /** Loader data for the receipt/edit surfaces, exactly as `clientLoader` shapes it for an unlinked (no personal food) entry. */
@@ -186,7 +186,7 @@ function entryLoaderData(log: LocalFoodLog) {
 function renderEntryReceipt(log: LocalFoodLog): string {
   const element = createElement(EntryReceipt, { loaderData: entryLoaderData(log) });
   const router = createMemoryRouter([{ path: '/diary/entry/1', element }], { initialEntries: ['/diary/entry/1'] });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /** Surface 4: the live edit-form preview. Same data-router requirement as the receipt. */
@@ -195,7 +195,7 @@ function renderEditEntry(log: LocalFoodLog): string {
   const router = createMemoryRouter([{ path: '/diary/entry/1', element }], {
     initialEntries: ['/diary/entry/1?edit=1'],
   });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /**
@@ -595,7 +595,7 @@ function renderReviewCard({
     typedText: null,
   });
   const router = createMemoryRouter([{ path: '/add/photo', element }], { initialEntries: ['/add/photo'] });
-  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+  return renderUnwrapped(createElement(RouterProvider, { router }));
 }
 
 /** The exact sentence the card prints when it thinks fibre exceeds carbs, from the shipped catalog. */

@@ -43,12 +43,12 @@ function avatarTrigger(page: Page): Locator {
 
 /** The sign-out row of the header menu, found by its icon as the sibling specs do. */
 function menuSignOutRow(page: Page): Locator {
-  return page.getByRole('menuitem').filter({ has: page.locator('svg.lucide-log-out') });
+  return page.getByRole('menuitem').filter({ has: page.locator('svg[data-icon="log-out"]') });
 }
 
 /** The settings page's sign-out button, found by its icon. */
 function settingsSignOutButton(page: Page): Locator {
-  return page.locator('main button:has(svg.lucide-log-out)').first();
+  return page.locator('main button:has(svg[data-icon="log-out"])').first();
 }
 
 /** Whether the focused element is inside the open alert dialog. */

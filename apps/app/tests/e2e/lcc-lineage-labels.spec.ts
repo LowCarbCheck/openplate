@@ -10,12 +10,12 @@
  *    class list mentions `uppercase` and compares it with the computed colour of a real
  *    `text-primary` probe, so it does not care how a label is built, only what colour it is.
  *
- * 2. A CARD TITLE IS 18 PX IN THE BODY FACE. It was Fraunces at 18 px, then Victor Mono at 16 px
+ * 2. A CARD TITLE IS 18 PX IN THE TITLE FACE, Victor Mono. It was Fraunces at 18 px, then Victor Mono at 16 px
  *    from M243 until 2026-09-21, when `lcc-lineage-hierarchy.spec.ts` began holding it on a device
  *    that has data.
  *
  * 3. THE WORDMARK IS THE ONE THIN THING. It is Victor Mono at weight 100 (2026-09-21, it was
- *    Fraunces before), the same face as the body, so the family can no longer tell it apart.
+ *    Fraunces before), the same face as the titles, so the family can no longer tell it apart.
  *    Its weight can: nothing else in the app is that thin. A sweep of every outermost element on
  *    the screen whose computed weight is 100 must find only elements that read exactly
  *    "openplate", and a second sweep finds nothing at all that computes the retired serif.
@@ -222,14 +222,14 @@ test(`a card title is ${CARD_TITLE_PX}px in Victor Mono, and the reader can say 
     );
     seen += read.length;
     for (const title of read) {
-      expect(title.family, `${route}: "${title.text}" must be in the body face`).toMatch(familyStartsWith(VICTOR_MONO));
+      expect(title.family, `${route}: "${title.text}" must be in the title face`).toMatch(familyStartsWith(VICTOR_MONO));
       expect(title.size, `${route}: "${title.text}" must be ${CARD_TITLE_PX}px`).toBe(`${CARD_TITLE_PX}px`);
     }
   }
   expect(seen, 'the walk must have read at least one card title').toBeGreaterThan(0);
 
   // CONTROL: the same read, pointed at a title forced into the retired serif at the M243 size (16 px),
-  // says no on both counts. A read that returned the body face for everything would pass
+  // says no on both counts. A read that returned the title face for everything would pass
   // the walk above and prove nothing.
   await page.evaluate(
     ({ family }) => {
@@ -352,7 +352,7 @@ function readFace(locator: Locator): Promise<ComputedFace> {
   });
 }
 
-test('the header page title is in the body face at a normal weight while the kicker above it is the thin wordmark', async ({ page }) => {
+test('the header page title is in the title face at a normal weight while the kicker above it is the thin wordmark', async ({ page }) => {
   await completeOnboarding(page);
   await page.goto('/diary');
   await expect(page.locator('header h1').first()).toBeVisible();

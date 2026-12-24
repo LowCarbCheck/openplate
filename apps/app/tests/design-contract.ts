@@ -2,7 +2,7 @@
  * The design contract of the lowcarbcheck restyle (M243), as names and numbers, in ONE place.
  *
  * WHY A MODULE AND NOT LITERALS IN EACH TEST. The restyle is a taste call that a person may
- * reverse: Victor Mono back to Inter, a 28 px grid to a 32 px one, an 18 px card title back to 16.
+ * reverse: a face, a 28 px grid to a 32 px one, an 18 px card title back to 16.
  * If each test carried its own copy of `'Victor Mono Variable'` and `57`, a reversal would be
  * a hunt through a dozen files and the ones missed would fail for the wrong reason. Here it is
  * a one-line edit, and the tests that read it move together.
@@ -11,10 +11,10 @@
  * expect to find in the app, never a number the app reads.
  */
 
-/** The app's voice, as `@fontsource-variable/victor-mono` names its family. */
+/** The structure face (titles, labels, figures, wordmark, code), as `@fontsource-variable/victor-mono` names it. */
 export const VICTOR_MONO = 'Victor Mono Variable';
 
-/** The long-form reading face, as `@fontsource-variable/inter` names its family. */
+/** The reading face, as `@fontsource-variable/inter` names its family. */
 export const INTER = 'Inter Variable';
 
 /**
@@ -22,6 +22,9 @@ export const INTER = 'Inter Variable';
  * `app/app.css` with Victor Mono's width and line metrics, so the swap moves nothing (M256 spec 03).
  */
 export const VICTOR_MONO_FALLBACK = 'Victor Mono Fallback';
+
+/** The same for Inter: a proportional local face with Inter's line box, so that swap moves no line. */
+export const INTER_FALLBACK = 'Inter Fallback';
 
 /**
  * The serif the wordmark used to be set in, until 2026-09-21. It is no longer loaded or named
@@ -34,27 +37,37 @@ export const RETIRED_SERIF = 'Fraunces';
 export const WORDMARK_WEIGHT = '100';
 
 /**
- * The stack the `body` font role declares, character for character, as `app/app.css` writes
- * it. Victor Mono first, its metric-matched fallback next, Inter behind them, then the device's
- * monospace faces.
+ * The stack the `body` font role declares, character for character, as `app/app.css` writes it.
+ * The operator chose Inter for reading text on 2026-12-23: Inter, its metric-matched fallback,
+ * then the device's sans.
  */
-export const BODY_STACK = `'${VICTOR_MONO}', '${VICTOR_MONO_FALLBACK}', '${INTER}', ui-monospace, monospace`;
+export const BODY_STACK = `'${INTER}', '${INTER_FALLBACK}', sans-serif`;
 
-/** The stack the `prose` font role declares. */
-export const PROSE_STACK = `'${INTER}', sans-serif`;
+/** The stack the `prose` font role declares. Long-form reading is the same face as the body. */
+export const PROSE_STACK = BODY_STACK;
 
 /**
- * The stack the brand role declares. Victor Mono, the same face as the body, because the wordmark
- * is told apart by its weight and its two colours and no longer by a face of its own.
+ * The structure stack. On 2026-12-23 the operator kept Victor Mono for titles, labels, figures,
+ * the wordmark and code. Each of those roles declares this stack in full.
  */
-export const BRAND_STACK = `'${VICTOR_MONO}', '${VICTOR_MONO_FALLBACK}', ui-monospace, monospace`;
+export const MONO_STACK = `'${VICTOR_MONO}', '${VICTOR_MONO_FALLBACK}', ui-monospace, monospace`;
+
+/** The stack the `title` font role declares: h1 to h3, card titles, the header page title. */
+export const TITLE_STACK = MONO_STACK;
+
+/** The stack the `label` font role declares: eyebrows, table headers, badges. */
+export const LABEL_STACK = MONO_STACK;
+
+/** The stack the `brand` font role declares. The wordmark is told apart by weight and colour. */
+export const BRAND_STACK = MONO_STACK;
 
 /**
- * The section label's recipe, token by token: small, semibold, uppercase, lightly tracked and
+ * The section label's recipe, token by token: the label role, small, semibold, uppercase, lightly tracked and
  * muted grey. The eyebrow is grey on purpose, so `text-primary` is not in this list and the
  * tests assert its ABSENCE.
  */
 export const SECTION_EYEBROW_TOKENS = [
+  'font-label',
   'text-xs',
   'font-semibold',
   'uppercase',
@@ -65,8 +78,9 @@ export const SECTION_EYEBROW_TOKENS = [
 /** The hairline that trails a section label, drawn in the border colour. */
 export const SECTION_EYEBROW_RULE_TOKEN = 'bg-border';
 
-/** The card title's recipe: 18 px semibold, in whatever face the body asks for. */
+/** The card title's recipe: 18 px semibold, in the title role (`font-title`, 2026-12-23). */
 export const CARD_TITLE_TOKENS = [
+  'font-title',
   'text-lg',
   'font-semibold',
   'leading-tight',

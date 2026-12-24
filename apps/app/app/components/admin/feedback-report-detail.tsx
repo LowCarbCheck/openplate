@@ -22,6 +22,7 @@
  */
 import { useTranslation } from 'react-i18next';
 
+import { Figures } from '#app/components/figures';
 import { FeedbackPhoto, type FeedbackPhotoState } from '#app/components/admin/feedback-photo';
 import { ConfirmButton } from '#app/components/admin/person-actions';
 import { Link } from '#app/components/link';
@@ -53,17 +54,17 @@ export function FeedbackReportView({ report, photo, retentionDays, isDeleting, o
           <CardTitle>{t('admin.feedback.reportTitle', { id: report.id })}</CardTitle>
           <p className="text-sm text-muted-foreground">{t('admin.feedback.person', { id: report.accountId })}</p>
           <p className="text-sm text-muted-foreground">
-            {t('admin.feedback.reportedAt', { date: formatNumericDate(report.createdAt, i18n.language) })}
+            <Figures text={t('admin.feedback.reportedAt', { date: formatNumericDate(report.createdAt, i18n.language) })} />
           </p>
           {deletesAt !== null && (
             <p className="text-sm text-muted-foreground">
-              {t('admin.feedback.deletesAt', { date: formatNumericDate(deletesAt, i18n.language) })}
+              <Figures text={t('admin.feedback.deletesAt', { date: formatNumericDate(deletesAt, i18n.language) })} />
             </p>
           )}
         </CardHeader>
         <CardContent className="grid gap-6 sm:grid-cols-2">
           <FeedbackPhoto reportId={report.id} state={photo} />
-          <Figures report={report} />
+          <ReportedMeasurements report={report} />
         </CardContent>
       </Card>
 
@@ -73,9 +74,9 @@ export function FeedbackReportView({ report, photo, retentionDays, isDeleting, o
         </CardHeader>
         <CardContent className="space-y-2 text-sm text-muted-foreground">
           <p>
-            {t('admin.feedback.consentAgreed', {
+            <Figures text={t('admin.feedback.consentAgreed', {
               date: formatNumericDate(report.consent.agreedAt, i18n.language),
-            })}
+            })} />
           </p>
           <p>{t('admin.feedback.consentWording', { version: report.consent.wordingVersion })}</p>
         </CardContent>
@@ -94,7 +95,7 @@ export function FeedbackReportView({ report, photo, retentionDays, isDeleting, o
 }
 
 /** What the model said about this one entry: what it was, how much of it, and the seven figures. */
-function Figures({ report }: { report: AdminFeedbackReportDetail }) {
+function ReportedMeasurements({ report }: { report: AdminFeedbackReportDetail }) {
   const { t } = useTranslation();
   const { measurements } = report;
 
@@ -104,7 +105,7 @@ function Figures({ report }: { report: AdminFeedbackReportDetail }) {
         <p className="font-medium">{measurements.name === '' ? t('admin.feedback.noName') : measurements.name}</p>
         {measurements.quantityGrams !== null && (
           <p className="text-sm text-muted-foreground">
-            {t('admin.feedback.grams', { value: measurements.quantityGrams })}
+            <Figures text={t('admin.feedback.grams', { value: measurements.quantityGrams })} />
           </p>
         )}
         <p className="text-sm text-muted-foreground">
@@ -132,6 +133,6 @@ function Figures({ report }: { report: AdminFeedbackReportDetail }) {
 function FigureValue({ figure }: { figure: ReportedFigure }) {
   const { t } = useTranslation();
   if (figure.value === null) return <>{t('admin.feedback.figureNone')}</>;
-  if (figure.unit === 'calorie') return <>{t('admin.feedback.calories', { value: figure.value })}</>;
-  return <>{t('admin.feedback.grams', { value: figure.value })}</>;
+  if (figure.unit === 'calorie') return <Figures text={t('admin.feedback.calories', { value: figure.value })} />;
+  return <Figures text={t('admin.feedback.grams', { value: figure.value })} />;
 }

@@ -185,7 +185,7 @@ function DiaryPanePreview({ scenario }: { scenario: NutrientScenario }): ReactEl
             summary={summary}
             caveat={null}
             kcalLine={
-              <p className="text-sm text-muted-foreground tabular-nums">
+              <p className="text-sm text-muted-foreground">
                 {t('diary.kcal.absolute', { value: Math.round(summary.kcal) })}
               </p>
             }

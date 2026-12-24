@@ -25,7 +25,7 @@
  */
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Copy, QrCode as QrCodeIcon } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { QrCode } from '#app/components/qr-code';
 import { Button } from '#app/components/ui/button';
@@ -63,7 +63,7 @@ export function ShareInviteLinkCard({ identity, accountId }: { identity: ShareId
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <QrCodeIcon className="h-5 w-5 text-primary" aria-hidden="true" /> {t('clinicianLink.title')}
+          <BrandIcon name="qr-code" className="h-5 w-5 text-primary" /> {t('clinicianLink.title')}
         </CardTitle>
         <CardDescription>{t('clinicianLink.description')}</CardDescription>
       </CardHeader>
@@ -116,7 +116,7 @@ function CopyLinkButton({ link }: { link: string }) {
 
   return (
     <Button type="button" variant="outline" size="sm" className="gap-1" onClick={() => void handleCopy()}>
-      <Copy className="h-3.5 w-3.5" aria-hidden="true" /> {t(COPY_LABEL_KEYS[label])}
+      <BrandIcon name="copy" className="h-3.5 w-3.5" /> {t(COPY_LABEL_KEYS[label])}
     </Button>
   );
 }

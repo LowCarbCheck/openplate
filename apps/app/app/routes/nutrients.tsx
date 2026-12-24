@@ -46,6 +46,7 @@ import type { ReactElement } from 'react';
 import type { Route } from './+types/nutrients';
 import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
+import { Figures } from '#app/components/figures';
 import {
   computeMicronutrientsInWindow,
   DEFAULT_MIN_COVERAGE_FRACTION,
@@ -268,10 +269,10 @@ function RangeControls({ active }: { active: NutrientRange | null }): ReactEleme
           asChild
           size="sm"
           className="min-h-11 whitespace-normal px-1 text-xs leading-tight"
-          variant={active === option ? 'default' : 'outline'}
+          variant={active === option ? 'picked' : 'outline'}
         >
           <Link to={`?range=${option}`} preventScrollReset aria-current={active === option ? 'true' : undefined}>
-            {t(labelKeys[option])}
+            <Figures text={t(labelKeys[option])} />
           </Link>
         </Button>
       ))}
@@ -298,7 +299,7 @@ function ReferenceFootnote({ reference }: { reference: ReferenceAmount }): React
   if (reference.kind === 'no-body-metrics') return null;
 
   if (reference.kind === 'age-out-of-bands') {
-    return <p className="text-xs text-muted-foreground">{t('nutrients.reference.ageOutOfBands')}</p>;
+    return <p className="text-xs text-muted-foreground"><Figures text={t('nutrients.reference.ageOutOfBands')} /></p>;
   }
   if (reference.kind === 'not-published') {
     return <p className="text-xs text-muted-foreground">{t('nutrients.reference.notPublished')}</p>;
@@ -369,7 +370,7 @@ function WindowLine({
   }
   return (
     <p data-slot="nutrients-window" className="text-sm text-muted-foreground">
-      {t('nutrients.hero.loggedDays', { logged: loggedDays, days: nutrientWindow.range })}
+      <Figures text={t('nutrients.hero.loggedDays', { logged: loggedDays, days: nutrientWindow.range })} />
     </p>
   );
 }
@@ -404,19 +405,10 @@ function LimitReading({ isAbove }: { isAbove: boolean }): ReactElement {
 }
 
 /**
- * @param row - the nutrient to draw.
- * @param showCoverageDetail - whether a row with no figure explains itself. On
- *   a log that carries no micronutrient figures at all, every one of the
- *   sixteen rows printed the SAME two-line explanation, so the card ran to
- *   1419px of one sentence repeated. The hero above already says why once.
+ * One nutrient the log carries enough figures for. The ones it does not are
+ * named together in `UncoveredNutrients`.
  */
-function NutrientListRow({
-  row,
-  showCoverageDetail,
-}: {
-  row: NutrientRow;
-  showCoverageDetail: boolean;
-}): ReactElement {
+function NutrientListRow({ row }: { row: NutrientRow & { perDayAmount: number } }): ReactElement {
   const { t, i18n: i18next } = useTranslation();
   const language = i18next.language;
   const name = t(`nutrients.name.${row.key}`);
@@ -428,13 +420,10 @@ function NutrientListRow({
   const isCeiling = row.referenceKind === 'ceiling';
   const hasLimitReading = isCeiling && row.reference.kind === 'available' && row.share !== null;
 
-  const figure =
-    row.perDayAmount === null ?
-      null
-    : t('nutrients.amount.perDay', {
-        amount: formatNutrientAmount(row.perDayAmount, { language }),
-        unit: row.unit,
-      });
+  const figure = t('nutrients.amount.perDay', {
+    amount: formatNutrientAmount(row.perDayAmount, { language }),
+    unit: row.unit,
+  });
   const target =
     row.reference.kind === 'available' ?
       t(isCeiling ? 'nutrients.amount.ofLimit' : 'nutrients.amount.ofReference', {
@@ -454,33 +443,22 @@ function NutrientListRow({
             </Badge>
           )}
         </span>
-        {figure === null ?
-          <span className="text-xs font-medium text-muted-foreground">{t('nutrients.coverage.notEnoughData')}</span>
-        : <span className="text-sm tabular-nums">
-            <span className="font-semibold">{figure}</span>
-            {target !== null && <span className="text-muted-foreground"> {target}</span>}
-            {/* Percentage on targets only — see `LimitReading`. */}
-            {!isCeiling && row.share !== null && (
-              <span className={cn(CHIP_NEUTRAL, 'ml-2 text-xs font-medium tabular-nums')}>
-                {formatSharePercent(row.share, { language })}
-              </span>
-            )}
-          </span>
-        }
+        <span className="text-sm font-mono tabular-nums">
+          <span className="font-semibold">{figure}</span>
+          {target !== null && <span className="text-muted-foreground"> {target}</span>}
+          {/* Percentage on targets only, see `LimitReading`. */}
+          {!isCeiling && row.share !== null && (
+            <span className={cn(CHIP_NEUTRAL, 'ml-2 text-xs font-medium font-mono tabular-nums')}>
+              {formatSharePercent(row.share, { language })}
+            </span>
+          )}
+        </span>
       </div>
 
       {!isCeiling && row.share !== null && <ShareBar share={row.share} />}
       {hasLimitReading && <LimitReading isAbove={isAboveReferenceLimit(row)} />}
 
-      {figure === null ?
-        showCoverageDetail && (
-          <p className="text-xs text-muted-foreground">
-            {t('nutrients.coverage.notEnoughDataDetail', {
-              share: formatSharePercent(row.intake.coveredFraction, { language }),
-            })}
-          </p>
-        )
-      : <ReferenceFootnote reference={row.reference} />}
+      <ReferenceFootnote reference={row.reference} />
 
       {/* Beta-carotene under vitamin A: context, never a second target. See
           `NUTRIENT_CONTEXT_OF` for the RAE arithmetic behind that decision. */}
@@ -494,6 +472,34 @@ function NutrientListRow({
             })}
           </p>,
       )}
+    </div>
+  );
+}
+
+/** Whether the log carries enough figures for a nutrient to print an amount. */
+function hasFigure(row: NutrientRow): row is NutrientRow & { perDayAmount: number } {
+  return row.perDayAmount !== null;
+}
+
+/**
+ * Every nutrient without a figure, named once under one explanation.
+ *
+ * Each of them used to be a row of its own that said the same three words, and
+ * on a log of typed foods that was sixteen rows of them.
+ */
+function UncoveredNutrients({ rows }: { rows: readonly NutrientRow[] }): ReactElement {
+  const { t } = useTranslation();
+  return (
+    <div data-slot="nutrients-uncovered" className="space-y-2 py-3">
+      <p className="text-sm font-medium">{t('nutrients.coverage.notEnoughData')}</p>
+      <p className="text-sm leading-relaxed text-muted-foreground">{t('nutrients.coverage.groupedDetail')}</p>
+      <ul className="flex flex-wrap gap-1.5 pt-1">
+        {rows.map((row) => (
+          <li key={row.key} className={cn(CHIP_NEUTRAL, 'text-xs')}>
+            {t(`nutrients.name.${row.key}`)}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -524,7 +530,7 @@ function SuggestionFoodRow({ food, unit }: { food: NutrientSourceFood; unit: str
           </a>
         }
       </span>
-      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{amount}</span>
+      <span className="shrink-0 text-xs font-mono tabular-nums text-muted-foreground">{amount}</span>
     </div>
   );
 }
@@ -546,7 +552,7 @@ function SuggestionsCard({
         <CardTitle>{t('nutrients.suggestions.title')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
-        <p className="text-sm text-muted-foreground">{t('nutrients.suggestions.lead')}</p>
+        <p className="text-sm text-muted-foreground"><Figures text={t('nutrients.suggestions.lead')} /></p>
         {withFoods.map((suggestion) => {
           const row = rows.find((candidate) => candidate.key === suggestion.key);
           return (
@@ -577,6 +583,7 @@ export default function Nutrients({ loaderData }: Route.ComponentProps) {
   const { rows, suggestions, window: nutrientWindow, loggedDays, totalEntries, hasReferenceMetrics } = loaderData;
 
   const withData = rows.filter((row) => row.intake.hasEnoughData).length;
+  const uncovered = rows.filter((row) => !hasFigure(row));
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -587,7 +594,7 @@ export default function Nutrients({ loaderData }: Route.ComponentProps) {
             <SectionEyebrow>{t('nutrients.hero.eyebrow')}</SectionEyebrow>
             {totalEntries === 0 ?
               <p className="text-lg font-semibold">{t('nutrients.hero.empty')}</p>
-            : <p className="text-3xl font-semibold tabular-nums tracking-tight">
+            : <p className="text-3xl font-semibold font-mono tabular-nums tracking-tight">
                 {t('nutrients.hero.covered', { covered: withData, total: rows.length })}
               </p>
             }
@@ -626,9 +633,10 @@ export default function Nutrients({ loaderData }: Route.ComponentProps) {
           {totalEntries === 0 ?
             <p className="text-sm text-muted-foreground">{t('nutrients.list.empty')}</p>
           : <div>
-              {rows.map((row) => (
-                <NutrientListRow key={row.key} row={row} showCoverageDetail={withData > 0} />
+              {rows.filter(hasFigure).map((row) => (
+                <NutrientListRow key={row.key} row={row} />
               ))}
+              {uncovered.length > 0 && <UncoveredNutrients rows={uncovered} />}
             </div>
           }
         </CardContent>

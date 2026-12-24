@@ -50,7 +50,7 @@ export function BuildStamp({
       )}
     >
       {/* Tabular figures: this is a version string, not prose. */}
-      <span className="tabular-nums">{label}</span>
+      <span className="font-mono tabular-nums">{label}</span>
       {hasUpdate && (
         <span className="inline-flex items-center gap-1 font-medium text-primary">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />

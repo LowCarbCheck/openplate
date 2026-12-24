@@ -1,24 +1,23 @@
 /**
- * The foundation of the lowcarbcheck restyle, read off a real page (M243 spec 01):
- * the whole app is drawn in Victor Mono, long-form prose stays in Inter, and the
- * chrome measures exactly what it measured in Inter.
+ * The font roles, read off a real page (M243 spec 01, operator decision 2026-12-23): reading text
+ * is drawn in Inter, titles, labels and figures in Victor Mono, and the chrome keeps its size.
  *
- * WHY A BROWSER AND NOT THE CLASS LIST. `tests/unit/lcc-lineage-foundation.test.ts`
- * proves the source says `font-body`. It cannot prove the page is drawn in Victor Mono: a
- * stylesheet that loses to a later rule, a face that never loads, or a wrapper that resets
- * the family all leave the source correct and the screen wrong.
+ * WHY A BROWSER AND NOT THE CLASS LIST. `tests/unit/lcc-lineage-foundation.test.ts` and
+ * `tests/unit/font-roles.test.ts` prove the source asks for the roles. They cannot prove the page
+ * is drawn in them: a stylesheet that loses to a later rule, a face that never loads, or a wrapper
+ * that resets the family all leave the source correct and the screen wrong.
  *
  * TWO READS, BECAUSE ONE OF THEM LIES. A computed `font-family` is only the DECLARED stack:
- * it says "Victor Mono, then Inter, then monospace" whether or not a single glyph was ever
- * drawn by Victor Mono. The devtools protocol's `CSS.getPlatformFontsForNode` reports the
- * faces that actually PAINTED a node, one entry per face with a glyph count, and whether
- * that face is a web font or a system one. The walk reads the declared stack on every
- * screen; the paint test reads the painted face on a German sentence, a Turkish string and a
- * capital sharp s. A reader that cannot fail is worse than none, so the same painted-face
- * reader is also pointed at text forced into `serif` and into Inter, and must say no.
+ * it names a face whether or not a single glyph was ever drawn by it. The devtools protocol's
+ * `CSS.getPlatformFontsForNode` reports the faces that actually PAINTED a node, one entry per face
+ * with a glyph count, and whether that face is a web font or a system one. The walk reads the
+ * declared stack on every screen; the paint test reads the painted face on a German sentence, a
+ * Turkish string and a capital sharp s, in both faces. A reader that cannot fail is worse than
+ * none, so the Victor Mono reader is also pointed at text forced into `serif` and into Inter, and
+ * must say no.
  *
  * WHY THE CHROME BUDGET RIDES ALONG. Victor Mono is wider than Inter for a mixed-case
- * sentence (13 to 31 percent measured on German strings), and the header is a fixed 64 px,
+ * string (13 to 31 percent measured on German strings), and the header is a fixed 64 px,
  * the bottom bar a fixed 57 px, and the document exactly 390 px wide. Those three numbers
  * are asserted on every screen in both languages and both themes, because a face swap that
  * wrapped a title into a second line would break the header and pass every class-list test
@@ -28,7 +27,7 @@
  * single read after `toBeVisible` can land on the frame before the reload.
  *
  * ── THE GLYPH PROBE, AND WHAT IT RECORDED (2026-09-20, production build) ──
- * Victor Mono is a code font and Turkish is a shipped locale, so a glyph it lacks would fall
+ * Victor Mono is a code font and Turkish is a shipped locale, so a glyph it lacks in a title would fall
  * back to another face in the middle of a line, which looks like a bug and passes every
  * other test. The record is frozen in `RECORDED_FACE`:
  *
@@ -36,9 +35,8 @@
  *   →                NOT drawn by Victor Mono, and NOT drawn by Inter either. U+2192 is in
  *                    none of the six subsets `@fontsource-variable/victor-mono` ships, and
  *                    in none of the seven `@fontsource-variable/inter` ships (both cmaps
- *                    were read with fontTools), so a stack that names Inter behind Victor
- *                    Mono still ends at the device's own monospace face for it. The weight
- *                    summary in the weekly recap uses this arrow in every language.
+ *                    were read with fontTools), so both stacks hand it to a device face. The
+ *                    weight summary in the weekly recap uses this arrow in every language.
  *
  * `document.fonts.check` cannot see the second row: it answers true for a character no
  * face's `unicode-range` covers, because no face is waiting to load. Two reads tell instead.
@@ -62,7 +60,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 import type { LanguageCode } from '../../app/i18n/language-prefs';
 import { BOTTOM_BAR_HEIGHT_PX, INTER, VICTOR_MONO, familyStartsWith } from '../design-contract';
-import { completeOnboarding, expectPhoneLayout, useLanguage } from './helpers';
+import { completeOnboarding, expectPhoneLayout, logFoodManually, useLanguage } from './helpers';
 
 /** The two languages the spec names. German is the wide one, English the one the copy is written in. */
 const LOCALES = ['de', 'en'] as const satisfies readonly LanguageCode[];
@@ -76,11 +74,17 @@ const ROUTES = ['/diary', '/dashboard', '/settings', '/trends', '/add/search', '
 /** The public legal pages, each of which is prose and keeps the sans face. */
 const LEGAL_ROUTES = ['/terms', '/privacy', '/imprint', '/withdrawal'] as const;
 
-/** The computed family of the app's face. */
+/** The computed family of the structure face. */
 const MONO_FAMILY = familyStartsWith(VICTOR_MONO);
 
 /** The computed family of the reading face. */
 const SANS_FAMILY = familyStartsWith(INTER);
+
+/** The stack a probe asks for to be drawn as a title is. */
+const TITLE_ROLE = 'var(--font-title)';
+
+/** The food the diary is given, so it draws a section eyebrow and figures. */
+const DIARY_FOOD = { name: 'Smoke tier porridge', grams: '200', carbs: '10', mealType: 'breakfast' } as const;
 
 /**
  * The computed `font-family` of the first element matching `selector`.
@@ -111,7 +115,7 @@ async function bottomBarHeight(page: Page): Promise<number> {
 
 for (const locale of LOCALES) {
   for (const scheme of SCHEMES) {
-    test(`every primary screen is drawn in Victor Mono inside the chrome budget, ${locale} ${scheme}`, async ({
+    test(`every primary screen reads in Inter inside the chrome budget, ${locale} ${scheme}`, async ({
       page,
     }) => {
       // The scheme is set BEFORE the first load: the theme script reads the media
@@ -135,6 +139,9 @@ for (const locale of LOCALES) {
 
         await expect
           .poll(() => computedFamilyOf(page, 'body'), { message: `${where}: the body face` })
+          .toMatch(SANS_FAMILY);
+        await expect
+          .poll(() => computedFamilyOf(page, 'header h1'), { message: `${where}: the header title face` })
           .toMatch(MONO_FAMILY);
 
         // Ligatures are off on the body, so `->` and `<=` typed in a food name are
@@ -168,25 +175,34 @@ for (const locale of LOCALES) {
         .poll(() => computedFamilyOf(page, 'article p'), { message: `${route}: the paragraph face` })
         .toMatch(SANS_FAMILY);
 
-      // CONTROL on the same page: the read above is not "everything is Inter". The
-      // body around the article is still the app's face, so the two reads differ and
-      // an article that lost `font-prose` would fail the first one.
+      // CONTROL on the same page: the read above is not "everything is Inter". The heading of
+      // the same page is in the title role, so the two reads differ.
       await expect
-        .poll(() => computedFamilyOf(page, 'body'), { message: `${route}: the body face` })
+        .poll(() => computedFamilyOf(page, 'h1'), { message: `${route}: the heading face` })
         .toMatch(MONO_FAMILY);
     }
   });
 }
 
-test('CONTROL: the diary is not drawn in Inter, so the legal read can fail', async ({ page }) => {
+test('reading text computes Inter first, and titles, labels and figures compute Victor Mono first', async ({ page }) => {
   await completeOnboarding(page);
-  await page.goto('/diary');
-  await expect(page.locator('main').first()).toBeVisible();
+  await logFoodManually(page, DIARY_FOOD);
 
-  // A long-form read that came back as Inter on the diary would mean the sans face
-  // leaked out of `.prose`. It must be the mono face, and it must not be Inter.
-  await expect.poll(() => computedFamilyOf(page, 'main')).toMatch(MONO_FAMILY);
-  expect(await computedFamilyOf(page, 'main')).not.toMatch(SANS_FAMILY);
+  // Each read is paired with the opposite face on the same app, so a reader that answered one
+  // face for everything would fail half of them.
+  const reads = [
+    { route: '/settings/preferences', what: 'the body', selector: 'body', family: SANS_FAMILY },
+    { route: '/settings/preferences', what: 'a paragraph', selector: 'main p:not([class*="font-"])', family: SANS_FAMILY },
+    { route: '/diary', what: 'a button', selector: 'main button:not([class*="font-"])', family: SANS_FAMILY },
+    { route: '/diary', what: 'the h1', selector: 'header h1', family: MONO_FAMILY },
+    { route: '/diary', what: 'a section eyebrow', selector: 'main .font-label.uppercase', family: MONO_FAMILY },
+    { route: '/diary', what: 'a figure', selector: 'main .font-mono.tabular-nums', family: MONO_FAMILY },
+    { route: '/dashboard', what: 'a card title', selector: '[data-slot="card-title"]', family: MONO_FAMILY },
+  ] as const;
+  for (const { route, what, selector, family } of reads) {
+    await page.goto(route);
+    await expect.poll(() => computedFamilyOf(page, selector), { message: `${route}: ${what}` }).toMatch(family);
+  }
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -202,7 +218,7 @@ const TURKISH_STRING = 'Işık, İstanbul, ağaç, şeker, ığşİ';
 /** A capital sharp s, which lives in the latin-ext subset and not in latin. */
 const CAPITAL_SHARP_S = 'STRAẞE, GROẞ';
 
-/** Text the app's stack is expected to paint with something other than Victor Mono. */
+/** Text both web font stacks are expected to hand to a device face. */
 const RIGHT_ARROW = '→';
 
 /** One face the browser used to paint a node, as the devtools protocol reports it. */
@@ -274,7 +290,17 @@ function isAllVictorMono(fonts: readonly PaintedFont[]): boolean {
   return fonts.length > 0 && fonts.every((font) => font.isCustomFont && /victor mono/iu.test(font.familyName));
 }
 
-test('the painted face is Victor Mono on German, Turkish and capital sharp s, and the reader can say no', async ({
+/**
+ * Whether the Inter web font, and nothing else, painted every glyph of a read.
+ *
+ * @param fonts - the faces a paint read returned.
+ * @returns true only for a non-empty read whose every face is Inter.
+ */
+function isAllInter(fonts: readonly PaintedFont[]): boolean {
+  return fonts.length > 0 && fonts.every((font) => font.isCustomFont && /^inter(?! fallback)/iu.test(font.familyName));
+}
+
+test('Inter paints the body and Victor Mono paints a title, on German, Turkish and capital sharp s', async ({
   page,
 }) => {
   await completeOnboarding(page);
@@ -306,8 +332,13 @@ test('the painted face is Victor Mono on German, Turkish and capital sharp s, an
     ['a capital sharp s', CAPITAL_SHARP_S],
   ] as const) {
     await expect
-      .poll(async () => isAllVictorMono(await paintedFontsOf(page, text, null)), {
-        message: `${what} must be painted by Victor Mono`,
+      .poll(async () => isAllInter(await paintedFontsOf(page, text, null)), {
+        message: `${what} in the body must be painted by Inter`,
+      })
+      .toBe(true);
+    await expect
+      .poll(async () => isAllVictorMono(await paintedFontsOf(page, text, TITLE_ROLE)), {
+        message: `${what} in a title must be painted by Victor Mono`,
       })
       .toBe(true);
   }
@@ -460,7 +491,7 @@ test('Victor Mono draws the Turkish and German glyphs, and the arrow is the reco
   // THE RECORD, decided by the PAINTED face. Every glyph's face must equal the frozen set.
   const measured: (readonly [string, GlyphFace])[] = [];
   for (const glyph of glyphs) {
-    const painted = await paintedFontsOf(page, glyph, null);
+    const painted = await paintedFontsOf(page, glyph, TITLE_ROLE);
     measured.push([glyph, isAllVictorMono(painted) ? 'victor-mono' : 'fallback']);
   }
   expect(measured, 'a glyph moved between Victor Mono and the fallback: edit RECORDED_FACE on purpose').toEqual(
@@ -493,11 +524,14 @@ test('the arrow is painted by a system face, not by Victor Mono and not by Inter
   await page.goto('/diary');
   await expect(page.locator('header').first()).toBeVisible();
 
-  const painted = await paintedFontsOf(page, RIGHT_ARROW, null);
-  expect(painted.length, 'the arrow must be painted by something').toBeGreaterThan(0);
+  // Inherited is the body's stack, the other is a title's.
+  for (const family of [null, TITLE_ROLE]) {
+    const painted = await paintedFontsOf(page, RIGHT_ARROW, family);
+    expect(painted.length, 'the arrow must be painted by something').toBeGreaterThan(0);
 
-  // A web font paints it only if a subset carries U+2192, which neither package does.
-  // The day one does, this goes red and RECORDED_FACE above is edited with it.
-  const webFonts = painted.filter((font) => font.isCustomFont).map((font) => font.familyName);
-  expect(webFonts, 'no web font subset carries the right arrow, so the device must draw it').toEqual([]);
+    // A web font paints it only if a subset carries U+2192, which neither package does.
+    // The day one does, this goes red and RECORDED_FACE above is edited with it.
+    const webFonts = painted.filter((font) => font.isCustomFont).map((font) => font.familyName);
+    expect(webFonts, 'no web font subset carries the right arrow, so the device must draw it').toEqual([]);
+  }
 });

@@ -11,12 +11,11 @@ import {
 } from 'react';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight, ExternalLink } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Link } from '#app/components/link';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
 import { cn } from '#app/lib/utils';
-import { X_PROFILE_HANDLE, X_PROFILE_URL } from '#app/lib/brand';
-import { XMark } from '#app/components/x-mark';
+import { useProjectLinks } from '#app/hooks/use-project-links';
 import { useSheetLeavesWithItsPage } from '#app/hooks/use-sheet-leaves-with-its-page';
 import {
   activeCatalog,
@@ -60,8 +59,12 @@ import {
  * that's reachable via the profile menu"). It is a row at the TOP, not a
  * seventh tile: seven tiles in three columns leave two blank cells, and the
  * operator found Settings "closest to the thumb" odd in the old drawer. Plan
- * and Administration stay in the avatar menu only. The project's X profile is
- * the last row, under the grid.
+ * and Administration stay in the avatar menu only. Under the grid is one quiet
+ * line that leads out of the app: the project site and the source code.
+ *
+ * IT STANDS ON THE MENU SURFACE, the one the desktop sidebar has
+ * (`.surface-menu` in `app.css`). The sheet and its tiles used to wear the
+ * page's own `bg-background`, and the operator found the menu hard to read.
  *
  * WHERE EACH TILE SITS. Three columns, filled from the top left, over the
  * catalog order reversed: the first page of that order, Overview, is the last
@@ -100,10 +103,11 @@ const TILE_CLASS =
  */
 const ROW_CLASS = 'flex min-h-11 w-full min-w-0 items-center gap-3 border px-3 text-sm font-medium transition-colors';
 
-/** The current page's tile or row carries the brand, as a lit bar tab does. */
-const TILE_ACTIVE_CLASS = 'border-primary bg-primary/10 text-primary';
+/** The current page's tile or row carries the brand, as a lit bar tab does: words, icon and a 2 px edge. */
+const TILE_ACTIVE_CLASS = 'border-primary bg-sidebar-accent text-primary ring-1 ring-inset ring-primary';
 
-const TILE_IDLE_CLASS = 'border-border bg-background text-foreground hover:bg-muted';
+/** Every other one is lifted off the sheet in ink, so it reads as a key and not as a part of the ground. */
+const TILE_IDLE_CLASS = 'border-border bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent/60';
 
 /**
  * Tailwind's `md`, written the way the stylesheet writes it, so the sheet
@@ -131,7 +135,7 @@ function MoreTile({ item, isActive }: MoreSheetEntryProps) {
       data-slot="more-tile"
       className={cn(TILE_CLASS, isActive ? TILE_ACTIVE_CLASS : TILE_IDLE_CLASS)}
     >
-      <item.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+      <BrandIcon name={item.icon} className="h-5 w-5 shrink-0" />
       <span className="max-w-full truncate">{t(item.labelKey)}</span>
     </Link>
   );
@@ -148,49 +152,55 @@ function MoreRow({ item, isActive }: MoreSheetEntryProps) {
       data-slot="more-row"
       className={cn(ROW_CLASS, isActive ? TILE_ACTIVE_CLASS : TILE_IDLE_CLASS)}
     >
-      <item.icon className="size-5 shrink-0" aria-hidden="true" />
+      <BrandIcon name={item.icon} className="size-5 shrink-0" />
       <span className="min-w-0 flex-1 truncate text-left">{t(item.labelKey)}</span>
-      <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <BrandIcon name="chevron-right" className="size-4 shrink-0 text-muted-foreground" />
     </Link>
   );
 }
 
 /**
- * The project's X profile, the last row of the sheet. An external anchor, so a
- * plain `<a>` and not the router's `Link`, drawn as a row: 44 px tall like
- * Settings above the grid, with the leaving-the-app mark where Settings has its
- * chevron. It has its own `data-slot`, because it is neither a page the sheet
- * reaches nor a tile, and the browser tier counts those.
+ * The project site and the source code, side by side under the grid. They lead
+ * out of the app, so they are words on the sheet and not keys: no fill, no
+ * border, small and muted, in a 44 px target. External anchors, so a plain
+ * `<a>` and not the router's `Link`. They have their own `data-slot`, because
+ * they are neither a page the sheet reaches nor a tile, and the browser tier
+ * counts those.
  */
-function MoreXProfileRow() {
+function MoreProjectLinks() {
+  const links = useProjectLinks();
   return (
-    <a
-      href={X_PROFILE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-slot="more-external"
-      className={cn(ROW_CLASS, TILE_IDLE_CLASS)}
-    >
-      <XMark className="size-5 shrink-0" />
-      <span className="min-w-0 flex-1 truncate text-left">{X_PROFILE_HANDLE}</span>
-      <ExternalLink className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-    </a>
+    <div className="flex justify-center gap-2">
+      {links.map(({ href, label, icon }) => (
+        <a
+          key={href}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-slot="more-external"
+          className="flex min-h-11 items-center gap-1.5 px-3 text-xs text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <BrandIcon name={icon} className="size-4 shrink-0" />
+          <span>{label}</span>
+        </a>
+      ))}
+    </div>
   );
 }
 
 /**
  * The sheet's body: the configuration rows, then the grid of tiles, then the
- * X profile.
+ * two links out of the app.
  *
  * The grid keeps the `px-2` and `gap-1.5` the tile budget above is measured
  * against, and the rows share its padding, so a row is exactly as wide as the
- * grid under it. Exported for `tests/unit/x-profile-link.test.ts`.
+ * grid under it. Exported for `tests/unit/project-links.test.ts`.
  */
 export function MoreSheetBody({ activeHref }: { activeHref: string | null }) {
   const blanks = (COLUMNS - (moreSheetNavigationItems.length % COLUMNS)) % COLUMNS;
 
   return (
-    <nav className="flex flex-col gap-1.5 px-2 pb-4">
+    <nav className="flex flex-col gap-1.5 px-2 pb-2">
       {footerNavigationItems.map((item) => (
         <MoreRow key={item.to} item={item} isActive={activeHref === item.to} />
       ))}
@@ -202,7 +212,7 @@ export function MoreSheetBody({ activeHref }: { activeHref: string | null }) {
           <MoreTile key={item.to} item={item} isActive={activeHref === item.to} />
         ))}
       </div>
-      <MoreXProfileRow />
+      <MoreProjectLinks />
     </nav>
   );
 }
@@ -374,7 +384,7 @@ export function MoreSheetProvider({ showsPlanEntry, children }: MoreSheetProvide
           // `top-2` on the last child moves the primitive's own close key (it
           // is always the content's last element) onto the title's row, which
           // starts 8 px down (`pt-2`), so the two share one line.
-          className="gap-0 p-0 pb-[env(safe-area-inset-bottom)] motion-reduce:animate-none motion-reduce:transition-none md:hidden [&>button:last-child]:top-2"
+          className="surface-menu gap-0 border-sidebar-border bg-sidebar p-0 pb-[env(safe-area-inset-bottom)] text-sidebar-foreground motion-reduce:animate-none motion-reduce:transition-none md:hidden [&>button:last-child]:top-2"
         >
           <SheetHeader className="px-4 pt-2 pb-2">
             <SheetTitle className="flex min-h-11 items-center">{t('nav.more')}</SheetTitle>

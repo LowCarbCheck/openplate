@@ -5,7 +5,7 @@
  *
  * On a phone, "the menu is shooting over the layout, breaking it" (2026-09-24).
  * The tab bar was one row of five underlined links that never wrapped. In the
- * body font (Victor Mono, 0.6em a character, `text-sm`, `px-3`, `gap-1`) that
+ * body font of the time (Victor Mono, 0.6em a character, `text-sm`, `px-3`, `gap-1`) that
  * row is about 472 px in English and 556 px in German. A 390 px phone gives the
  * bar 358 px and a 360 px phone 328, so the last two or three tabs ran past
  * the right edge and dragged the whole page sideways with them. The same bar

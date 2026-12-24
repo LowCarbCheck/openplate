@@ -1,34 +1,34 @@
 /**
- * The first paint of a Turkish page, before the second font file has arrived (M243 spec 08).
+ * The first paint of a Turkish page, before the extended font files have arrived (M243 spec 08).
  *
- * WHY TURKISH IS THE ONE THAT SWAPS. `@fontsource-variable/victor-mono` ships six subsets, and the
- * browser downloads one only when the page holds a character in its `unicode-range`. English,
- * German, French, Italian and Spanish text is all Latin-1, so the `latin` file covers it. Turkish
- * `ı İ ş Ş ğ Ğ` are in the `latin-ext` range, so a Turkish page needs a SECOND file, which starts
- * downloading only after the first layout has found a character that needs it. `font-display:
- * swap` paints those characters in the next face of the stack (Inter, then the device's own
- * monospace) and swaps Victor Mono in when the file lands.
+ * WHY TURKISH IS THE ONE THAT SWAPS. The browser downloads a font subset only when the page holds a
+ * character in its `unicode-range`. English, German, French, Italian and Spanish text is all
+ * Latin-1, so the `latin` files cover it. Turkish `ı İ ş Ş ğ Ğ` are in the `latin-ext` range, so
+ * a Turkish page needs MORE files, which start downloading only after the first layout has found a
+ * character that needs them. Since 2026-12-23 there are two: the body asks for the Inter
+ * `latin-ext` file and the titles ask for the Victor Mono one. `font-display: swap` paints those
+ * characters in the next face of the stack and swaps the web font in when the file lands.
  * A swap between faces of different widths is a reflow. The glyph audit
  * (`tests/unit/font-glyph-audit.test.ts`) proves the characters are covered; this proves the swap
  * does not visibly move the page.
  *
  * WHAT IS ASSERTED
  *
- * 1. THE SUBSET LOADS. On a Turkish page the Victor Mono face whose ranges cover `İ` (U+0130) reaches
- *    `loaded`, and the network fetched its file. The reader is also pointed at an English page,
- *    which must NOT fetch it, so the reader is shown able to say no.
- * 2. THE PAGE PAINTS BEFORE THE FILE ARRIVES. The `latin-ext` file is held back for 700 ms, so the
- *    first paint is certain to be the fallback face and the swap is certain to happen after it.
- *    Without the hold, a fast local server delivers the file before the first paint and there is
- *    no swap to measure. The first contentful paint must come BEFORE the file's last byte.
- * 3. THE SWAP MOVES NOTHING MUCH. The layout shift score of everything from the swap onwards is at
+ * 1. THE SUBSETS LOAD. On a Turkish page the Inter and the Victor Mono faces whose ranges cover `İ`
+ *    (U+0130) reach `loaded`, and the network fetched both files. The reader is also pointed at an
+ *    English page, which must NOT fetch them, so the reader is shown able to say no.
+ * 2. THE PAGE PAINTS BEFORE THE FILES ARRIVE. Both `latin-ext` files are held back for 700 ms, so
+ *    the first paint is certain to be the fallback faces and the swap is certain to happen after it.
+ *    Without the hold, a fast local server delivers the files before the first paint and there is
+ *    no swap to measure. The first contentful paint must come BEFORE each file's last byte.
+ * 3. THE SWAP MOVES NOTHING MUCH. The layout shift score of everything from the first swap onwards is at
  *    most `SWAP_SHIFT_BOUND`, which is 0.02: a fifth of the Core Web Vitals threshold for "good"
  *    (0.1), so a swap that moves a block of the page fails it and measurement noise does not.
  * 4. THE OBSERVER CAN SEE A SHIFT. A 300 px spacer pushed in above the page must raise the score
  *    past the same bound, or a reader that returned zero for everything would pass.
  *
- * MEASURED (2026-09-21, production build, headless Chromium, `/welcome` in Turkish at 390 px, the
- * `latin-ext` file held 700 ms): first contentful paint at 48 ms, the file done at 746 ms, a swap
+ * MEASURED (2026-09-21, production build, headless Chromium, `/welcome` in Turkish at 390 px, from
+ * before 2026-12-23, when Victor Mono drew everything and its one `latin-ext` file was held 700 ms): first contentful paint at 48 ms, the file done at 746 ms, a swap
  * layout shift score of 0.0000 and a whole-load score of 0.0000, against 0.3555 for the 300 px
  * spacer of control 4. The swap moved nothing on this screen. The numbers are also attached to
  * each run as `measured` and `control` annotations.
@@ -42,14 +42,14 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import type { LanguageCode } from '../../app/i18n/language-prefs';
-import { VICTOR_MONO } from '../design-contract';
+import { INTER, VICTOR_MONO } from '../design-contract';
 import { useLanguage } from './helpers';
 
 test.use({ serviceWorkers: 'block' });
 
 const PHONE = { width: 390, height: 844 } as const;
 
-/** How long the `latin-ext` file is held back, so the first paint is the fallback face. */
+/** How long the `latin-ext` files are held back, so the first paint is the fallback faces. */
 const LATIN_EXT_HOLD_MS = 700;
 
 /** The stated bound on the layout shift of the swap. Core Web Vitals call 0.1 and under "good". */
@@ -62,17 +62,29 @@ const CAPITAL_A = 0x41;
 /** The screen a first visit meets, and the one whose first paint is the question. */
 const FIRST_SCREEN = '/welcome';
 
-/** What the page recorded about the subset and the paint. */
-interface FontReading {
-  /** Whether the Victor Mono face that carries `İ` reports `loaded`. */
+/** The two faces a page is drawn in, each with the name its subset files start with. */
+const FACES = [
+  { family: INTER, filePrefix: 'inter' },
+  { family: VICTOR_MONO, filePrefix: 'victor-mono' },
+] as const;
+
+/** What the page recorded about one face's subsets and files. */
+interface FaceReading {
+  family: string;
+  /** Whether the face that carries `İ` reports `loaded`. */
   isLatinExtLoaded: boolean;
-  /** Whether the Victor Mono `latin` face reports `loaded`. */
+  /** Whether the `latin` face reports `loaded`. */
   isLatinLoaded: boolean;
   /** Whether the network fetched the `latin-ext` file. */
   wasLatinExtFetched: boolean;
-  /** When the first contentful paint happened, and when the `latin-ext` file finished arriving, in ms. */
-  firstContentfulPaint: number | null;
+  /** When the `latin-ext` file finished arriving, in ms. */
   latinExtResponseEnd: number | null;
+}
+
+/** What the page recorded about the paint and both faces. */
+interface FontReading {
+  firstContentfulPaint: number | null;
+  faces: FaceReading[];
 }
 
 /** One layout shift, as the page's observer recorded it. */
@@ -131,7 +143,7 @@ function scoreSince(shifts: readonly Shift[], since: number): number {
 }
 
 /**
- * Reads which Victor Mono subsets loaded and when the paint and the file landed.
+ * Reads which subsets of both faces loaded and when the paint and the files landed.
  *
  * @param page - a loaded page.
  * @returns the reading.
@@ -140,7 +152,7 @@ async function readFonts(page: Page): Promise<FontReading> {
   // THE CALLBACK IS SERIALISED INTO THE PAGE, so `covers` cannot be hoisted out of it.
   // oxlint-disable unicorn/consistent-function-scoping
   const reading = await page.evaluate(
-    ({ family, capitalDottedI, capitalA }) => {
+    ({ wanted, capitalDottedI, capitalA }) => {
       // `FontFace.unicodeRange` is the browser's own NORMALISED text (`U+100-2BA`, no padding), so
       // a face is identified by whether its ranges COVER a code point, never by matching the
       // source text of the stylesheet.
@@ -151,35 +163,40 @@ async function readFonts(page: Page): Promise<FontReading> {
           const high = to === undefined ? low : Number.parseInt(to, 16);
           return codePoint >= low && codePoint <= high;
         });
-      const faces = [...document.fonts].filter((face) => face.family.includes(family));
-      const latinExt = faces.find((face) => covers(face, capitalDottedI) && !covers(face, capitalA));
-      const latin = faces.find((face) => covers(face, capitalA));
-      const fetched = performance
-        .getEntriesByType('resource')
-        .find((entry) => entry.name.includes('victor-mono-latin-ext'));
       const paint = performance.getEntriesByName('first-contentful-paint')[0];
       return {
-        isLatinExtLoaded: latinExt?.status === 'loaded',
-        isLatinLoaded: latin?.status === 'loaded',
-        wasLatinExtFetched: fetched !== undefined,
         firstContentfulPaint: paint === undefined ? null : paint.startTime,
-        // A resource entry's `duration` is `responseEnd - startTime`, which needs no cast to `PerformanceResourceTiming`.
-        latinExtResponseEnd: fetched === undefined ? null : fetched.startTime + fetched.duration,
+        faces: wanted.map(({ family, filePrefix }) => {
+          const faces = [...document.fonts].filter((face) => face.family.includes(family));
+          const latinExt = faces.find((face) => covers(face, capitalDottedI) && !covers(face, capitalA));
+          const latin = faces.find((face) => covers(face, capitalA));
+          const fetched = performance
+            .getEntriesByType('resource')
+            .find((entry) => entry.name.includes(`${filePrefix}-latin-ext`));
+          return {
+            family,
+            isLatinExtLoaded: latinExt?.status === 'loaded',
+            isLatinLoaded: latin?.status === 'loaded',
+            wasLatinExtFetched: fetched !== undefined,
+            // A resource entry's `duration` is `responseEnd - startTime`, which needs no cast to `PerformanceResourceTiming`.
+            latinExtResponseEnd: fetched === undefined ? null : fetched.startTime + fetched.duration,
+          };
+        }),
       };
     },
-    { family: VICTOR_MONO, capitalDottedI: CAPITAL_DOTTED_I, capitalA: CAPITAL_A },
+    { wanted: FACES, capitalDottedI: CAPITAL_DOTTED_I, capitalA: CAPITAL_A },
   );
   // oxlint-enable unicorn/consistent-function-scoping
   return reading;
 }
 
 /**
- * Holds the `latin-ext` file back, so the fallback is what the first paint is drawn in.
+ * Holds both `latin-ext` files back, so the fallbacks are what the first paint is drawn in.
  *
  * @param page - a page that has not navigated yet.
  */
 async function holdLatinExt(page: Page): Promise<void> {
-  await page.route(/victor-mono-latin-ext-wght-normal.*\.woff2/u, async (route) => {
+  await page.route(/(?:inter|victor-mono)-latin-ext-wght-normal.*\.woff2/u, async (route) => {
     await new Promise<void>((resolve) => setTimeout(resolve, LATIN_EXT_HOLD_MS));
     await route.continue();
   });
@@ -199,42 +216,45 @@ async function openFirstScreen(page: Page, locale: LanguageCode): Promise<void> 
   await page.evaluate(() => document.fonts.ready);
 }
 
-test('a Turkish first visit fetches the latin-ext subset and its swap moves the page by no more than the bound', async ({
+test('a Turkish first visit fetches both latin-ext subsets and their swap moves the page by no more than the bound', async ({
   page,
 }) => {
   await observeShifts(page);
   await holdLatinExt(page);
   await openFirstScreen(page, 'tr');
 
-  // 1. THE SUBSET LOADS.
+  // 1. THE SUBSETS LOAD.
   await expect
-    .poll(async () => (await readFonts(page)).isLatinExtLoaded, {
-      message: 'the Victor Mono latin-ext subset must reach `loaded` on a Turkish page',
+    .poll(async () => (await readFonts(page)).faces.map((face) => face.isLatinExtLoaded), {
+      message: 'both latin-ext subsets must reach `loaded` on a Turkish page',
       timeout: 10_000,
     })
-    .toBe(true);
+    .toEqual(FACES.map(() => true));
   const fonts = await readFonts(page);
-  expect(fonts.wasLatinExtFetched, 'the network must have fetched the latin-ext file').toBe(true);
-  expect(fonts.isLatinLoaded, 'the latin subset loads too, since Turkish uses both').toBe(true);
-
-  // 2. THE PAGE PAINTED BEFORE THE FILE ARRIVED, so there really was a swap to measure.
   expect(fonts.firstContentfulPaint, 'the page must have a first contentful paint').not.toBeNull();
-  expect(fonts.latinExtResponseEnd, 'the latin-ext file must have a finish time').not.toBeNull();
-  expect(
-    fonts.firstContentfulPaint ?? Number.POSITIVE_INFINITY,
-    'the first paint must come before the latin-ext file finishes, or nothing swapped',
-  ).toBeLessThan(fonts.latinExtResponseEnd ?? 0);
+  for (const face of fonts.faces) {
+    expect(face.wasLatinExtFetched, `${face.family}: the network must have fetched the latin-ext file`).toBe(true);
+    expect(face.isLatinLoaded, `${face.family}: the latin subset loads too, since Turkish uses both`).toBe(true);
+    // 2. THE PAGE PAINTED BEFORE THE FILE ARRIVED, so there really was a swap to measure.
+    expect(face.latinExtResponseEnd, `${face.family}: the latin-ext file must have a finish time`).not.toBeNull();
+    expect(
+      fonts.firstContentfulPaint ?? Number.POSITIVE_INFINITY,
+      `${face.family}: the first paint must come before the latin-ext file finishes, or nothing swapped`,
+    ).toBeLessThan(face.latinExtResponseEnd ?? 0);
+  }
+  // The first file to land starts the window the score is read over.
+  const firstSwapAt = Math.min(...fonts.faces.map((face) => face.latinExtResponseEnd ?? 0));
 
   // 3. THE SWAP MOVES NOTHING MUCH. Two frames after the load, so the reflow is in the record.
   await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   const shifts = await readShifts(page);
-  const swapScore = scoreSince(shifts, fonts.latinExtResponseEnd ?? 0);
+  const swapScore = scoreSince(shifts, firstSwapAt);
   expect(swapScore, `the swap moved the page by ${swapScore.toFixed(4)}, over the bound ${SWAP_SHIFT_BOUND}`).toBeLessThanOrEqual(
     SWAP_SHIFT_BOUND,
   );
   test.info().annotations.push({
     type: 'measured',
-    description: `swap layout shift ${swapScore.toFixed(4)} of ${SWAP_SHIFT_BOUND}, whole load ${scoreSince(shifts, 0).toFixed(4)}, ${shifts.length} shift(s), first paint ${Math.round(fonts.firstContentfulPaint ?? 0)} ms, file done ${Math.round(fonts.latinExtResponseEnd ?? 0)} ms`,
+    description: `swap layout shift ${swapScore.toFixed(4)} of ${SWAP_SHIFT_BOUND}, whole load ${scoreSince(shifts, 0).toFixed(4)}, ${shifts.length} shift(s), first paint ${Math.round(fonts.firstContentfulPaint ?? 0)} ms, first file done ${Math.round(firstSwapAt)} ms`,
   });
 
   // 4. CONTROL: the observer can see a shift. A 300 px spacer pushed in above the page must score
@@ -251,15 +271,18 @@ test('a Turkish first visit fetches the latin-ext subset and its swap moves the 
   test.info().annotations.push({ type: 'control', description: `a 300 px spacer scored ${(after - before).toFixed(4)}` });
 });
 
-test('CONTROL: an English first visit does not fetch the latin-ext subset, so the reader can say no', async ({ page }) => {
+test('CONTROL: an English first visit does not fetch the latin-ext subsets, so the reader can say no', async ({ page }) => {
   await observeShifts(page);
   await holdLatinExt(page);
   await openFirstScreen(page, 'en');
 
   await expect
-    .poll(async () => (await readFonts(page)).isLatinLoaded, { message: 'the latin subset must load on an English page' })
-    .toBe(true);
-  const fonts = await readFonts(page);
-  expect(fonts.isLatinExtLoaded, 'the latin-ext subset must not be loaded on an English page').toBe(false);
-  expect(fonts.wasLatinExtFetched, 'and the network must not have fetched it').toBe(false);
+    .poll(async () => (await readFonts(page)).faces.map((face) => face.isLatinLoaded), {
+      message: 'both latin subsets must load on an English page',
+    })
+    .toEqual(FACES.map(() => true));
+  for (const face of (await readFonts(page)).faces) {
+    expect(face.isLatinExtLoaded, `${face.family}: latin-ext must not be loaded on an English page`).toBe(false);
+    expect(face.wasLatinExtFetched, `${face.family}: and the network must not have fetched it`).toBe(false);
+  }
 });

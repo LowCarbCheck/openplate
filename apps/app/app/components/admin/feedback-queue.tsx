@@ -27,7 +27,8 @@
  * button inside the link.
  */
 import { useTranslation } from 'react-i18next';
-import { Image as ImageIcon, ImageOff } from 'lucide-react';
+import { Figures } from '#app/components/figures';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { ConfirmButton } from '#app/components/admin/person-actions';
 import { Link } from '#app/components/link';
@@ -92,11 +93,11 @@ function FeedbackRow({
       <p className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
         {report.hasImage ?
           <>
-            <ImageIcon className="h-4 w-4" aria-hidden="true" />
+            <BrandIcon name="image" className="h-4 w-4" />
             {t('admin.feedback.hasPhoto')}
           </>
         : <>
-            <ImageOff className="h-4 w-4" aria-hidden="true" />
+            <BrandIcon name="image-off" className="h-4 w-4" />
             {t('admin.feedback.noPhoto')}
           </>
         }
@@ -105,8 +106,8 @@ function FeedbackRow({
           automaticamente il 20/10/2026" is 328 px on one line, and a 360 px
           phone gives the row 294. */}
       <div className="max-w-full shrink-0 space-y-1 text-sm text-muted-foreground sm:text-right">
-        <p>{t('admin.feedback.reportedAt', { date: formatNumericDate(report.createdAt, i18n.language) })}</p>
-        {deletesAt !== null && <p>{t('admin.feedback.deletesAt', { date: formatNumericDate(deletesAt, i18n.language) })}</p>}
+        <p><Figures text={t('admin.feedback.reportedAt', { date: formatNumericDate(report.createdAt, i18n.language) })} /></p>
+        {deletesAt !== null && <p><Figures text={t('admin.feedback.deletesAt', { date: formatNumericDate(deletesAt, i18n.language) })} /></p>}
       </div>
       <ConfirmButton
         label={t('admin.feedback.deleteCta')}

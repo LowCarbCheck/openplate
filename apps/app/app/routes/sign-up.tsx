@@ -51,7 +51,7 @@ import type { MetaFunction } from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
 import { getFormProps, getInputProps, useForm } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
-import { Check, Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountsNeedHttps } from '#app/components/accounts-need-https';
 import { CredentialSubmitButton } from '#app/components/credential-submit-button';
@@ -119,7 +119,7 @@ export default function SignUp() {
           {serverUrl !== null && !canRunAccounts && <AccountsNeedHttps />}
           {ready && !isSettled && (
             <div className="flex justify-center py-4" aria-busy="true">
-              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-hidden="true" />
+              <BrandIcon name="loader" className="h-5 w-5 animate-spin text-muted-foreground" />
               <span className="sr-only">{t('chrome.loading')}</span>
             </div>
           )}
@@ -293,7 +293,7 @@ function SignUpForm({
             {state.kind !== 'problem' && challenge.hasFailed && t('signUp.captchaUnavailable')}
           </output>
           <CredentialSubmitButton className="h-11 w-full" disabled={isSending || isWaitingForChallenge}>
-            {isSending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {isSending && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
             {t('signUp.submit')}
           </CredentialSubmitButton>
           {hasLegalPages && (
@@ -320,7 +320,7 @@ function SignUpForm({
           data-slot="sign-up-sent"
           className={cn('flex items-start gap-2 self-center text-sm text-primary', !isSent && 'invisible')}
         >
-          <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <BrandIcon name="check" className="mt-0.5 h-4 w-4 shrink-0" />
           {t('signUp.sent')}
         </output>
       </div>

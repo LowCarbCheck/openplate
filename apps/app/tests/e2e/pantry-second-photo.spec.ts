@@ -133,7 +133,7 @@ async function fakeTwoShelves(page: Page): Promise<void> {
  */
 async function photographTheShelf(page: Page, expectedRows: number): Promise<void> {
   await page
-    .locator('main div.max-w-xl input[type="file"][capture]')
+    .locator('main [data-slot="pantry-page"] input[type="file"][capture]')
     .setInputFiles({ name: 'shelf.png', mimeType: 'image/png', buffer: PIXEL_PNG });
 
   await expect(page.getByText(EN.pantry.review.title)).toBeVisible();

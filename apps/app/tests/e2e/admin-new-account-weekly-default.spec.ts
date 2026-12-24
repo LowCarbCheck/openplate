@@ -83,6 +83,16 @@ async function openPeople(page: Page): Promise<void> {
   await expect(newAccountRow(page)).toContainText(WEEKLY_DEFAULT_PERSON_EMAIL);
 }
 
+/**
+ * Opens the new account's page from its row. The address changes before the page does, so this waits
+ * until the list is gone: other rows of the list say "no photos" too.
+ */
+async function openNewAccount(page: Page): Promise<void> {
+  await newAccountRow(page).click();
+  await expect(page).toHaveURL(new RegExp(`/admin/people/${WEEKLY_DEFAULT_PERSON_ID}$`));
+  await expect(newAccountRow(page)).toHaveCount(0);
+}
+
 test('a new account on a weekly default reads its week in the list and on its page, not "no photos"', async ({
   page,
 }) => {
@@ -94,8 +104,7 @@ test('a new account on a weekly default reads its week in the list and on its pa
   await expect(newAccountRow(page).getByText(WEEKLY_LINE, { exact: true })).toBeVisible();
   await expect(newAccountRow(page).getByText(COPY.admin.usageNone, { exact: true })).toHaveCount(0);
 
-  await newAccountRow(page).click();
-  await expect(page).toHaveURL(new RegExp(`/admin/people/${WEEKLY_DEFAULT_PERSON_ID}$`));
+  await openNewAccount(page);
   await expect(page.locator('main').getByText(WEEKLY_LINE, { exact: true })).toBeVisible();
   await expect(page.locator('main').getByText(COPY.admin.usageNone, { exact: true })).toHaveCount(0);
   expect(stub.unanswered).toEqual([]);
@@ -110,8 +119,7 @@ test('the same account from a core without the resolved fields reads "no photos"
   await expect(newAccountRow(page).getByText(COPY.admin.usageNone, { exact: true })).toBeVisible();
   await expect(newAccountRow(page).getByText(WEEKLY_LINE, { exact: true })).toHaveCount(0);
 
-  await newAccountRow(page).click();
-  await expect(page).toHaveURL(new RegExp(`/admin/people/${WEEKLY_DEFAULT_PERSON_ID}$`));
+  await openNewAccount(page);
   await expect(page.locator('main').getByText(COPY.admin.usageNone, { exact: true })).toBeVisible();
   await expect(page.locator('main').getByText(WEEKLY_LINE, { exact: true })).toHaveCount(0);
   expect(stub.unanswered).toEqual([]);

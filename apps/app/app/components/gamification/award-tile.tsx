@@ -18,7 +18,7 @@
  * "a hundred days" were the same object on the screen and the only way to tell
  * the near goal from the far one was to read five sentences. The catalog
  * already carries the number (`AwardDefinition.threshold`), so the row prints
- * it in a fixed, right-aligned, `tabular-nums` column and the family reads as
+ * it in a fixed, right-aligned column of mono figures and the family reads as
  * the ladder it is at a glance.
  *
  * It is a FIGURE and not a size, a weight or a hue, for the reason above: five
@@ -99,7 +99,7 @@ export function AwardTile({
           <span
             data-slot="award-threshold"
             className={cn(
-              'w-7 shrink-0 text-right text-sm tabular-nums',
+              'w-7 shrink-0 text-right text-sm font-mono tabular-nums',
               isEarned ? 'font-semibold text-foreground' : 'text-muted-foreground',
             )}
           >

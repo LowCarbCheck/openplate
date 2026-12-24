@@ -9,6 +9,7 @@
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { Figures } from '#app/components/figures';
 import type { FastTargetShare } from '#app/models/fasting-stats';
 
 /** Whole percent for the bar width. */
@@ -27,10 +28,10 @@ export function GoalFastingCard({ share }: { share: FastTargetShare }): ReactEle
     <Card data-slot="goal-fasting-card">
       <CardHeader>
         <CardTitle>{t('trends.goals.fasting.title')}</CardTitle>
-        <CardDescription>{t('trends.goals.fasting.description')}</CardDescription>
+        <CardDescription><Figures text={t('trends.goals.fasting.description')} /></CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
-        <p className="text-sm font-medium text-foreground tabular-nums">
+        <p className="text-sm font-medium text-foreground">
           {t('trends.goals.fasting.reached', { reached: share.reachedCount, finished: share.finishedCount })}
         </p>
         <div className="h-2 w-full overflow-hidden bg-muted" aria-hidden="true">

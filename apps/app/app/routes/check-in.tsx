@@ -15,12 +15,17 @@ import { useState, type ReactElement } from 'react';
 import { useRevalidator } from 'react-router';
 import type { Route } from './+types/check-in';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
+import { ChoiceChip } from '#app/components/choice-chip';
+import { EmptyPanel } from '#app/components/empty-panel';
+import { Figures } from '#app/components/figures';
 import { Link } from '#app/components/link';
+import { PageIntro } from '#app/components/page-intro';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
+import { Badge } from '#app/components/ui/badge';
 import { Button } from '#app/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import {
@@ -45,6 +50,7 @@ import {
   type UrineColor,
   type UrineSmell,
 } from '#app/lib/local-store';
+import { formatDayLabel } from '#app/lib/format-day-label';
 import { randomUuid } from '#app/lib/uuid';
 import { shiftDate, todayInTimezone } from '#app/lib/user-days';
 import { cn } from '#app/lib/utils';
@@ -62,10 +68,14 @@ export const handle = {
   backTo: '/diary',
 };
 
-const CHIP_BASE =
-  'min-h-11 border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
-const CHIP_ACTIVE = 'border-primary bg-primary text-primary-foreground';
-const CHIP_IDLE = 'border-border bg-background text-foreground hover:bg-muted';
+/** What each answer looks like, so the question can be answered by eye. The word stays beside it. */
+const URINE_SWATCH_CLASS = {
+  clear: 'bg-background',
+  pale: 'bg-yellow-100',
+  yellow: 'bg-yellow-300',
+  amber: 'bg-orange-400',
+  dark: 'bg-orange-800',
+} as const satisfies Record<UrineColor, string>;
 
 const BRISTOL_LABEL_KEYS = {
   1: 'checkIn.bristolScale.1',
@@ -149,12 +159,41 @@ export function HydrateFallback(): ReactElement {
   );
 }
 
+/** The day's comfort as five steps and a figure: the steps are decoration, the figure is the fact. */
+function GutComfortReading({ level }: { level: GutComfortScale }): ReactElement {
+  const { t } = useTranslation();
+  return (
+    <span className="flex items-center gap-2 text-xs text-muted-foreground">
+      {t('checkIn.gutComfortLabel')}
+      <span aria-hidden="true" className="flex gap-0.5">
+        {GUT_COMFORT_SCALES.map((step) => (
+          <span key={step} className={cn('h-3 w-1.5', step <= level ? 'bg-primary' : 'bg-muted-foreground/25')} />
+        ))}
+      </span>
+      <span className="font-mono font-medium tabular-nums text-foreground">{level}/5</span>
+    </span>
+  );
+}
+
+/** What was answered about one thing, or nothing at all when it was skipped. */
+function CheckinFact({ label, answers }: { label: string; answers: string[] }): ReactElement | null {
+  if (answers.length === 0) return null;
+  return (
+    <>
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd>
+        <Figures text={answers.join(', ')} />
+      </dd>
+    </>
+  );
+}
+
 function toggleInList<T>(items: readonly T[], value: T): T[] {
   return items.includes(value) ? items.filter((item) => item !== value) : [...items, value];
 }
 
 export default function CheckInRoute({ loaderData }: Route.ComponentProps): ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const revalidator = useRevalidator();
   const { today, recentCheckins } = loaderData;
 
@@ -229,28 +268,27 @@ export default function CheckInRoute({ loaderData }: Route.ComponentProps): Reac
 
   return (
     <div data-slot="check-in-page" className="mx-auto max-w-2xl space-y-6">
+      <PageIntro icon="check-in">
+        <p>{t('checkIn.subtitle')}</p>
+      </PageIntro>
+
       <Card>
-        <CardHeader>
-          <CardTitle>{t('checkIn.title')}</CardTitle>
-          <CardDescription>{t('checkIn.subtitle')}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-6 pt-6">
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium">{t('checkIn.bristolLabel')}</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {BRISTOL_SCALES.map((scale) => {
                 const active = bristolScale === scale;
                 return (
-                  <button
+                  <ChoiceChip
                     key={scale}
-                    type="button"
-                    aria-pressed={active}
+                    isPressed={active}
                     data-slot={`bristol-${scale}`}
                     onClick={() => setBristolScale(active ? null : scale)}
-                    className={cn(CHIP_BASE, active ? CHIP_ACTIVE : CHIP_IDLE)}
+                    className="last:col-span-2"
                   >
-                    {t(BRISTOL_LABEL_KEYS[scale])}
-                  </button>
+                    <Figures text={t(BRISTOL_LABEL_KEYS[scale])} />
+                  </ChoiceChip>
                 );
               })}
             </div>
@@ -262,16 +300,14 @@ export default function CheckInRoute({ loaderData }: Route.ComponentProps): Reac
               {STOOL_EASES.map((ease) => {
                 const active = stoolEase === ease;
                 return (
-                  <button
+                  <ChoiceChip
                     key={ease}
-                    type="button"
-                    aria-pressed={active}
+                    isPressed={active}
                     data-slot={`ease-${ease}`}
                     onClick={() => setStoolEase(active ? null : ease)}
-                    className={cn(CHIP_BASE, active ? CHIP_ACTIVE : CHIP_IDLE)}
                   >
                     {t(EASE_LABEL_KEYS[ease])}
-                  </button>
+                  </ChoiceChip>
                 );
               })}
             </div>
@@ -283,16 +319,19 @@ export default function CheckInRoute({ loaderData }: Route.ComponentProps): Reac
               {URINE_COLORS.map((color) => {
                 const active = urineColor === color;
                 return (
-                  <button
+                  <ChoiceChip
                     key={color}
-                    type="button"
-                    aria-pressed={active}
+                    isPressed={active}
                     data-slot={`urine-color-${color}`}
                     onClick={() => setUrineColor(active ? null : color)}
-                    className={cn(CHIP_BASE, active ? CHIP_ACTIVE : CHIP_IDLE)}
+                    className="gap-2"
                   >
+                    <span
+                      aria-hidden="true"
+                      className={cn('size-3 shrink-0 rounded-full border border-foreground/30', URINE_SWATCH_CLASS[color])}
+                    />
                     {t(URINE_COLOR_LABEL_KEYS[color])}
-                  </button>
+                  </ChoiceChip>
                 );
               })}
             </div>
@@ -304,18 +343,21 @@ export default function CheckInRoute({ loaderData }: Route.ComponentProps): Reac
               {GUT_COMFORT_SCALES.map((level) => {
                 const active = gutComfort === level;
                 return (
-                  <button
+                  <ChoiceChip
                     key={level}
-                    type="button"
-                    aria-pressed={active}
+                    isPressed={active}
                     data-slot={`gut-comfort-${level}`}
                     onClick={() => setGutComfort(active ? null : level)}
-                    className={cn(CHIP_BASE, active ? CHIP_ACTIVE : CHIP_IDLE)}
+                    className="justify-center font-mono tabular-nums"
                   >
                     {t(GUT_COMFORT_LABEL_KEYS[level])}
-                  </button>
+                  </ChoiceChip>
                 );
               })}
+            </div>
+            <div aria-hidden="true" className="flex justify-between gap-4 text-xs text-muted-foreground">
+              <span>{t('checkIn.gutComfortLow')}</span>
+              <span className="text-right">{t('checkIn.gutComfortHigh')}</span>
             </div>
           </fieldset>
 
@@ -329,7 +371,7 @@ export default function CheckInRoute({ loaderData }: Route.ComponentProps): Reac
               className="w-full justify-between sm:w-auto"
             >
               <span>{isExpanded ? t('checkIn.lessDetails') : t('checkIn.moreDetails')}</span>
-              {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+              {isExpanded ? <BrandIcon name="chevron-up" className="h-4 w-4" /> : <BrandIcon name="chevron-down" className="h-4 w-4" />}
             </Button>
 
             {isExpanded && (
@@ -340,16 +382,14 @@ export default function CheckInRoute({ loaderData }: Route.ComponentProps): Reac
                     {URINE_SMELLS.map((smell) => {
                       const active = urineSmell === smell;
                       return (
-                        <button
+                        <ChoiceChip
                           key={smell}
-                          type="button"
-                          aria-pressed={active}
+                          isPressed={active}
                           data-slot={`urine-smell-${smell}`}
                           onClick={() => setUrineSmell(active ? null : smell)}
-                          className={cn(CHIP_BASE, active ? CHIP_ACTIVE : CHIP_IDLE)}
                         >
                           {t(URINE_SMELL_LABEL_KEYS[smell])}
-                        </button>
+                        </ChoiceChip>
                       );
                     })}
                   </div>
@@ -361,16 +401,14 @@ export default function CheckInRoute({ loaderData }: Route.ComponentProps): Reac
                     {GI_TAGS.map((tag) => {
                       const active = giTags.includes(tag);
                       return (
-                        <button
+                        <ChoiceChip
                           key={tag}
-                          type="button"
-                          aria-pressed={active}
+                          isPressed={active}
                           data-slot={`gi-tag-${tag}`}
                           onClick={() => setGiTags((prev) => toggleInList(prev, tag))}
-                          className={cn(CHIP_BASE, active ? CHIP_ACTIVE : CHIP_IDLE)}
                         >
                           {t(GI_TAG_LABEL_KEYS[tag])}
-                        </button>
+                        </ChoiceChip>
                       );
                     })}
                   </div>
@@ -382,16 +420,14 @@ export default function CheckInRoute({ loaderData }: Route.ComponentProps): Reac
                     {BODY_SYMPTOMS.map((symptom) => {
                       const active = symptoms.includes(symptom);
                       return (
-                        <button
+                        <ChoiceChip
                           key={symptom}
-                          type="button"
-                          aria-pressed={active}
+                          isPressed={active}
                           data-slot={`symptom-${symptom}`}
                           onClick={() => setSymptoms((prev) => toggleInList(prev, symptom))}
-                          className={cn(CHIP_BASE, active ? CHIP_ACTIVE : CHIP_IDLE)}
                         >
                           {t(SYMPTOM_LABEL_KEYS[symptom])}
-                        </button>
+                        </ChoiceChip>
                       );
                     })}
                   </div>
@@ -435,37 +471,69 @@ export default function CheckInRoute({ loaderData }: Route.ComponentProps): Reac
 
       <Card>
         <CardHeader>
-          <CardTitle>{t('checkIn.recentHeading')}</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <BrandIcon name="history" className="size-5 text-muted-foreground" />
+            {t('checkIn.recentHeading')}
+          </CardTitle>
         </CardHeader>
         <CardContent>
           {recentCheckins.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('checkIn.recentEmpty')}</p>
+            <EmptyPanel icon="check-in">
+              <Figures text={t('checkIn.recentEmpty')} />
+            </EmptyPanel>
           ) : (
             <ul data-slot="recent-checkins" className="divide-y divide-border">
               {[...recentCheckins].toReversed().map((entry) => {
-                const parts: string[] = [];
-                if (entry.bristolScale !== null) parts.push(t(BRISTOL_LABEL_KEYS[entry.bristolScale]));
-                if (entry.stoolEase !== null) parts.push(t(EASE_LABEL_KEYS[entry.stoolEase]));
-                if (entry.urineColor !== null) parts.push(t(URINE_COLOR_LABEL_KEYS[entry.urineColor]));
-                if (entry.urineSmell !== null) parts.push(t(URINE_SMELL_LABEL_KEYS[entry.urineSmell]));
-                if (entry.gutComfort !== null) parts.push(`${t('checkIn.gutComfortLabel')}: ${entry.gutComfort}/5`);
-                for (const tag of entry.giTags) parts.push(t(GI_TAG_LABEL_KEYS[tag]));
-                for (const symptom of entry.symptoms) parts.push(t(SYMPTOM_LABEL_KEYS[symptom]));
+                const stool = [
+                  entry.bristolScale === null ? null : t(BRISTOL_LABEL_KEYS[entry.bristolScale]),
+                  entry.stoolEase === null ? null : t(EASE_LABEL_KEYS[entry.stoolEase]),
+                ].filter((answer) => answer !== null);
+                const urine = [
+                  entry.urineColor === null ? null : t(URINE_COLOR_LABEL_KEYS[entry.urineColor]),
+                  entry.urineSmell === null ? null : t(URINE_SMELL_LABEL_KEYS[entry.urineSmell]),
+                ].filter((answer) => answer !== null);
+                const tags = [
+                  ...entry.giTags.map((tag) => t(GI_TAG_LABEL_KEYS[tag])),
+                  ...entry.symptoms.map((symptom) => t(SYMPTOM_LABEL_KEYS[symptom])),
+                ];
                 return (
-                  <li key={entry.id} className="flex items-start justify-between gap-3 py-3">
-                    <div className="min-w-0 space-y-1">
-                      <p className="text-xs font-medium text-muted-foreground tabular-nums">{entry.dayKey}</p>
-                      <p className="text-sm text-foreground">{parts.join(', ')}</p>
-                      {entry.note !== null && <p className="text-xs text-muted-foreground">{entry.note}</p>}
+                  <li key={entry.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <p className="font-mono text-sm font-semibold tabular-nums">
+                          {formatDayLabel(entry.dayKey, i18n.language)}
+                        </p>
+                        {entry.gutComfort !== null && <GutComfortReading level={entry.gutComfort} />}
+                      </div>
+                      {/* Each answer beside the thing it is about: an ease and a
+                          smell can both be "Normal", and two bare chips with the
+                          same word on them say nothing. */}
+                      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-sm">
+                        <CheckinFact label={t('checkIn.recentStool')} answers={stool} />
+                        <CheckinFact label={t('checkIn.recentUrine')} answers={urine} />
+                      </dl>
+                      {tags.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {tags.map((tag) => (
+                            <Badge key={tag} variant="secondary">
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                      {entry.note !== null && (
+                        <p className="text-sm leading-relaxed text-muted-foreground">{entry.note}</p>
+                      )}
                     </div>
                     <Button
                       type="button"
                       variant="ghost"
-                      size="sm"
+                      size="icon"
+                      className="-mr-2 -mt-2 text-muted-foreground"
                       aria-label={t('checkIn.delete')}
                       onClick={() => void handleDelete(entry.id)}
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <BrandIcon name="trash" className="size-4 text-muted-foreground" />
                     </Button>
                   </li>
                 );

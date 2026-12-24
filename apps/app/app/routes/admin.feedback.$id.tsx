@@ -28,7 +28,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { BrandIcon } from '#app/components/brand-icons';
 
 import type { Route } from './+types/admin.feedback.$id';
 import { CONFIG } from '#app/config';
@@ -183,7 +183,7 @@ export default function AdminFeedbackReport() {
   if (state.kind === 'loading') {
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
         {t('admin.feedback.loading')}
       </p>
     );
@@ -208,7 +208,7 @@ export default function AdminFeedbackReport() {
 
   return (
     <div className="space-y-3">
-      {didDeleteFail && <p className="text-sm text-destructive">{t('admin.feedback.deleteFailed')}</p>}
+      {didDeleteFail && <p className="text-sm text-destructive-ink">{t('admin.feedback.deleteFailed')}</p>}
       <FeedbackReportView
         report={state.report}
         photo={photo}

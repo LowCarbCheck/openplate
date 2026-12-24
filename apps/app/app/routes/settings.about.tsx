@@ -37,21 +37,7 @@
  */
 import type { ReactNode } from 'react';
 import type { MetaFunction } from 'react-router';
-import {
-  Building2,
-  CalendarClock,
-  FileText,
-  FileX,
-  Github,
-  History,
-  RefreshCw,
-  Scale,
-  ShieldCheck,
-  Sparkles,
-  Tag,
-  Undo2,
-  type LucideIcon,
-} from 'lucide-react';
+import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
@@ -100,10 +86,10 @@ const ABOUT_LINK_CLASS = '-my-3 inline-flex min-h-11 items-center py-3 text-prim
  * ask for its own width, so a pair that cannot share a line puts the value on
  * the next one, right-aligned under it, instead of overlapping.
  */
-function AboutRow({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
+function AboutRow({ icon, label, children }: { icon: BrandIconName; label: string; children: ReactNode }) {
   return (
     <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b py-3 last:border-b-0 last:pb-0">
-      <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+      <BrandIcon name={icon} className="h-4 w-4 shrink-0 text-primary" />
       <span className="min-w-0 flex-auto text-sm text-muted-foreground">{label}</span>
       <span className="ml-auto text-right text-sm font-medium">{children}</span>
     </div>
@@ -205,16 +191,16 @@ export function UpdatesCardView({
       <ReleaseStatus server={server} updatesAreSomeoneElsesJob={updatesAreSomeoneElsesJob} />
 
       <div>
-        <AboutRow icon={Tag} label={t('about.updates.running')}>
-          <span className="tabular-nums">{formatBuildLabel(BUILD)}</span>
+        <AboutRow icon="tag" label={t('about.updates.running')}>
+          <span className="font-mono tabular-nums">{formatBuildLabel(BUILD)}</span>
         </AboutRow>
-        <AboutRow icon={CalendarClock} label={t('about.updates.built')}>
-          <span className="tabular-nums">{instant(BUILD.builtAt) ?? BUILD.builtAt}</span>
+        <AboutRow icon="calendar" label={t('about.updates.built')}>
+          <span className="font-mono tabular-nums">{instant(BUILD.builtAt) ?? BUILD.builtAt}</span>
         </AboutRow>
-        <AboutRow icon={RefreshCw} label={t('about.updates.latest')}>
+        <AboutRow icon="update" label={t('about.updates.latest')}>
           {!enabled && <span className="text-muted-foreground">{t('about.updates.disabled')}</span>}
           {enabled && server?.releaseUrl !== undefined && server.releaseUrl !== null && (
-            <a href={server.releaseUrl} target="_blank" rel="noopener" className={cn('tabular-nums', ABOUT_LINK_CLASS)}>
+            <a href={server.releaseUrl} target="_blank" rel="noopener" className={cn('font-mono tabular-nums', ABOUT_LINK_CLASS)}>
               v{server.latest}
             </a>
           )}
@@ -225,7 +211,7 @@ export function UpdatesCardView({
         {/* `History`, not the `CalendarClock` of "Built" above: two identical
             glyphs in one four-row list read as one repeated fact. */}
         {enabled && (
-          <AboutRow icon={History} label={t('about.updates.lastChecked')}>
+          <AboutRow icon="history" label={t('about.updates.lastChecked')}>
             <span className="text-muted-foreground">{checked ?? t('about.updates.never')}</span>
           </AboutRow>
         )}
@@ -275,11 +261,11 @@ function UpdatesCard() {
  * keys, so a person who reads "Imprint" in the footer reads "Imprint" here.
  */
 const LEGAL_LINKS = [
-  { to: '/privacy', icon: ShieldCheck, labelKey: 'chrome.privacy' },
-  { to: '/terms', icon: FileText, labelKey: 'chrome.terms' },
-  { to: '/imprint', icon: Building2, labelKey: 'chrome.imprint' },
-  { to: '/kuendigung', icon: FileX, labelKey: 'chrome.cancelContract' },
-  { to: '/widerrufen', icon: Undo2, labelKey: 'chrome.withdrawContract' },
+  { to: '/privacy', icon: 'shield-check', labelKey: 'chrome.privacy' },
+  { to: '/terms', icon: 'document', labelKey: 'chrome.terms' },
+  { to: '/imprint', icon: 'organization', labelKey: 'chrome.imprint' },
+  { to: '/kuendigung', icon: 'document-off', labelKey: 'chrome.cancelContract' },
+  { to: '/widerrufen', icon: 'undo', labelKey: 'chrome.withdrawContract' },
 ] as const;
 
 /**
@@ -319,7 +305,7 @@ export default function SettingsAbout() {
   const isWhatsNewVisible = useWhatsNewVisible();
 
   return (
-    <div className="mx-auto max-w-xl space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       {/* No version row here. It used to be the only place the build was
           readable, and it is now the first line of the Updates section directly
           below, where it sits beside the build time and the latest release it
@@ -328,12 +314,12 @@ export default function SettingsAbout() {
       {/* `space-y-0`: `AboutRow` draws its own hairline between rows, so the
           section's default row gap must not reopen a second one. */}
       <SettingsSection label={t('about.title')} description={t('about.description')} contentClassName="space-y-0">
-        <AboutRow icon={Scale} label={t('about.licence')}>
+        <AboutRow icon="document" label={t('about.licence')}>
           <a href={REPO_LICENSE_URL} target="_blank" rel="noopener" className={ABOUT_LINK_CLASS}>
             {t('about.licenceValue')}
           </a>
         </AboutRow>
-        <AboutRow icon={Github} label={t('about.source')}>
+        <AboutRow icon="open-source" label={t('about.source')}>
           <a href={REPO_URL} target="_blank" rel="noopener" className={ABOUT_LINK_CLASS}>
             {t('about.sourceValue', { appName: APP_NAME })}
           </a>
@@ -343,7 +329,7 @@ export default function SettingsAbout() {
             the same switch as the card (`useWhatsNewVisible`): the page itself
             stays open at its URL, only this door to it follows the setting. */}
         {isWhatsNewVisible && (
-          <AboutRow icon={Sparkles} label={t('about.whatsNew')}>
+          <AboutRow icon="star" label={t('about.whatsNew')}>
             <Link to="/settings/whats-new" className={ABOUT_LINK_CLASS}>
               {t('about.whatsNewValue')}
             </Link>
