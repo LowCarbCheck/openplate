@@ -1,4 +1,26 @@
 {
+  "v0_76_0": {
+    "date": "2026-12-24",
+    "changed": {
+      "01": "Geniş ekranlar artık her sayfaya kendine ait bir yerleşim veriyor.",
+      "02": "Günlük artık günün rakamlarını öğünlerinin yanında gösteriyor.",
+      "03": "Listeler artık ince ayırıcılarla tek bir kartta duruyor.",
+      "04": "Giriş yapma, katılma ve ilk çalıştırma geniş bir yerleşime sahip.",
+      "05": "Uygulamanın simgeleri iki ton kazanır, bir cümle ise tek bir yazı tipi kullanır.",
+      "06": "Başlangıç sayfasındaki resimler uygulamanın şu anki halini gösteriyor."
+    },
+    "fixed": {
+      "01": "Günlüğün takvimindeki ay okları çalışıyor.",
+      "02": "Kiler, yapay zekası olmayan bir cihazda listesini gösteriyor.",
+      "03": "Verilerinin bulunduğu sayfa artık tablette yana doğru kaymıyor.",
+      "04": "Sayfa başlıkları artık tablette kesilmiyor.",
+      "05": "Bir metindeki bağlantılar, onlara klavyeyle ulaştığında net bir çizgi gösteriyor.",
+      "06": "30 günlük özet senin dilinde ve okunabilir tarihler gösteriyor.",
+      "07": "Yönetimdeki etkinlik listesi bir tablet ekranına sığıyor.",
+      "08": "Çevrimdışı sayfası logosunu ağ olmadan çiziyor.",
+      "09": "Yazı tipleri yüklenirken günlüğün tarih düğmesi artık kaymıyor."
+    }
+  },
   "v0_75_0": {
     "date": "2026-12-24",
     "added": {
@@ -43,12 +65,6 @@
     },
     "fixed": {
       "01": "Araştırma dışa aktarmaları karbonhidrat bazını içerir ve araştırmaya katılım bağlantıları sorunsuz çalışır."
-    }
-  },
-  "v0_73_0": {
-    "date": "2026-12-21",
-    "added": {
-      "01": "Günlük durum bildirimleri kaydedebilir, içerik etiketlerini kontrol edebilir, kendi üzerinde deneyler yürütebilir ve yapay zeka aracıları bağlayabilirsin."
     }
   }
 }

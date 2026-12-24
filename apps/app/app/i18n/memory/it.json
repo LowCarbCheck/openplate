@@ -3023,6 +3023,13 @@
     "at": "2026-09-14",
     "it": "Chiedi un nuovo link a chi ti ha invitato."
   },
+  "1ada8dc15e836d2b": {
+    "en": "Page titles are no longer cut off on a tablet.",
+    "path": "releases:v0_76_0.fixed.04",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "I titoli delle pagine non vengono più tagliati su tablet."
+  },
   "1af2cfd99ea05cf0": {
     "en": "The German notes for 0.49.0 read as one list.",
     "path": "releases:v0_49_1.fixed.02",
@@ -3926,6 +3933,13 @@
     "at": "2026-09-14",
     "it": "Ricarica"
   },
+  "2195050b034374c2": {
+    "en": "The 30-day summary is in your language and shows readable dates.",
+    "path": "releases:v0_76_0.fixed.06",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "Il riepilogo a 30 giorni è nella tua lingua e mostra date leggibili."
+  },
   "21983856c6913f26": {
     "en": "After that, openplate costs {{monthly}} a month or {{yearly}} a year. Prices include VAT.",
     "path": "common:signupOffer.pricesAfter",
@@ -4367,6 +4381,13 @@
     "at": "2026-09-14",
     "it": "Sistema"
   },
+  "25ae6d7e75198d1e": {
+    "en": "The offline page draws its logo without a network.",
+    "path": "releases:v0_76_0.fixed.08",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "La pagina non in linea disegna il proprio logo senza rete."
+  },
   "25c22a3b78c9c3ac": {
     "en": "The page for AI agents now names everything the agent view contains.",
     "path": "releases:v0_75_0.fixed.06",
@@ -4688,6 +4709,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Il tuo digiuno abituale. Il timer lo preseleziona, e un orario di inizio abituale ti consente di avviarlo con un tocco a quell'ora."
+  },
+  "29614a32043d7c55": {
+    "en": "The pantry shows its list on a device without an AI.",
+    "path": "releases:v0_76_0.fixed.02",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "La dispensa mostra il suo elenco su un dispositivo privo di IA."
   },
   "296be086175e6aa1": {
     "en": "Anything else worth remembering today",
@@ -7657,6 +7685,13 @@
     "at": "2026-09-21",
     "it": "Pesce"
   },
+  "48c62a26f8604e7a": {
+    "en": "The page for your data no longer scrolls sideways on a tablet.",
+    "path": "releases:v0_76_0.fixed.03",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "La pagina con i tuoi dati non scorre più in orizzontale su tablet."
+  },
   "48d02ab8a81cde56": {
     "en": "{{minutes}} min",
     "path": "common:fasting.duration.minutesOnly",
@@ -7957,6 +7992,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "Difficile"
+  },
+  "4b113e3b0df719f6": {
+    "en": "The diary's date button no longer shifts while the fonts load.",
+    "path": "releases:v0_76_0.fixed.09",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "Il pulsante della data del diario non si sposta più durante il caricamento dei caratteri tipografici."
   },
   "4b2fb2032092dd8c": {
     "en": "None set",
@@ -9021,6 +9063,13 @@
     "model": "hand-written",
     "at": "2026-12-23",
     "it": "Funziona in locale"
+  },
+  "545f4dd34aa0027b": {
+    "en": "Links in a text show a clear line when you reach them by keyboard.",
+    "path": "releases:v0_76_0.fixed.05",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "I collegamenti all'interno del testo mostrano una riga chiara quando li raggiungi da tastiera."
   },
   "549685a5d4784221": {
     "en": "Digestion tags",
@@ -13047,6 +13096,13 @@
     "at": "2026-09-14",
     "it": "Salva l'ora di inizio"
   },
+  "7876e0668c68d8a0": {
+    "en": "Signing in, joining and the first run have a wide layout.",
+    "path": "releases:v0_76_0.changed.04",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "L'accesso, la registrazione e la prima esecuzione hanno un layout ampio."
+  },
   "787a7adcc056e8e8": {
     "en": "The photo prompt now lists every food on a plate as its own item.",
     "path": "releases:v0_66_0.changed.01",
@@ -14874,6 +14930,13 @@
     "at": "2026-09-14",
     "it": "Foto lette al giorno"
   },
+  "8871c1182def27fb": {
+    "en": "Wide screens now give every page a layout of its own.",
+    "path": "releases:v0_76_0.changed.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "Sugli schermi larghi, ogni pagina ha ora un layout dedicato."
+  },
   "8882ebab1d78248d": {
     "en": "Rough match",
     "path": "common:scan.review.matchTier.weak",
@@ -15343,6 +15406,13 @@
     "at": "2026-09-14",
     "it": "Annulla"
   },
+  "8c900c1eb1ee8fd5": {
+    "en": "The app's icons gain two tones, and a sentence uses one typeface.",
+    "path": "releases:v0_76_0.changed.05",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "Le icone dell'app acquisiscono due tonalità e ogni frase usa un solo carattere tipografico."
+  },
   "8c9c2b6e346b401e": {
     "en": "Pick a carb limit for this style.",
     "path": "common:onboarding.carbPreset.errors.required",
@@ -15699,6 +15769,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-28",
     "it": "openplate, un diario alimentare che cifra il tuo diario sul tuo dispositivo"
+  },
+  "8f677d85f1ec2f7a": {
+    "en": "The month arrows in the diary's calendar work.",
+    "path": "releases:v0_76_0.fixed.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "Le frecce del mese nel calendario del diario funzionano."
   },
   "8f6c180d8b1a9f60": {
     "en": "Please tick the box to create your account.",
@@ -16196,6 +16273,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-23",
     "it": "Ricerca alimenti"
+  },
+  "946764eea75010ad": {
+    "en": "The diary now shows the day's figures beside your meals.",
+    "path": "releases:v0_76_0.changed.02",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "Il diario mostra ora i dati del giorno accanto ai pasti."
   },
   "9474018c172c4f69": {
     "en": "Continue to the app",
@@ -18682,6 +18766,13 @@
     "at": "2026-10-04",
     "it": "Accetto che openplate tratti i miei dati sanitari, come ciò che mangio, il mio peso e i miei orari di digiuno, per gestire il mio account e sincronizzare il mio diario. Una foto o un testo inviato per l'analisi passa attraverso questo server verso il servizio di IA utilizzato. Su app.openplate.de si tratta di OpenRouter negli USA, che lo passa a Google. Il gestore di questo server conserva una chiave di recupero e può leggere il mio diario. L'<privacy>informativa sulla privacy</privacy> ne illustra le modalità. Posso revocare il mio consenso in qualsiasi momento eliminando il mio account."
   },
+  "a9ce44aa7d6ec1c1": {
+    "en": "Lists now sit in a single card with thin dividers.",
+    "path": "releases:v0_76_0.changed.03",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "Gli elenchi si trovano ora in una singola scheda con separatori sottili."
+  },
   "a9d5bd9539f7304e": {
     "en": "against your {{value}} g goal",
     "path": "common:diary.impact.againstGoal",
@@ -20215,6 +20306,13 @@
     "at": "2026-09-18",
     "it": "Non ancora"
   },
+  "b7a4f9a9646f791e": {
+    "en": "The activity list in the administration fits a tablet screen.",
+    "path": "releases:v0_76_0.fixed.07",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "L'elenco delle attività nell'amministrazione si adatta allo schermo di un tablet."
+  },
   "b7a96c7e9a434523": {
     "en": "Vitamins and minerals",
     "path": "common:nutrients.snapshot.title",
@@ -21530,6 +21628,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "it": "La chiave è stata rifiutata dal provider. Controllala e riprova."
+  },
+  "c49cb0946b65e66e": {
+    "en": "The pictures on the start page show the app as it is now.",
+    "path": "releases:v0_76_0.changed.06",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "it": "Le immagini nella pagina iniziale mostrano l'app nella sua versione attuale."
   },
   "c4a372dea2733ec5": {
     "en": "Try it now, it's completely free",

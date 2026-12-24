@@ -1,4 +1,26 @@
 {
+  "v0_76_0": {
+    "date": "2026-12-24",
+    "changed": {
+      "01": "Las pantallas anchas ahora dan a cada página un diseño propio.",
+      "02": "El diario ahora muestra las cifras del día junto a tus comidas.",
+      "03": "Las listas ahora se ubican en una sola tarjeta con separadores finos.",
+      "04": "El inicio de sesión, el registro y la primera ejecución tienen un diseño ancho.",
+      "05": "Los iconos de la aplicación adoptan dos tonos, y cada frase usa una sola tipografía.",
+      "06": "Las imágenes de la página de inicio muestran la aplicación tal y como es ahora."
+    },
+    "fixed": {
+      "01": "Las flechas de mes en el calendario del diario funcionan.",
+      "02": "La Despensa muestra su lista en un dispositivo sin IA.",
+      "03": "La página de tus datos ya no se desplaza hacia los lados en una tableta.",
+      "04": "Los títulos de página ya no se cortan en una tableta.",
+      "05": "Los enlaces dentro de un texto muestran una línea clara cuando llegas a ellos con el teclado.",
+      "06": "El resumen de 30 días está en tu idioma y muestra fechas legibles.",
+      "07": "La lista de actividad en la administración se ajusta a la pantalla de una tableta.",
+      "08": "La página sin conexión dibuja su logotipo sin necesidad de red.",
+      "09": "El botón de fecha del diario ya no se desplaza mientras cargan las fuentes."
+    }
+  },
   "v0_75_0": {
     "date": "2026-12-24",
     "added": {
@@ -43,12 +65,6 @@
     },
     "fixed": {
       "01": "Las exportaciones para investigación incluyen la base de carbohidratos y los enlaces para unirse a estudios funcionan correctamente."
-    }
-  },
-  "v0_73_0": {
-    "date": "2026-12-21",
-    "added": {
-      "01": "Puedes registrar estados diarios, revisar etiquetas de ingredientes, realizar autoexperimentos y conectar agentes de IA."
     }
   }
 }

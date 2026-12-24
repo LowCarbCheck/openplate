@@ -1,4 +1,26 @@
 {
+  "v0_76_0": {
+    "date": "2026-12-24",
+    "changed": {
+      "01": "Les écrans larges appliquent désormais une disposition propre à chaque page.",
+      "02": "Le journal affiche désormais les chiffres de la journée à côté de tes repas.",
+      "03": "Les listes sont maintenant regroupées dans une seule carte avec de fins séparateurs.",
+      "04": "La connexion, l'inscription et la première utilisation adoptent une disposition large.",
+      "05": "Les icônes de l'application passent à deux tons, et une phrase utilise une seule police de caractères.",
+      "06": "Les images de la page d'accueil montrent l'application telle qu'elle est aujourd'hui."
+    },
+    "fixed": {
+      "01": "Les flèches des mois fonctionnent dans le calendrier du journal.",
+      "02": "Le Garde-manger affiche sa liste sur les appareils dépourvus d'IA.",
+      "03": "La page de tes données ne défile plus horizontalement sur tablette.",
+      "04": "Les titres de page ne sont plus coupés sur tablette.",
+      "05": "Les liens dans le texte s'entourent d'un contour net lorsque tu les sélectionnes au clavier.",
+      "06": "Le récapitulatif sur 30 jours s'affiche dans ta langue avec des dates lisibles.",
+      "07": "La liste d'activité de la zone d'administration s'adapte à l'écran d'une tablette.",
+      "08": "La page hors ligne trace son logo sans connexion réseau.",
+      "09": "Le bouton de date du journal ne se décale plus pendant le chargement des polices."
+    }
+  },
   "v0_75_0": {
     "date": "2026-12-24",
     "added": {
@@ -43,12 +65,6 @@
     },
     "fixed": {
       "01": "Les exports pour la recherche incluent la base de calcul des glucides, et les liens pour rejoindre une étude fonctionnent sans accroc."
-    }
-  },
-  "v0_73_0": {
-    "date": "2026-12-21",
-    "added": {
-      "01": "Tu peux enregistrer des bilans quotidiens, vérifier les étiquettes d'ingrédients, mener des auto-expérimentations et connecter des agents IA."
     }
   }
 }

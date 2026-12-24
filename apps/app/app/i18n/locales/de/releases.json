@@ -1,4 +1,26 @@
 {
+  "v0_76_0": {
+    "date": "2026-12-24",
+    "changed": {
+      "01": "Breite Bildschirme geben jeder Seite nun ein eigenes Layout.",
+      "02": "Das Tagebuch zeigt die Zahlen des Tages nun neben deinen Mahlzeiten an.",
+      "03": "Listen liegen nun in einer einzelnen Karte mit dünnen Trennlinien.",
+      "04": "Anmeldung, Registrierung und der erste Start haben ein breites Layout.",
+      "05": "Die Symbole der App erhalten zwei Farbtöne, und ein Satz nutzt eine einzige Schriftart.",
+      "06": "Die Bilder auf der Startseite zeigen die App im aktuellen Zustand."
+    },
+    "fixed": {
+      "01": "Die Monatspfeile im Kalender des Tagebuchs funktionieren.",
+      "02": "Die Vorratskammer zeigt ihre Liste auch auf einem Gerät ohne KI an.",
+      "03": "Die Seite für deine Daten scrollt auf einem Tablet nicht mehr seitwärts.",
+      "04": "Seitentitel werden auf einem Tablet nicht mehr abgeschnitten.",
+      "05": "Links in einem Text zeigen eine deutliche Linie, wenn du sie per Tastatur ansteuerst.",
+      "06": "Die 30-Tage-Zusammenfassung ist in deiner Sprache und zeigt lesbare Daten.",
+      "07": "Die Aktivitätsliste in der Administration passt auf einen Tablet-Bildschirm.",
+      "08": "Die Offline-Seite zeichnet ihr Logo auch ohne Netzwerk.",
+      "09": "Die Datumsschaltfläche des Tagebuchs verschiebt sich nicht mehr, während die Schriftarten laden."
+    }
+  },
   "v0_75_0": {
     "date": "2026-12-24",
     "added": {
@@ -43,12 +65,6 @@
     },
     "fixed": {
       "01": "Forschungsexporte enthalten die Kohlenhydratbasis, und Studienbeitrittslinks funktionieren sauber."
-    }
-  },
-  "v0_73_0": {
-    "date": "2026-12-21",
-    "added": {
-      "01": "Du kannst tägliche Check-ins eintragen, Zutatenlisten prüfen, Selbstexperimente durchführen und KI-Agenten anbinden."
     }
   }
 }

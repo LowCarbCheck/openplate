@@ -11,26 +11,28 @@ renames that heading to `## [x.y.z] - YYYY-MM-DD`, appends the commit links, and
 
 ## [Unreleased]
 
+## [0.76.0] - 2026-12-24
+
 ### Changed
 
-- **Wide screens now give every page a layout of its own.** The title, the Back link and the page start on one line at the left. The account menu ends on the right edge. From 1200 px, the diary, the overview, Insights, the pantry, the scan review and several settings pages have two columns: the main part, and a side column with the figures or the actions. Fields and buttons in one row share one height. The phone layout stays as it was.
-- **The diary now shows the day's figures beside your meals.** The day, the photo button and the text field share one row at the top. Each meal is a card with its total. The side column shows your goal, your week and what you ate. It is there on an empty day too, so the first entry shifts nothing in it.
-- **Lists now sit in a single card with thin dividers.** This applies to foods, saved meals, recipes, the pantry, settings and the administration pages. You can edit pantry items directly in the list. An empty page now says what to do next. Cards no longer have shadows.
-- **Signing in, joining and the first run have a wide layout.** The product name and one sentence are on the left, the question is on the right. The first run lists its four steps on the left, and the Continue button keeps its place on every step.
-- **Product icons gain two tones, and a sentence uses one typeface.** Icons now have a second, lighter fill. A number inside a sentence, a button or a field has the typeface of the words around it. Only figures that stand alone, titles and labels keep the monospace face.
-- **The pictures on the start page show the app as it is now.** They still showed an old version. The text about the diary now speaks of a bar, not a ring.
+- **Wide screens now give every page a layout of its own.** The title, the Back link and the page start on one line at the left. The account menu ends on the right edge. From 1200 px, the diary, the overview, Insights, the pantry, the scan review and several settings pages have two columns: the main part, and a side column with the figures or the actions. Fields and buttons in one row share one height. The phone layout stays as it was. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **The diary now shows the day's figures beside your meals.** The day, the photo button and the text field share one row at the top. Each meal is a card with its total. The side column shows your goal, your week and what you ate. It is there on an empty day too, so the first entry shifts nothing in it. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **Lists now sit in a single card with thin dividers.** This applies to foods, saved meals, recipes, the pantry, settings and the administration pages. You can edit pantry items directly in the list. An empty page now says what to do next. Cards no longer have shadows. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **Signing in, joining and the first run have a wide layout.** The product name and one sentence are on the left, the question is on the right. The first run lists its four steps on the left, and the Continue button keeps its place on every step. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **The app's icons gain two tones, and a sentence uses one typeface.** Icons now have a second, lighter fill. A number inside a sentence, a button or a field has the typeface of the words around it. Only figures that stand alone, titles and labels keep the monospace face. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **The pictures on the start page show the app as it is now.** They still showed an old version. The text about the diary now speaks of a bar, not a ring. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
 
 ### Fixed
 
-- **The month arrows in the diary's calendar work.** Before, they did nothing, so you could not pick a day in another month there.
-- **The pantry shows its list on a device without an AI.** Before, the notice about the missing AI connection took the place of the whole list. Now only the photo and text buttons need a connection.
-- **The page for your data no longer scrolls sideways on a tablet.** Long button labels, for example in German, now wrap inside their card.
-- **Page titles are no longer cut off on a tablet.** When the sidebar is open, the header shows a shorter fasting timer and only the round account button, which leaves space for the title.
-- **Links in a text show a clear line when you reach them by keyboard.** Before, the line was faint and thin.
-- **The 30-day summary is in your language and shows readable dates.** Before, one sentence was always in English, and dates appeared as 2026-11-25. The page for a shared diary had the same fault.
-- **The activity list in the administration fits a tablet screen.** Before, its last column went past the right edge.
-- **The offline page draws its logo without a network.** Before, the logo could show as a broken picture.
-- **The diary's date button no longer shifts while the fonts load.** The search field and the invitation list had a small shift of their own, and those are fixed too.
+- **The month arrows in the diary's calendar work.** Before, they did nothing, so you could not pick a day in another month there. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **The pantry shows its list on a device without an AI.** Before, the notice about the missing AI connection took the place of the whole list. Now only the photo and text buttons need a connection. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **The page for your data no longer scrolls sideways on a tablet.** Long button labels, for example in German, now wrap inside their card. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **Page titles are no longer cut off on a tablet.** When the sidebar is open, the header shows a shorter fasting timer and only the round account button, which leaves space for the title. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **Links in a text show a clear line when you reach them by keyboard.** Before, the line was faint and thin. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **The 30-day summary is in your language and shows readable dates.** Before, one sentence was always in English, and dates appeared as 2026-11-25. The page for a shared diary had the same fault. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **The activity list in the administration fits a tablet screen.** Before, its last column went past the right edge. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **The offline page draws its logo without a network.** Before, the logo could show as a broken picture. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
+- **The diary's date button no longer shifts while the fonts load.** The search field and the invitation list had a small shift of their own, and those are fixed too. ([fcf54e29](https://github.com/LowCarbCheck/openplate/commit/fcf54e29))
 
 ## [0.75.0] - 2026-12-24
 

@@ -1,4 +1,26 @@
 {
+  "v0_76_0": {
+    "date": "2026-12-24",
+    "changed": {
+      "01": "Sugli schermi larghi, ogni pagina ha ora un layout dedicato.",
+      "02": "Il diario mostra ora i dati del giorno accanto ai pasti.",
+      "03": "Gli elenchi si trovano ora in una singola scheda con separatori sottili.",
+      "04": "L'accesso, la registrazione e la prima esecuzione hanno un layout ampio.",
+      "05": "Le icone dell'app acquisiscono due tonalità e ogni frase usa un solo carattere tipografico.",
+      "06": "Le immagini nella pagina iniziale mostrano l'app nella sua versione attuale."
+    },
+    "fixed": {
+      "01": "Le frecce del mese nel calendario del diario funzionano.",
+      "02": "La dispensa mostra il suo elenco su un dispositivo privo di IA.",
+      "03": "La pagina con i tuoi dati non scorre più in orizzontale su tablet.",
+      "04": "I titoli delle pagine non vengono più tagliati su tablet.",
+      "05": "I collegamenti all'interno del testo mostrano una riga chiara quando li raggiungi da tastiera.",
+      "06": "Il riepilogo a 30 giorni è nella tua lingua e mostra date leggibili.",
+      "07": "L'elenco delle attività nell'amministrazione si adatta allo schermo di un tablet.",
+      "08": "La pagina non in linea disegna il proprio logo senza rete.",
+      "09": "Il pulsante della data del diario non si sposta più durante il caricamento dei caratteri tipografici."
+    }
+  },
   "v0_75_0": {
     "date": "2026-12-24",
     "added": {
@@ -43,12 +65,6 @@
     },
     "fixed": {
       "01": "Le esportazioni per la ricerca includono la base dei carboidrati e i link di adesione agli studi funzionano senza problemi."
-    }
-  },
-  "v0_73_0": {
-    "date": "2026-12-21",
-    "added": {
-      "01": "Puoi registrare i check-in giornalieri, controllare le etichette degli ingredienti, condurre auto-esperimenti e connettere agenti IA."
     }
   }
 }

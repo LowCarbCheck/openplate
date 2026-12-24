@@ -1,4 +1,26 @@
 {
+  "v0_76_0": {
+    "date": "2026-12-24",
+    "changed": {
+      "01": "Wide screens now give every page a layout of its own.",
+      "02": "The diary now shows the day's figures beside your meals.",
+      "03": "Lists now sit in a single card with thin dividers.",
+      "04": "Signing in, joining and the first run have a wide layout.",
+      "05": "The app's icons gain two tones, and a sentence uses one typeface.",
+      "06": "The pictures on the start page show the app as it is now."
+    },
+    "fixed": {
+      "01": "The month arrows in the diary's calendar work.",
+      "02": "The pantry shows its list on a device without an AI.",
+      "03": "The page for your data no longer scrolls sideways on a tablet.",
+      "04": "Page titles are no longer cut off on a tablet.",
+      "05": "Links in a text show a clear line when you reach them by keyboard.",
+      "06": "The 30-day summary is in your language and shows readable dates.",
+      "07": "The activity list in the administration fits a tablet screen.",
+      "08": "The offline page draws its logo without a network.",
+      "09": "The diary's date button no longer shifts while the fonts load."
+    }
+  },
   "v0_75_0": {
     "date": "2026-12-24",
     "added": {
@@ -43,12 +65,6 @@
     },
     "fixed": {
       "01": "Research exports include carb basis and study join links work cleanly."
-    }
-  },
-  "v0_73_0": {
-    "date": "2026-12-21",
-    "added": {
-      "01": "You can log daily check-ins, check ingredient labels, run self-experiments, and connect AI agents."
     }
   }
 }
