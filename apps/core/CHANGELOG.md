@@ -7,6 +7,10 @@ change moves the minor.
 
 ## [Unreleased]
 
+### Security
+
+- **Hosted MCP tokens now obey account suspension and all session revocation triggers.** `createDrizzleMcpStore.resolveActiveToken()` now joins `accounts` and rejects suspended accounts (`accounts.suspended_at IS NOT NULL`) as defense in depth. Account suspension (`PATCH /v1/admin/accounts/:id`), passphrase change (`POST /v1/auth/change-passphrase`), account recovery (`POST /v1/auth/recover-rotate`), and DEK rotation (`POST /v1/sync/rotate-dek`) now revoke all active `mcp_tokens` rows for the account in the same transaction. Removing a member from a shared household also revokes their active household-scoped MCP tokens for that household. No configuration change and no migration.
+
 ## [0.42.0] - 2026-12-21
 
 Note for operators: this release runs additive migration 0038 on start (`accounts.is_practitioner`, household vault tables, and hosted MCP tables). Household routes stay dark until `SYNC_HOUSEHOLDS=true` and hosted MCP routes stay dark until `MCP_ENABLED=true`.

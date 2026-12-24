@@ -55,7 +55,7 @@ import { BLOB_VERSION_RETENTION } from '../protocol.js';
 import { SESSION_TOKEN_KINDS } from '../lib/tokens.js';
 import { isUniqueViolation } from '../lib/storage-conflict.js';
 import type { Database } from './client.js';
-import { accountTokens, accounts, syncBlobs, syncKeyRecords, syncShares } from './schema.js';
+import { accountTokens, accounts, mcpTokens, syncBlobs, syncKeyRecords, syncShares } from './schema.js';
 
 /**
  * How a rotation refuses: thrown inside the transaction so Postgres rolls
@@ -204,6 +204,14 @@ export function createDrizzleRotationStore(db: Database): SyncRotationStore {
           // be exactly the stolen token the rotation was run against. The
           // caller's own family stays, so the rotating device stays signed in.
           await revokeOtherSessions(tx, { accountId: input.accountId, keep: input.keepSession, revokedAt: now });
+
+          // Revoke every active hosted MCP token in the same transaction. Unlike
+          // the caller's own device session, an MCP token is a separate bearer
+          // credential and must not outlive a DEK rotation.
+          await tx
+            .update(mcpTokens)
+            .set({ revokedAt: now })
+            .where(and(eq(mcpTokens.accountId, input.accountId), isNull(mcpTokens.revokedAt)));
 
           // ---- Shares not resubmitted are DELETED, in this same transaction
           //

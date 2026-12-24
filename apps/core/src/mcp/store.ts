@@ -9,7 +9,7 @@
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { and, desc, eq, isNull } from 'drizzle-orm';
 import type { Database } from '../db/client.js';
-import { mcpAgentViews, mcpAuditLogs, mcpTokens, mcpWriteInbox } from '../db/schema.js';
+import { accounts, mcpAgentViews, mcpAuditLogs, mcpTokens, mcpWriteInbox } from '../db/schema.js';
 import type { JsonObject } from '../lib/json.js';
 import type { McpScope, McpScopeFamily } from './scopes.js';
 
@@ -207,22 +207,27 @@ export function createDrizzleMcpStore(db: Database, tokenPepper: string): McpSto
 
     async resolveActiveToken(rawToken, now) {
       const digest = hashMcpToken(rawToken, tokenPepper);
+      // Join `accounts` and require `suspendedAt IS NULL` as defense in depth so
+      // a suspended account can never read its Agent View or write to its inbox,
+      // even if a token row was left unrevoked before suspension enforcement.
       const [row] = await db
-        .select()
+        .select({ token: mcpTokens })
         .from(mcpTokens)
-        .where(and(eq(mcpTokens.tokenHash, digest), isNull(mcpTokens.revokedAt)));
+        .innerJoin(accounts, eq(mcpTokens.accountId, accounts.id))
+        .where(and(eq(mcpTokens.tokenHash, digest), isNull(mcpTokens.revokedAt), isNull(accounts.suspendedAt)));
       if (!row) return null;
-      await db.update(mcpTokens).set({ lastUsedAt: now }).where(eq(mcpTokens.id, row.id));
+      const tokenRow = row.token;
+      await db.update(mcpTokens).set({ lastUsedAt: now }).where(eq(mcpTokens.id, tokenRow.id));
       return {
-        id: row.id,
-        accountId: row.accountId,
-        householdId: row.householdId,
-        label: row.label,
-        scopeFamily: row.scopeFamily,
-        scopes: toTypedScopes(row.scopes),
-        revokedAt: row.revokedAt,
+        id: tokenRow.id,
+        accountId: tokenRow.accountId,
+        householdId: tokenRow.householdId,
+        label: tokenRow.label,
+        scopeFamily: tokenRow.scopeFamily,
+        scopes: toTypedScopes(tokenRow.scopes),
+        revokedAt: tokenRow.revokedAt,
         lastUsedAt: now,
-        createdAt: row.createdAt,
+        createdAt: tokenRow.createdAt,
       };
     },
 

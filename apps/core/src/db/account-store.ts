@@ -51,6 +51,7 @@ import {
   accountTokens,
   accounts,
   aiUsageDays,
+  mcpTokens,
   passwordResets,
   signupInvites,
   syncKeyRecords,
@@ -193,7 +194,10 @@ async function upsertKeyRecords(
   }
 }
 
-/** Revokes every live session for one account. Transaction-scoped, for the same reason {@link upsertKeyRecords} is. */
+/**
+ * Revokes every live session and hosted MCP token for one account.
+ * Transaction-scoped, for the same reason {@link upsertKeyRecords} is.
+ */
 async function revokeSessionsIn(tx: Transaction, input: { accountId: number; revokedAt: Date }): Promise<void> {
   await tx
     .update(accountTokens)
@@ -205,6 +209,10 @@ async function revokeSessionsIn(tx: Transaction, input: { accountId: number; rev
         isNull(accountTokens.revokedAt),
       ),
     );
+  await tx
+    .update(mcpTokens)
+    .set({ revokedAt: input.revokedAt })
+    .where(and(eq(mcpTokens.accountId, input.accountId), isNull(mcpTokens.revokedAt)));
 }
 
 /**

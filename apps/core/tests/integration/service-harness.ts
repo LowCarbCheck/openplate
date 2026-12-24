@@ -24,6 +24,8 @@ import { createDrizzleStorageAdapter } from '../../src/db/storage-adapter.js';
 import { createDrizzleAdminStore } from '../../src/db/admin-store.js';
 
 import { createDrizzleShareStore } from '../../src/db/share-store.js';
+import { createDrizzleHouseholdStore } from '../../src/households/store.js';
+import { createDrizzleMcpStore } from '../../src/mcp/store.js';
 import { createDrizzleRotationStore } from '../../src/db/rotation-store.js';
 import { createDrizzlePulseStore } from '../../src/pulse/pulse-store.js';
 import { createDrizzlePushStore } from '../../src/push/push-store.js';
@@ -300,6 +302,16 @@ export interface StartServiceOptions {
    * `sharing`, neither implies the other.
    */
   research?: boolean;
+  /**
+   * Absent (the default) leaves `SYNC_HOUSEHOLDS` off so `/v1/households/*`
+   * answers 404. Suites covering shared household vaults opt in.
+   */
+  households?: boolean;
+  /**
+   * Absent (the default) leaves `MCP_ENABLED` off so `/v1/mcp/*` and `POST /mcp`
+   * answer 404. Suites covering hosted MCP opt in.
+   */
+  mcp?: boolean;
   /**
    * Absent (the default) boots the service with NO provider key configured,
    * which is every deployment that has not bought one: `POST
@@ -832,6 +844,8 @@ export async function startService(options: StartServiceOptions): Promise<Servic
       links: options.links ?? null,
     },
     shares: options.sharing === true ? createDrizzleShareStore(options.db) : null,
+    households: options.households === true ? createDrizzleHouseholdStore(options.db) : null,
+    mcp: options.mcp === true ? createDrizzleMcpStore(options.db, secrets.mcpTokenPepper) : null,
     research: options.research === true ? createDrizzleResearchStore(options.db) : null,
     feedback: feedbackSurface,
     ai: aiSurface,

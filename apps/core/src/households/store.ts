@@ -6,9 +6,9 @@
  * Enforces the 6-member adult cap and atomic `keyVersion` rotation on member
  * removal so a removed adult immediately loses access to future vault updates.
  */
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import type { Database } from '../db/client.js';
-import { householdBlobs, householdMembers, households } from '../db/schema.js';
+import { householdBlobs, householdMembers, households, mcpTokens } from '../db/schema.js';
 import { sqlstate } from '../lib/storage-conflict.js';
 
 export const MAX_HOUSEHOLD_MEMBERS = 6;
@@ -309,6 +309,19 @@ export function createDrizzleHouseholdStore(db: Database): HouseholdStore {
             and(
               eq(householdMembers.householdId, input.householdId),
               eq(householdMembers.accountId, input.targetAccountId),
+            ),
+          );
+
+        // Revoke any active household-scoped MCP tokens held by the removed
+        // member for this household in the same transaction.
+        await tx
+          .update(mcpTokens)
+          .set({ revokedAt: input.now })
+          .where(
+            and(
+              eq(mcpTokens.accountId, input.targetAccountId),
+              eq(mcpTokens.householdId, input.householdId),
+              isNull(mcpTokens.revokedAt),
             ),
           );
 
