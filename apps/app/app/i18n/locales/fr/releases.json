@@ -1,4 +1,41 @@
 {
+  "v0_75_0": {
+    "date": "2026-12-24",
+    "added": {
+      "01": "Les paramètres expliquent désormais comment connecter ton agent IA, étape par étape.",
+      "02": "openplate utilise ses propres icônes au trait sur chaque écran.",
+      "03": "Tes agents peuvent lire le Garde-manger partagé de la famille et les recettes."
+    },
+    "changed": {
+      "10": "La page consacrée à tes objectifs s'appelle désormais Objectifs partout.",
+      "11": "Le menu principal se détache de la page située en dessous.",
+      "12": "Le menu contient désormais un lien vers le site web et vers le code source.",
+      "13": "Le logo en haut à gauche ne porte plus trois points.",
+      "01": "Le texte courant utilise désormais Inter, et les titres ainsi que les chiffres restent en Victor Mono.",
+      "02": "Les nouveaux jetons d'agent fonctionnent en lecture seule tant que tu n'accordes pas plus de droits.",
+      "03": "La Vue d'ensemble s'affiche sur deux colonnes sur un écran large.",
+      "04": "Les nutriments dont les données sont insuffisantes sont désormais regroupés en une seule liste.",
+      "05": "L'option que tu as choisie apparaît désormais en sombre, et les boutons restent bleu-vert.",
+      "06": "La liste du Garde-manger est plus courte et plus facile à parcourir.",
+      "07": "L'onglet Aperçu des Analyses affiche uniquement des chiffres, sans cartes de liens supplémentaires.",
+      "08": "Un jour où l'objectif est dépassé apparaît désormais sous forme de carré dans la bande de la semaine.",
+      "09": "Les profils de la famille n'apparaissent pas dans la vue de l'agent tant que tu ne les y ajoutes pas."
+    },
+    "fixed": {
+      "10": "Les boutons désactivés sont lisibles en mode clair et en mode sombre.",
+      "11": "La carte qui propose un forfait affiche désormais son prix.",
+      "12": "Le formulaire de jeton ne propose plus d'ébauches d'expériences, car openplate ne peut pas encore en ajouter.",
+      "01": "Le texte rouge est lisible en mode sombre.",
+      "02": "Les champs de saisie ont une bordure nette en mode clair et en mode sombre.",
+      "03": "La barre d'enregistrement d'un scan reste dans sa colonne sur un écran large.",
+      "04": "Les interrupteurs et les cases à cocher indiquent clairement leur état.",
+      "05": "L'onglet Plus reste actif sur chaque page vers laquelle il mène.",
+      "06": "La page dédiée aux agents IA énumère désormais tout ce que contient la vue de l'agent.",
+      "07": "La barre supérieure s'étend désormais jusqu'au bord de la fenêtre sur les pages courtes.",
+      "08": "La carte des tendances dans Analyses est désormais traduite et n'affiche qu'une information à la fois.",
+      "09": "La page des objectifs contient désormais un lien vers l'endroit où renseigner ta taille et ton année de naissance."
+    }
+  },
   "v0_74_0": {
     "date": "2026-12-23",
     "added": {
@@ -12,12 +49,6 @@
     "date": "2026-12-21",
     "added": {
       "01": "Tu peux enregistrer des bilans quotidiens, vérifier les étiquettes d'ingrédients, mener des auto-expérimentations et connecter des agents IA."
-    }
-  },
-  "v0_72_2": {
-    "date": "2026-11-18",
-    "fixed": {
-      "01": "L'application intègre des mises à jour de sécurité pour son framework web et son outil de build."
     }
   }
 }

@@ -1,4 +1,41 @@
 {
+  "v0_75_0": {
+    "date": "2026-12-24",
+    "added": {
+      "01": "Die Einstellungen zeigen nun Schritt für Schritt, wie du deinen KI-Agenten verbindest.",
+      "02": "openplate nutzt auf jedem Bildschirm eigene Linien-Icons.",
+      "03": "Deine Agenten können die geteilte Familien-Vorratskammer und Rezepte lesen."
+    },
+    "changed": {
+      "10": "Die Seite für deine Ziele heißt nun überall Ziele.",
+      "11": "Das Hauptmenü hebt sich von der Seite dahinter ab.",
+      "12": "Das Menü verlinkt nun auf die Website und den Quellcode.",
+      "13": "Das Logo oben links trägt keine drei Punkte mehr.",
+      "01": "Fließtext nutzt nun Inter, Titel und Zahlen bleiben in Victor Mono.",
+      "02": "Neue Agenten-Token dürfen nur lesen, bis du mehr erlaubst.",
+      "03": "Die Übersicht nutzt auf breiten Bildschirmen zwei Spalten.",
+      "04": "Nährstoffe ohne ausreichende Daten stehen nun einmal gesammelt da.",
+      "05": "Die gewählte Option ist nun dunkel, und Schaltflächen bleiben blaugrün.",
+      "06": "Die Liste der Vorratskammer ist kürzer und lässt sich schneller erfassen.",
+      "07": "Die Übersicht in Einblicke zeigt nur Zahlen, ohne zusätzliche Link-Karten.",
+      "08": "Ein Tag über dem Ziel ist im Wochenstreifen nun ein Quadrat.",
+      "09": "Familienprofile bleiben aus der Agentenansicht heraus, bis du sie einbindest."
+    },
+    "fixed": {
+      "10": "Deaktivierte Schaltflächen sind im hellen und dunklen Modus lesbar.",
+      "11": "Auf der Karte für ein Abo fehlt der Preis nicht mehr.",
+      "12": "Das Token-Formular bietet keine Experiment-Entwürfe mehr an, die openplate noch nicht hinzufügen kann.",
+      "01": "Roter Text ist im dunklen Modus lesbar.",
+      "02": "Eingabefelder haben im hellen und dunklen Modus einen deutlichen Rand.",
+      "03": "Die Speicherleiste eines Scans bleibt auf breiten Bildschirmen in ihrer Spalte.",
+      "04": "Schalter und Kontrollkästchen zeigen ihren Status deutlich.",
+      "05": "Der Tab Mehr bleibt auf jeder Seite ausgewählt, zu der er führt.",
+      "06": "Die Seite für KI-Agenten benennt nun alles, was die Agentenansicht enthält.",
+      "07": "Die obere Leiste reicht auf kurzen Seiten nun bis zum Fensterrand.",
+      "08": "Die Muster-Karte in Einblicke ist nun übersetzt und zeigt jeweils nur eine Information.",
+      "09": "Die Ziele-Seite verlinkt nun auf die Stelle für deine Körpergröße und dein Geburtsjahr."
+    }
+  },
   "v0_74_0": {
     "date": "2026-12-23",
     "added": {
@@ -12,12 +49,6 @@
     "date": "2026-12-21",
     "added": {
       "01": "Du kannst tägliche Check-ins eintragen, Zutatenlisten prüfen, Selbstexperimente durchführen und KI-Agenten anbinden."
-    }
-  },
-  "v0_72_2": {
-    "date": "2026-11-18",
-    "fixed": {
-      "01": "Die App enthält Sicherheitsupdates für ihr Web-Framework und ihr Build-Tool."
     }
   }
 }

@@ -1,4 +1,41 @@
 {
+  "v0_75_0": {
+    "date": "2026-12-24",
+    "added": {
+      "01": "Ayarlar artık yapay zeka ajanını nasıl bağlayacağını adım adım gösteriyor.",
+      "02": "openplate her ekranda kendi çizgi simgelerini kullanıyor.",
+      "03": "Ajanların paylaşılan aile kilerini ve tarifleri okuyabilir."
+    },
+    "changed": {
+      "10": "Hedeflerinin bulunduğu sayfa artık her yerde Hedefler olarak adlandırılıyor.",
+      "11": "Ana menü arkasındaki sayfadan belirgin şekilde ayrılıyor.",
+      "12": "Menü artık web sitesine ve kaynak koduna bağlantı veriyor.",
+      "13": "Sol üstteki logoda artık üç nokta yer almıyor.",
+      "01": "Okuma metinleri artık Inter, başlıklar ve sayılar ise Victor Mono olarak kalıyor.",
+      "02": "Yeni ajan belirteçleri, sen daha fazlasına izin verene kadar yalnızca okuma yapabilir.",
+      "03": "Genel bakış geniş ekranda iki sütun kullanıyor.",
+      "04": "Yeterli verisi olmayan besin ögeleri artık birlikte, tek seferde listeleniyor.",
+      "05": "Seçtiğin seçenek artık koyu renkte, düğmeler ise camgöbeği kalıyor.",
+      "06": "Kiler listesi daha kısa ve göz gezdirmesi daha kolay.",
+      "07": "İçgörüler Genel bakış sekmesi fazladan bağlantı kartları olmadan yalnızca sayıları gösteriyor.",
+      "08": "Hedefin aşıldığı bir gün artık hafta şeridinde bir kare olarak görünüyor.",
+      "09": "Aile profilleri, sen onları dahil edene kadar ajan görünümünün dışında kalır."
+    },
+    "fixed": {
+      "10": "Devre dışı düğmeler açık ve koyu modda okunabiliyor.",
+      "11": "Plan sunan kartta artık fiyat eksik değil.",
+      "12": "Belirteç formu artık openplate uygulamasının henüz ekleyemediği deneme taslaklarını önermiyor.",
+      "01": "Kırmızı metin koyu modda okunabiliyor.",
+      "02": "Giriş alanları açık ve koyu modda belirgin bir kenara sahip.",
+      "03": "Bir taramanın kaydetme çubuğu geniş ekranda kendi sütununda kalıyor.",
+      "04": "Anahtarlar ve onay kutuları durumlarını net biçimde gösteriyor.",
+      "05": "Daha Fazla sekmesi, açtığı her sayfada işaretli kalıyor.",
+      "06": "Yapay zeka ajanları sayfası artık ajan görünümünün içerdiği her şeyi adlandırıyor.",
+      "07": "Üst çubuk artık kısa sayfalarda pencerenin kenarına kadar uzanıyor.",
+      "08": "İçgörüler ekranındaki örüntü kartı artık çevrildi ve her seferinde tek bir bilgi veriyor.",
+      "09": "Hedefler sayfası artık boyunu ve doğum yılını girdiğin yere bağlantı veriyor."
+    }
+  },
   "v0_74_0": {
     "date": "2026-12-23",
     "added": {
@@ -12,12 +49,6 @@
     "date": "2026-12-21",
     "added": {
       "01": "Günlük durum bildirimleri kaydedebilir, içerik etiketlerini kontrol edebilir, kendi üzerinde deneyler yürütebilir ve yapay zeka aracıları bağlayabilirsin."
-    }
-  },
-  "v0_72_2": {
-    "date": "2026-11-18",
-    "fixed": {
-      "01": "Uygulamanın web çatısı ve derleme aracı için güvenlik güncellemeleri var."
     }
   }
 }

@@ -55,6 +55,13 @@
     "at": "2026-09-19",
     "es": "Las calorías de cada día, divididas por comida."
   },
+  "00ba23ed73a5df09": {
+    "en": "openplate has its own line icons on every screen.",
+    "path": "releases:v0_75_0.added.02",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "openplate tiene sus propios iconos de línea en cada pantalla."
+  },
   "00e3cc2145cb2155": {
     "en": "Week of {{date}}",
     "path": "common:trends.chart.bar.week",
@@ -992,6 +999,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Las contraseñas cortas son el punto débil aquí, la longitud ayuda más que los símbolos."
+  },
+  "09a373a860434da5": {
+    "en": "New agent tokens can only read until you allow more.",
+    "path": "releases:v0_75_0.changed.02",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Los tokens nuevos de agentes solo tienen permisos de lectura hasta que concedas más accesos."
   },
   "09b3160c2b141723": {
     "en": "OpenRouter's own approval screen lets you set a spending cap before you continue, worth using.",
@@ -3996,6 +4010,13 @@
     "at": "2026-09-23",
     "es": "Escaneos gratis con IA usados."
   },
+  "2278c7f3d48b10ac": {
+    "en": "Switches and check boxes show their state clearly.",
+    "path": "releases:v0_75_0.fixed.04",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Los interruptores y las casillas de verificación muestran su estado con claridad."
+  },
   "227b5437c95c69a5": {
     "en": "The header counts down the days of AI scans left in a trial.",
     "path": "releases:v0_42_0.added.03",
@@ -4269,6 +4290,13 @@
     "at": "2026-09-14",
     "es": "Esa no es la huella digital de esta clave. No se ha compartido nada. Comprueba los caracteres con esa persona e inténtalo de nuevo."
   },
+  "2518e5520b9966fa": {
+    "en": "The page for your goals is now called Goals everywhere.",
+    "path": "releases:v0_75_0.changed.10",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La página de tus metas ahora se llama Objetivos en todas partes."
+  },
   "252af88ee3b87e38": {
     "en": "under {{goal}}",
     "path": "common:trends.grid.against.under",
@@ -4318,6 +4346,13 @@
     "at": "2026-09-14",
     "es": "Sistema"
   },
+  "25c22a3b78c9c3ac": {
+    "en": "The page for AI agents now names everything the agent view contains.",
+    "path": "releases:v0_75_0.fixed.06",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La página de agentes de IA ahora detalla todo lo que incluye la vista del agente."
+  },
   "25e528dd6221e646": {
     "en": "Fasting settings · openplate",
     "path": "common:meta.fastingSettings",
@@ -4359,6 +4394,13 @@
     "model": "hand-written",
     "at": "2026-12-22",
     "es": "Marca los artículos a medida que alguien de la familia los compre."
+  },
+  "26a69e9767464978": {
+    "en": "Family profiles stay out of the agent view until you include them.",
+    "path": "releases:v0_75_0.changed.09",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Los perfiles familiares quedan fuera de la vista del agente hasta que decidas incluirlos."
   },
   "26a8e53ba8cada79": {
     "en": "Revoked",
@@ -5039,6 +5081,13 @@
     "at": "2026-09-14",
     "es": "Métrica"
   },
+  "2dda33615242759c": {
+    "en": "The pattern card on Insights is now translated and says one thing at a time.",
+    "path": "releases:v0_75_0.fixed.08",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La tarjeta de patrones en Análisis ahora está traducida y muestra un solo dato cada vez."
+  },
   "2e390b2b27b9b902": {
     "en": "Cancel",
     "path": "common:sync.cancel",
@@ -5199,6 +5248,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "¿Guardar esto como comida?"
+  },
+  "30571f714aaf4e05": {
+    "en": "The menu now links to the website and the source code.",
+    "path": "releases:v0_75_0.changed.12",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "El menú ahora incluye enlaces al sitio web y al código fuente."
   },
   "3070e71827b10ad5": {
     "en": "The photo sent with report {{id}}",
@@ -7671,6 +7727,13 @@
     "at": "2026-09-14",
     "es": "{{kcal}} calorías al día"
   },
+  "49bec6a02bcbd51c": {
+    "en": "The pantry list is shorter and easier to scan.",
+    "path": "releases:v0_75_0.changed.06",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La lista de la despensa es más corta y fácil de revisar."
+  },
   "49e6e2c63b7c9a8d": {
     "en": "Your allowance for photo estimates has ended. Everything else in openplate keeps working.",
     "path": "common:scan.errors.provider.allowanceExpired",
@@ -8636,6 +8699,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Las fotos del plato van directamente al proveedor que elijas para que las analice. openplate solo conserva una copia en este dispositivo para que puedas verla más tarde, nunca en nuestro servidor. Gestiona o borra las copias cuando quieras en Datos y copias de seguridad dentro de los ajustes. Tu clave nunca sale de este dispositivo, salvo hacia el proveedor elegido abajo."
+  },
+  "51c667d2a4a77725": {
+    "en": "Reading text is now Inter, and titles and numbers stay Victor Mono.",
+    "path": "releases:v0_75_0.changed.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "El texto de lectura ahora usa Inter, mientras que los títulos y los números mantienen Victor Mono."
   },
   "51d25c752977390a": {
     "en": "Replace your data key",
@@ -10660,6 +10730,13 @@
     "at": "2026-09-14",
     "es": "Escribe lo que comiste. La IA identifica los alimentos a partir de tus palabras, igual que lo hace con una foto. Tú revisas cada entrada antes de guardar nada."
   },
+  "64121fd34d42da21": {
+    "en": "The overview uses two columns on a wide screen.",
+    "path": "releases:v0_75_0.changed.03",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Resumen usa dos columnas en pantallas anchas."
+  },
   "641459a577250955": {
     "en": "You're offline. Plate scanning needs a connection. Search your recent foods to log now.",
     "path": "common:scan.offline",
@@ -11899,6 +11976,20 @@
     "at": "2026-09-14",
     "es": "Nada en lo que registrarte, nada que configurar. Registra un alimento y openplate tendrá todo lo necesario."
   },
+  "701600e16f64c73a": {
+    "en": "The main menu stands out from the page behind it.",
+    "path": "releases:v0_75_0.changed.11",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "El menú principal resalta respecto a la página que tiene detrás."
+  },
+  "702bbcc99bf4147b": {
+    "en": "Nutrients without enough data are now listed once, together.",
+    "path": "releases:v0_75_0.changed.04",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Los nutrientes que no tienen datos suficientes ahora se agrupan en una sola lista."
+  },
   "705fbebc65ac097b": {
     "en": "Confirm password",
     "path": "common:sync.setup.confirmLabel",
@@ -12745,6 +12836,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Cerrar sesión en todas partes"
+  },
+  "7740fb68fa6ab90e": {
+    "en": "Red text is readable in dark mode.",
+    "path": "releases:v0_75_0.fixed.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "El texto en rojo se lee bien en el modo oscuro."
   },
   "77443ed9fff52116": {
     "en": "Checking",
@@ -14783,6 +14881,13 @@
     "at": "2026-10-07",
     "es": "Hasta {{count}} análisis de IA por semana."
   },
+  "89ba55472a57b554": {
+    "en": "The token form no longer offers experiment drafts, which openplate cannot add yet.",
+    "path": "releases:v0_75_0.fixed.12",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "El formulario de tokens ya no ofrece borradores de experimentos, que openplate todavía no puede añadir."
+  },
   "89bbbc31fabcfce5": {
     "en": "Entry updated.",
     "path": "common:entry.toast.updated",
@@ -15622,6 +15727,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Tu diario solo reside aquí: un dispositivo, sin nube. Última copia de seguridad: hace {{count}} días."
+  },
+  "90a0414226eead50": {
+    "en": "Settings now shows how to connect your AI agent, step by step.",
+    "path": "releases:v0_75_0.added.01",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Ajustes ahora muestra cómo conectar tu agente de IA, paso a paso."
   },
   "90a4537d6a549b61": {
     "en": "Plate photos aren't included in this download: they're kept only on this device (see \"Photos on this device\" below), never bundled into a backup or export. Your download holds only the numbers you logged.",
@@ -16651,6 +16763,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "es": "Pega o escribe ingredientes arriba para ejecutar una comprobación local."
+  },
+  "99a4a2c64ea07b9e": {
+    "en": "The Insights overview shows figures only, without extra link cards.",
+    "path": "releases:v0_75_0.changed.07",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La pestaña Resumen de Análisis solo muestra cifras, sin tarjetas de enlace adicionales."
   },
   "99b2f12be775d0d5": {
     "en": "Create a family vault",
@@ -17702,6 +17821,13 @@
     "at": "2026-09-14",
     "es": "Nombre de la comida"
   },
+  "a322ecd0ee824f8c": {
+    "en": "The card that offers a plan no longer misses its price.",
+    "path": "releases:v0_75_0.fixed.11",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La tarjeta que ofrece un plan ya no oculta su precio."
+  },
   "a32d11d62a3c37d6": {
     "en": "Token created.",
     "path": "common:mcpSettings.tokens.createdNotice",
@@ -18374,6 +18500,13 @@
     "at": "2026-09-14",
     "es": "Tamaño de la ración (g)"
   },
+  "a8dd63ebefd6605e": {
+    "en": "An over-goal day is now a square in the week strip.",
+    "path": "releases:v0_75_0.changed.08",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Los días en los que superas el objetivo ahora aparecen como un cuadrado en la franja semanal."
+  },
   "a8e99dc83b7a3d20": {
     "en": "{{count}} day left in your free trial",
     "path": "common:account.allowance.trialDaysLeft_one",
@@ -18485,6 +18618,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "+{{gain}} g de {{nutrient}} · {{carbs}} g de carbohidratos netos"
+  },
+  "a9e3bd1ee79ec22c": {
+    "en": "The save bar of a scan stays in its column on a wide screen.",
+    "path": "releases:v0_75_0.fixed.03",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La barra para guardar un escaneo se mantiene en su columna en pantallas anchas."
   },
   "a9fda4895db9a60a": {
     "en": "Or read the source, MIT licensed",
@@ -21559,6 +21699,13 @@
     "at": "2026-09-14",
     "es": ", parcialmente estimado"
   },
+  "c7625c27c501d216": {
+    "en": "The top bar now reaches the edge of the window on short pages.",
+    "path": "releases:v0_75_0.fixed.07",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La barra superior ahora llega hasta el borde de la ventana en páginas cortas."
+  },
   "c765ea31c83d94eb": {
     "en": "Include digestion, urine, and symptom check-ins",
     "path": "common:patterns.includeCheckins",
@@ -22454,6 +22601,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Porción"
+  },
+  "d0ad5dc6a71a7553": {
+    "en": "Disabled buttons are readable in light and dark mode.",
+    "path": "releases:v0_75_0.fixed.10",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Los botones desactivados se leen con claridad tanto en el modo claro como en el oscuro."
   },
   "d0c991eaf024eea9": {
     "en": "Print",
@@ -23547,6 +23701,13 @@
     "at": "2026-12-21",
     "es": "Omitido"
   },
+  "d93fbbab1965d691": {
+    "en": "The goals page now links to the place for your height and birth year.",
+    "path": "releases:v0_75_0.fixed.09",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La página de objetivos ahora enlaza al apartado donde introduces tu altura y tu año de nacimiento."
+  },
   "d95540023a296bc0": {
     "en": "That did not work",
     "path": "common:pantry.errors.title",
@@ -23974,6 +24135,13 @@
     "at": "2026-09-14",
     "es": "{{day}}, registrado, sin clasificar"
   },
+  "dd2b24c1cabe51db": {
+    "en": "The logo at the top left no longer wears three dots.",
+    "path": "releases:v0_75_0.changed.13",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "El logotipo de la esquina superior izquierda ya no lleva tres puntos."
+  },
   "dd3089b92b1d751d": {
     "en": "{{days}} of {{total}} logged days met your {{goal}} g protein goal",
     "path": "common:trends.recap.metProtein",
@@ -24022,6 +24190,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-29",
     "es": "Cancelar un contrato"
+  },
+  "ddb62dc5908cf47c": {
+    "en": "Your agents can read the shared family pantry and recipes.",
+    "path": "releases:v0_75_0.added.03",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Tus agentes pueden leer la despensa familiar compartida y las recetas."
   },
   "ddbcfd2f3fe4360d": {
     "en": "Entries imported from YAZIO",
@@ -25360,6 +25535,13 @@
     "at": "2026-09-24",
     "es": "Puedes eliminar una importación de YAZIO en un solo paso."
   },
+  "e92217bee0fed159": {
+    "en": "The option you picked is now dark, and buttons stay teal.",
+    "path": "releases:v0_75_0.changed.05",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La opción que elijas ahora se muestra oscura, y los botones siguen en verde azulado."
+  },
   "e923f2bf73831bcd": {
     "en": "Also erase the diary from this device",
     "path": "common:signOut.erase.label",
@@ -26024,6 +26206,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-18",
     "es": "Ocultar rachas y logros"
+  },
+  "ef14ed7a309952a4": {
+    "en": "Input fields have a clear edge in light and dark mode.",
+    "path": "releases:v0_75_0.fixed.02",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Los campos de entrada tienen un borde definido en el modo claro y en el oscuro."
   },
   "ef14fdcf6a8902c1": {
     "en": "three",
@@ -27032,6 +27221,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Se conservaron {{kept}} elementos compartidos, finalizaron {{revoked}}."
+  },
+  "f85e5fd936e99eff": {
+    "en": "The More tab stays marked on every page it leads to.",
+    "path": "releases:v0_75_0.fixed.05",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La pestaña Más permanece seleccionada en todas las páginas a las que dirige."
   },
   "f8964141c7d68816": {
     "en": "May contain nuts",

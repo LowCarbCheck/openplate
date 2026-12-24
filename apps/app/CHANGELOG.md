@@ -11,42 +11,44 @@ renames that heading to `## [x.y.z] - YYYY-MM-DD`, appends the commit links, and
 
 ## [Unreleased]
 
+## [0.75.0] - 2026-12-24
+
 ### Added
 
-- **Settings now shows how to connect your AI agent, step by step.** `/settings/mcp` opens with a guide for Claude Desktop, ChatGPT, Cursor, Goose and OpenClaw. It covers the public food lookup, your own vault and the offline bridge, prints this instance's own addresses, and has a copy button on every block. It works without an account. It also says when an address cannot be reached from the internet.
-- **openplate has its own line icons on every screen.** The set grows from 14 to 122 icons, drawn in `openplate-brand` and installed with `pnpm sync:brand-icons`. The `lucide-react` package is gone.
-- **Your agents can read the shared family pantry and recipes.** A new switch on `/settings/mcp` adds both to the agent view, the copy that the server can read. It is off by default, because other adults wrote them too. The shared pantry then replaces your own pantry in the copy. Pantry changes from an agent still go into your own pantry.
+- **Settings now shows how to connect your AI agent, step by step.** `/settings/mcp` opens with a guide for Claude Desktop, ChatGPT, Cursor, Goose and OpenClaw. It covers the public food lookup, your own vault and the offline bridge, prints this instance's own addresses, and has a copy button on every block. It works without an account. It also says when an address cannot be reached from the internet. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **openplate has its own line icons on every screen.** The set grows from 14 to 122 icons, drawn in `openplate-brand` and installed with `pnpm sync:brand-icons`. The `lucide-react` package is gone. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **Your agents can read the shared family pantry and recipes.** A new switch on `/settings/mcp` adds both to the agent view, the copy that the server can read. It is off by default, because other adults wrote them too. The shared pantry then replaces your own pantry in the copy. Pantry changes from an agent still go into your own pantry. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
 
 ### Changed
 
-- **Reading text is now Inter, and titles and numbers stay Victor Mono.** Paragraphs, buttons, fields, food names and settings rows are easier to read. Titles, section labels, figures, code and the wordmark keep the monospace face.
-- **New agent tokens can only read until you allow more.** A new token on `/settings/mcp` starts with one permission, reading the diary. Each permission is explained in plain words, and the token stays hidden until you select Show.
-- **The overview uses two columns on a wide screen.** From 1280 px the day stands on the left, and the streak, the week and the weight stand on the right. All other pages share one column width.
-- **Nutrients without enough data are now listed once, together.** They no longer fill the page with rows that repeat the same sentence.
-- **The option you picked is now dark, and buttons stay teal.** Tabs, chips and switches all mark the current choice in the same ink. Teal is left for the next thing to press.
-- **The pantry list is shorter and easier to scan.** All items stand in one list with the column names at the top, not in one card each with three labels.
-- **The Insights overview shows figures only, without extra link cards.** The tabs above lead to the same pages. The weight chart now has dates below it.
-- **An over-goal day is now a square in the week strip.** You can tell it from an under-goal day without seeing the colour. The quick-add chips explain their coloured dots.
-- **Family profiles stay out of the agent view until you include them.** Before, publishing added the name, the allergies, the child status, and pregnancy or breastfeeding of every family profile without a question. A new switch on `/settings/mcp` decides, and it starts off. To remove profiles from an old copy, publish it again.
-- **The page for your goals is now called Goals everywhere.** The page title and the settings row said "Eating and targets", and the menu said "Goals". The shared vault of a family now has one name too, "Family vault", where some screens said "household", "family kitchen" or "vault".
-- **The main menu stands out from the page behind it.** The sidebar, the More sheet and the menu at the top right have a darker panel in light mode and a lighter one in dark mode. The tiles in the More sheet and the current row are lifted off it, and the page behind the sheet is dimmed more.
-- **The menu now links to the website and the source code.** Two small links at the foot of the sidebar and the More sheet lead to openplate.de, in your language, and to GitHub. They replace the link to the X profile.
-- **The logo at the top left no longer wears three dots.** On a phone it still opens the same menu as the More tab.
+- **Reading text is now Inter, and titles and numbers stay Victor Mono.** Paragraphs, buttons, fields, food names and settings rows are easier to read. Titles, section labels, figures, code and the wordmark keep the monospace face. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **New agent tokens can only read until you allow more.** A new token on `/settings/mcp` starts with one permission, reading the diary. Each permission is explained in plain words, and the token stays hidden until you select Show. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The overview uses two columns on a wide screen.** From 1280 px the day stands on the left, and the streak, the week and the weight stand on the right. All other pages share one column width. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **Nutrients without enough data are now listed once, together.** They no longer fill the page with rows that repeat the same sentence. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The option you picked is now dark, and buttons stay teal.** Tabs, chips and switches all mark the current choice in the same ink. Teal is left for the next thing to press. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The pantry list is shorter and easier to scan.** All items stand in one list with the column names at the top, not in one card each with three labels. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The Insights overview shows figures only, without extra link cards.** The tabs above lead to the same pages. The weight chart now has dates below it. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **An over-goal day is now a square in the week strip.** You can tell it from an under-goal day without seeing the colour. The quick-add chips explain their coloured dots. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **Family profiles stay out of the agent view until you include them.** Before, publishing added the name, the allergies, the child status, and pregnancy or breastfeeding of every family profile without a question. A new switch on `/settings/mcp` decides, and it starts off. To remove profiles from an old copy, publish it again. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The page for your goals is now called Goals everywhere.** The page title and the settings row said "Eating and targets", and the menu said "Goals". The shared vault of a family now has one name too, "Family vault", where some screens said "household", "family kitchen" or "vault". ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The main menu stands out from the page behind it.** The sidebar, the More sheet and the menu at the top right have a darker panel in light mode and a lighter one in dark mode. The tiles in the More sheet and the current row are lifted off it, and the page behind the sheet is dimmed more. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The menu now links to the website and the source code.** Two small links at the foot of the sidebar and the More sheet lead to openplate.de, in your language, and to GitHub. They replace the link to the X profile. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The logo at the top left no longer wears three dots.** On a phone it still opens the same menu as the More tab. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
 
 ### Fixed
 
-- **Red text is readable in dark mode.** Warnings and errors use a lighter red on dark cards.
-- **Input fields have a clear edge in light and dark mode.** Fields, menus and text areas now stand out from the card behind them.
-- **The save bar of a scan stays in its column on a wide screen.** It no longer covers the menu at the side. The photo page has the same width as the search page.
-- **Switches and check boxes show their state clearly.** The knob of a switch that is off is darker in light mode, and an empty check box is no longer a grey block in dark mode.
-- **The More tab stays marked on every page it leads to.** Before, a page such as Fasting or Settings marked no tab on a phone.
-- **The page for AI agents now names everything the agent view contains.** The server can read this copy. Before, the page said only "family allergies". The page now also says which token reads which part, that the operator of a server keeps a backup key for password resets, and that the offline program asks lowcarbcheck.org for food values.
-- **The top bar now reaches the edge of the window on short pages.** On a computer with visible scrollbars it stopped 15 px early. The scrollbar itself now uses the colours of the app, also in dark mode.
-- **The pattern card on Insights is now translated and says one thing at a time.** With fewer than 14 days it asks for more days, and it no longer also says that nothing stood out.
-- **The goals page now links to the place for your height and birth year.** The text pointed to fields "below" that had moved to another page.
-- **Disabled buttons are readable in light and dark mode.** The main button turns grey when it cannot be used, and the page for agent tokens says what is missing.
-- **The card that offers a plan no longer misses its price.** When a photo was refused right after a page load, the card could appear before the account was ready. It then stayed without a price until the page was opened again.
-- **The token form no longer offers experiment drafts, which openplate cannot add yet.** An agent could draft an experiment day, and the write inbox then said that openplate cannot read the entry. Tokens that already have `experiments:write` keep it.
+- **Red text is readable in dark mode.** Warnings and errors use a lighter red on dark cards. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **Input fields have a clear edge in light and dark mode.** Fields, menus and text areas now stand out from the card behind them. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The save bar of a scan stays in its column on a wide screen.** It no longer covers the menu at the side. The photo page has the same width as the search page. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **Switches and check boxes show their state clearly.** The knob of a switch that is off is darker in light mode, and an empty check box is no longer a grey block in dark mode. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The More tab stays marked on every page it leads to.** Before, a page such as Fasting or Settings marked no tab on a phone. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The page for AI agents now names everything the agent view contains.** The server can read this copy. Before, the page said only "family allergies". The page now also says which token reads which part, that the operator of a server keeps a backup key for password resets, and that the offline program asks lowcarbcheck.org for food values. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The top bar now reaches the edge of the window on short pages.** On a computer with visible scrollbars it stopped 15 px early. The scrollbar itself now uses the colours of the app, also in dark mode. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The pattern card on Insights is now translated and says one thing at a time.** With fewer than 14 days it asks for more days, and it no longer also says that nothing stood out. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The goals page now links to the place for your height and birth year.** The text pointed to fields "below" that had moved to another page. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **Disabled buttons are readable in light and dark mode.** The main button turns grey when it cannot be used, and the page for agent tokens says what is missing. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The card that offers a plan no longer misses its price.** When a photo was refused right after a page load, the card could appear before the account was ready. It then stayed without a price until the page was opened again. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
+- **The token form no longer offers experiment drafts, which openplate cannot add yet.** An agent could draft an experiment day, and the write inbox then said that openplate cannot read the entry. Tokens that already have `experiments:write` keep it. ([d9039601](https://github.com/LowCarbCheck/openplate/commit/d9039601))
 
 ## [0.74.0] - 2026-12-23
 

@@ -1,4 +1,41 @@
 {
+  "v0_75_0": {
+    "date": "2026-12-24",
+    "added": {
+      "01": "Ajustes ahora muestra cómo conectar tu agente de IA, paso a paso.",
+      "02": "openplate tiene sus propios iconos de línea en cada pantalla.",
+      "03": "Tus agentes pueden leer la despensa familiar compartida y las recetas."
+    },
+    "changed": {
+      "10": "La página de tus metas ahora se llama Objetivos en todas partes.",
+      "11": "El menú principal resalta respecto a la página que tiene detrás.",
+      "12": "El menú ahora incluye enlaces al sitio web y al código fuente.",
+      "13": "El logotipo de la esquina superior izquierda ya no lleva tres puntos.",
+      "01": "El texto de lectura ahora usa Inter, mientras que los títulos y los números mantienen Victor Mono.",
+      "02": "Los tokens nuevos de agentes solo tienen permisos de lectura hasta que concedas más accesos.",
+      "03": "Resumen usa dos columnas en pantallas anchas.",
+      "04": "Los nutrientes que no tienen datos suficientes ahora se agrupan en una sola lista.",
+      "05": "La opción que elijas ahora se muestra oscura, y los botones siguen en verde azulado.",
+      "06": "La lista de la despensa es más corta y fácil de revisar.",
+      "07": "La pestaña Resumen de Análisis solo muestra cifras, sin tarjetas de enlace adicionales.",
+      "08": "Los días en los que superas el objetivo ahora aparecen como un cuadrado en la franja semanal.",
+      "09": "Los perfiles familiares quedan fuera de la vista del agente hasta que decidas incluirlos."
+    },
+    "fixed": {
+      "10": "Los botones desactivados se leen con claridad tanto en el modo claro como en el oscuro.",
+      "11": "La tarjeta que ofrece un plan ya no oculta su precio.",
+      "12": "El formulario de tokens ya no ofrece borradores de experimentos, que openplate todavía no puede añadir.",
+      "01": "El texto en rojo se lee bien en el modo oscuro.",
+      "02": "Los campos de entrada tienen un borde definido en el modo claro y en el oscuro.",
+      "03": "La barra para guardar un escaneo se mantiene en su columna en pantallas anchas.",
+      "04": "Los interruptores y las casillas de verificación muestran su estado con claridad.",
+      "05": "La pestaña Más permanece seleccionada en todas las páginas a las que dirige.",
+      "06": "La página de agentes de IA ahora detalla todo lo que incluye la vista del agente.",
+      "07": "La barra superior ahora llega hasta el borde de la ventana en páginas cortas.",
+      "08": "La tarjeta de patrones en Análisis ahora está traducida y muestra un solo dato cada vez.",
+      "09": "La página de objetivos ahora enlaza al apartado donde introduces tu altura y tu año de nacimiento."
+    }
+  },
   "v0_74_0": {
     "date": "2026-12-23",
     "added": {
@@ -12,12 +49,6 @@
     "date": "2026-12-21",
     "added": {
       "01": "Puedes registrar estados diarios, revisar etiquetas de ingredientes, realizar autoexperimentos y conectar agentes de IA."
-    }
-  },
-  "v0_72_2": {
-    "date": "2026-11-18",
-    "fixed": {
-      "01": "La aplicación incluye actualizaciones de seguridad para su framework web y su herramienta de compilación."
     }
   }
 }

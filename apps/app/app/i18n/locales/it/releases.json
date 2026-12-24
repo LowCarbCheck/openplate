@@ -1,4 +1,41 @@
 {
+  "v0_75_0": {
+    "date": "2026-12-24",
+    "added": {
+      "01": "Le impostazioni ora mostrano come connettere il tuo agente IA, passo dopo passo.",
+      "02": "openplate ha le proprie icone lineari in ogni schermata.",
+      "03": "I tuoi agenti possono leggere le ricette e la dispensa di famiglia condivisa."
+    },
+    "changed": {
+      "10": "La pagina per i tuoi obiettivi ora si chiama Obiettivi ovunque.",
+      "11": "Il menu principale si distingue dalla pagina sottostante.",
+      "12": "Il menu ora contiene i collegamenti al sito web e al codice sorgente.",
+      "13": "Il logo in alto a sinistra non ha più i tre puntini.",
+      "01": "Il testo di lettura ora usa Inter, mentre titoli e numeri restano in Victor Mono.",
+      "02": "I nuovi token degli agenti possono solo leggere finché non concedi più permessi.",
+      "03": "La panoramica usa due colonne sugli schermi larghi.",
+      "04": "I nutrienti senza dati sufficienti ora sono elencati una sola volta, insieme.",
+      "05": "L'opzione scelta è ora scura, mentre i pulsanti restano verde acqua.",
+      "06": "L'elenco della dispensa è più breve e più facile da scorrere.",
+      "07": "La panoramica di Analisi mostra solo cifre, senza schede di collegamento aggiuntive.",
+      "08": "Un giorno che supera l'obiettivo è ora un quadrato nella striscia settimanale.",
+      "09": "I profili di famiglia restano esclusi dalla vista dell'agente finché non li includi."
+    },
+    "fixed": {
+      "10": "I pulsanti disabilitati sono leggibili sia in modalità chiara sia in modalità scura.",
+      "11": "La scheda che propone un piano ora include sempre il prezzo.",
+      "12": "Il modulo del token non propone più le bozze di esperimenti, che openplate non può ancora aggiungere.",
+      "01": "Il testo rosso è leggibile in modalità scura.",
+      "02": "I campi di inserimento hanno un bordo netto sia in modalità chiara sia in modalità scura.",
+      "03": "La barra di salvataggio di una scansione resta nella propria colonna sugli schermi larghi.",
+      "04": "Gli interruttori e le caselle di selezione mostrano chiaramente il proprio stato.",
+      "05": "La scheda Altro resta evidenziata in ogni pagina a cui conduce.",
+      "06": "La pagina per gli agenti IA ora elenca tutto ciò che contiene la vista dell'agente.",
+      "07": "La barra superiore ora raggiunge il bordo della finestra anche nelle pagine corte.",
+      "08": "La scheda dei pattern in Analisi è ora tradotta e mostra una sola informazione alla volta.",
+      "09": "La pagina degli obiettivi ora rimanda alla sezione per altezza e anno di nascita."
+    }
+  },
   "v0_74_0": {
     "date": "2026-12-23",
     "added": {
@@ -12,12 +49,6 @@
     "date": "2026-12-21",
     "added": {
       "01": "Puoi registrare i check-in giornalieri, controllare le etichette degli ingredienti, condurre auto-esperimenti e connettere agenti IA."
-    }
-  },
-  "v0_72_2": {
-    "date": "2026-11-18",
-    "fixed": {
-      "01": "L'app include aggiornamenti di sicurezza per il suo framework web e per lo strumento di build."
     }
   }
 }

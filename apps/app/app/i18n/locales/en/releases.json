@@ -1,4 +1,41 @@
 {
+  "v0_75_0": {
+    "date": "2026-12-24",
+    "added": {
+      "01": "Settings now shows how to connect your AI agent, step by step.",
+      "02": "openplate has its own line icons on every screen.",
+      "03": "Your agents can read the shared family pantry and recipes."
+    },
+    "changed": {
+      "10": "The page for your goals is now called Goals everywhere.",
+      "11": "The main menu stands out from the page behind it.",
+      "12": "The menu now links to the website and the source code.",
+      "13": "The logo at the top left no longer wears three dots.",
+      "01": "Reading text is now Inter, and titles and numbers stay Victor Mono.",
+      "02": "New agent tokens can only read until you allow more.",
+      "03": "The overview uses two columns on a wide screen.",
+      "04": "Nutrients without enough data are now listed once, together.",
+      "05": "The option you picked is now dark, and buttons stay teal.",
+      "06": "The pantry list is shorter and easier to scan.",
+      "07": "The Insights overview shows figures only, without extra link cards.",
+      "08": "An over-goal day is now a square in the week strip.",
+      "09": "Family profiles stay out of the agent view until you include them."
+    },
+    "fixed": {
+      "10": "Disabled buttons are readable in light and dark mode.",
+      "11": "The card that offers a plan no longer misses its price.",
+      "12": "The token form no longer offers experiment drafts, which openplate cannot add yet.",
+      "01": "Red text is readable in dark mode.",
+      "02": "Input fields have a clear edge in light and dark mode.",
+      "03": "The save bar of a scan stays in its column on a wide screen.",
+      "04": "Switches and check boxes show their state clearly.",
+      "05": "The More tab stays marked on every page it leads to.",
+      "06": "The page for AI agents now names everything the agent view contains.",
+      "07": "The top bar now reaches the edge of the window on short pages.",
+      "08": "The pattern card on Insights is now translated and says one thing at a time.",
+      "09": "The goals page now links to the place for your height and birth year."
+    }
+  },
   "v0_74_0": {
     "date": "2026-12-23",
     "added": {
@@ -12,12 +49,6 @@
     "date": "2026-12-21",
     "added": {
       "01": "You can log daily check-ins, check ingredient labels, run self-experiments, and connect AI agents."
-    }
-  },
-  "v0_72_2": {
-    "date": "2026-11-18",
-    "fixed": {
-      "01": "The app has security updates for its web framework and build tool."
     }
   }
 }
