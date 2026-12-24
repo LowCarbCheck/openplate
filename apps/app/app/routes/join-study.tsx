@@ -34,6 +34,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
+import { DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
@@ -54,6 +55,7 @@ import {
   type StudyLinkParse,
 } from '#app/lib/study-link';
 import { trackStudyEnrolled } from '#app/lib/matomo-events';
+import { cn } from '#app/lib/utils';
 import { describeErrorForUser } from '#app/lib/sync/error-text';
 import { enrolInStudyAction } from '#app/lib/sync/research-actions';
 import { resumeSyncSession } from '#app/lib/sync/session-cache';
@@ -91,11 +93,11 @@ export default function JoinStudy() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-md py-16">
-      <Card>
+    <DoorShell className="mx-auto max-w-md py-16">
+      <Card className={DOOR_CARD_CLASS}>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <BrandIcon name="experiments" className="h-5 w-5 text-primary" /> {t('research.join.title')}
+          <CardTitle className={cn('flex items-center gap-2', DOOR_TITLE_CLASS)}>
+            <BrandIcon name="experiments" className="size-5 lg:hidden" /> {t('research.join.title')}
           </CardTitle>
           <CardDescription>{t('research.join.description')}</CardDescription>
         </CardHeader>
@@ -104,7 +106,7 @@ export default function JoinStudy() {
         {link.status === 'invalid' && <InvalidLinkCard />}
         {link.status === 'ok' && <JoinSection invite={link.invite} />}
       </Card>
-    </div>
+    </DoorShell>
   );
 }
 
@@ -129,7 +131,7 @@ function LoadingCard() {
 function QueryStringCard({ parameters }: { parameters: readonly string[] }) {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6">
+    <CardContent className="space-y-4 py-6 lg:py-0">
       <Alert variant="warning">
         <BrandIcon name="shield-question" className="h-4 w-4" />
         <AlertTitle>{t('research.join.queryString.title')}</AlertTitle>
@@ -147,7 +149,7 @@ function QueryStringCard({ parameters }: { parameters: readonly string[] }) {
 function InvalidLinkCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6 text-center">
+    <CardContent className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('research.join.invalidLink.title')}</p>
       <p className="text-sm text-muted-foreground">{t('research.join.invalidLink.body')}</p>
       <BackToResearchLink />
@@ -158,7 +160,7 @@ function InvalidLinkCard() {
 function BackToResearchLink() {
   const { t } = useTranslation();
   return (
-    <div className="text-center">
+    <div className="text-center lg:text-left">
       <Link
         to="/settings/research"
         className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -235,7 +237,7 @@ function JoinSection({ invite }: { invite: StudyInvite }) {
   const view = joinStudyViewFor(phase);
   if (view === 'compartment-missing') {
     return (
-      <CardContent className="py-6">
+      <CardContent className="py-6 lg:py-0">
         <StudyCompartmentMissing />
       </CardContent>
     );
@@ -243,7 +245,7 @@ function JoinSection({ invite }: { invite: StudyInvite }) {
   if (view === 'enrolled' && phase.status === 'enrolled') return <EnrolledCard pseudonym={phase.pseudonym} />;
 
   return (
-    <CardContent className="space-y-4 py-6">
+    <CardContent className="space-y-4 py-6 lg:py-0">
       <StudyVerifyStep
         invite={invite}
         onSubmit={(draft) => void handleSubmit(draft)}
@@ -265,7 +267,7 @@ function JoinSection({ invite }: { invite: StudyInvite }) {
 function EnrolledCard({ pseudonym }: { pseudonym: string }) {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6">
+    <CardContent className="space-y-4 py-6 lg:py-0">
       <p className="text-sm font-medium">{t('research.join.enrolled.title')}</p>
       <div className="space-y-1">
         <p className="text-xs font-medium">{t('research.enrolments.pseudonymLabel')}</p>
@@ -283,7 +285,7 @@ function EnrolledCard({ pseudonym }: { pseudonym: string }) {
 function NoSyncCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6 text-center">
+    <CardContent className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('research.join.noSync.title')}</p>
       <p className="text-sm text-muted-foreground">{t('research.join.noSync.body')}</p>
     </CardContent>
@@ -294,7 +296,7 @@ function NoSyncCard() {
 function SignedOutCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6">
+    <CardContent className="space-y-4 py-6 lg:py-0">
       <p className="text-sm text-muted-foreground">{t('research.join.signedOut.body')}</p>
       <Button asChild variant="outline" className="h-11 w-full">
         <Link to="/settings/account">{t('research.needsSessionCta')}</Link>

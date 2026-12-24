@@ -97,7 +97,7 @@ export function SyncStatus({ onSyncNow }: { onSyncNow: () => void }) {
           type="button"
           onClick={onSyncNow}
           disabled={session.phase === 'syncing'}
-          className="inline-flex min-h-11 items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline disabled:opacity-50"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm text-primary underline-offset-4 hover:underline disabled:opacity-50 md:min-h-8 md:gap-2"
         >
           <BrandIcon name="sync" className="h-3.5 w-3.5" /> {t('sync.status.syncNow')}
         </button>

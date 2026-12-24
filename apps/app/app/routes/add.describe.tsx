@@ -71,6 +71,8 @@ import { BrandIcon } from '#app/components/brand-icons';
 import { Label } from '#app/components/ui/label';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { useAiIntake, type AiConnection, type AiIntakeDoor } from '#app/components/add/use-ai-connection';
+import { PageColumn } from '#app/components/page-frame';
+import { PAGE_LEAD_CLASS } from '#app/components/typography';
 import { NoAiIntakeNotice, TaskUnsupportedNotice } from '#app/components/add/no-ai-intake-notice';
 import { useProviderCapabilities } from '#app/components/add/use-provider-capabilities';
 import { taskSupported } from '#app/lib/ai/provider-capabilities';
@@ -274,24 +276,31 @@ export function DescribeComposer({
      * where the page ends, clear of the bar, on any screen — including the
      * short one a raised keyboard leaves, where 60vh was a guess in the other
      * direction.
+     *
+     * A DESKTOP HAS NO THUMB. From `md` the box follows the lead at the top of
+     * the page, taller, with the room under it empty: pinned to the bottom of a
+     * wide window it stood 400 px under the sentence that explains it.
      */
-    <div data-slot="describe-page" className="mx-auto flex min-h-full max-w-2xl flex-col gap-4">
+    <PageColumn width="reading" data-slot="describe-page" className="flex min-h-full flex-col gap-4 md:gap-2">
       {/* ABOVE the title, and never between the title and the box. The
           composer is pinned to the bottom by `mt-auto`, so a door that arrives
           after the first paint pushes the heading down and leaves Send exactly
-          where the thumb found it. */}
-      <RepeatYesterdayDoor offer={isForPantry ? null : repeatYesterday} />
+          where the thumb found it. From `md` the box is not pinned, so the
+          late door is drawn under it, where nothing is left to move. */}
+      <RepeatYesterdayDoor offer={isForPantry ? null : repeatYesterday} className="md:order-last md:mt-6" />
       <div className="space-y-2">
         {/* AN h2, because the app chrome above already draws this route's
             `h1` from its handle. Two of them left the screen with no single
             name for assistive tech. */}
-        <h2 className="text-xl font-semibold text-balance">{title}</h2>
-        <p className="text-sm text-muted-foreground">{t('describe.lead')}</p>
+        {/* From `md` the header says "Describe your meal" 60 px above, so
+            only the pantry's own question is drawn there. */}
+        <h2 className={cn('text-xl font-semibold text-balance', !isForPantry && 'md:sr-only')}>{title}</h2>
+        <p className={PAGE_LEAD_CLASS}>{t('describe.lead')}</p>
       </div>
 
       {/* The composer sits at the BOTTOM of the content area, where a message
           box belongs and where a thumb already is. */}
-      <div className="mt-auto grid gap-2">
+      <div className="mt-auto grid gap-2 md:mt-0">
         {/* ONE SLOT FOR WHAT IS WRONG WITH THE AI, reserved from the first
             paint. Two different facts share it, and they cannot both be true:
             there is NO AI, or there is one and it says it does not run THIS
@@ -308,7 +317,7 @@ export function DescribeComposer({
             no AI at all. A SERVER THAT CANNOT DO THIS: Send is off (`canSend`)
             and the sentence names Search, which is the same way out. The
             pantry's composer has no switcher, so its sentence names none. */}
-        <div data-slot="describe-notice" className="min-h-12">
+        <div data-slot="describe-notice" className="min-h-12 md:min-h-5">
           {aiConnection === 'absent' && (
             <NoAiIntakeNotice
               door={door}
@@ -339,12 +348,12 @@ export function DescribeComposer({
             intake composer strip draws: a field and a key side by side. */}
         <div
           data-slot="describe-composer"
-          className="flex items-end gap-2 border border-input bg-card px-3 py-2 focus-within:ring-2 focus-within:ring-ring"
+          className="flex items-end gap-2 border border-input bg-card px-3 py-2 focus-within:ring-2 focus-within:ring-ring md:p-3 md:pl-4"
         >
           {/* THE FIELD AND ITS TWO SIZERS share one grid cell, so the field is
               never shorter than its placeholder and grows with its words
               (`COMPOSER_SIZER_CLASS`). */}
-          <div data-slot="describe-field" className="grid min-w-0 flex-1">
+          <div data-slot="describe-field" className="grid min-w-0 flex-1 md:min-h-32">
             <textarea
               id="describe-meal"
               ref={fieldRef}
@@ -361,7 +370,7 @@ export function DescribeComposer({
                 onSend();
               }}
               placeholder={placeholder}
-              className="col-start-1 row-start-1 max-h-42 min-h-9 resize-none self-stretch border-0 bg-transparent py-1.5 text-base outline-hidden focus-visible:outline-hidden"
+              className="col-start-1 row-start-1 max-h-42 min-h-9 resize-none self-stretch border-0 bg-transparent py-1.5 text-base outline-hidden placeholder:text-muted-foreground focus-visible:outline-hidden"
             />
             <span aria-hidden="true" className={COMPOSER_SIZER_CLASS}>
               {placeholder}
@@ -396,7 +405,7 @@ export function DescribeComposer({
             own and not this app's. */}
         {speakArmed && <p className="text-xs text-muted-foreground">{t('describe.dictateHint')}</p>}
       </div>
-    </div>
+    </PageColumn>
   );
 }
 

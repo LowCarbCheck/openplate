@@ -20,8 +20,11 @@
  * figure with its unit does not fit that at 20px. So below 560px the tiles
  * stand under each other. The label is always on top, on a line of its own:
  * beside the figure it broke "Net carbs" in two and squeezed the note. On a
- * phone the note shares the figure's line, so three tiles stay short. The
- * tiles draw no radius, corners are square app-wide (DESIGN.md section 5).
+ * phone the note shares the figure's line, so three tiles stay short.
+ *
+ * ── NO BORDER ────────────────────────────────────────────────────────────
+ * A tile always stands inside a card, and a bordered box in a bordered box is
+ * two frames for one figure. A quiet fill marks it (DESIGN.md section 5).
  */
 import type { HTMLAttributes, ReactNode } from 'react';
 
@@ -32,10 +35,13 @@ import { cn } from '#app/lib/utils';
 export const STAT_GRID_CLASS = 'grid grid-cols-1 gap-2 min-[560px]:grid-cols-3';
 
 /**
- * A stat figure: the loudest thing in its tile, and lined up digit under digit.
- * A mono space is as wide as a digit, so the gap before the unit is pulled in.
+ * A stat figure: the loudest thing in its tile, 24px from `lg`, and lined up
+ * digit under digit. It stands alone with its unit, so both are in the mono
+ * face. A mono space is as wide as a digit, so the gap before the unit is
+ * pulled in. A third of a tablet's card has no room for "~1123 kcal" at 24px,
+ * so there it keeps the phone's 20px.
  */
-export const STAT_FIGURE_CLASS = 'text-xl font-semibold font-mono tabular-nums [word-spacing:-0.35em]';
+export const STAT_FIGURE_CLASS = 'text-xl font-semibold font-mono tabular-nums [word-spacing:-0.35em] lg:text-2xl';
 
 /** The unit beside a figure, and the note under one. */
 export const STAT_UNIT_CLASS = 'text-sm font-normal text-muted-foreground';
@@ -55,14 +61,13 @@ export function StatTile({ label, children, className, ...rest }: StatTileProps)
   return (
     <div
       data-slot="stat-tile"
-      className={cn(
-        'min-h-11 border bg-card p-3',
-        className,
-      )}
+      className={cn('min-h-11 bg-muted/50 p-3 md:p-4', className)}
       {...rest}
     >
       <p className={cn(SECTION_EYEBROW_CLASS, 'mb-1')}>{label}</p>
-      <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 min-[560px]:block">{children}</div>
+      <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 min-[560px]:block md:space-y-1">
+        {children}
+      </div>
     </div>
   );
 }

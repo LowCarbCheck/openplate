@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { FormEvent, ReactElement } from 'react';
+import type { FormEvent, ReactElement, ReactNode } from 'react';
 import type { Route } from './+types/diary';
 import { Trans, useTranslation } from 'react-i18next';
 import i18next from '#app/i18n/i18n';
@@ -74,6 +74,8 @@ import {
   MODERATE_CARB_MAX_PER_100G,
   type CarbStatus,
 } from '#app/utils/carb-status';
+import { FIELD_CLASS } from '#app/lib/field-class';
+import { FOCUS_RING_CLASS, FOCUS_RING_INSET_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 import { CHIP_NEUTRAL } from '#app/components/list-row';
 import {
@@ -108,13 +110,14 @@ import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { IntakeComposer } from '#app/components/intake/intake-composer';
 import { BackupNudgeBanner } from '#app/components/backup-nudge-banner';
 import { HabitStrip } from '#app/components/habit-strip';
+import { PageColumn, PageSplit } from '#app/components/page-frame';
 import { StickySubheader } from '#app/components/sticky-subheader';
 import { PlateGlyph } from '#app/components/plate-glyph';
 import { SectionEyebrow } from '#app/components/typography';
 import { DayBudgetRows } from '#app/components/day-budget-rows';
 import { buildDayBudgetRows, formatBudgetFigure, formatBudgetHeadline } from '#app/lib/day-budget-rows';
 import type { AnimatedHeadlines } from '#app/lib/day-budget-rows';
-import { DayVerdictChip, SuggestionsDisclosure, WhatYouAte } from '#app/components/day-summary-details';
+import { DayVerdictChip, EmptyDayChip, SuggestionsDisclosure, WhatYouAte } from '#app/components/day-summary-details';
 import { MicronutrientSnapshotBlock } from '#app/components/micronutrient-snapshot-block';
 import type { MicronutrientSnapshotInputs } from '#app/components/micronutrient-snapshot-block';
 import { nutrientsDayHref } from '#app/lib/nutrient-window';
@@ -200,9 +203,11 @@ function currentLanguage(): string {
 export function HydrateFallback() {
   const { t } = useTranslation();
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
-      {t('diary.loading')}
-    </output>
+    <PageColumn width="full">
+      <output className="block py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+        {t('diary.loading')}
+      </output>
+    </PageColumn>
   );
 }
 
@@ -246,10 +251,13 @@ const LIVE_REVALIDATE_POLL_MS = 2_000;
 
 /**
  * The day arrows either side of the date. 44 px is the app's tap floor on a
- * phone, where they were 36; `md:` puts the pointer-sized button back, so a
- * desktop date bar does not grow.
+ * phone. From `md` the arrows and the date are one group of 40 px controls, the height
+ * of the composer in the same row: they share their edges, and all of them answer "which day".
  */
-const DATE_NAV_ARROW_CLASS = 'size-11 shrink-0 md:size-9';
+const DATE_NAV_ARROW_CLASS = cn(
+  'size-11 shrink-0 md:size-10 md:border md:border-muted-foreground/45 md:bg-card',
+  FOCUS_RING_INSET_CLASS,
+);
 
 /**
  * How much screen the calendar popover must leave at each edge. It is the page
@@ -1713,7 +1721,10 @@ function DateNav({
   );
 
   return (
-    <div data-slot="date-nav" className="flex items-center justify-between gap-2">
+    <div
+      data-slot="date-nav"
+      className="flex items-center justify-between gap-2 max-md:w-full md:shrink-0 md:justify-start md:gap-0"
+    >
       <Button
         variant="ghost"
         size="icon"
@@ -1722,22 +1733,31 @@ function DateNav({
         className={DATE_NAV_ARROW_CLASS}
       >
         <Link to={`/diary?date=${shiftDate(date, -1)}`}>
-          <BrandIcon name="chevron-left" className="h-4 w-4" />
+          <BrandIcon name="chevron-left" className="h-4 w-4 md:size-5" />
         </Link>
       </Button>
 
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="flex min-w-0 items-center gap-2 md:contents">
         <Popover open={isPickerOpen} onOpenChange={setIsPickerOpen}>
           <PopoverTrigger asChild>
             <Button
               variant="ghost"
               aria-label={t('diary.nav.openCalendar', { day: formatDayLabel(date, i18n.language) })}
               className={cn(
-                'h-11 gap-1.5 px-2 text-lg font-semibold font-mono tabular-nums min-[400px]:px-4 md:h-9',
+                'h-11 gap-1.5 px-2 text-lg font-semibold tabular-nums min-[400px]:px-4',
+                // One width for every day, so the arrow beside it stays under the mouse while a person pages.
+                // With it the group is as wide as the calendar, which opens under it edge to edge.
+                // Under 1200 px of window the add field stands in the same bar and needs the room for its words.
+                'md:h-10 md:min-w-51.5 md:gap-2 md:border-y md:border-muted-foreground/45 md:bg-card md:px-3 md:text-sm lg:max-[75rem]:min-w-44',
+                FOCUS_RING_INSET_CLASS,
                 !isToday && 'text-accent-amber',
               )}
             >
-              {formatDayLabel(date, i18n.language)}
+              <BrandIcon name="calendar" className="hidden text-muted-foreground md:block md:size-5" />
+              {/* THE LABEL KEEPS ONE BOX, as wide as the longest day of the six languages. Inter draws a day up
+                  to 11 px wider than its fallback, so a late font moved the date and the icons beside it. At
+                  320 px there is no room to keep. */}
+              <span className="text-center min-[360px]:min-w-[6.8em]">{formatDayLabel(date, i18n.language)}</span>
               <BrandIcon name="chevron-down" className="h-4 w-4 text-muted-foreground" />
             </Button>
           </PopoverTrigger>
@@ -1750,7 +1770,8 @@ function DateNav({
               locale={pickerLocale}
               mode="single"
               selected={dayKeyToLocalDate(date)}
-              month={dayKeyToLocalDate(date)}
+              // The month it opens on, not the month it stays on: with `month` and no handler its arrows did nothing.
+              defaultMonth={dayKeyToLocalDate(date)}
               disabled={{ after: todayDate }}
               modifiers={dayModifiers}
               modifiersClassNames={CALENDAR_DAY_MODIFIER_CLASSNAMES}
@@ -1785,7 +1806,7 @@ function DateNav({
             asChild
             aria-label={t('diary.nav.jumpToToday')}
             title={t('diary.nav.jumpToToday')}
-            className="h-11 w-11 shrink-0 p-0 min-[400px]:h-8 min-[400px]:w-auto min-[400px]:px-2 min-[400px]:text-xs"
+            className="h-11 w-11 shrink-0 p-0 min-[400px]:h-8 min-[400px]:w-auto min-[400px]:px-2 min-[400px]:text-xs md:order-last md:ml-2 md:h-10 md:px-3 md:text-sm"
           >
             <Link to="/diary">
               <BrandIcon name="chevrons-right" className="h-4 w-4 min-[400px]:hidden" />
@@ -1808,7 +1829,7 @@ function DateNav({
           className={DATE_NAV_ARROW_CLASS}
         >
           <Link to={`/diary?date=${shiftDate(date, 1)}`}>
-            <BrandIcon name="chevron-right" className="h-4 w-4" />
+            <BrandIcon name="chevron-right" className="h-4 w-4 md:size-5" />
           </Link>
         </Button>
       : <Button
@@ -1820,7 +1841,7 @@ function DateNav({
           title={t('diary.nav.alreadyToday')}
           className={DATE_NAV_ARROW_CLASS}
         >
-          <BrandIcon name="chevron-right" className="h-4 w-4" />
+          <BrandIcon name="chevron-right" className="h-4 w-4 md:size-5" />
         </Button>
       }
     </div>
@@ -1866,6 +1887,30 @@ export function formatMacroBreakdownLine(summary: DaySummary, t: Translate, lang
 }
 
 /**
+ * The distances that leave the graph paper room between the hero's lines of text, from `md`. The label stands 10 px over
+ * the figure, and the second line of a caption one cell of 28 px under the first. Where the rows stand beside the figure,
+ * on the paper, each is two cells high, with a meter or without one, so one shift clears them all.
+ */
+const HERO_TEXT_PITCH_CLASS =
+  'md:[&_[data-slot=budget-lead]_p+p]:mt-2.5 md:[&_[data-slot=budget-lead]>p]:gap-y-2 md:@xl/day:[&_li:first-child]:min-h-11 md:@xl/day:[&_li:not(:first-child,:last-child)]:min-h-14';
+
+/**
+ * Where the lines of the graph paper stand in the day's hero, from `md`: between its lines of text, never through one
+ * (DESIGN.md section 5b). The text stands on three heights, by the verdict chip over it and the target under it, and the
+ * page has one column under 1200 px and two from there, so there are six measured places.
+ *
+ * Beside the meals the card is also 338 px inside, and the paper's last upright line stood 2 px from the border. Twelve
+ * pixels to the left, and it ends between two lines.
+ */
+function heroPaperClass({ hasChip, hasTarget }: { hasChip: boolean; hasTarget: boolean }): string {
+  if (hasChip)
+    return 'md:[background-position:0_0,-1px_-1px,-1px_10px] min-[75rem]:[background-position:0_0,-13px_-1px,-1px_5px]';
+  if (hasTarget)
+    return 'md:[background-position:0_0,-1px_-1px,-1px_16px] min-[75rem]:[background-position:0_0,-13px_-1px,-1px_11px]';
+  return 'md:[background-position:0_0,-1px_-1px,-1px_21px] min-[75rem]:[background-position:0_0,-13px_-1px,-1px_16px]';
+}
+
+/**
  * The day summary, openplate's most-looked-at surface, recomposed as BUDGET
  * ROWS.
  *
@@ -1898,7 +1943,9 @@ export function formatMacroBreakdownLine(summary: DaySummary, t: Translate, lang
  * carrying it. A new figure added to this card belongs in ONE of the two
  * blocks, never in both.
  */
-function DaySummaryCard({
+function DaySummaryColumn({
+  week,
+  hasLogs,
   summary,
   goals,
   addBase,
@@ -1907,6 +1954,10 @@ function DaySummaryCard({
   celebrating,
   micronutrients,
 }: {
+  /** The week strip, which stands between the two cards from `md` and over them on a phone. */
+  week: ReactNode;
+  /** False on an empty day, where the column stands at zero. */
+  hasLogs: boolean;
   summary: DaySummary;
   goals: DiaryGoals;
   addBase: string;
@@ -1974,7 +2025,10 @@ function DaySummaryCard({
   // so switching days or goal modes resets instead of tweening across. Fixed
   // calls rather than one per row, because the number of rows changes with the
   // person's goals and a hook may not.
-  const animatedNetCarbs = useCountUp(netCarbsRow.headlineNumeric ?? 0, `${date}:${netCarbsRow.headlineMode ?? 'none'}`);
+  const animatedNetCarbs = useCountUp(
+    netCarbsRow.headlineNumeric ?? 0,
+    `${date}:${netCarbsRow.headlineMode ?? 'none'}`,
+  );
   const animatedCalories = useCountUp(
     caloriesRow?.headlineNumeric ?? 0,
     `${date}:${caloriesRow?.headlineMode ?? 'none'}`,
@@ -2021,64 +2075,92 @@ function DaySummaryCard({
     );
 
   // The hero panel (M129/01, reworked in M243/04): this is the diary's single
-  // most-looked-at card, so it wears `.surface-brand`, which since M243/04 is
-  // an ordinary card fill with graph paper drawn inside it (see app.css). The
-  // paper and the hero radius are the whole device; the fill, the hairline and
-  // the shadow are every other card's.
-  // The celebration pulse rides on the hero card's own edge — no extra
-  // element, no layout shift, and gated behind `motion-safe:` so a
-  // reduced-motion visitor simply doesn't get it (see app.css).
+  // most-looked-at card, so it wears `.surface-brand`, an ordinary card fill
+  // with graph paper drawn inside it (see app.css).
+  // The celebration pulse rides on the hero card's own edge: no extra element,
+  // no layout shift, and gated behind `motion-safe:` so a reduced-motion
+  // visitor simply doesn't get it (see app.css).
   const heroCardClass = cn(
-    'surface-brand overflow-hidden shadow-sm',
+    'surface-brand @container/day overflow-hidden max-md:order-2 max-md:border-b-0 md:order-1',
+    heroPaperClass({ hasChip: verdict.lens !== 'none', hasTarget: leadRow.target !== null }),
+    // A phone has one column, and on an empty day the empty state is all of it.
+    !hasLogs && 'max-md:hidden',
     celebrating && 'motion-safe:animate-celebrate',
+  );
+  const detailCardClass = cn(
+    '@container/details max-md:order-3 max-md:-mt-6 max-md:border-t-0 md:order-4',
+    // Where the page is one column the details close it, and the details of nothing are not worth a card there.
+    !hasLogs && 'max-[75rem]:hidden',
   );
 
   return (
-    <Card className={heroCardClass}>
-      {/* `p-4 space-y-4` rather than `p-5 space-y-5` (M243 spec 05a): the hero
-          filled about four fifths of the phone, and the graph paper it now
-          draws is only worth drawing if some of the page shows beside it. */}
-      <CardContent className="space-y-4 p-4 sm:p-5">
-        {/* No eyebrow here: the date navigation directly above already names
-            the day this card describes. */}
-        {/* The card itself only renders once the day has an entry, so the
-            verdict is already withheld until something is logged. A style with
-            no lens is withheld always: `DayVerdictChip` renders nothing. */}
-        <DayVerdictChip verdict={verdict} />
-        <div className="space-y-1">
-          <DayBudgetRows
-            rows={rows}
-            animatedHeadlines={animatedHeadlines}
-            lead={{ animatedFigure: animatedLeadFigure }}
-          />
-          {/* `inline-flex min-h-11` rather than `inline-block` (M243 spec
-              05a): 16 px of ink is not a target a thumb can hit, so the words
-              keep their size and sit centred in a 44 px box. */}
-          {/* Withheld when the lead already says "No daily target" as a link to
-              the same page: two links to one place, one line apart, is one too
-              many. */}
-          {!hasAnyGoal && leadRow.target !== null && (
-            <Link
-              to="/settings/nutrition"
-              className="inline-flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline"
-            >
-              {t('diary.drilldown.setTargets')}
-            </Link>
+    <>
+      <div className="max-md:order-1 md:order-2">{week}</div>
+      <Card className={heroCardClass}>
+        {/* `p-4 space-y-4` on a phone (M243 spec 05a): the hero filled about
+            four fifths of the screen, and the graph paper is only worth drawing
+            if some of the page shows beside it. */}
+        <CardContent className="space-y-4 p-4 sm:p-5 md:space-y-5 md:p-(--card-pad)">
+          {/* No eyebrow here: the date navigation directly above already names
+              the day this card describes. */}
+          {/* A style with no lens gets no verdict, on any day. With one, an
+              empty day holds the chip's place with a plain statement: a grade
+              for nothing eaten would be praise for an empty plate. */}
+          {hasLogs ?
+            <DayVerdictChip verdict={verdict} />
+          : verdict.lens !== 'none' && <EmptyDayChip />}
+          <div className={cn('space-y-1', HERO_TEXT_PITCH_CLASS)}>
+            <DayBudgetRows
+              rows={rows}
+              animatedHeadlines={animatedHeadlines}
+              lead={{ animatedFigure: animatedLeadFigure }}
+            />
+            {/* `inline-flex min-h-11` rather than `inline-block` (M243 spec
+                05a): 16 px of ink is not a target a thumb can hit, so the words
+                keep their size and sit centred in a 44 px box. */}
+            {/* Withheld when the lead already says "No daily target" as a link to
+                the same page: two links to one place, one line apart, is one too
+                many. */}
+            {!hasAnyGoal && leadRow.target !== null && (
+              <Link
+                to="/settings/nutrition"
+                className="inline-flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline md:min-h-5 md:pt-2 md:text-sm"
+              >
+                {t('diary.drilldown.setTargets')}
+              </Link>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+      {/* The day in detail. On a phone it closes the card above, with one
+          hairline between them. From `md` it is a card of its own under the
+          week, so the week stays in sight beside the figure it explains. */}
+      <Card className={detailCardClass}>
+        <CardContent className="space-y-4 p-4 pt-0 sm:p-5 sm:pt-0 md:space-y-6 md:p-(--card-pad) md:@2xl/details:grid md:@2xl/details:grid-cols-2 md:@2xl/details:gap-x-12 md:@2xl/details:gap-y-6 md:@2xl/details:space-y-0">
+          <div className="border-t pt-4 md:border-t-0 md:pt-0">
+            <WhatYouAte
+              summary={summary}
+              caveat={getSummaryCaveat(summary, t)}
+              kcalLine={kcalLine}
+              isDayEmpty={!hasLogs}
+            />
+          </div>
+          {/* What the day held beyond the macros: the vitamin and mineral
+              count, the gaps, and the door into `/nutrients` for this one day.
+              A part of the day summary, not a second hero, so it draws no
+              surface of its own. */}
+          {hasLogs && (
+            <div className="border-t pt-4 md:pt-6 md:@2xl/details:border-t-0 md:@2xl/details:pt-2.5">
+              <MicronutrientSnapshotBlock {...micronutrients} to={nutrientsDayHref(date)} scope={{ kind: 'day' }} />
+            </div>
           )}
-        </div>
-        <div className="border-t pt-4">
-          <WhatYouAte summary={summary} caveat={getSummaryCaveat(summary, t)} kcalLine={kcalLine} />
-        </div>
-        {/* What the day held beyond the macros: the vitamin and mineral
-            count, the gaps, and the door into `/nutrients` for this one day.
-            A part of the day summary, not a second hero, so it sits inside
-            this card and draws no surface of its own. */}
-        <div className="border-t pt-4">
-          <MicronutrientSnapshotBlock {...micronutrients} to={nutrientsDayHref(date)} scope={{ kind: 'day' }} />
-        </div>
-        <SuggestionsDisclosure gaps={gaps} addBase={addBase} dateKey={date} loggedFoodNames={loggedFoodNames} />
-      </CardContent>
-    </Card>
+          {/* An empty day is not a day with a gap in it. */}
+          {hasLogs && (
+            <SuggestionsDisclosure gaps={gaps} addBase={addBase} dateKey={date} loggedFoodNames={loggedFoodNames} />
+          )}
+        </CardContent>
+      </Card>
+    </>
   );
 }
 
@@ -2111,17 +2193,20 @@ function ProvenanceBadge({ log }: { log: LocalFoodLog }) {
 }
 
 /** One fact of an entry row, with the dot that separates it from the fact before it. */
-const ENTRY_FACT_CLASS =
-  "relative whitespace-nowrap pl-4 before:absolute before:left-1.5 before:font-body before:content-['·']";
+const ENTRY_FACT_CLASS = "relative whitespace-nowrap pl-4 before:absolute before:left-1.5 before:content-['·']";
 
 /**
  * A day's log entry, a whole-row link to its detail receipt (where editing,
  * re-logging, and deleting live). The row is a single interactive element — no
- * nested buttons — so the entire touch target is tappable; a chevron signals
- * the drill-in. The meal itself is no longer repeated per-card — the section
- * header above already states it (item 1) — but the logged TIME now is.
+ * nested buttons, so the entire touch target is tappable; a chevron signals
+ * the drill-in. The meal itself is no longer repeated per row, the section
+ * header above already states it (item 1), but the logged TIME now is.
+ *
+ * A card of its own on a phone, a row of the meal's one card from `md`. There
+ * the net carbs leave the line of facts for a column at the right, under the
+ * meal's subtotal, so a day can be read down one edge.
  */
-function LogEntryCard({
+function LogEntryRow({
   log,
   justAdded,
   time,
@@ -2152,13 +2237,15 @@ function LogEntryCard({
         // stay scannable, so the tint is a hover state, never a resting one.
         'transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5',
         justAdded && 'border-primary/50 bg-primary/10',
+        'md:border-x-0 md:border-b-0 md:border-border md:hover:border-border',
+        !justAdded && 'md:bg-transparent md:hover:bg-primary/5',
       )}
     >
-      <Link to={`/diary/entry/${log.id}`} className="block">
-        <CardContent className="flex min-h-[3.5rem] items-center justify-between gap-4 p-4">
+      <Link to={`/diary/entry/${log.id}`} className={cn('block', FOCUS_RING_INSET_CLASS)}>
+        <CardContent className="flex min-h-[3.5rem] items-center justify-between gap-4 p-4 md:gap-3 md:px-(--card-pad) md:py-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-medium">{displayFoodName(log, i18n.language)}</span>
+              <span className="font-medium md:text-sm">{displayFoodName(log, i18n.language)}</span>
               {justAdded && (
                 <Badge variant="outline" className="text-muted-foreground">
                   {t('diary.entry.justAdded')}
@@ -2179,16 +2266,14 @@ function LogEntryCard({
               amount and clipped, so the first fact of every line shows no dot,
               and no line can end on one.
             */}
-            <div
-              data-slot="entry-facts"
-              className="mt-1 overflow-x-clip text-sm text-muted-foreground"
-            >
+            <div data-slot="entry-facts" className="mt-1 overflow-x-clip text-sm text-muted-foreground md:mt-0.5">
               <div className="-ml-4 flex flex-wrap gap-y-0.5">
-                <span className={cn(ENTRY_FACT_CLASS, 'font-mono tabular-nums')}>{time}</span>
+                <span className={cn(ENTRY_FACT_CLASS, 'tabular-nums')}>{time}</span>
                 <span className={ENTRY_FACT_CLASS}>
                   <Figures text={formatEntryPortion(log, i18n.language)} />
                 </span>
-                <span className={ENTRY_FACT_CLASS}>
+                {/* From `md` the column at the right draws this figure, and a screen reader still meets it here in words. */}
+                <span className={cn(ENTRY_FACT_CLASS, 'md:sr-only')}>
                   <Figures text={formatEntryNetCarbs(log, t, i18n.language)} />
                 </span>
                 <span className={ENTRY_FACT_CLASS}>
@@ -2196,8 +2281,7 @@ function LogEntryCard({
                   <Figures text={formatMacroOrUnknown(log.macros.protein, 'g', t, i18n.language)} />
                 </span>
                 <span className={ENTRY_FACT_CLASS}>
-                  {t('diary.entry.fat')}{' '}
-                  <Figures text={formatMacroOrUnknown(log.macros.fat, 'g', t, i18n.language)} />
+                  {t('diary.entry.fat')} <Figures text={formatMacroOrUnknown(log.macros.fat, 'g', t, i18n.language)} />
                 </span>
                 {/* "calories" already says what the number is, so appending the
                     jargon unit "kcal" on top said it twice (defect). */}
@@ -2208,7 +2292,23 @@ function LogEntryCard({
               </div>
             </div>
           </div>
-          <BrandIcon name="chevron-right" className="h-5 w-5 shrink-0 text-muted-foreground" />
+          <span
+            aria-hidden="true"
+            className={cn(
+              'hidden shrink-0 text-right md:block',
+              hasUnknownNetCarbs(log) ?
+                'text-sm text-muted-foreground'
+              : 'text-base font-semibold font-mono tabular-nums',
+            )}
+          >
+            {hasUnknownNetCarbs(log) ?
+              t('diary.macros.unknown')
+            : `${formatNetCarbGrams(entryNetCarbs(log), log.aiEstimated, i18n.language)} g`}
+          </span>
+          {/* As wide as the button in the meal's head, so the figures above and below share one right edge. */}
+          <span className="shrink-0 md:flex md:w-8 md:justify-center">
+            <BrandIcon name="chevron-right" className="h-5 w-5 text-muted-foreground" />
+          </span>
         </CardContent>
       </Link>
     </Card>
@@ -2242,7 +2342,15 @@ function MealGroupSection({
     // a browser check can assert an entry landed in a particular slot without
     // pinning a wordsmith-owned sentence (the `data-slot="trend-bar"`
     // precedent, one screen over).
-    <div className="space-y-2" data-slot="meal-group" data-meal={group.mealType ?? 'none'}>
+    //
+    // ONE CARD PER MEAL FROM `md`: this box is the card, and its head and the
+    // entries are rows with a hairline between them. On a phone the entries are
+    // the cards and the head stands on the page.
+    <div
+      className="space-y-2 md:space-y-0 md:border md:bg-card"
+      data-slot="meal-group"
+      data-meal={group.mealType ?? 'none'}
+    >
       {/*
         Meal headers carry the app's shared section label: grey, uppercase,
         with a hairline running from the label to the subtotal so the two read
@@ -2262,12 +2370,15 @@ function MealGroupSection({
         and three lines. It takes a line of its own now (`basis-full` there),
         and the pill states its figure on one line whatever else is beside it.
       */}
-      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 md:gap-x-3 md:px-(--card-pad) md:py-2.5">
         <SectionEyebrow as="h3">{mealGroupLabel(group.mealType, t)}</SectionEyebrow>
-        <span className="h-px flex-1 bg-primary/20" aria-hidden="true" />
+        <span className="h-px flex-1 bg-primary/20 md:bg-transparent" aria-hidden="true" />
         <span
           data-slot="meal-subtotal"
-          className={cn(CHIP_NEUTRAL, 'text-xs font-medium whitespace-nowrap font-mono tabular-nums')}
+          className={cn(
+            CHIP_NEUTRAL,
+            'text-xs font-medium whitespace-nowrap md:bg-transparent md:p-0 md:text-sm md:font-semibold',
+          )}
         >
           {formatGroupNetCarbs(group, t, i18n.language)}
         </span>
@@ -2287,9 +2398,9 @@ function MealGroupSection({
           }}
         />
       )}
-      <div className="space-y-2">
+      <div className="space-y-2 md:space-y-0">
         {group.logs.map((log) => (
-          <LogEntryCard
+          <LogEntryRow
             key={log.id}
             log={log}
             justAdded={log.id === justAddedLogId}
@@ -2336,20 +2447,26 @@ function SaveMealHint({
     <div
       data-slot="save-meal-hint"
       data-meal={slot}
-      className="flex flex-wrap items-center gap-x-2 gap-y-1 border border-dashed border-primary/40 bg-card/60 px-3 py-1.5 text-xs text-muted-foreground"
+      className="flex flex-wrap items-center gap-x-2 gap-y-1 border border-dashed border-primary/40 bg-card/60 px-3 py-1.5 text-xs text-muted-foreground md:border-x-0 md:border-b-0 md:border-solid md:border-border md:bg-muted/50 md:px-(--card-pad) md:text-sm"
     >
       <span className="min-w-0 flex-1">{t('diary.saveMeal.hint.title')}</span>
       <button
         type="button"
         onClick={onSave}
-        className="shrink-0 px-2 py-0.5 font-medium text-primary transition-colors hover:bg-primary/10"
+        className={cn(
+          'shrink-0 px-2 py-0.5 font-medium text-primary transition-colors hover:bg-primary/10 md:min-h-8',
+          FOCUS_RING_CLASS,
+        )}
       >
         {t('diary.saveMeal.trigger')}
       </button>
       <button
         type="button"
         onClick={() => onDismiss(slot)}
-        className="shrink-0 px-2 py-0.5 transition-colors hover:bg-primary/10 hover:text-foreground"
+        className={cn(
+          'shrink-0 px-2 py-0.5 transition-colors hover:bg-primary/10 hover:text-foreground md:-mr-2 md:min-h-8',
+          FOCUS_RING_CLASS,
+        )}
       >
         {t('diary.saveMeal.hint.dismiss')}
       </button>
@@ -2407,53 +2524,54 @@ function SaveMealButton({
         onClick={() => onNamingChange(true)}
         data-slot="save-meal-trigger"
         aria-label={t('diary.saveMeal.trigger')}
-        className="relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors after:absolute after:-inset-y-2 after:-left-4 after:right-0 after:content-[''] hover:bg-primary/10 hover:text-primary"
+        title={t('diary.saveMeal.trigger')}
+        className={cn(
+          "relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors after:absolute after:-inset-y-2 after:-left-4 after:right-0 after:content-[''] hover:bg-primary/10 hover:text-primary md:size-8 md:rounded-none md:after:hidden",
+          FOCUS_RING_CLASS,
+        )}
       >
-        <BrandIcon name="saved" className="h-3.5 w-3.5" />
+        <BrandIcon name="saved" className="h-3.5 w-3.5 md:size-5" />
       </button>
     );
   }
 
   return (
-    <fetcher.Form
-      method="post"
-      data-slot="save-meal-form"
-      className="flex basis-full items-center gap-1.5"
-      onSubmit={(event) => {
-        if (name.trim().length === 0) event.preventDefault();
-      }}
-    >
-      <input type="hidden" name="_intent" value="save-meal" />
-      {group.logs.map((log) => (
-        <input key={log.id} type="hidden" name="logIds" value={log.id} />
-      ))}
-      <input
-        type="text"
-        name="name"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-        placeholder={t('diary.saveMeal.namePlaceholder')}
-        aria-label={t('diary.saveMeal.namePlaceholder')}
-        className="h-11 min-w-0 flex-1 border border-border bg-card px-2.5 text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring md:h-7 md:w-32 md:flex-none"
-      />
-      <Button
-        type="submit"
-        size="sm"
-        className="h-11 px-3 text-xs md:h-7 md:px-2"
-        disabled={isSaving || name.trim().length === 0}
+    <>
+      {/* The button's place in the head, so the subtotal stays over its column while the form is open. */}
+      <span aria-hidden="true" className="hidden md:block md:size-8" />
+      <fetcher.Form
+        method="post"
+        data-slot="save-meal-form"
+        className="flex basis-full items-center gap-1.5 md:gap-2 md:pb-1.5"
+        onSubmit={(event) => {
+          if (name.trim().length === 0) event.preventDefault();
+        }}
       >
-        {isSaving ? t('diary.saveMeal.saving') : t('diary.saveMeal.save')}
-      </Button>
-      <Button
-        type="button"
-        variant="ghost"
-        size="sm"
-        className="h-11 px-3 text-xs md:h-7 md:px-2"
-        onClick={() => onNamingChange(false)}
-      >
-        {t('diary.copy.cancel')}
-      </Button>
-    </fetcher.Form>
+        <input type="hidden" name="_intent" value="save-meal" />
+        {group.logs.map((log) => (
+          <input key={log.id} type="hidden" name="logIds" value={log.id} />
+        ))}
+        <input
+          type="text"
+          name="name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          placeholder={t('diary.saveMeal.namePlaceholder')}
+          aria-label={t('diary.saveMeal.namePlaceholder')}
+          className={cn(FIELD_CLASS, 'h-11 flex-1 px-2.5 text-xs md:h-9 md:max-w-72 md:px-3 md:text-sm')}
+        />
+        <Button
+          type="submit"
+          className="px-3 text-xs md:px-4 md:text-sm"
+          disabled={isSaving || name.trim().length === 0}
+        >
+          {isSaving ? t('diary.saveMeal.saving') : t('diary.saveMeal.save')}
+        </Button>
+        <Button type="button" variant="ghost" className="px-3 text-xs md:text-sm" onClick={() => onNamingChange(false)}>
+          {t('diary.copy.cancel')}
+        </Button>
+      </fetcher.Form>
+    </>
   );
 }
 
@@ -2550,7 +2668,8 @@ export function QuickAddChipButton({ chip, date }: { chip: LocalFrequentChip; da
            that slow taps show up at all — and `pulse-soft` costs no layout, so
            a row of chips can't reflow as one of them goes pending. */
         className={cn(
-          'inline-flex min-h-11 max-w-full items-center gap-2 border border-border bg-card px-3 py-1.5 text-sm transition-colors hover:border-primary/50 hover:bg-primary/5 disabled:opacity-60',
+          'inline-flex min-h-11 max-w-full items-center gap-2 border border-border bg-card px-3 py-1.5 text-sm transition-colors hover:border-primary/50 hover:bg-primary/5 disabled:opacity-60 md:min-h-8 md:border-muted-foreground/45 md:py-1',
+          FOCUS_RING_CLASS,
           isLogging && 'pulse-soft',
         )}
       >
@@ -2584,10 +2703,10 @@ function CarbDotKey(): ReactElement {
   return (
     <p
       data-slot="carb-dot-key"
-      className="!mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground"
+      className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground md:-mt-3"
     >
       {CARB_DOT_KEY.map(({ status, bound }) => (
-        <span key={status} className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono tabular-nums">
+        <span key={status} className="inline-flex items-center gap-1.5 whitespace-nowrap tabular-nums">
           <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', carbStatusDotClass[status])} />
           {bound}
         </span>
@@ -2602,7 +2721,7 @@ function CarbDotKey(): ReactElement {
 /** A labeled row of quick-add chips — shared by the "Favorites" and "Quick add" sections. */
 function QuickAddChips({ title, chips, date }: { title: string; chips: LocalFrequentChip[]; date: string }) {
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 md:space-y-3">
       <SectionEyebrow>{title}</SectionEyebrow>
       <div className="flex flex-wrap gap-2">
         {chips.map((chip) => (
@@ -2616,6 +2735,16 @@ function QuickAddChips({ title, chips, date }: { title: string; chips: LocalFreq
 ////////////////////////////////////////////////////////////////////////////////
 // Copy from yesterday (item 5) — whole day or a single meal, any day
 ////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * The chips of the copy section. Dashed on a phone, where they stand under the
+ * quick-add chips and must read as something else at a glance. Beside a mouse
+ * they are 32 px chips like those.
+ */
+const COPY_CHIP_CLASS = cn(
+  'inline-flex min-h-11 max-w-full items-center gap-1.5 border border-dashed border-muted-foreground/45 bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground md:min-h-8 md:gap-2 md:border-solid md:bg-card md:py-1 md:text-foreground',
+  FOCUS_RING_CLASS,
+);
 
 /**
  * One copy affordance: the whole previous day (`mealType` omitted) or a
@@ -2652,12 +2781,9 @@ function CopyFromYesterdayChip({
         disabled={isCopying}
         /* Same treatment as the quick-add chip above — the label already swaps
            to "Copying…", the pulse is what keeps it from looking stuck. */
-        className={cn(
-          'inline-flex min-h-11 max-w-full items-center gap-1.5 border border-dashed border-muted-foreground/45 bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground disabled:opacity-60',
-          isCopying && 'pulse-soft',
-        )}
+        className={cn(COPY_CHIP_CLASS, 'disabled:opacity-60', isCopying && 'pulse-soft')}
       >
-        <BrandIcon name="copy" className="h-3.5 w-3.5 shrink-0" />
+        <BrandIcon name="copy" className="h-3.5 w-3.5 shrink-0 md:size-4" />
         <span className="truncate">{isCopying ? t('diary.copy.copying') : <Figures text={label} />}</span>
       </button>
     </copyFetcher.Form>
@@ -2686,7 +2812,7 @@ function CopyFromYesterday({
   const [isPicking, setIsPicking] = useState(false);
   const totalCount = copyableMeals.reduce((sum, group) => sum + group.count, 0);
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 max-md:order-5 md:order-3 md:space-y-3">
       <SectionEyebrow>{t('diary.copy.title')}</SectionEyebrow>
       <div className="flex flex-wrap gap-2">
         {copyableMeals.length > 1 && (
@@ -2711,7 +2837,7 @@ function CopyFromYesterday({
             type="button"
             onClick={() => setIsPicking(true)}
             data-slot="copy-choose-entries"
-            className="inline-flex min-h-11 max-w-full items-center gap-1.5 border border-dashed border-muted-foreground/45 bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/5 hover:text-foreground"
+            className={COPY_CHIP_CLASS}
           >
             {t('diary.copy.chooseEntries')}
           </button>
@@ -2780,9 +2906,9 @@ function CopyEntryPicker({
 
   return (
     <Card>
-      <CardContent className="space-y-3 p-4">
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <div className="max-h-64 space-y-3 overflow-y-auto">
+      <CardContent className="space-y-3 p-4 md:p-(--card-pad)">
+        <form onSubmit={handleSubmit} className="space-y-3 md:space-y-4">
+          <div className="max-h-64 space-y-3 overflow-y-auto md:max-h-80">
             {groups.map((group) => (
               <div key={group.mealType ?? NO_MEAL_VALUE} className="space-y-1.5">
                 <p className="text-xs font-medium text-muted-foreground">{mealGroupLabel(group.mealType, t)}</p>
@@ -2793,7 +2919,7 @@ function CopyEntryPicker({
                   <label
                     key={log.id}
                     data-slot="copy-entry-row"
-                    className="-mx-1 flex min-h-11 cursor-pointer items-center justify-between gap-3 px-1 transition-colors hover:bg-muted/50"
+                    className="-mx-1 flex min-h-11 cursor-pointer items-center justify-between gap-3 px-1 transition-colors hover:bg-muted/50 md:min-h-9"
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <input
@@ -2817,7 +2943,9 @@ function CopyEntryPicker({
               {t('diary.copy.cancel')}
             </Button>
             <Button type="submit" size="sm" disabled={selectedIds.size === 0 || isCopying}>
-              {isCopying ? t('diary.copy.copying') : <Figures text={t('diary.copy.copySelected', { count: selectedIds.size })} />}
+              {isCopying ?
+                t('diary.copy.copying')
+              : <Figures text={t('diary.copy.copySelected', { count: selectedIds.size })} />}
             </Button>
           </div>
         </form>
@@ -2839,54 +2967,107 @@ function CopyEntryPicker({
  * User review): it names the alternative plainly and links both ways out, so
  * a blank diary never reads as a bug.
  *
- * A ROW, NOT A POSTER (M243 spec 05a). It was a centred column: a 18 px title
- * over a centred sentence over a centred composer, which is the template empty
- * state every product ships and which says "this screen is broken" more than
- * it says "there is no figure yet". The words are unchanged and sit left, at
- * the size of a data row's label and caption, and the composer is inline
- * beside them from `sm` and directly under them on a phone, where a full-width
- * strip is the only honest shape for it.
+ * A ROW ON A PHONE, NOT A POSTER (M243 spec 05a). It was a centred column: a 18 px
+ * title over a centred sentence over a centred composer, which is the template
+ * empty state every product ships and which says "this screen is broken" more
+ * than it says "there is no figure yet". The words sit left, at the size of a
+ * data row's label and caption, and the composer directly under them.
+ *
+ * THE PAGE'S OWN SUBJECT FROM `md` (2026-12-24). In a 700 px column that row was
+ * one small card on a blank page. See `EmptyDayPanel`.
  */
 function FirstEverEmpty({ describeTo, scanTo }: { describeTo: string; scanTo: string }) {
   const { t } = useTranslation();
   const syncServerUrl = useSyncServerUrl();
   return (
-    <Card data-slot="diary-empty-first-ever">
-      <CardContent className="space-y-3 p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="min-w-0 space-y-0.5 sm:flex-1">
-            <p className="text-sm font-semibold text-foreground">{t('diary.empty.firstEver.title')}</p>
-            <p className="text-xs text-muted-foreground">{t('diary.empty.firstEver.subtitle')}</p>
-          </div>
-          <IntakeComposer describeTo={describeTo} scanTo={scanTo} className="sm:w-72 sm:shrink-0" />
-        </div>
-        {/*
-          `Trans` rather than three sentence fragments glued around two links:
-          German puts "auf diesem Gerät" and the verb somewhere English doesn't,
-          and a split-key version would pin an English word order onto every
-          translation. The two links are named slots the catalog string moves
-          freely.
+    <EmptyDayPanel
+      slot="diary-empty-first-ever"
+      title={t('diary.empty.firstEver.title')}
+      sentence={t('diary.empty.firstEver.subtitle')}
+      describeTo={describeTo}
+      scanTo={scanTo}
+    >
+      {/*
+        `Trans` rather than three sentence fragments glued around two links:
+        German puts "auf diesem Gerät" and the verb somewhere English doesn't,
+        and a split-key version would pin an English word order onto every
+        translation. The two links are named slots the catalog string moves
+        freely.
 
-          TWO KEYS, not one with a hidden slot: on an instance without
-          `CORE_URL` there is no sync to enable, and offering it here
-          would send someone to a 404. Blanking the slot inside the shared
-          sentence would leave a dangling "or" in both languages, so the
-          sync-free instance gets its own, complete sentence.
-        */}
-        <p className="border-t pt-3 text-xs text-muted-foreground">
-          <Trans
-            i18nKey={syncServerUrl === null ? 'diary.empty.firstEver.noDataBackupOnly' : 'diary.empty.firstEver.noData'}
-            components={{
-              backup: (
-                <Link
-                  to="/settings/data#import-backup"
-                  className="underline underline-offset-2 hover:text-foreground"
-                />
-              ),
-              sync: <Link to="/settings/account" className="underline underline-offset-2 hover:text-foreground" />,
-            }}
+        TWO KEYS, not one with a hidden slot: on an instance without
+        `CORE_URL` there is no sync to enable, and offering it here
+        would send someone to a 404. Blanking the slot inside the shared
+        sentence would leave a dangling "or" in both languages, so the
+        sync-free instance gets its own, complete sentence.
+      */}
+      <Trans
+        i18nKey={syncServerUrl === null ? 'diary.empty.firstEver.noDataBackupOnly' : 'diary.empty.firstEver.noData'}
+        components={{
+          backup: (
+            <Link to="/settings/data#import-backup" className="underline underline-offset-2 hover:text-foreground" />
+          ),
+          sync: <Link to="/settings/account" className="underline underline-offset-2 hover:text-foreground" />,
+        }}
+      />
+    </EmptyDayPanel>
+  );
+}
+
+/**
+ * The empty day in the main column: what goes here, how to start it, and the
+ * second way as a quiet line.
+ *
+ * It is `EmptyPanel`'s page form by eye, and a component of this page because of
+ * the phone: there it is the small row card the phone layout was approved with,
+ * and the composer under it is one element at every width, so a camera that is
+ * open while a tablet turns keeps its input.
+ *
+ * @param slot - the `data-slot` a check finds this state by.
+ * @param title - what the day is.
+ * @param sentence - one sentence under it.
+ * @param children - the second way in, or nothing.
+ */
+function EmptyDayPanel({
+  slot,
+  title,
+  sentence,
+  describeTo,
+  scanTo,
+  children,
+}: {
+  slot: string;
+  title: string;
+  sentence: string;
+  describeTo: string;
+  scanTo: string;
+  children?: ReactNode;
+}) {
+  return (
+    <Card data-slot={slot} className="max-md:order-7 md:order-1">
+      <CardContent className="space-y-3 p-4 md:space-y-8 md:p-12">
+        <div className="flex flex-col gap-3 sm:max-md:flex-row sm:max-md:items-center md:gap-8">
+          <div className="min-w-0 sm:max-md:flex-1 md:flex md:items-center md:gap-8">
+            <PlateGlyph className="hidden shrink-0 text-primary md:block md:size-28" />
+            <div className="min-w-0 space-y-0.5 md:space-y-2">
+              <h2
+                data-slot="card-title"
+                className="font-body text-sm font-semibold text-foreground md:font-title md:text-xl md:tracking-tight md:text-balance"
+              >
+                {title}
+              </h2>
+              <p className="max-w-[52ch] text-xs text-muted-foreground md:text-base md:leading-relaxed">{sentence}</p>
+            </div>
+          </div>
+          <IntakeComposer
+            describeTo={describeTo}
+            scanTo={scanTo}
+            layout="row"
+            className="sm:max-md:w-72 sm:max-md:shrink-0"
           />
-        </p>
+        </div>
+        {children !== undefined && (
+          <p className="border-t pt-3 text-xs text-muted-foreground md:pt-6 md:text-sm">{children}</p>
+        )}
       </CardContent>
     </Card>
   );
@@ -2895,23 +3076,18 @@ function FirstEverEmpty({ describeTo, scanTo }: { describeTo: string; scanTo: st
 /**
  * Returning-after-a-gap empty state: a warm fresh start, no backfill prompts, no guilt.
  *
- * A ROW, like its first-ever sibling above (M243 spec 05b). It was the last
- * centred poster left on this screen: an 18 px heading over a centred sentence
- * over a centred composer. Same words, same composer, at the sizes a data row
- * states a label and a caption at, with the composer inline from `sm`.
+ * The same panel as its first-ever sibling above, with no second way to offer.
  */
 function WelcomeBackEmpty({ describeTo, scanTo }: { describeTo: string; scanTo: string }) {
   const { t } = useTranslation();
   return (
-    <Card data-slot="diary-empty-welcome-back">
-      <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-        <div className="min-w-0 space-y-0.5 sm:flex-1">
-          <p className="text-sm font-semibold text-foreground">{t('diary.empty.welcomeBack.title')}</p>
-          <p className="text-xs text-muted-foreground">{t('diary.empty.welcomeBack.subtitle')}</p>
-        </div>
-        <IntakeComposer describeTo={describeTo} scanTo={scanTo} className="sm:w-72 sm:shrink-0" />
-      </CardContent>
-    </Card>
+    <EmptyDayPanel
+      slot="diary-empty-welcome-back"
+      title={t('diary.empty.welcomeBack.title')}
+      sentence={t('diary.empty.welcomeBack.subtitle')}
+      describeTo={describeTo}
+      scanTo={scanTo}
+    />
   );
 }
 
@@ -2925,12 +3101,20 @@ function OrdinaryEmpty({ describeTo, scanTo }: { describeTo: string; scanTo: str
     // smudge). A dashed hairline over the soft panel marks it as a placeholder
     // surface rather than a card that failed to load; the dashes say that, not
     // the colour of the edge (M243/04).
-    <Card className="surface-brand-soft border-dashed border-border">
-      <CardContent className="flex flex-col items-center gap-5 px-6 py-10 text-center">
-        <PlateGlyph className="h-16 w-16 text-primary/60" />
-        <p className="text-sm text-muted-foreground">{t('diary.empty.ordinary.line')}</p>
-        <div className="flex w-full flex-col items-center">
-          <IntakeComposer describeTo={describeTo} scanTo={scanTo} className="sm:max-w-72" />
+    //
+    // From `md` it is the solid panel its two siblings are, so an empty day
+    // looks the same whichever reason it has.
+    <Card
+      data-slot="diary-empty-ordinary"
+      className="border-dashed border-border max-md:order-7 max-md:bg-muted/40 md:order-1 md:border-solid"
+    >
+      <CardContent className="flex flex-col items-center gap-5 px-6 py-10 text-center md:grid md:grid-cols-[auto_minmax(0,1fr)] md:gap-8 md:p-12 md:text-left">
+        <PlateGlyph className="h-16 w-16 text-primary/60 md:size-28 md:text-primary" />
+        <p className="text-sm text-muted-foreground md:font-title md:text-xl md:font-semibold md:tracking-tight md:text-foreground">
+          {t('diary.empty.ordinary.line')}
+        </p>
+        <div className="flex w-full flex-col items-center md:col-span-2 md:items-stretch">
+          <IntakeComposer describeTo={describeTo} scanTo={scanTo} layout="row" className="sm:max-md:max-w-72" />
         </div>
       </CardContent>
     </Card>
@@ -2964,6 +3148,14 @@ function useDiaryDaySwipe({ date, today }: { date: string; today: string }) {
     navigate(buildIntakeHref('/diary', { date: target, today }));
   });
 }
+
+/**
+ * Between `md` and 1200 px of window the page is one column with the day's figures on top. The details of the day
+ * arrive with its first entry, so they stand under the meals there: above them they pushed the new entry and the
+ * add row out of the window. The aside gives up its box, and its three cards and the main column share one order.
+ */
+const DETAILS_LAST_CLASS =
+  'md:max-[75rem]:[&>[data-slot=page-split-aside]]:contents md:max-[75rem]:[&>[data-slot=page-split-main]]:order-3';
 
 export default function Diary({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
@@ -3039,7 +3231,7 @@ export default function Diary({ loaderData }: Route.ComponentProps) {
   const swipeHandlers = useDiaryDaySwipe({ date, today });
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6" {...swipeHandlers}>
+    <PageColumn width="full" className="space-y-6 md:space-y-8" {...swipeHandlers}>
       <BackupNudgeBanner
         daysSinceExport={daysSinceExportBackup}
         daysSinceFirstData={daysSinceFirstDataLocal}
@@ -3048,64 +3240,107 @@ export default function Diary({ loaderData }: Route.ComponentProps) {
       {/* The date navigator pins under the app header (see
           `sticky-subheader.tsx`): on a long day it is the only thing on screen
           that says which day these rows belong to, and the only way to step to
-          the day before without scrolling back to the top. The `space-y-6` on
-          the container above adds a gap either side of the bar; that is
-          accepted. The swipe handlers on that container still cover this bar,
-          because it is a child of it. */}
+          the day before without scrolling back to the top. The swipe handlers on
+          the column still cover this bar, because it is a child of it. */}
       <StickySubheader>
-        <DateNav date={date} today={today} calendarDayLevels={calendarDayLevels} calendarMode={calendarMode} />
-      </StickySubheader>
-      <HabitStrip days={habitStrip} loggedCount={loggedDaysCount} hasCeiling={goals.netCarbsCeiling !== null} />
-
-      {hasLogs && (
-        <DaySummaryCard
-          summary={summary}
-          goals={goals}
-          addBase={addTo}
-          date={date}
-          loggedFoodNames={logs.map((log) => log.name)}
-          celebrating={celebration !== null}
-          micronutrients={micronutrients}
-        />
-      )}
-
-      {showFavoriteChips && <QuickAddChips title={t('diary.chips.favorites')} chips={favoriteChips} date={date} />}
-      {showFrequentChips && <QuickAddChips title={t('diary.chips.quickAdd')} chips={frequentChips} date={date} />}
-      {[...favoriteChips, ...frequentChips].some((chip) => chip.carbStatus !== null) && <CarbDotKey />}
-
-      {canCopyYesterday && (
-        <CopyFromYesterday
-          date={date}
-          timezone={timezone}
-          copyableMeals={copyableMeals}
-          copyableEntries={copyableEntries}
-        />
-      )}
-
-      {hasLogs && (
-        <div className="space-y-5">
-          {mealGroups.map((group) => (
-            <MealGroupSection
-              key={group.mealType ?? NO_MEAL_VALUE}
-              group={group}
-              justAddedLogId={justAddedLogId}
-              timezone={timezone}
-              cautionProfile={cautionProfile}
-              /* Null for the "no meal" bucket, which is never a routine: see
-                 `selectRepeatedMealSlots`. */
-              hintSlot={
-                group.mealType !== null && saveMealHintSlots.includes(group.mealType) ? group.mealType : null
-              }
+        {/* `md:min-h-10` holds the composer's height, so the first entry of a day
+            brings the composer up here and moves nothing under the bar. */}
+        <div className="flex items-center justify-between gap-6 md:min-h-10">
+          <DateNav date={date} today={today} calendarDayLevels={calendarDayLevels} calendarMode={calendarMode} />
+          {hasLogs && (
+            <IntakeComposer
+              describeTo={describeTo}
+              scanTo={scanTo}
+              layout="row"
+              className="min-w-0 max-lg:hidden lg:w-auto"
             />
-          ))}
+          )}
         </div>
-      )}
+      </StickySubheader>
 
-      {!hasLogs && emptyState === 'first-ever' && <FirstEverEmpty describeTo={describeTo} scanTo={scanTo} />}
-      {!hasLogs && emptyState === 'returning-after-gap' && <WelcomeBackEmpty describeTo={describeTo} scanTo={scanTo} />}
-      {!hasLogs && emptyState === 'ordinary' && <OrdinaryEmpty describeTo={describeTo} scanTo={scanTo} />}
+      {/* `mixed`: a phone has one column and an order of its own, so every part
+          below names its place twice, `max-md:order-*` for the phone and
+          `md:order-*` for its place in the desktop column. */}
+      <PageSplit
+        phoneOrder="mixed"
+        className={DETAILS_LAST_CLASS}
+        aside={
+          <DaySummaryColumn
+            week={
+              <HabitStrip days={habitStrip} loggedCount={loggedDaysCount} hasCeiling={goals.netCarbsCeiling !== null} />
+            }
+            hasLogs={hasLogs}
+            summary={summary}
+            goals={goals}
+            addBase={addTo}
+            date={date}
+            loggedFoodNames={logs.map((log) => log.name)}
+            celebrating={celebration !== null}
+            micronutrients={micronutrients}
+          />
+        }
+        main={
+          <>
+            {(showFavoriteChips || showFrequentChips) && (
+              <div className="flex flex-col gap-6 max-md:order-4 md:order-2">
+                {showFavoriteChips && (
+                  <QuickAddChips title={t('diary.chips.favorites')} chips={favoriteChips} date={date} />
+                )}
+                {showFrequentChips && (
+                  <QuickAddChips title={t('diary.chips.quickAdd')} chips={frequentChips} date={date} />
+                )}
+                {[...favoriteChips, ...frequentChips].some((chip) => chip.carbStatus !== null) && <CarbDotKey />}
+              </div>
+            )}
 
-      {hasLogs && <IntakeComposer describeTo={describeTo} scanTo={scanTo} />}
+            {canCopyYesterday && (
+              <CopyFromYesterday
+                date={date}
+                timezone={timezone}
+                copyableMeals={copyableMeals}
+                copyableEntries={copyableEntries}
+              />
+            )}
+
+            {hasLogs && (
+              <div className="space-y-5 max-md:order-6 md:order-1 md:space-y-6">
+                {mealGroups.map((group) => (
+                  <MealGroupSection
+                    key={group.mealType ?? NO_MEAL_VALUE}
+                    group={group}
+                    justAddedLogId={justAddedLogId}
+                    timezone={timezone}
+                    cautionProfile={cautionProfile}
+                    /* Null for the "no meal" bucket, which is never a routine: see
+                 `selectRepeatedMealSlots`. */
+                    hintSlot={
+                      group.mealType !== null && saveMealHintSlots.includes(group.mealType) ? group.mealType : null
+                    }
+                  />
+                ))}
+              </div>
+            )}
+
+            {!hasLogs && emptyState === 'first-ever' && <FirstEverEmpty describeTo={describeTo} scanTo={scanTo} />}
+            {!hasLogs && emptyState === 'returning-after-gap' && (
+              <WelcomeBackEmpty describeTo={describeTo} scanTo={scanTo} />
+            )}
+            {!hasLogs && emptyState === 'ordinary' && <OrdinaryEmpty describeTo={describeTo} scanTo={scanTo} />}
+
+            {/* A second copy of the composer, not one that a script moves: the input
+          behind the camera must survive a tablet that turns while the camera is
+          open. The bar holds the other one from `lg`. */}
+            {hasLogs && (
+              <IntakeComposer
+                describeTo={describeTo}
+                scanTo={scanTo}
+                layout="row"
+                className="max-md:order-8 md:order-first lg:hidden"
+              />
+            )}
+          </>
+        }
+      />
 
       {/*
         What changed in this build, said once (ADR-0018), as the LAST thing on the
@@ -3120,6 +3355,6 @@ export default function Diary({ loaderData }: Route.ComponentProps) {
         device on every day but one, and nothing while the card is switched off.
       */}
       <WhatsNewCard />
-    </div>
+    </PageColumn>
   );
 }

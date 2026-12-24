@@ -14,6 +14,7 @@
  * without any key handling of our own.
  */
 import { CHIP_NEUTRAL } from '#app/components/list-row';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 
 /**
@@ -30,7 +31,8 @@ import { cn } from '#app/lib/utils';
  */
 export const SEARCH_CHIP_CLASS = cn(
   CHIP_NEUTRAL,
-  'inline-flex min-h-11 items-center justify-center border border-transparent px-3 py-1 text-xs font-medium transition-colors hover:bg-muted/70',
+  'inline-flex min-h-11 items-center justify-center border border-transparent px-3 py-1 text-xs font-medium transition-colors hover:bg-muted/70 md:min-h-8 md:text-sm',
+  FOCUS_RING_CLASS,
 );
 
 export function QueryPartChips({

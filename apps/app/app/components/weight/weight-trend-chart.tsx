@@ -167,7 +167,7 @@ export function WeightTrendChart({
         ))}
       </div>
 
-      <div className="relative h-40 min-w-0 flex-1 sm:h-48">
+      <div className="relative h-40 min-w-0 flex-1 sm:h-48 min-[75rem]:h-60">
         {/*
           `preserveAspectRatio="none"` so the plot fills a height this card
           chooses instead of one its width dictates: at 3.2:1 the chart was 87px
@@ -233,7 +233,7 @@ export function WeightTrendChart({
         {geometry.targetY !== null && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 -mt-1 -translate-y-full bg-card px-1 text-xs font-mono tabular-nums text-muted-foreground"
+            className="pointer-events-none absolute right-0 -mt-1 -translate-y-full bg-card px-1 text-xs tabular-nums text-muted-foreground"
             style={{ top: `${(geometry.targetY / VIEW_HEIGHT) * 100}%` }}
           >
             {t('trends.weight.target', {

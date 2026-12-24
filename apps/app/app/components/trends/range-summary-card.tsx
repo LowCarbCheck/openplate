@@ -7,6 +7,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import type { RangeMetricSummary, RangeSummary } from '#app/lib/range-summary';
+import { SIDE_CARD_HEADER_CLASS } from '#app/components/trends/insights-grid';
 import { MIN_TREND_DAYS, SparseTrendNotice } from '#app/components/trends/sparse-trend-notice';
 import { Figures } from '#app/components/figures';
 import {
@@ -17,6 +18,7 @@ import {
   StatTile,
 } from '#app/components/trends/stat-tile';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
+import { cn } from '#app/lib/utils';
 
 /** The narrow slice of i18next's `t` the module-scope formatter needs. */
 type Translate = (key: string, params?: Readonly<Record<string, string | number | boolean | Date>>) => string;
@@ -52,7 +54,7 @@ function MetricTile({
 
   return (
     <StatTile label={label} data-slot="range-summary-metric" data-metric={metric}>
-      <p className={STAT_FIGURE_CLASS}>
+      <p className={cn(STAT_FIGURE_CLASS, 'whitespace-nowrap')}>
         <span data-slot="range-summary-value" data-value={summary.average}>
           ~{Math.round(summary.average)}
         </span>{' '}
@@ -73,8 +75,17 @@ function MetricTile({
 /**
  * @param summary - the chosen range's aggregated figures (`computeRangeSummary`).
  * @param range - the active day range, both the strip's heading and the change line's "days before".
+ * @param className - its place on the page, passed to the card.
  */
-export function RangeSummaryCard({ summary, range }: { summary: RangeSummary; range: number }) {
+export function RangeSummaryCard({
+  summary,
+  range,
+  className,
+}: {
+  summary: RangeSummary;
+  range: number;
+  className?: string;
+}) {
   const { t } = useTranslation();
 
   if (summary.loggedDays < MIN_TREND_DAYS) {
@@ -82,15 +93,16 @@ export function RangeSummaryCard({ summary, range }: { summary: RangeSummary; ra
   }
 
   return (
-    <Card data-slot="range-summary-card">
-      <CardHeader>
+    <Card data-slot="range-summary-card" className={className}>
+      <CardHeader className={cn('md:pb-3', SIDE_CARD_HEADER_CLASS)}>
         <CardTitle>{t('trends.overview.summary.title', { days: range })}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
         <p data-slot="range-summary-logged-days" className="text-sm text-muted-foreground">
           <Figures text={t('trends.meals.averages.loggedDays', { days: summary.loggedDays, total: range })} />
         </p>
-        <div className={STAT_GRID_CLASS}>
+        {/* In the side column three across would leave a tile 75 px, so there they stand under each other. */}
+        <div className={cn(STAT_GRID_CLASS, 'min-[75rem]:grid-cols-1')}>
           <MetricTile
             metric="kcal"
             label={t('trends.metric.calories')}

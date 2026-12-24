@@ -2,17 +2,21 @@ import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex items-center justify-center border px-2 py-0.5 font-label text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden',
+  // INTER, IN SENTENCE CASE. A badge stands in a line beside a name, and a mono
+  // tag there made two faces in one line (DESIGN.md section 4). Digits in it keep
+  // one width, so a counter does not change the badge's size.
+  `inline-flex items-center justify-center border px-2 py-0.5 text-xs font-medium tabular-nums w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none aria-invalid:border-destructive-ink transition-colors overflow-hidden ${FOCUS_RING_CLASS}`,
   {
     variants: {
       variant: {
         default: 'border-transparent bg-primary text-primary-foreground [a&]:hover:bg-primary/90',
         secondary: 'border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90',
         destructive:
-          'border-transparent bg-destructive text-destructive-foreground [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
+          'border-transparent bg-destructive text-destructive-foreground [a&]:hover:bg-destructive/90 focus-visible:outline-destructive-ink dark:bg-destructive/60',
         outline: 'text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground',
         // DESIGN.md §3 carb-status "low" fill — the "you're on track" half of the
         // app's traffic-light colour language, exposed as a reusable variant

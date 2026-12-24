@@ -10,13 +10,14 @@
  * It was a 2 px outline, which read as a focus ring. Teal was never an option:
  * one more teal element took `/trends` from its frozen ceiling of 6 to 7
  * (`tests/e2e/lcc-lineage-teal-budget.spec.ts`; DESIGN.md section 6, "The teal
- * budget"). Both options wear a border of the same width, so the active mark
- * never changes a button's size.
+ * budget"). The look is the shared switch recipe, `SEGMENTED_CLASS` and
+ * `segmentClass`: 36 px as a whole on a desktop, 44 px under a thumb.
  *
  * The choice itself lives in `#app/lib/macro-share-basis`. This component only
  * draws it and reports a tap, so the caller owns the state.
  */
 import { useTranslation } from 'react-i18next';
+import { SEGMENTED_CLASS, segmentClass } from '#app/lib/choice-class';
 import { MACRO_SHARE_BASES } from '#app/lib/macro-share-basis';
 import type { MacroShareBasis } from '#app/lib/macro-share-basis';
 import { cn } from '#app/lib/utils';
@@ -42,7 +43,7 @@ export function MacroBasisToggle({
   return (
     <fieldset
       data-slot="macro-basis-toggle"
-      className="inline-flex shrink-0 border p-0.5 text-xs font-medium"
+      className={cn(SEGMENTED_CLASS, 'shrink-0')}
       aria-label={t('diary.macroBasis.group')}
     >
       {MACRO_SHARE_BASES.map((option) => (
@@ -52,12 +53,7 @@ export function MacroBasisToggle({
           type="button"
           aria-pressed={basis === option}
           onClick={() => onChange(option)}
-          className={cn(
-            'min-h-11 min-w-11 w-12 border-2 py-1 transition-colors',
-            basis === option ?
-              'border-foreground bg-foreground text-background'
-            : 'border-transparent text-muted-foreground hover:text-foreground',
-          )}
+          className={cn(segmentClass(basis === option), 'w-12 px-0')}
         >
           {t(OPTION_LABEL_KEY[option])}
         </button>

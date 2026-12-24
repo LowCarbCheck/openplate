@@ -47,6 +47,7 @@ import type { MealType } from '#types/enums';
 import type { UsualAtSlotOffer } from '#app/lib/local-store';
 import { LOG_USUAL_INTENT } from '#app/lib/usual-at-slot';
 import { SectionEyebrow } from '#app/components/typography';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 import {
   AlertDialog,
@@ -139,24 +140,28 @@ function UsualOfferButton({ offer, slot }: { offer: UsualAtSlotOffer; slot: Meal
               ever showed up as a failure when the clock happened to land in the
               same meal window as a habit, which is a flake the floor removes. */}
           {/* A FILLED CHIP, not a hairline one. It was `border-border bg-card`,
-              which is the exact surface `LIST_ROW_CLASS` gives every recently
-              logged food on the same screen, so "the thing you reach for every
+              which is the exact surface every recently
+              logged food has on the same screen, so "the thing you reach for every
               morning" was drawn in the same material as "something you logged
               once three weeks ago" and had less of it. `bg-accent` is one step
               off the page in both themes (lighter than the card in dark, darker
               in light), so the shelf reads as raised without spending any of
-              this screen's frozen teal budget (`tests/design-contract.ts`). */}
+              this screen's frozen teal budget (`tests/design-contract.ts`).
+              FROM `md` IT IS THE DIARY'S QUICK ADD CHIP: the shelf stands in a side
+              column there, away from the list, and the same offer looks the same
+              on both screens. */}
           <button
             type="button"
             disabled={isLogging}
             className={cn(
-              'inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 bg-accent px-3 py-1.5 text-left text-sm font-medium transition-colors hover:bg-accent/70 disabled:opacity-60',
+              'inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 bg-accent px-3 py-1.5 text-left text-sm font-medium transition-colors hover:bg-accent/70 disabled:opacity-60 md:min-h-8 md:border md:border-muted-foreground/45 md:bg-card md:py-1 md:font-normal md:hover:border-primary/50 md:hover:bg-primary/5',
+              FOCUS_RING_CLASS,
               isLogging && 'pulse-soft',
             )}
           >
             {isBundle ?
-              <BrandIcon name="meal" className="h-4 w-4 shrink-0 text-primary" />
-            : <BrandIcon name="repeat" className="h-4 w-4 shrink-0 text-primary" />}
+              <BrandIcon name="meal" className="h-4 w-4 shrink-0 text-primary md:text-muted-foreground" />
+            : <BrandIcon name="repeat" className="h-4 w-4 shrink-0 text-primary md:text-muted-foreground" />}
             {/* THE NAME WRAPS, it is not cut (M243 spec 05b). It was held to 12 rem
                 and ellipsed, which in the wider face hid 56 px of a 35 character
                 food name: the offer is "log THIS again", so a person who cannot
@@ -187,7 +192,9 @@ function UsualOfferButton({ offer, slot }: { offer: UsualAtSlotOffer; slot: Meal
                 sees the same figure. A single food gets a plain instruction
                 instead: there is nothing to count. */}
             <AlertDialogDescription>
-              {isBundle ? <Figures text={t('usual.itemCount', { count: offer.itemCount })} /> : t('usual.confirm.description')}
+              {isBundle ?
+                <Figures text={t('usual.itemCount', { count: offer.itemCount })} />
+              : t('usual.confirm.description')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="grid gap-1">
@@ -202,20 +209,20 @@ function UsualOfferButton({ offer, slot }: { offer: UsualAtSlotOffer; slot: Meal
                 type="button"
                 variant="outline"
                 size="icon"
-                className="h-11 w-11 shrink-0"
+                className="shrink-0"
                 aria-label={t('usual.confirm.decrease')}
                 onClick={() => setScalePercent((current) => stepScalePercent(current, -1))}
               >
                 <BrandIcon name="minus" className="h-4 w-4" />
               </Button>
-              <output id={scaleOutputId} className="w-16 text-center text-sm font-mono tabular-nums">
+              <output id={scaleOutputId} className="w-16 text-center text-sm tabular-nums">
                 {t('usual.confirm.percent', { percent: scalePercent })}
               </output>
               <Button
                 type="button"
                 variant="outline"
                 size="icon"
-                className="h-11 w-11 shrink-0"
+                className="shrink-0"
                 aria-label={t('usual.confirm.increase')}
                 onClick={() => setScalePercent((current) => stepScalePercent(current, 1))}
               >
@@ -253,8 +260,9 @@ export function UsualAtSlot({
   if (offers.length === 0) return null;
 
   return (
-    <section className={cn('space-y-2', className)} data-slot="usual-at-slot" data-meal={slot}>
-      <SectionEyebrow as="h2" trailingRule>
+    <section className={cn('space-y-2 md:space-y-3', className)} data-slot="usual-at-slot" data-meal={slot}>
+      {/* No rule from `md`, where the label beside it, over the recent foods, has none. */}
+      <SectionEyebrow as="h2" trailingRule className="md:[&>span]:hidden">
         {t(USUAL_TITLE_KEYS[slot])}
       </SectionEyebrow>
       <div className="flex flex-wrap gap-2">

@@ -48,6 +48,7 @@ import { Form, redirect, useActionData, useLoaderData, useNavigation, type MetaF
 import { z } from 'zod';
 
 import type { Route } from './+types/consent';
+import { PageColumn } from '#app/components/page-frame';
 import { HealthConsentField } from '#app/components/health-consent-field';
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
@@ -178,13 +179,13 @@ export default function ConsentScreen() {
   const linkClass = 'text-sm text-primary underline underline-offset-4';
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6">
+    <PageColumn width="reading" className="space-y-6">
       <section
         data-slot="health-consent-screen"
         aria-labelledby="health-consent-heading"
-        className={cn(SETTINGS_INSET_CLASS, 'space-y-4 p-4')}
+        className={cn(SETTINGS_INSET_CLASS, 'space-y-4 p-4 md:p-(--card-pad)')}
       >
-        <h2 id="health-consent-heading" className="text-lg font-semibold leading-snug">
+        <h2 id="health-consent-heading" className="text-lg font-semibold leading-snug tracking-tight">
           {t('healthConsent.heading')}
         </h2>
         <p className="text-sm">{t('healthConsent.body')}</p>
@@ -197,7 +198,11 @@ export default function ConsentScreen() {
             message={t('healthConsent.requiredToContinue')}
             isMessageShown={(fields.healthConsent.errors?.length ?? 0) > 0}
           />
-          <SubmitButton pending={isSaving} pendingLabel={t('healthConsent.saving')} className="h-11 w-full">
+          <SubmitButton
+            pending={isSaving}
+            pendingLabel={t('healthConsent.saving')}
+            className="h-11 w-full md:h-10 md:w-auto md:px-6"
+          >
             {t('healthConsent.agree')}
           </SubmitButton>
           {/* HELD FROM THE FIRST PAINT, like the line under the box: the
@@ -207,7 +212,7 @@ export default function ConsentScreen() {
             id={form.errorId}
             data-slot="health-consent-failed"
             role={hasFailed ? 'alert' : undefined}
-            className={cn('text-sm text-red-600 dark:text-red-400', !hasFailed && 'invisible')}
+            className={cn('text-sm text-destructive-ink', !hasFailed && 'invisible')}
           >
             {t('healthConsent.failed')}
           </p>
@@ -216,7 +221,7 @@ export default function ConsentScreen() {
       {/* THE TWO WAYS OUT THAT NEED NO CONSENT, plain links and not buttons:
           neither is what this screen asks for, and both pages stay open to an
           account that has not agreed. */}
-      <nav className="flex flex-col items-start gap-3 px-4">
+      <nav className="flex flex-col items-start gap-3 px-4 md:flex-row md:gap-6 md:px-0">
         <Link to="/settings/data" className={linkClass}>
           {t('healthConsent.exportDiary')}
         </Link>
@@ -224,6 +229,6 @@ export default function ConsentScreen() {
           {t('healthConsent.deleteAccount')}
         </Link>
       </nav>
-    </div>
+    </PageColumn>
   );
 }

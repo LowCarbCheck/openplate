@@ -81,6 +81,27 @@ describe('WeeklyRecapCard', () => {
   });
 });
 
+describe('WeeklyRecapCard, the eating window', () => {
+  function renderWindow(medianSpanMinutes: number): string {
+    const card = createElement(WeeklyRecapCard, {
+      current: makeRecap(),
+      previous: makeRecap(),
+      weight: null,
+      eatingWindow: { medianSpanMinutes, loggedDayCount: 4 },
+      goals: NO_GOALS,
+    });
+    return renderUnwrapped(withI18n(card));
+  }
+
+  it('writes its length the way the fasting screens do', () => {
+    assert.match(renderWindow(670), /~11 h 10 min/);
+  });
+
+  it('rounds half a minute up, the median of an even number of days', () => {
+    assert.match(renderWindow(659.5), /~11 h\b(?! \d)/);
+  });
+});
+
 describe('WeeklyRecapCard — ceiling/protein ratios divide by logged days, not elapsed days', () => {
   const CEILING_GOAL = { netCarbsCeiling: 20, proteinFloor: null };
   const PROTEIN_GOAL = { netCarbsCeiling: null, proteinFloor: 90 };
@@ -172,8 +193,10 @@ function renderDay(basis: 'kcal' | 'grams'): string {
 /** Each figure as `[macro, isInvisible, text]`. */
 function figuresOf(html: string): [string, boolean, string][] {
   return [
-    ...html.matchAll(/data-slot="average-day-figure" data-macro="(\w+)" class="([^"]*)"><span[^>]*><\/span>([^<]*)</g),
-  ].map((match) => [match[1] ?? '', /\binvisible\b/.test(match[2] ?? ''), match[3] ?? '']);
+    ...html.matchAll(
+      /data-slot="macro-share-cell" data-macro="(\w+)" class="([^"]*)">.*?<dt[^>]*>([^<]*)<\/dt>.*?data-slot="macro-share"[^>]*>([^<]*)</g,
+    ),
+  ].map((match) => [match[1] ?? '', /\binvisible\b/.test(match[2] ?? ''), `${match[3]} ${match[4]}`]);
 }
 
 describe('WeeklyRecapCard, the average day follows the share basis', () => {

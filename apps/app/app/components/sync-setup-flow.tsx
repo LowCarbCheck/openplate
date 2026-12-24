@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DOOR_ACTION_CLASS } from '#app/components/door-shell';
 import { BrandIcon } from '#app/components/brand-icons';
 import { getFormProps, getInputProps, useForm } from '@conform-to/react';
 import type { Submission } from '@conform-to/react';
@@ -388,12 +389,7 @@ function DetailsStep({
       {invite !== undefined && !isInviteHidden && (
         <div className="space-y-2">
           <Label htmlFor={fields.invite.id}>{t('sync.create.inviteLabel')}</Label>
-          <Input
-            {...getInputProps(fields.invite, { type: 'text' })}
-            autoComplete="off"
-            spellCheck={false}
-            className="h-11"
-          />
+          <Input {...getInputProps(fields.invite, { type: 'text' })} autoComplete="off" spellCheck={false} />
           <p className="text-xs text-muted-foreground">{t('sync.create.inviteHint')}</p>
           <FieldError id={fields.invite.errorId} errors={fields.invite.errors} />
         </div>
@@ -405,7 +401,7 @@ function DetailsStep({
           would read as a name somebody has to choose. */}
       <div className="space-y-2">
         <Label htmlFor={fields.displayName.id}>{t('sync.displayNameLabel')}</Label>
-        <Input {...getInputProps(fields.displayName, { type: 'text' })} autoComplete="name" className="h-11" />
+        <Input {...getInputProps(fields.displayName, { type: 'text' })} autoComplete="name" />
         <FieldError id={fields.displayName.errorId} errors={fields.displayName.errors} />
       </div>
 
@@ -442,7 +438,7 @@ function DetailsStep({
           named field went back to that field on the way in. */}
       <FieldError id={form.errorId} errors={form.errors} />
 
-      <Button type="submit" className="h-11 w-full">
+      <Button type="submit" className={DOOR_ACTION_CLASS}>
         {t('sync.setup.continue')}
       </Button>
     </form>
@@ -465,8 +461,8 @@ function ErrorStep({ message, onRetry }: { message: string; onRetry: () => void 
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-red-600 dark:text-red-400">{message}</p>
-      <Button type="button" variant="outline" onClick={onRetry} className="h-11 w-full">
+      <p className="text-sm text-destructive-ink">{message}</p>
+      <Button type="button" variant="outline" onClick={onRetry} className="w-full">
         {t('sync.setup.retry')}
       </Button>
     </div>

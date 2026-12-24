@@ -74,6 +74,8 @@ import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
 import { NotAnAdministratorCard } from '#app/components/admin/not-an-administrator';
 import { StatsRow } from '#app/components/admin/stats-row';
+import { PageColumn } from '#app/components/page-frame';
+import { ADMIN_HANDLE } from '#app/lib/admin/admin-handle';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import { hasFeedbackConsole } from '#app/lib/admin/feedback-console';
 import { useServerInstanceRead } from '#app/hooks/use-server-instance';
@@ -88,12 +90,7 @@ export { RouteErrorBoundary as ErrorBoundary };
 
 export const meta: MetaFunction = ({ matches }) => [{ title: metaTitle(metaLanguage(matches), 'meta.admin') }];
 
-export const handle = {
-  titleKey: 'admin.title',
-  title: 'Administration',
-  backTo: '/settings',
-  isWideColumn: true,
-};
+export const handle = ADMIN_HANDLE;
 
 /**
  * A change of the SEARCH on a page under here (the people list's view, sort,
@@ -168,9 +165,9 @@ export default function AdminLayout() {
 
   if (view === 'denied') {
     return (
-      <div className="mx-auto max-w-2xl">
+      <PageColumn width="reading">
         <NotAnAdministratorCard />
-      </div>
+      </PageColumn>
     );
   }
 
@@ -245,17 +242,18 @@ function AdminChrome() {
     // `[contain:inline-size]`: nothing inside can make the console wider than
     // the room it is given. See "It stays contained" above; the shell itself
     // no longer needs this, but the console keeps it as its own local guard.
-    <div className="mx-auto max-w-3xl space-y-6 [contain:inline-size]">
-      <header className="flex flex-wrap items-start justify-between gap-3">
+    <PageColumn width="full" className="space-y-6 [contain:inline-size]">
+      <header className="flex flex-wrap items-start justify-between gap-3 md:min-h-9 md:flex-nowrap md:items-center">
         <div className="min-w-0 space-y-1">
-          <h1 className="text-2xl font-semibold">{t('admin.title')}</h1>
+          {/* The header above says it from `md`, as on every desktop page. */}
+          <h1 className="text-2xl font-semibold md:hidden">{t('admin.title')}</h1>
           <p className="text-sm text-muted-foreground">{t('admin.subtitle')}</p>
         </div>
         {/* Everywhere but on the form itself: a call to action that leads to
             the page already on screen is one more thing to read and dismiss.
             EXACT, not a prefix: `/admin/invitations` starts with this path. */}
         {location.pathname !== '/admin/invite' && (
-          <Button asChild className="h-11 shrink-0">
+          <Button asChild className="shrink-0">
             <Link to="/admin/invite">
               <BrandIcon name="user-plus" className="h-4 w-4" /> {t('admin.invite.cta')}
             </Link>
@@ -265,7 +263,7 @@ function AdminChrome() {
       <StatsRow stats={stats} />
       <AdminTabs pathname={location.pathname} hasFeedback={hasFeedbackConsole(instance)} />
       <Outlet />
-    </div>
+    </PageColumn>
   );
 }
 
@@ -278,8 +276,8 @@ function AdminChrome() {
 function ConsoleLoading() {
   const { t } = useTranslation();
   return (
-    <div className="mx-auto max-w-3xl">
+    <PageColumn width="full">
       <p className="text-sm text-muted-foreground">{t('admin.people.loading')}</p>
-    </div>
+    </PageColumn>
   );
 }

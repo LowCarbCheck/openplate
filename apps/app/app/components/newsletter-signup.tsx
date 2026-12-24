@@ -270,12 +270,10 @@ export function NewsletterSignup({ turnstileSiteKey }: { turnstileSiteKey: strin
           </output>
         )}
         {outcome !== null && !outcome.ok && (
-          <output className="text-sm text-red-600 dark:text-red-400">
-            {t(`landing.newsletter.status.${outcome.reason}`)}
-          </output>
+          <output className="text-sm text-destructive-ink">{t(`landing.newsletter.status.${outcome.reason}`)}</output>
         )}
         {failed && (
-          <output className="text-sm text-red-600 dark:text-red-400">
+          <output className="text-sm text-destructive-ink">
             {t('landing.newsletter.status.challengeUnavailable')}
           </output>
         )}

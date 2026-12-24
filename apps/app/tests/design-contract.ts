@@ -11,7 +11,7 @@
  * expect to find in the app, never a number the app reads.
  */
 
-/** The structure face (titles, labels, figures, wordmark, code), as `@fontsource-variable/victor-mono` names it. */
+/** The structure face (titles, labels, wordmark, code, a figure that stands alone), as `@fontsource-variable/victor-mono` names it. */
 export const VICTOR_MONO = 'Victor Mono Variable';
 
 /** The reading face, as `@fontsource-variable/inter` names its family. */
@@ -48,14 +48,15 @@ export const PROSE_STACK = BODY_STACK;
 
 /**
  * The structure stack. On 2026-12-23 the operator kept Victor Mono for titles, labels, figures,
- * the wordmark and code. Each of those roles declares this stack in full.
+ * the wordmark and code, and on 2026-12-24 narrowed the figures to those that stand alone. Each of
+ * those roles declares this stack in full.
  */
 export const MONO_STACK = `'${VICTOR_MONO}', '${VICTOR_MONO_FALLBACK}', ui-monospace, monospace`;
 
 /** The stack the `title` font role declares: h1 to h3, card titles, the header page title. */
 export const TITLE_STACK = MONO_STACK;
 
-/** The stack the `label` font role declares: eyebrows, table headers, badges. */
+/** The stack the `label` font role declares: eyebrows and table headers. */
 export const LABEL_STACK = MONO_STACK;
 
 /** The stack the `brand` font role declares. The wordmark is told apart by weight and colour. */
@@ -197,28 +198,32 @@ export const LIST_ROW_PADDING_PX = 12;
  * accident of the reader, it is what a person sees, and it is why the dashboard's two hand-off
  * links account for four of its twelve.
  *
+ * THE BAR'S LIT TAB COSTS ONE, its icon. Its label is ink since 2026-12-24: 11 px of teal on the
+ * tab's wash was under the contrast small text needs. That took one off every screen but
+ * `/add/search`, where the launcher's own label is lit.
+ *
  * WHAT THE BUDGET IS SPENT ON TODAY, after the decoration sweep that came with these numbers:
  *
  * | Screen       | Ceiling | What spends it                                                        |
  * | ------------ | ------- | --------------------------------------------------------------------- |
- * | `/settings`  |       4 | the wordmark, the launcher, and the bar's lit More tab (icon and label). It was 2 until M259: the More sheet holds a Settings row now, and More is lit on the pages it holds, as on `/trends` |
- * | `/trends`    |       6 | the two, the active tab, "Log weight", and the bar's lit More tab (icon and label). Since M258 More is lit on the pages it holds; it took the place of the Insights bar tab, which spent the same two |
- * | `/add/search`|       4 | the two, the "Set up AI" link, and the plus's label, lit on the add screens. It was 5 while the bar had a flat Add tab (icon and label); the plus's circle is already one of the two |
- * | `/diary`     |       9 | the two, the active tab (two), the strip's photo button, three links, the habit day's dot. It was 9 until the lead figure (layout D, 2026-09-23) dropped the budget row's status dot, and 9 again since the vitamins and minerals block (2026-10-13) added its link into `/nutrients`, a text link like "What you ate"'s; its gap bars are neutral on purpose. The photo button took the filled camera key's place in M260 and costs the same one: its fill is teal, its glyph and label are not |
- * | `/dashboard` |      14 | the two, the strip's photo button (the camera key until M260, the same one), two hand-off links (four), the award mark, four data marks (the status dot, an adherence cell, the streak legend dot and a ridge bar), and the bar's lit More tab (two). It was 12 until M258: Overview is a More tile, and the playground the operator chose from lights More on the pages it holds, so a person on Overview sees where they are |
+ * | `/settings`  |       3 | the wordmark, the launcher, and the bar's lit More tab. It was 2 until M259: the More sheet holds a Settings row now, and More is lit on the pages it holds, as on `/trends` |
+ * | `/trends`    |       5 | the two, "Log weight", the switch on "Copy for my AI", and the bar's lit More tab. Since M258 More is lit on the pages it holds; it took the place of the Insights bar tab, which spent the same two |
+ * | `/add/search`|       4 | the two, the "Set up AI" link, and the plus's label, lit on the add screens. The link waits for the AI read, so a walk that is faster than it reads 3. The plus's circle is already one of the two |
+ * | `/diary`     |       8 | the two, the active tab, the strip's photo button, three links, the habit day's dot. The walk reads 7, because the header still holds the "logged" line over the wordmark. The vitamins and minerals block (2026-10-13) has a link into `/nutrients`, a text link like "What you ate"'s; its gap bars are neutral on purpose. The photo button took the filled camera key's place in M260 and costs the same one: its fill is teal, its glyph and label are not |
+ * | `/dashboard` |      12 | the two, the strip's photo button (the camera key until M260, the same one), two hand-off links (four), the award mark, three data marks (an adherence cell, the streak legend dot and a ridge bar), and the bar's lit More tab. The More tab is lit since M258: Overview is a More tile, and the playground the operator chose from lights More on the pages it holds, so a person on Overview sees where they are |
  *
- * The dashboard is the one screen far above LowCarbCheck's three, and every one of its fourteen
- * carries meaning: four are the traffic-light language this app is built on (DESIGN.md section 3),
+ * The dashboard is the one screen far above LowCarbCheck's three, and every one of its twelve
+ * carries meaning: three are the traffic-light language this app is built on (DESIGN.md section 3),
  * four are two links, and the rest are the chrome every screen pays. The decoration that used to
  * sit beside them is gone: the composer's microphone and keyboard keys, four card-title icons, a
  * disclosure chevron, the glance tile's arrow and the "Just added" badge are all muted now, and
  * the chips on the review, add and settings screens are `bg-muted` (decision 3).
  */
 export const TEAL_BUDGET_CEILING = {
-  '/diary': 9,
-  '/dashboard': 14,
-  '/trends': 6,
-  '/settings': 4,
+  '/diary': 8,
+  '/dashboard': 12,
+  '/trends': 5,
+  '/settings': 3,
   '/add/search': 4,
 } as const;
 

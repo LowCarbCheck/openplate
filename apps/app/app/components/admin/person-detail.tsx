@@ -59,6 +59,7 @@ import { activityTotal } from '#app/lib/admin/activity-strip';
 import type { AdminAccountActivity, AdminAccountView } from '#app/lib/admin/admin-wire';
 import { formatNumericDate } from '#app/i18n/date-locale';
 import { adminUsage } from '#app/lib/admin/admin-usage';
+import { SettingsSplitRow } from '#app/components/settings/settings-split';
 
 /** Where the activity request is. One `kind`, so a spinner and a strip can never be on screen together. */
 export type PersonActivityState =
@@ -110,131 +111,140 @@ export function PersonDetail({ person, activity, isSelf, onRetryActivity, ...act
 
   return (
     <div className="space-y-6">
-      <Button asChild type="button" variant="ghost" size="sm" className="h-11">
+      <Button asChild type="button" variant="ghost" size="sm" className="md:-ml-3">
         <Link to="/admin">
           <BrandIcon name="arrow-left" className="h-4 w-4" />
           {t('admin.person.back')}
         </Link>
       </Button>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="truncate">{person.displayName ?? t('admin.noName')}</CardTitle>
-          <CardDescription className="truncate">{person.email}</CardDescription>
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            {isSelf && <Badge variant="outline">{t('admin.you')}</Badge>}
-            <Badge variant={person.role === 'admin' ? 'default' : 'secondary'}>
-              {person.role === 'admin' ? t('admin.role.admin') : t('admin.role.standard')}
-            </Badge>
-            <Badge variant={isSuspended ? 'destructive' : 'outline'}>
-              {isSuspended ? t('admin.standing.suspended') : t('admin.standing.active')}
-            </Badge>
-            {person.label !== null && <AccountLabelChip label={person.label} />}
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
-            <div>
-              <dt className="text-xs text-muted-foreground">{t('admin.columns.lastSeen')}</dt>
-              <dd>
-                <LastSeenValue lastSeenAt={person.lastSeenAt} />
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-muted-foreground">{t('admin.columns.joined')}</dt>
-              <dd>{formatNumericDate(person.createdAt, i18n.language)}</dd>
-            </div>
-            <div>
-              <dt className="text-xs text-muted-foreground">{t('admin.columns.usedToday')}</dt>
-              <dd>{adminUsage({ person, t })}</dd>
-            </div>
-            {/* THE FREE SCANS (M253/05), only for an account that has a scan
-                trial: used against given, both from the account row. */}
-            {person.trialScans !== null && (
-              <div data-slot="person-trial-scans">
-                <dt className="text-xs text-muted-foreground">{t('admin.columns.trialScans')}</dt>
-                <dd>
-                  <Figures text={t('admin.trialScansUsed', {
-                    used: person.trialScans.granted - person.trialScans.left,
-                    granted: person.trialScans.granted,
-                  })} />
-                </dd>
+      <SettingsSplitRow
+        className="gap-6"
+        main={
+          <Card>
+            <CardHeader>
+              <CardTitle className="truncate">{person.displayName ?? t('admin.noName')}</CardTitle>
+              <CardDescription className="truncate">{person.email}</CardDescription>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {isSelf && <Badge variant="outline">{t('admin.you')}</Badge>}
+                <Badge variant="secondary">
+                  {person.role === 'admin' ? t('admin.role.admin') : t('admin.role.standard')}
+                </Badge>
+                <Badge variant={isSuspended ? 'destructive' : 'outline'}>
+                  {isSuspended ? t('admin.standing.suspended') : t('admin.standing.active')}
+                </Badge>
+                {person.label !== null && <AccountLabelChip label={person.label} />}
               </div>
-            )}
-          </dl>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3 md:grid-cols-4 md:border-t md:pt-5">
+                <div>
+                  <dt className="text-xs text-muted-foreground">{t('admin.columns.lastSeen')}</dt>
+                  <dd>
+                    <LastSeenValue lastSeenAt={person.lastSeenAt} />
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">{t('admin.columns.joined')}</dt>
+                  <dd>{formatNumericDate(person.createdAt, i18n.language)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">{t('admin.columns.usedToday')}</dt>
+                  <dd>{adminUsage({ person, t })}</dd>
+                </div>
+                {/* THE FREE SCANS (M253/05), only for an account that has a scan
+                trial: used against given, both from the account row. */}
+                {person.trialScans !== null && (
+                  <div data-slot="person-trial-scans">
+                    <dt className="text-xs text-muted-foreground">{t('admin.columns.trialScans')}</dt>
+                    <dd>
+                      <Figures
+                        text={t('admin.trialScansUsed', {
+                          used: person.trialScans.granted - person.trialScans.left,
+                          granted: person.trialScans.granted,
+                        })}
+                      />
+                    </dd>
+                  </div>
+                )}
+              </dl>
 
-          {error !== null && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+              {error !== null && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
-          {isEditing ?
-            <PersonEditor
-              person={person}
-              isBusy={isBusy}
-              onCancel={() => setIsEditing(false)}
-              onSave={(next) => void run(() => actions.onSave(next))}
-            />
-          : <div className="flex flex-wrap gap-2">
-              <Button type="button" size="sm" variant="outline" onClick={() => setIsEditing(true)}>
-                {t('admin.edit.open')}
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                className="relative"
-                disabled={isBusy}
-                onClick={() => void run(() => actions.onSendResetMail())}
-              >
-                {/* The label keeps the button's width while busy and the
+              {isEditing ?
+                <PersonEditor
+                  person={person}
+                  isBusy={isBusy}
+                  onCancel={() => setIsEditing(false)}
+                  onSave={(next) => void run(() => actions.onSave(next))}
+                />
+              : <div className="flex flex-wrap gap-2">
+                  <Button type="button" size="sm" variant="outline" onClick={() => setIsEditing(true)}>
+                    {t('admin.edit.open')}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    // The small size pads a button with an icon 2 px less a side. This icon stands over the label.
+                    className="relative has-[>svg]:px-3"
+                    disabled={isBusy}
+                    onClick={() => void run(() => actions.onSendResetMail())}
+                  >
+                    {/* The label keeps the button's width while busy and the
                     spinner is drawn over it, so no neighbour moves. An icon
                     beside the label would not fit "Envoyer un lien de
                     réinitialisation" on a 360 px phone. */}
-                <span className={isBusy ? 'opacity-0' : undefined}>{t('admin.resetMail.cta')}</span>
-                {isBusy && <BrandIcon name="loader" className="absolute inset-0 m-auto h-4 w-4 animate-spin" />}
-              </Button>
-              {!isSelf && (
-                <>
-                  {isSuspended ?
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      disabled={isBusy}
-                      onClick={() => void run(() => actions.onSetSuspended({ suspended: false }))}
-                    >
-                      {t('admin.reactivate.cta')}
-                    </Button>
-                  : <ConfirmButton
-                      label={t('admin.suspend.cta')}
-                      title={t('admin.suspend.confirmTitle', { email: person.email })}
-                      body={t('admin.suspend.confirmBody')}
-                      confirmLabel={t('admin.suspend.confirmCta')}
-                      isBusy={isBusy}
-                      onConfirm={() => void run(() => actions.onSetSuspended({ suspended: true }))}
-                    />
-                  }
-                  <DeletePersonButton
-                    email={person.email}
-                    isBusy={isBusy}
-                    onConfirm={() => void run(() => actions.onDelete())}
-                  />
-                </>
-              )}
-            </div>
-          }
+                    <span className={isBusy ? 'opacity-0' : undefined}>{t('admin.resetMail.cta')}</span>
+                    {isBusy && <BrandIcon name="loader" className="absolute inset-0 m-auto h-4 w-4 animate-spin" />}
+                  </Button>
+                  {!isSelf && (
+                    <>
+                      {isSuspended ?
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={isBusy}
+                          onClick={() => void run(() => actions.onSetSuspended({ suspended: false }))}
+                        >
+                          {t('admin.reactivate.cta')}
+                        </Button>
+                      : <ConfirmButton
+                          label={t('admin.suspend.cta')}
+                          title={t('admin.suspend.confirmTitle', { email: person.email })}
+                          body={t('admin.suspend.confirmBody')}
+                          confirmLabel={t('admin.suspend.confirmCta')}
+                          isBusy={isBusy}
+                          onConfirm={() => void run(() => actions.onSetSuspended({ suspended: true }))}
+                        />
+                      }
+                      <DeletePersonButton
+                        email={person.email}
+                        isBusy={isBusy}
+                        onConfirm={() => void run(() => actions.onDelete())}
+                      />
+                    </>
+                  )}
+                </div>
+              }
 
-          {isSelf && <p className="text-xs text-muted-foreground">{t('admin.person.selfNote')}</p>}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('admin.person.activityTitle')}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <ActivitySection state={activity} onRetry={onRetryActivity} />
-          <p className="text-xs text-muted-foreground">{t('admin.person.noDiary')}</p>
-        </CardContent>
-      </Card>
+              {isSelf && <p className="text-xs text-muted-foreground">{t('admin.person.selfNote')}</p>}
+            </CardContent>
+          </Card>
+        }
+        aside={
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('admin.person.activityTitle')}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <ActivitySection state={activity} onRetry={onRetryActivity} />
+              <p className="text-xs text-muted-foreground">{t('admin.person.noDiary')}</p>
+            </CardContent>
+          </Card>
+        }
+      />
     </div>
   );
 }
@@ -256,7 +266,7 @@ function ActivitySection({ state, onRetry }: { state: PersonActivityState; onRet
     return (
       <div className="space-y-2">
         <p className="text-sm text-muted-foreground">{t('admin.person.activityFailed')}</p>
-        <Button type="button" variant="outline" size="sm" className="h-11" onClick={onRetry}>
+        <Button type="button" variant="outline" size="sm" onClick={onRetry}>
           {t('admin.person.activityRetry')}
         </Button>
       </div>

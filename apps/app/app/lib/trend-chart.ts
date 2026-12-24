@@ -152,8 +152,8 @@ export interface BarGeometry {
   /**
    * Net carbs only: the day's TOTAL carbs as a fraction 0..1 of the plot, drawn
    * as an outline behind the bar so fiber and sugar alcohols show as the gap.
-   * The axis is still set by net carbs alone, so a tall total is capped at the
-   * top of the plot rather than rescaling every bar. `null` for other metrics.
+   * The axis is set by the totals too, so every outline closes inside the plot.
+   * `null` for other metrics.
    */
   outlineFraction: number | null;
   /** Net carbs only: the day's total carbs in grams, which the outline is drawn at. `null` for other metrics. */
@@ -203,13 +203,16 @@ export function buildTrendChart({
   // A metric with no goal direction (fat, fiber) has no goal line either, even
   // if a caller hands a figure in.
   const effectiveGoal = slot === ALL_MEALS && goalDirectionFor(metric) !== null ? goalValue : null;
-  const valued = days.map((day) => ({ day, ..._barValue(day, metric, effectiveGoal) }));
+  const valued = days.map((day) => ({
+    day,
+    totalCarbs: metric === 'net-carbs' && _isSummarized(day) ? day.summary.carbs : null,
+    ..._barValue(day, metric, effectiveGoal),
+  }));
   const domainMax = _computeDomainMax(
-    valued.map((entry) => entry.value),
+    valued.flatMap((entry) => [entry.value, entry.totalCarbs]),
     effectiveGoal,
   );
-  const bars = valued.map(({ day, value, fill, isOverGoal, isUnderGoal }) => {
-    const totalCarbs = metric === 'net-carbs' && _isSummarized(day) ? day.summary.carbs : null;
+  const bars = valued.map(({ day, totalCarbs, value, fill, isOverGoal, isUnderGoal }) => {
     return {
       date: day.date,
       value,

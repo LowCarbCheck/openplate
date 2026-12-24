@@ -95,7 +95,11 @@ function LogWeightForm({ todayWeightKg, weightUnit }: { todayWeightKg: number | 
   const weightKgForSubmit = toWeightSubmitValue(weightText, weightUnit);
 
   return (
-    <fetcher.Form method="post" {...getFormProps(form)} className="flex flex-wrap items-center gap-2">
+    <fetcher.Form
+      method="post"
+      {...getFormProps(form)}
+      className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:flex-nowrap"
+    >
       <Label htmlFor={fields.weightKg.id} className="sr-only">
         {t('goals.weight.todayLabel', { unit: weightUnit })}
       </Label>
@@ -114,11 +118,11 @@ function LogWeightForm({ todayWeightKg, weightUnit }: { todayWeightKg: number | 
         // characters, so the extra width costs the row nothing it was using,
         // and only the hint shrinks: a typed weight stays at the field's size,
         // which is what keeps iOS from zooming the page on focus.
-        className="h-11 w-36 font-mono tabular-nums placeholder:text-sm sm:h-9"
+        className="w-36 tabular-nums placeholder:text-sm"
       />
       <span className="text-sm text-muted-foreground">{weightUnit}</span>
       <input type="hidden" name={fields.weightKg.name} value={weightKgForSubmit} />
-      <SubmitButton pending={isLogging} pendingLabel={t('goals.saving')} className="h-11 sm:h-9">
+      <SubmitButton pending={isLogging} pendingLabel={t('goals.saving')}>
         {todayWeightKg !== null ? t('goals.weight.update') : t('goals.weight.log')}
       </SubmitButton>
       <FieldError id={fields.weightKg.errorId} errors={fields.weightKg.errors} />
@@ -178,14 +182,15 @@ export function WeightProgressCard({
 
   return (
     <Card className={cn(isCelebrating && 'motion-safe:animate-celebrate')}>
-      <CardHeader className="space-y-3">
+      {/* The words at the left and the quick log at the right, on one line where the card has the room for both. */}
+      <CardHeader className="space-y-3 lg:flex-row lg:items-start lg:justify-between lg:gap-8 lg:space-y-0">
         <div className="space-y-1">
           <CardTitle>{t('trends.weight.title')}</CardTitle>
           <CardDescription>{t('trends.weight.description')}</CardDescription>
         </div>
         <LogWeightForm todayWeightKg={todayWeightKg} weightUnit={weightUnit} />
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 md:space-y-6">
         {points.length === 0 ?
           <p className="text-sm text-muted-foreground">{t('trends.weight.empty')}</p>
         : <WeightStatTiles progress={progress} unit={weightUnit} hasTarget={targetWeightKg !== null} />}

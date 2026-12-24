@@ -45,7 +45,7 @@ purpose: each face is a role in `app/app.css` and every number the tests read is
    focus rings, links, progress. It is counted rather than judged by eye: §6 freezes a ceiling per
    screen. Green/amber/red appear only to communicate carb quality.
 2. **Feedback is mandatory.** Every async action shows its state: pending buttons get a spinner,
-   navigations get the top progress bar, mutations confirm with a toast, destructive actions get a
+   navigations get the top progress bar, mutations confirm with a status line, destructive actions get a
    real dialog (never `window.confirm`). Nothing the user triggers may look frozen.
 3. **Data reads at a glance.** Macro numbers are compact, mono-spaced, and color-coded by carb
    status. A user should identify "low-carb" without reading a number.
@@ -53,7 +53,7 @@ purpose: each face is a role in `app/app.css` and every number the tests read is
    explicit dark variant.
 5. **Nothing is heavy, and nothing is round unless it is a circle.** Every corner is square (§5);
    `rounded-full` is drawn only on a shape that genuinely is a circle, an avatar, a dot, a switch, a
-   spinner. A resting card is `shadow-sm`, never heavier, with the one sanctioned exception in §5.
+   spinner. A resting card has a hairline and no shadow, with the one sanctioned exception in §5.
    Information density stays compact. (M129/01 had put every card on `rounded-2xl`; M243 spec 03
    answered with a five-step radius ladder instead of one radius for everything; the operator
    squared every corner in the app on 2026-09-22, which is what §5 says now.)
@@ -85,7 +85,7 @@ per-token rationale comments.
 | `--destructive-foreground` | `192 50% 98.5%`        | `180 12% 97%`              | text on destructive           |
 | `--destructive-ink`    | `0 72% 42%`                | `2 88% 73%`                | red words on a card or page   |
 | `--ring`               | same as `--primary`        | same as `--primary`        | focus rings                   |
-| `--accent-amber`       | `32 94% 31%` ochre         | `38 94% 62%`               | "over goal" text + ring arc   |
+| `--accent-amber`       | `32 94% 31%` ochre         | `38 94% 62%`               | "over goal" text and meter   |
 | `--macro-carbs`        | `181 93% 32%`              | `172 70% 52%`              | ratio-bar fill / legend rule  |
 | `--macro-protein`      | `26 90% 36%` orange        | `30 95% 65%`               | ratio-bar fill / legend rule  |
 | `--macro-fat`          | `283 55% 44%` plum         | `283 80% 76%`              | ratio-bar fill / legend rule  |
@@ -115,8 +115,8 @@ as a tinted card on a tinted page. The three utilities keep their names and thei
 them paints the brand hue any more. All three live in `app.css`, all three are token-only, never a
 literal:
 
-- `.surface-brand` is the one hero panel per screen. A flat `bg-card` fill on the border colour at
-  `shadow-sm`, with §5b's graph paper drawn behind its head band and faded out before the data. The
+- `.surface-brand` is the one hero panel per screen. A flat `bg-card` fill on the border colour, with
+  no shadow, and §5b's graph paper drawn behind its head band and faded out before the data. The
   paper is what marks the hero now that the fill is an ordinary card fill.
 - `.surface-brand-soft` is a placeholder or empty-state panel, `bg-muted/40`, paired with
   `border-dashed` on the border colour at every call site.
@@ -125,10 +125,10 @@ literal:
 Everything else keeps `bg-card`. Ordinary cards, list rows and inputs never get a brand fill.
 
 **At most one hero per screen, named:** diary is the day summary; overview is "Today"; trends is
-"This week"; landing is the screenshot frame; the plan page is the usage hero, for a person with no
+"This week"; nutrients is "Your log"; landing is the screenshot frame; the plan page is the usage hero, for a person with no
 paid plan on a biller that sells tiers; fasting is whichever of the three state cards is on
 screen (plan, scheduled, active), so the state changes and the count does not. The rule is "at
-most one", because an empty diary and a first visit legitimately draw none. A second
+most one", because an empty diary on a phone and a first visit legitimately draw none. A second
 `.surface-brand` on any of those screens is a bug, and it is a browser fact rather than a
 convention: `tests/e2e/lcc-lineage-hero.spec.ts` counts the elements on each screen in both the
 empty and the logged state, with a second-hero control that must go red. (Fasting is the one screen
@@ -145,17 +145,17 @@ screen's ceiling in §6:
 | Section labels (meal groups, chip rows, search-result groups, drill-down blocks) | `<SectionEyebrow>`, and it is NOT brand-carrying any more: `font-label text-xs font-semibold uppercase tracking-wide text-muted-foreground`, optional `trailingRule` hairline at `bg-border`. Exported as `SECTION_EYEBROW_CLASS` for the one inline copy (`fast-strip.tsx`). |
 | Card titles, app-wide                                                            | `font-title text-lg font-semibold tracking-tight`, the `CardTitle` default with no per-card override. No serif, see §4.                                                                                                                                      |
 | The wordmark in the header kicker                                                | `text-primary` on `<Wordmark>`, the product's own name.                                                                                                                                                                                                            |
-| Active bottom-nav tab                                                            | `bg-primary/5` + `text-primary` + a `after:` top rule at `bg-primary`. Three cues, so it never depends on hue alone.                                                                                                                                               |
+| Active bottom-nav tab                                                            | `bg-primary/5`, the icon at `text-primary`, the word in ink, and an `after:` top rule at `bg-primary`. It never depends on hue alone.                                                                                                                                               |
 | The one primary action per screen                                                | the default filled `Button`. One per screen, and a secondary action is never a second filled button.                                                                                                                                                               |
 | Links                                                                            | `text-primary hover:underline underline-offset-4` in the app, `decoration-primary/30` under a landing secondary action.                                                                                                                                            |
 | Interactive row/chip hover, and the just-added row                               | `hover:border-primary/40 hover:bg-primary/5`, and `border-primary/50 bg-primary/10` while an entry is freshly added. Hover is invisible on a phone and headless, so it costs nothing on the ceiling there.                                                         |
 | The "logging to a past day" banner                                               | `border-primary/20 bg-primary/5` with a `text-primary` icon. Informational, never a warning, so no amber and no red.                                                                                                                                               |
-| Landing screenshot frames                                                        | the hero frame's sanctioned `border-primary/55 shadow-2xl shadow-primary/20` (see §5), and `border-primary/25 shadow-md shadow-primary/5` on every shot below it.                                                                                                  |
+| Landing screenshot frames                                                        | the hero frame's sanctioned `border-primary/55 shadow-2xl shadow-primary/20` (see §5), and `border-primary/25` with no shadow on every shot below it.                                                                                                              |
 | An award a person holds                                                          | the brand fill on `award-tile.tsx`'s `default` variant.                                                                                                                                                                                                            |
 
 Group subtotals are **no longer** on this list. A meal's net carbs, a nutrient's share of its
 target and a bundle's item count were all a `bg-primary/10 text-primary` pill; they use
-`CHIP_NEUTRAL` now (§6). A number is a number, and spending the accent on arithmetic leaves
+`CHIP_NEUTRAL` now (§6), and from `md` a meal's sum is plain words in its card's head. A number is a number, and spending the accent on arithmetic leaves
 nothing to point at what a person should do.
 
 ---
@@ -175,7 +175,7 @@ arithmetic is `dayVerdict` in `app/lib/macro-gaps.ts`; the chips are `DayVerdict
   never seen it. M210 deleted that reference: a lens is either backed by a number the person set,
   or there is no verdict.
 - Palette **tops out at amber and never reaches `--destructive`**, a day past its line describes the
-  food, not the person, matching the over-goal ring arc and habit-strip dots. Protein never wears
+  food, not the person, matching the over-goal meter and the squares of the habit strip. Protein never wears
   amber at all, since a floor cannot be exceeded.
 - Tiers within a lens can share a hue, so **color is not the discriminator**: a three-bar level
   meter (1/2/3 lit) sits beside a label that states the tier in words.
@@ -212,12 +212,12 @@ split by what the text is for (operator, 2026-12-23): Inter is read, Victor Mono
 
 | Role | Token | Face | What it draws |
 | --- | --- | --- | --- |
-| body | `--font-body` (`font-body`, on `<body>`) | Inter | paragraphs, descriptions, helper text, inputs and their labels, meal and food names, list rows, buttons, dialog text, alerts, settings rows, nav items |
+| body | `--font-body` (`font-body`, on `<body>`) | Inter | paragraphs, descriptions, helper text, inputs and their labels, meal and food names, list rows, buttons, chips and badges, dialog text, alerts, settings rows, nav items, and every figure that stands in a line with one of them |
 | prose | `--font-prose` (`font-prose`) | Inter | `.prose` and the legal pages |
 | sans | `--font-sans` (`font-sans`) | Inter | Tailwind's own name, to opt out of a mono role |
 | title | `--font-title` (`font-title`) | Victor Mono | h1 to h3 (a base rule), `CardTitle`, the header page title |
-| label | `--font-label` (`font-label`) | Victor Mono | section eyebrows, small uppercase labels, `th` (a base rule), `Badge` |
-| mono | `--font-mono` (`font-mono`) | Victor Mono | every figure (with `tabular-nums`), code, URLs, tokens |
+| label | `--font-label` (`font-label`) | Victor Mono | section eyebrows, small uppercase labels, `th` (a base rule) |
+| mono | `--font-mono` (`font-mono`) | Victor Mono | a figure that stands alone with its unit (with `tabular-nums`), code, URLs, tokens |
 | brand | `--font-brand`, and its alias `--font-display` (`font-display`) | Victor Mono | the `Wordmark` component, and nothing else |
 
 The stacks, as `app/app.css` writes them:
@@ -228,17 +228,22 @@ The stacks, as `app/app.css` writes them:
 `tests/unit/design-md-in-sync.test.ts` fails if a `--font-*` name is added to the `@theme` block and
 this document does not learn it. `tests/unit/font-roles.test.ts` holds who asks for which role.
 
+- **One line, one face** (operator, 2026-12-24). Two faces in one line read as two fonts by accident.
+  A figure in a sentence, a meta line, a chip, a button, a legend, a select or a field is Inter, like
+  its words. **A figure is Victor Mono only where it stands alone with its unit**: the hero number, a
+  stat tile, the value column of a table or a row. Its unit then takes the same face. To decide,
+  look at the line: is there a word in it that is not the unit? Then the line is Inter.
 - **Reading text is Inter.** A monospace paragraph at 16px in a 358px column measures about 35
-  characters per line, below the readable floor. A sentence that holds a number stays in Inter. The
-  figure inside it takes a mono span, which the `Figures` component (`app/components/figures.tsx`)
-  draws: `<Figures text={t('...')} />` around the finished sentence. The span has no line height of
-  its own, so a sentence with a figure is as tall as one without. It is one weight heavier than the
-  words around it (`.figure-inline` in `app/app.css`), because Victor Mono draws the thinner stroke.
-- **A field that takes a number shows it in Victor Mono.** A base rule in `app/app.css` reads
-  `inputmode="numeric"`, `inputmode="decimal"` and `type="number"`, so no field asks for it. The
-  placeholder stays Inter.
+  characters per line, below the readable floor. The `Figures` component
+  (`app/components/figures.tsx`) goes around a finished sentence, `<Figures text={t('...')} />`. It
+  names no face and no weight: it gives the digits one width and never breaks a number from its unit.
+- **A field that takes a number is Inter too.** A base rule in `app/app.css` reads
+  `inputmode="numeric"`, `inputmode="decimal"` and `type="number"` and gives the digits one width, so
+  no field asks for it and a figure does not jump while a person types.
 - **Structure is Victor Mono, and nothing else is.** It carries the resemblance to lowcarbcheck.
-  A button, an input, a label of a field and a description never ask for a mono role.
+  A button, an input, a chip, a badge, a label of a field and a description never ask for a mono role.
+  A small tag beside a name ("Calculated", "Reference") is a `Badge` or a `CHIP_NEUTRAL`: Inter, in
+  sentence case, never capitals.
 - **A font swap moves nothing (M256 spec 03).** A page painted before a font file arrives is painted
   in the next face of the stack. Each face has a matched local fallback, declared as `@font-face` in
   `app/app.css` with `size-adjust` and line-metric overrides computed from the font files.
@@ -268,19 +273,20 @@ this document does not learn it. `tests/unit/font-roles.test.ts` holds who asks 
   `tests/e2e/wordmark.spec.ts` measures it on a real page to within a pixel. The phone header's
   kicker and the landing heading have no mark beside them and do not take it.
 - **Never the brand role on a live figure.** It is weight 100, a hairline, and it belongs to a name.
-  **A figure is always `font-mono tabular-nums`** (ring stat, macro grid, gap rows, entry rows). The
-  body is proportional, so a figure without both classes does not line up in a column.
+  **A figure in a column of its own is `font-mono tabular-nums`** (the hero figure, a stat tile, the value of
+  a gap row or an entry row). A figure in a line of words is `tabular-nums` alone, through `Figures`.
 - Fonts are **self-hosted**, Inter and Victor Mono via `@fontsource-variable/*` imports in
   `root.tsx`. There is no other font file: the 67 KB Fraunces file went with the serif. Never a Google Fonts CDN `<link>`
   (openplate is privacy-first and self-hosted, no third-party font beacons).
 - Scale (plain Tailwind, applied consistently):
-  - Header page title on a phone: `truncate text-lg font-semibold leading-tight tracking-tight md:text-xl`,
+  - Header page title on a phone: `truncate text-lg font-semibold leading-tight tracking-tight md:text-2xl`,
     4px (`gap-1`) under the 12px wordmark kicker. 18px, and FIXED: the operator chose it on
     2026-09-22 after a playground comparison (it had been 14px since M243). Fitting is a
     requirement on the STRINGS. Every title must fit its slot at 360px and 390px in all six
     languages, which at 0.6em per character is about 21 characters at 360px and 24 at 390px. A
     title that does not fit is fixed by a shorter string, never by a smaller size, a clamp or a
-    shrink to fit. `HEADER_TITLE_PX` in `tests/design-contract.ts` holds the size, and
+    shrink to fit. From `md` it is 24px, alone in the bar. `HEADER_TITLE_PX` in
+    `tests/design-contract.ts` holds the phone's size, and
     `tests/e2e/header-title-fit.ts` lists the strings still waiting to be shortened, a list that
     only shrinks.
   - Landing wordmark: `text-5xl sm:text-6xl`, the weight and the tracking come from `Wordmark`
@@ -292,19 +298,21 @@ this document does not learn it. `tests/unit/font-roles.test.ts` holds who asks 
     back to 18px and the overrides were deleted. `CARD_TITLE_OVER_BODY_MIN_RATIO` in
     `tests/design-contract.ts` holds the gap, and `tests/e2e/lcc-lineage-hierarchy.spec.ts` measures
     it on a device that has data, which the empty-state read in `lcc-lineage-labels.spec.ts` never saw.
-  - Body: `text-sm` (default) / `text-base`
+  - Body: `text-sm` (default). The lead sentence of a page is `PAGE_LEAD_CLASS` (`typography.tsx`): 14px on
+    a phone and 16px from `md`, never smaller than the button beside it
   - Meta/labels/badges: `text-xs`; muted meta: `text-xs text-muted-foreground`
+  - Figures that stand alone: hero 40px, stat 24px from `md` (20px on a phone), row 14px or 16px
 - **A card reads in tiers, and each tier looks different, not just a little smaller.** At three
   nearby sizes, size alone does not separate a label from prose, so the tiers also differ
   in case, weight and grey: a title (18px, semibold, ink), a description or note (14px or 12px,
   muted, sentence case), a label (12px, semibold, muted, UPPERCASE: the section label recipe) and
-  a figure (20px, semibold, `font-mono tabular-nums`, ink). A stat is a label over a figure with an optional
+  a figure (20px, 24px from `md`, semibold, `font-mono tabular-nums`, ink). A stat is a label over a figure with an optional
   note under it, and that is `StatTile` (`app/components/trends/stat-tile.tsx`): the weight card,
   the range summary and the fasting stats all use the same label. **A stat tile holds a figure,
   never a sentence.** A stat that has no figure yet gets no tile, and one quiet line under the row
   says why. A filter group is named by the same section label, from the legend it already had.
 - Emphasis weight is `font-semibold`; `strong/b` renders 700.
-- Numbers in macro grids are in the mono role: `font-mono tabular-nums`.
+- Numbers in macro grids stand alone, so they are in the mono role: `font-mono tabular-nums`.
 
 ---
 
@@ -333,8 +341,10 @@ that is not a circle. A radius is never a test's way of FINDING an element: `Car
 `data-slot="card"` for that, because a selector like `div.rounded-2xl.bg-card` fails the day a taste
 call moves and passes vacuously the day it moves and nobody notices.
 
-- Shadows: `shadow-sm` on resting cards, `hover:shadow-md` (list cards) or `hover:shadow-lg`
-  (feature cards), `shadow-lg` for overlays. Never heavier at rest, with ONE sanctioned exception:
+- **One card** (operator, 2026-12-24): `border bg-card`, square, NO shadow at rest. The app had three
+  kinds side by side: hairline, hairline with a shadow, and a bordered box in a bordered box. Hover
+  changes the ground (next bullet), never the elevation. Only what floats has a shadow: a dialog, a
+  sheet, a menu, a popover (`shadow-md` or `shadow-lg`). ONE card at rest is sanctioned to lift:
   the landing hero's screenshot frame, `border-primary/55 shadow-2xl shadow-primary/20` (and
   `dark:border-primary/40 dark:shadow-primary/10`), because it is a product photograph that has to
   lift off the page rather than a card the user can act on (M146). It is the same element as §2's
@@ -349,12 +359,18 @@ call moves and passes vacuously the day it moves and nobody notices.
   by §11 and four of them still exist, see §11. §2's hover row is the same recipe for rows and
   chips. Hover is invisible on a phone and under headless Chromium, so a layout or colour claim
   may never depend on it.)
-- Page container: `mx-auto max-w-3xl px-4 sm:px-6` for the public pages. A page inside the app is one
-  column of `max-w-2xl` (see _Column width_ in section 6).
-- Vertical rhythm: `space-y-6` between page sections, `space-y-4` within cards, `gap-2` label→input.
-- Two paddings, by what the box holds. A `Card` pads 24px: it carries a title and figures to read. A
-  settings inset (`SETTINGS_INSET_CLASS`) pads 16px: it carries rows, fields and code, which need the
-  width on a phone. The label over either one starts at the edge of the box.
+- Page container: `mx-auto max-w-5xl px-4 md:px-6` for every public page, so the logo stands on one x from
+  the landing to the terms. A page inside the app stands in the frame (see _The frame_ in section 6).
+- **No box in a box.** Inside a card, parts are told apart by a hairline between rows or by a
+  `bg-muted/50` fill with no border (`StatTile`, `DATA_ROW_CLASS`, the compact `EmptyPanel`).
+- **The steps are 4, 8, 12, 16, 24, 32 and 48px**, and nothing between. From `md`: page header to
+  content 32, section to section 32, label to its content 12, controls in one row 8, controls under
+  each other 12, and at least 12 from a control to the next text. Under `md` sections stand 24 apart.
+- **One card padding**, the `--card-pad` variable: 24px, read by `CardHeader`, `CardContent`,
+  `CardFooter` and the rows of a list card, so every left edge in a column is one line. A side column
+  sets `[--card-pad:1.25rem]` once, on itself, and all its cards follow. A settings inset
+  (`SETTINGS_INSET_CLASS`) pads 16px on a phone: it carries rows, fields and code, which need the
+  width. The label over either one starts at the edge of the box.
 
 ---
 
@@ -392,6 +408,10 @@ tokens, with no image, no SVG and no new colour:
   paints on top of the two grid layers: a vertical gradient from clear to opaque `--card`. A
   `mask-image` on the panel was refused because it masks the panel's children too, and a
   pseudo-element because it needs positioning changes at every call site.
+- **From `md` no horizontal line of the paper runs through or touches a line of text**, so each hero
+  places its paper with `background-position`, and only the digits of a 40px lead figure, which are
+  taller than a cell, may have a line behind them. `/fasting` has text of too many heights for one
+  shift, so from `md` its card shows the paper only in the top corner that holds no words.
 
 **Where it is drawn, and where it is NOT.** Two places only: inside the one hero panel
 (`.surface-brand` declares its own copy, §2) and behind the landing hero section (`.surface-grid`
@@ -405,50 +425,164 @@ screen painting a grid, with a second-hero control that must break both that cla
 
 ## 6. Component recipes
 
-**Icons.** The line icons come from `openplate-brand`, installed by `pnpm sync:brand-icons` into
+**Icons.** The icons come from `openplate-brand`, installed by `pnpm sync:brand-icons` into
 `app/components/brand-icons.tsx`. A screen draws `<BrandIcon name="..." />`. The set is a 24 grid with
-a stroke of 2, in `currentColor`. There is no `lucide-react` and no second icon library. An icon is
-never edited by hand here: change it in the brand repository and sync.
+a stroke of 2, in `currentColor`. A product icon has a second tone: one soft shape, the same
+`currentColor` at 0.18. Paper things (a page, the notebook, a card) carry the leaf corner of the mark,
+two opposite corners as wide arcs. Arrows, ticks and the other system glyphs stay a plain line.
+`fill-current` on an icon makes its soft shape solid, for a star that is switched on. Size: 20 px in
+the navigation, in a tile and in a default button, 24 px in the main action and in an empty state, 16 px
+only inside a line of 12 or 14 px text. `PlateGlyph` draws the mark itself in the same grammar, for an
+empty state. There is no `lucide-react` and no second icon library. An icon is never edited by hand
+here: change it in the brand repository and sync.
 
 **The parts a page is built from** (2026-12-23). A new screen takes these before it draws its own:
 
 - `PageIntro`: the first block of a sub page. The page's icon on graph paper, then one or two
-  sentences that say what the page is for.
-- `IconTile`: a 36 px square with a hairline and one icon. It opens a settings row, a door and a
-  list row. The icon is ink, never teal, so a page of rows spends none of the accent.
-- `ScreenDoor` (`app/routes/dashboard.tsx`): a card that opens another screen: tile, title, one line,
-  arrow. Two stand side by side from 640 px.
-- `EmptyPanel`: a dashed `.surface-brand-soft` panel with an icon and one sentence, where a list has
-  nothing yet.
+  sentences that say what the page is for: 16 px from `md`, or 14 px under a card title.
+- `IconTile`: a square with a hairline and one icon: 36 px in a row (`sm`, 20 px icon), 44 px in an
+  empty list (`md`, 24 px icon), 64 px on an empty page (`lg`, 32 px icon). The icon is ink, never teal,
+  so a page of rows spends none of the accent.
+- `ScreenDoor` (`app/routes/dashboard.tsx`): a row that opens another screen: tile, title, one line,
+  arrow. On a phone each is a card, two side by side from 640 px. From `md` the doors are one card with
+  hairlines.
+- `EmptyPanel`: where there is nothing yet, in two forms. `variant="page"` is the main column of an
+  empty page, and **an empty page is a designed page**: it fills its column (352 px or more from `md`)
+  with the plate or an icon tile, a title of 18 px (20 from `md`), one sentence, ONE main action
+  (`action`, a `lg` button or the composer in its `row` layout) and a quieter second way
+  (`secondary`). The default, compact form is for a list inside a card or a section: a tile and one
+  sentence on a `bg-muted/50` fill, with no border.
 - `ChoiceChip`, and `choiceChipClass` (`app/lib/choice-class.ts`) for a label or a button that is not
   one: one option in a set. **A picked option is INK, never teal.** Teal is the next thing to press,
   and a teal chip beside a teal button asked for two presses at once. An option that is not picked
   has the page colour and an edge stronger than a hairline. `Button` has the same look as its
   `picked` variant.
-- A two to four way switch in a frame (kcal or g, Insights tabs, range, start now or later): the
-  active option is INK, the page colour on `--foreground`. Never an outline, which reads as focus.
+- A two to four way switch in a frame (kcal or g, Insights tabs, range, start now or later):
+  `SEGMENTED_CLASS` on the frame and `segmentClass(isActive)` on each option
+  (`app/lib/choice-class.ts`). The active option is INK, the page colour on `--foreground`. Never an
+  outline, which reads as focus.
 
-**Fields.** An input, a select and a text area have the card's own ground and a `--input` edge, which
-is 3:1 on the card in both themes. A hairline is a divider, not the edge of a thing to type in.
+**One control scale from `md`: 32, 36, 40 px** (operator, 2026-12-24). A row of controls used to hold
+heights of 36, 44 and 64 px side by side. Three heights are left, and controls in one row share one:
+
+| Height | What takes it |
+| --- | --- |
+| 32 px | `Button` `sm` and `icon-sm`, `ChoiceChip`, one option in a switch, an icon button in a row |
+| 36 px | `Button` `default` and `icon`, `Input`, `Select`, `NativeSelect`, a switch as a whole |
+| 40 px | `Button` `lg` and `icon-lg`: the one main action of a page, with its field. The photo button and the text field of the composer are this pair |
+
+Words in a control are 14 px at every step. The icon is 16, 20 and 24 px, 10 px from the words. **A
+button is as wide as its words.** It fills its row on a phone, or in a column narrower than 360 px, and
+nowhere else. On a phone every height is 44 px or more (see _Tap targets_), and a caller's `min-h-11`
+on a `Button` holds only there.
+
+**Focus.** A 2 px line in `--ring`, 2 px away from the control (`FOCUS_RING_CLASS`), or inside the edge
+where a control touches its neighbour (`FOCUS_RING_INSET_CLASS`, both in `app/lib/focus-class.ts`). A
+field turns its own edge into that line. A plain link in a text and a `summary` get it from a base rule in
+`app/app.css`. Never a soft halo: at half strength it was 2.1:1 in light.
+
+**Fields.** An input, a select and a text area (`Input`, `Select`, `NativeSelect`, `Textarea`) share
+`FIELD_CLASS` (`app/lib/field-class.ts`): the card's own ground and a `--input` edge, which is 3:1 on the
+card and the page in both themes, and no shadow. A hairline is a divider, not the edge of a thing to
+type in. A field that is off has a quiet fill and words that still read.
+
+**A list is one card with hairline rows** (operator, 2026-12-24), never a card per row. The recipe is in
+`app/components/list-row.ts`: `LIST_CARD_CLASS` on the list, `LIST_CARD_ROW_CLASS` on each row, and
+`LIST_CARD_ROW_LINK_CLASS` added on a row that opens something. Inside a `Card` with a header the list
+takes `LIST_INSET_CLASS` instead, so its hairlines run to the card's edges and there is no second border.
 
 **A list of editable lines** (the pantry) is ONE card with hairlines between the lines, never a card a
-line. The column names stand once at the top from `sm`. On a phone they are the hint in an empty
-field, and every field keeps its own label for a screen reader.
+line. The column names stand once at the top from `md`. On a phone they are the hint in an empty
+field, and every field keeps its own label for a screen reader. From `md` a line edits in place: its
+fields draw no edge until the pointer is on the line, and the field with the cursor has the full edge
+and the ring. A touch screen has no hover, so there the hairline is always drawn. The ways to add stand
+in one toolbar over the list, a new line comes in at the top with the cursor in it, and the save button
+stays at the lower edge of the window. `tests/e2e/pantry-and-photo-desktop.spec.ts` checks it.
 
 **Marks that are not only a colour.** In the seven day strip an over-goal day is a square and an
-under-goal day a circle. An empty day in the streak grid has a ring. The weekday names above them use
-the label role. The dots on the quick-add chips have a key below them with the three limits.
+under-goal day a circle. An empty day in the streak grid has a ring. The weekday names above them are
+Inter. The dots on the quick-add chips have a key below them with the three limits.
 
 **Insights has no doors.** Its first tab shows figures. The other tabs are the way to the rest, so no
 card on it only repeats a tab.
 
-**Column width.** Every page is one column of `max-w-2xl`. Two pages are wide from 1280 px, the
-dashboard and Insights, at `max-w-6xl`. The date bar and the Back link start on the same line as the
-page below them. A page of `max-w-3xl` sets `isWideColumn` in its route handle, so its Back link
-follows. The dashboard puts the day on the left and the streak, the
-week and the weight on the right.
+**The overview is one board** (2026-12-24). From 1200 px it has the two columns of a `PageSplit`: today and
+the doors at the left, the streak, the last seven days and the weight at the right, 32 px apart, and the
+cards of a row end on one line. On a device with no food at all, `md` and up show one invitation and the
+composer in the today card, not a page of zeros.
 
-**Buttons** — shadcn variants as shipped, with `default` now teal via `--primary`. Sizes unchanged.
+**The frame** (operator, 2026-12-24: "the wrapper conflicts"). One container holds the header's row and
+the page: `PAGE_FRAME_CLASS` in `app/components/page-frame.tsx`, 1152 px of content (`max-w-6xl`) with 16
+px beside it on a phone, 24 px from `md` and 32 px from `lg`. So the title and the page start on the same
+x on every page, and the avatar ends on the frame's right edge. The title had stood at 333, a page at 440 or
+505 and the dashboard at 280. `AppWrapper` draws the frame, a page never does.
+
+**Column width.** A page opens with one `PageColumn`, always at the left of the frame, never centred in it:
+
+- `width="reading"` (`max-w-reading`): 672 px, or the whole frame where less than 80 px would be left beside it, as at
+  1024 px. Forms, settings sub pages, legal text.
+- `width="full"`: the frame. The dashboard, Insights, the settings hub, Administration, tables, and every page with a
+  `PageSplit`.
+- `PageSplit` has a `main` and an `aside`. From 1200 px of window they stand side by side, 32 px apart, and
+  the aside is 340 px. From `md` to there it is one column with the aside on top. A phone has the order of
+  `phoneOrder`. The split stacks its parts itself (24 px apart, 32 px from `md`) and gives the cards in the
+  aside their 20 px.
+
+Below `md` all of it is `mx-auto max-w-2xl`, so nothing here moves a phone. An older page that still writes
+that wrapper by hand is set to the left by `AppWrapper`. `tests/e2e/desktop-frame.spec.ts` measures the
+edges at 1024, 1311, 1440 and 1920 px.
+
+**The Back link.** From `md` a quiet line of text on the frame's left edge, 32 px under the header and 16 px
+over the page, with no band. On a phone it stays a 44 px target in a band of its own.
+
+**A bar that pins** (`StickySubheader`, the diary's toolbar). From `md` it is no box: the page's ground
+behind one row of controls, over the frame's gutters too. The row rests 32 px under the header, goes up with
+the page and stops 12 px under the header. What scrolls under it fades out over 12 px. On a phone it is the
+bar that hangs on the header. The page around it uses `space-y-*`, not `gap-*`.
+
+**The diary from `md`.** The toolbar holds the day at the left and, from `lg`, the composer at the right; under
+`lg` the composer stands over the meals. Each meal is one card: its name and its sum in the head, then
+hairline rows. The side column holds the day's figures (the hero), the week, and what the day was made of. An
+empty day keeps that column with zeros, so the first entry moves nothing in it, and its panel holds the composer.
+An entry opens as one card, with its actions in the side column from 1200 px and under the card below that.
+
+**Adding food from `md`.** The switch between Search, Describe and Photo is a 36 px row, as wide as its words, in one
+place on all three pages. The search field runs over the frame with "Log with AI" inside its right end, and the results are
+one list card; from 1200 px the usual foods stand beside it. The photo box is a drop zone of one height, empty or with the
+picture in it. The review of a scan keeps the meal, the sum and the log button in a side card that stays in view from
+1200 px, and in a bar at the lower edge under that. Where nothing is usual at this meal there is no side column.
+
+**The label check and the family vault from `md`.** The label check has the check in the main column and the watchlist at the
+side. The vault has the name and the shared lists in the main column, and the members, the invitation and the member key at the side.
+
+**Settings from `md`.** From 1200 px the hub is two columns of groups on the frame. The groups keep one order, down the first
+column and then the second, and `splitHubColumns` cuts where the two are closest in height. A sub page is a reading column. One
+with a second subject uses `SettingsSplit`, which is a `PageSplit` whose main part stays first at every width, because the
+main part is what the person came to set. One question with a few answers (`option-list.tsx`) is one list in the card, with
+hairlines to its edges and a radio mark in ink, not a box for each answer. A run of switches or of questions that open is one card with
+hairline rows too (`SwitchCardList`, `SettingsDisclosureList`). On a phone each of these keeps its own box.
+
+**Administration from `md`.** The header says the title once, for every tab. The figures are one card in four parts, over the
+tabs. People, invitations, activity and reports are list cards whose rows run to the card's edges. One person and one report are a
+split. A role, "New" and "Pending" are neutral badges, and only a suspended account is red.
+
+**The sidebar.** A panel of 256 px with 12 px at each side, a rail of 60 px. A row is 36 px high with a 20 px
+icon, 12 px and the word. The rail is one row button plus the same 12 px, so the mark and the icons stand on one
+x in both states and a toggle moves none of them. The toggle is in the panel, not in the header: right of the
+wordmark while it is open, under the mark on the rail, on the line the group's label had. On the rail every
+icon has its name as a tooltip. A hairline has 12 px over and under it. The foot is one block: Settings, then
+two lines of 32 px, the two links and the version. `tests/e2e/main-menu-surface.spec.ts` reads the places.
+
+**The doors and the first run.** `/welcome`, sign in, sign up, the password pages, `/recover`, the invite pages and
+`/offline` have no app frame. From `lg` they are two panes (`DoorShell`): the mark, the name and one sentence at the
+left on the menu's ground, the question at the right on the page and not in a card, 352 px wide. Both panes start at 18 %
+of the height, in every state, so an error never moves a title. The first run has the menu's own 256 px at the left with its
+four steps, and one bar at the foot of the window that holds Continue, so the button has one place on every step.
+
+**A page of text** (the legal pages) has 672 px of text at the left of its container. From `lg` a page with four sections
+or more has them as links at the right, from the page's own headings.
+
+**Buttons.** The shadcn variants, with `default` teal via `--primary`, no shadow, and the three sizes above.
 Pending state (see §7) is built into `SubmitButton`. A disabled primary button is grey with words that
 still read, not faded teal. `destructive-outline` opens something that cannot be taken back (dissolve
 a household, revoke a token); the filled `destructive` is the last step, in the dialog. Red WORDS use
@@ -460,8 +594,8 @@ every block that carries it. The copy button always takes the real one.
 **The teal budget, counted per screen (M243 spec 05b).** "Use the accent sparingly" has never
 stopped a single teal icon from being added, because no one addition is the one that breaks the
 page. `TEAL_BUDGET_CEILING` in `tests/design-contract.ts` freezes the number each screen measured
-on the build that shipped: `/settings` 4, `/trends` 6, `/add/search` 4, `/diary` 9, `/dashboard`
-14. A number counts one element inside `main` whose own text colour, background colour or drawn
+on the build that shipped: `/settings` 3, `/trends` 5, `/add/search` 4, `/diary` 8, `/dashboard`
+12. A number counts one element inside `main` whose own text colour, background colour or drawn
 border resolves to `--primary` at any alpha above zero, and
 `tests/e2e/lcc-lineage-teal-budget.spec.ts` does the counting with an injection control that proves
 one more element breaks the ceiling. Every screen pays two before it draws anything of its own, the
@@ -470,54 +604,54 @@ in the More sheet, which lights the More tab there as it does on every page the 
 next feature that wants the brand colour takes it away from something else, or moves a line in
 that file on purpose.
 
-**Rows.** Three named surfaces in `app/components/list-row.ts`, because four lists used to draw
-the same idea three ways:
+**Rows.** Named surfaces in `app/components/list-row.ts`, because four lists used to draw the same idea
+three ways:
 
-- `LIST_ROW_CLASS` = `border bg-card p-3`, a NAVIGABLE row. It goes somewhere, so it is a card you
-  can tap: a card's fill, a card's hairline, a card's square corner. `LIST_STACK_CLASS`
-  (`space-y-3`) is the distance between two of them.
-- `DATA_ROW_CLASS` = `flex items-center gap-2 bg-muted/40 p-3`, a DATA row inside a panel that is
+- The list card and its rows, above.
+- `DATA_ROW_CLASS` = `flex items-center gap-2 bg-muted/50 p-3`, a DATA row inside a panel that is
   already a card. It goes nowhere, so it has no border and a quieter fill. With
   `DATA_ROW_LABEL_CLASS`, `DATA_ROW_VALUE_CLASS` and `DATA_ROW_DOT_CLASS` (a dot, so still
   `rounded-full`) it is label, value, dot, and nothing else: no icon, no tile, no chevron. This is
-  lowcarbcheck.org's signature row.
+  lowcarbcheck.org's signature row. From `md` the day's figures drop that fill and the dot: a word at the left, a
+  figure at the right, a thin meter under them.
 - Giving both the same surface is what made a screen read as boxes inside boxes.
 
-**Settings rows** keep their icon and their chevron and lost the tile. A settings row navigates, so
+**Settings rows** have an `IconTile`, a title, one line of status and a chevron. A settings row navigates, so
 the chevron earns its place, and a hub of fifteen rows in six languages is scanned by shape before
-it is read, so the glyph earns its place too. The glyph is `text-muted-foreground` in a `size-9`
-box with no fill: fifteen teal tiles spent the whole screen's accent on decoration.
+it is read, so the glyph earns its place too. The tile is neutral and the glyph is ink: fifteen teal
+tiles spent the whole screen's accent on decoration.
 `SETTINGS_INSET_CLASS` (`border bg-card`) is the one container both the hub's groups and the
 sub-page blocks compose.
 
 **Badges/pills.** `px-2 py-0.5 text-xs font-medium` plus a color pair from §3, no radius: a chip
 that used `rounded-full` to read as a pill is squared like everything else in §5. A NEUTRAL chip
-uses `CHIP_NEUTRAL` (`bg-muted px-2 py-0.5 text-foreground`) and never a literal palette pair;
-callers add their own `text-xs`, `font-medium` and `tabular-nums`, because the size and the weight
-are the caller's business and the fill and the ink are not. Larger filter pills: `px-4 py-2`. In a
-row of filter chips only the ACTIVE one is teal, which is lowcarbcheck.org's list-page recipe;
+uses `CHIP_NEUTRAL` (`bg-muted px-2 py-0.5 text-foreground tabular-nums`) and never a literal palette
+pair; callers add their own `text-xs` and `font-medium`, because the size and the weight are the
+caller's business and the fill and the ink are not. A chip and a badge are Inter in sentence case. A
+filter chip is a `ChoiceChip`. In a row of filter chips only the ACTIVE one is filled, with ink like every picked option;
 polychrome pastel chips were considered and refused.
 
 **Food match card** (curated data from lowcarbcheck.org) — the richest element; model on LCC's
 `FoodItem`:
 
-- Thumbnail `h-16 w-16 object-cover bg-muted`, `loading="lazy"`; container clips
+- Thumbnail 48 px, 40 px from `md`, `object-cover bg-muted`, `loading="lazy"`; container clips
   (`overflow-hidden`).
-- Title `text-sm font-medium truncate`; source label `text-xs font-medium text-muted-foreground`.
-- Net-carb badge colored by §3; macro summary `text-xs text-muted-foreground`.
+- Title `line-clamp-2 text-sm font-medium`, never cut on one line; the source is a neutral chip.
+- Net-carb badge colored by §3, at the right edge of the row from `md`; macro summary
+  `text-xs text-muted-foreground`.
 - Outbound link `text-xs text-primary hover:underline underline-offset-4`.
 - Attribution (BLS etc.) stays `text-xs text-muted-foreground` — legally required, never drop it.
 
-**Inputs** — shadcn `Input`/`Label`. Field errors: one shared `<FieldError>` rendering
+**Field errors:** one shared `<FieldError>` rendering
 `text-sm text-red-600 dark:text-red-400` (never re-inline the red `<p>`).
 
 **Inline alerts** — shadcn `Alert` pattern: `border p-4 text-sm` with icon; destructive:
 `border-red-500/50 text-red-700 dark:text-red-400 [&>svg]:text-current bg-red-50 dark:bg-red-900/20`.
 Use for action errors that must persist on screen (form-level failures).
 
-**Nav** — active link: `text-primary` (teal); inactive: `text-muted-foreground hover:text-foreground`.
-The bottom tab bar's active tab spends THREE cues, `bg-primary/5` plus `text-primary` plus an
-`after:` top rule at `bg-primary`, so the state never depends on hue alone. It is one of the two
+**Nav.** The current row of the sidebar is lifted off the panel (`--sidebar-accent`) and its words are ink.
+The bottom tab bar's active tab has a teal icon on `bg-primary/5` under an `after:` top rule at
+`bg-primary`, and its word is ink too, so the state never depends on hue alone. A tab that is not lit is muted. It is one of the two
 teal marks every screen pays for (see the budget above).
 
 **The phone bottom bar** has three slots of equal width (M258): Diary, the raised plus, and More.
@@ -573,8 +707,10 @@ speak.
 composer strip draws that button above its type and speak row, and the row has no camera key: one
 camera per strip, the same `PhotoDoor` component the sheet draws, so the two cannot drift. It is
 the one prominent camera on those pages at every width, since the raised plus is phone only. The
-pantry names it "Photo", because it photographs a shelf, not a plate. The strip is a column, so in
-the diary's side-by-side empty states it stays inside its 288 px. `tests/e2e/strip-photo-button.spec.ts`
+pantry names it "Photo", because it photographs a shelf, not a plate. **From `md` the two are a 40 px
+pair**, and the page picks how they stand: `layout="row"` puts the button, as wide as its words, before
+the field, for a toolbar or any column of 360 px and up; the default `stacked` puts it over the field,
+for a narrower column. On a phone both are the same column, 64 px button first. `tests/e2e/strip-photo-button.spec.ts`
 checks it, the label in six languages at 360 px.
 
 **The mark is the clean logo.** It carries no badge and no dots. The small round badge of M260 is gone
@@ -591,7 +727,7 @@ in both modes, and in calorie mode the fibre cell is `invisible`, so switching m
 **Tap targets.** 44px is the floor on a phone for anything a thumb touches: buttons, icon
 buttons, switches, date-picker cells, filter chips, settings rows, footer links, a sheet's close
 key. `tests/e2e/lcc-lineage-tap-targets.spec.ts` measures it per screen and carries exactly four
-reasoned exceptions, each named in that file. Desktop sizes are unchanged. A control that will not
+reasoned exceptions, each named in that file. From `md` the control scale above holds. A control that will not
 fit is made to wrap rather than shrink: the update ribbon wraps its sentence and keeps its two
 keys at 44px, instead of cutting the version number off the end.
 
@@ -604,17 +740,15 @@ keys at 44px, instead of cutting the version number off the end.
   `from { translateX(-100%) } to { translateX(400%) }`, `1s ease-in-out infinite`. It must run
   during **both** `useNavigation().state !== 'idle'` **and** any non-idle `useFetchers()` — slow
   action POSTs (the AI vision call) live in `submitting`, not `loading`.
-- **Pending buttons**: every submit button disables and shows `Loader2` (`animate-spin`) + a
+- **Pending buttons**: every submit button disables and shows the `loader` icon (`animate-spin`) + a
   progressive label ("Identifying…", "Saving…"). Use the shared `SubmitButton`; no bare text swaps.
 - **Long AI operations** (plate identify, key verification): staged status copy driven by elapsed
   time — e.g. 0 s "Uploading photo…" → 2 s "Analyzing your plate…" → 8 s "Still working — complex
   plates take a moment…". Never leave a silent multi-second gap.
-- **Toasts** (sonner, mounted in root): success confirmations for every mutation that redirects or
-  mutates a list (logged foods, quick-add, delete, settings saved). Theme-aware — follows the
-  active light/dark theme, never hardcoded. Position top-center in a band just below the header
-  (safe-area-aware offsets; the container is `pointer-events-none` so only the toast box itself is
-  interactive and the header menu stays tappable), close button on. The bottom of the screen
-  belongs to the tab bar and its raised plus, and toasts never cover them.
+- **Statuses** (`HeaderStatus`, one at a time): the confirmation of every mutation that redirects or
+  changes a list (logged foods, quick-add, delete, settings saved). There are no toasts. The status
+  stands in the header in the title's place for four seconds, a warning for six, and an error until it
+  is closed. It covers nothing and moves nothing, because the header keeps its height.
 - **Destructive actions**: AlertDialog confirmation (`ConfirmAction`) with a destructive button and
   pending spinner — `window.confirm` is banned.
 - **No layout shift (operator rule, 2026-09-22).** Nothing on a screen moves because the person
@@ -649,10 +783,10 @@ keys at 44px, instead of cutting the version number off the end.
   - the hero figure **counts** old → new over ~400ms (`useCountUp`), always from the value
     currently on screen and cancelling any in-flight tween — a second add continues, never
     restarts or stacks;
-  - the ring arc is driven by that same tweened scalar (`RingProgress`'s `animatedValue`), so the
-    number and the arc can't drift apart. `aria-valuenow` keeps the REAL value, never a frame;
-  - **one toast per action, not per row.** Every add path writes through the single
-    `FOOD_ADDED_TOAST_ID`, so a four-item plate or four chip taps collapse into one updating toast.
+  - the meter under it moves with a width transition, and its `progress` element keeps the REAL value,
+    never a frame;
+  - **one status per action, not per row.** Every add path writes through the single
+    `FOOD_ADDED_TOAST_ID`, so a four-item plate or four chip taps collapse into one updating line.
 - **Celebrations are rationed to genuine firsts**: first food ever logged, first AI-identified
   plate, a full seven-day window. One `animate-celebrate` border pulse on the hero card plus a
   one-line note, banked in `localStorage` so it can never fire twice. No confetti library.
@@ -670,18 +804,19 @@ keys at 44px, instead of cutting the version number off the end.
 
 ## 8. Imagery
 
-- Food/plate images: `aspect-video` in cards (`object-cover`), square corners via container clip,
-  placeholder backdrop `bg-muted`. Thumbnails at `h-12` to `h-16`, no radius.
-- The plate-photo preview (pre-upload) uses the same aspect-video card treatment; during
+- Food/plate images: `aspect-video` on a phone (`object-cover`), square corners via container clip,
+  placeholder backdrop `bg-muted`. Thumbnails at 40 to 64 px, no radius.
+- The plate-photo preview (pre-upload) uses the same box, and from `md` the drop zone of one height; during
   identification it gets a `backdrop-blur` overlay with spinner + staged copy.
-- Plate photos are **never persisted** — previews are client-side object URLs, revoked on change.
+- Plate photos never reach our server. A copy stays on this device for a limited time
+  (`app/lib/local-store/photos.ts`), and it is in no export and no sync.
 
 ---
 
 ## 9. Dark mode
 
 Class-based (`.dark` on `<html>`), hand-rolled localStorage toggle (light/dark/system). Rules:
-every new component ships both palettes; overlays and toasts must resolve the active theme (no
+every new component ships both palettes; overlays must resolve the active theme (no
 hardcoded `theme="light"` anywhere); status colors use the §3 dark pairs (`-900/30` fills, `-400`
 text) — never raw `-100` fills in dark.
 
@@ -703,7 +838,7 @@ is the reference. Rules, in priority order:
    "server logs", "invalid") in anything a normal user can reach. "Log in" everywhere — never
    "Login", never a second synonym.
 4. **Confirmations end in a period and state the outcome** ("Goals saved.", "Entry updated.").
-   The add toast additionally reports the running total, because the number is the reason the user
+   The add status additionally reports the running total, because the number is the reason the user
    logged the food: `Added ⟨food⟩` / `To ⟨meal⟩ — Xg net carbs so far today.`
 5. **Empty is not an error.** "Empty plate so far." — never "Nothing logged", never "No data".
 6. **"Coming soon" is a dead end.** Say what isn't built, what works instead today, and how long
@@ -712,22 +847,21 @@ is the reference. Rules, in priority order:
    duplicated "This step is entirely optional." lived on both `/scan` and AI settings until
    M129/03 kept it on `/scan` only).
 
-### Hero framing (M129/03)
+### Hero framing
 
-The diary hero is REMAINING-first, and all five framings come from one tested function
-(`formatHeroStat` in `app/components/hero-stat.tsx`) — never re-derived at a call site:
+The main goal leads (carbs, calories or protein, as the person chose), with one meter under it. The
+overview answers "how much is left?" and the diary answers "what did the day hold?", so they lead with
+different figures. Each comes from one tested module and is never worked out again at a call site.
 
-| state | tier 1 | tier 2 | tier 3 |
-| --- | --- | --- | --- |
-| under a carb goal | `7.9` | `g left of 50` | `net carbs` |
-| over a carb goal | `12` | `g over today` | `net carbs` (amber) |
-| under a calorie goal | `620` | `left of 1800` | `calories` |
-| over a calorie goal | `120` | `over today` | `calories` (amber) |
-| no goal at all | `42.1` | `g net carbs` | — |
+| state | overview (`app/lib/day-hero-lead.ts`) | diary (`app/lib/day-budget-rows.ts`) |
+| --- | --- | --- |
+| under a limit | what is left | what was eaten, "/ 50 g", and what is left in words |
+| over a limit | the excess, amber | what was eaten, and the excess in words, amber |
+| under a floor | what is still needed | what was eaten, and what is missing in words |
+| a floor reached | what was eaten, with a check | the same |
+| no target | what was eaten, no meter | the same |
 
-The ring tracks whichever budget the user actually set (carbs first, calories for a calorie-only
-tracker, no ring at all with neither). The impact chip and the protein figure compose underneath
-unchanged — the chip still grades the DAY qualitatively (§2b), which is why it can coexist with a
+The verdict chip stands beside it and grades the DAY in words (§2b), which is why it can stand over a
 calorie hero.
 
 ## 11. Don'ts

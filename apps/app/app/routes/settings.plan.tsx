@@ -75,9 +75,10 @@ import { BrandIcon } from '#app/components/brand-icons';
 import type { Route } from './+types/settings.plan';
 import { CONFIG } from '#app/config';
 import { Link } from '#app/components/link';
+import { PageColumn } from '#app/components/page-frame';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Button } from '#app/components/ui/button';
-import { SETTINGS_INSET_CLASS, SettingsSection } from '#app/components/settings/settings-section';
+import { SETTINGS_INSET_CLASS, SETTINGS_PAD_CLASS, SettingsSection } from '#app/components/settings/settings-section';
 import { PLAN_PAGE_HREF, offerLocaleFor, requirePlansDoor } from '#app/lib/plans/plans-door';
 import { currentPlansClient } from '#app/lib/plans/plans-session';
 import type { OrderOutcome } from '#app/lib/sync/engine/client/plans-client';
@@ -369,7 +370,8 @@ function paywallHeading(notice: PaywallNotice, t: (key: string, options?: { coun
 }
 
 /** The hero's headline, whichever words it carries. */
-const HERO_HEADING_CLASS = 'text-2xl font-semibold';
+// 20px from `md`, where the page's own title already stands 24px tall over it.
+const HERO_HEADING_CLASS = 'text-2xl font-semibold md:text-xl';
 
 /** The standings the hero is for: everybody with no paid plan. */
 function isHeroStanding(standing: PlanStanding): boolean {
@@ -411,7 +413,7 @@ function PaywallNoticeView({ notice, isInHero = false }: { notice: PaywallNotice
     <section
       data-slot="paywall-notice"
       aria-labelledby="paywall-heading"
-      className={isInHero ? 'space-y-2' : cn(SETTINGS_INSET_CLASS, 'space-y-2 p-4')}
+      className={isInHero ? 'space-y-2' : cn(SETTINGS_INSET_CLASS, SETTINGS_PAD_CLASS, 'space-y-2')}
     >
       <h2 id="paywall-heading" className={isInHero ? HERO_HEADING_CLASS : 'text-base font-semibold'}>
         {paywallHeading(notice, t)}
@@ -503,13 +505,13 @@ function CheckoutReturnLine({
         <p className="text-sm font-medium">{t('paywall.returned.active')}</p>
         {/* SECONDARY, NOT PRIMARY (2026-11-02): the plan page is not where the
             person's next task is, and a filled button took the top of the page. */}
-        <Button asChild variant="secondary" className="h-11 self-start sm:self-auto">
+        <Button asChild variant="secondary" className="self-start sm:self-auto">
           <Link to={PAYMENT_RETURN_HREF[door]}>{t(RETURN_DOOR_LABEL_KEY[door])}</Link>
         </Button>
       </ReturnState>
       <ReturnState isShown={confirmation === 'slow'}>
         <p className="text-sm">{t('paywall.returned.slow')}</p>
-        <Button type="button" variant="secondary" className="h-11 self-start sm:self-auto" onClick={onCheckAgain}>
+        <Button type="button" variant="secondary" className="self-start sm:self-auto" onClick={onCheckAgain}>
           {t('paywall.returned.checkAgain')}
         </Button>
       </ReturnState>
@@ -532,13 +534,15 @@ export function PlanScreen(props: PlanScreenProps) {
     />
   );
   return (
-    <div className={cn('mx-auto space-y-5', props.isWide === true ? 'max-w-5xl' : 'max-w-2xl')}>
+    <PageColumn width={props.isWide === true ? 'full' : 'reading'} className="space-y-5 md:space-y-8">
       {/* THE RETURN LINE KEEPS ITS COLUMN whatever the page does next: the wide
           page only arrives with the tiers, and a line that changed width would
           change height under the person. */}
-      {props.isWide === true ? <div className="mx-auto max-w-2xl">{returnLine}</div> : returnLine}
+      {props.isWide === true ?
+        <div className="md:max-w-reading md:empty:hidden">{returnLine}</div>
+      : returnLine}
       {!isAwaitingPayment && <PlanBody {...props} />}
-    </div>
+    </PageColumn>
   );
 }
 
@@ -570,7 +574,7 @@ function PlanBody(props: PlanScreenProps) {
   );
   // THE WAY BACK, for somebody who came to look and still has free scans.
   const freeScansLink = props.offersFreeScansFirst && (
-    <Button asChild variant="secondary" className="h-11">
+    <Button asChild variant="secondary">
       <Link to="/dashboard">{t('paywall.freeScansFirst')}</Link>
     </Button>
   );
@@ -637,6 +641,7 @@ function PlanBody(props: PlanScreenProps) {
         <SettingsSection
           label={t('plan.title')}
           description={state.kind === 'ready' ? t(planStatusKey({ standing, plan: state.plan.plan })) : t('plan.unknown')}
+          repeatsPageTitle
           contentClassName="space-y-3"
         >
           {state.kind === 'signed-out' && <p className="text-sm text-muted-foreground">{t('plan.signedOut')}</p>}
@@ -682,7 +687,11 @@ function PlanBody(props: PlanScreenProps) {
       {/* THE ANSWERS AND THE ORDER KEEP THE ONE COLUMN, whatever width the list
           above took, and the order is where a press on a tier scrolls to. The
           margin clears the sticky header. */}
-      <div ref={props.orderRef} data-slot="plan-order-column" className="mx-auto max-w-2xl scroll-mt-20 space-y-5 empty:hidden">
+      <div
+        ref={props.orderRef}
+        data-slot="plan-order-column"
+        className="mx-auto max-w-2xl scroll-mt-20 space-y-5 empty:hidden md:mx-0 md:max-w-reading"
+      >
         {order === null && props.moveResult !== undefined && props.moveResult !== null && (
           <MoveResultLine result={props.moveResult} />
         )}

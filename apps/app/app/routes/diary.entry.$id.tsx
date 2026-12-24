@@ -12,8 +12,8 @@ import { useTranslation } from 'react-i18next';
 // bare `renderToStaticMarkup`, which is how this route's render tests drive
 // them.
 import i18nSingleton from '#app/i18n/i18n';
-import { dateLabelLocale } from '#app/i18n/date-locale';
 import { formatClockTime } from '#app/lib/format-clock-time';
+import { formatRecordDay } from '#app/lib/format-day-label';
 import { shortenFoodName } from '#app/lib/shorten-food-name';
 import { publishStatus } from '#app/lib/status';
 import { z } from 'zod';
@@ -52,7 +52,10 @@ import type { Toast } from '#app/utils/toast.server';
 import { deletePlatePhoto } from '#app/lib/local-store/photos';
 import { usePlatePhoto } from '#app/hooks/use-plate-photo';
 import { ReportEstimate } from '#app/components/report-estimate';
+import { PageColumn, PageSplit } from '#app/components/page-frame';
+import { CHIP_NEUTRAL } from '#app/components/list-row';
 import { choiceChipClass } from '#app/lib/choice-class';
+import { FOCUS_RING_CLASS, FOCUS_RING_INSET_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 import { trackEntryDeleted, trackEntryEdited, trackFoodLogged } from '#app/lib/matomo-events';
 import { noteActivity } from '#app/lib/gamification/record';
@@ -180,13 +183,7 @@ const PORTION_SCALE_LABEL_KEYS = new Map<string, string>([
   ['2', 'entry.portionScale.double'],
 ]);
 
-function portionScaleLabel({
-  option,
-  t,
-}: {
-  option: (typeof PORTION_SCALE_OPTIONS)[number];
-  t: Translate;
-}): string {
+function portionScaleLabel({ option, t }: { option: (typeof PORTION_SCALE_OPTIONS)[number]; t: Translate }): string {
   const key = PORTION_SCALE_LABEL_KEYS.get(String(option.multiplier));
   return key ? t(key) : option.label;
 }
@@ -285,15 +282,7 @@ export function netCarbsFormulaKey({
  * @returns the combined instant, epoch ms.
  * @throws if `time` is not a valid `HH:mm`, or `date`/`timezone` are invalid (via `dayBoundsInTimezone`).
  */
-export function combineDateAndTime({
-  date,
-  time,
-  timezone,
-}: {
-  date: string;
-  time: string;
-  timezone: string;
-}): number {
+export function combineDateAndTime({ date, time, timezone }: { date: string; time: string; timezone: string }): number {
   const match = TIME_PATTERN.exec(time);
   if (!match) throw new Error(`Invalid time (expected HH:mm): ${time}`);
   const minutesSinceMidnight = Number(match[1]) * 60 + Number(match[2]);
@@ -434,15 +423,16 @@ function FavoriteToggle({ name }: { name: string }) {
         setIsFavorite(next.has(normalizeFoodNameKey(name)));
       }}
       className={cn(
-        // `size-11` is the app's 44 px tap floor on a phone; the pointer-sized
-        // 40 px circle comes back at `md`, where this is a mouse target.
-        'inline-flex size-11 shrink-0 items-center justify-center rounded-full border transition-colors md:size-10',
+        // `size-11` is the app's 44 px tap floor on a phone. From `md` it is a
+        // mouse target, the 36 px square of every other icon button.
+        'inline-flex size-11 shrink-0 items-center justify-center border transition-colors max-md:rounded-full md:size-9',
+        FOCUS_RING_CLASS,
         isFavorite ?
           'border-primary bg-primary/10 text-primary'
         : 'border-border text-muted-foreground hover:text-foreground',
       )}
     >
-      <BrandIcon name="star" className={cn('h-4 w-4', isFavorite && 'fill-current')} />
+      <BrandIcon name="star" className={cn('size-4 md:size-5', isFavorite && 'fill-current')} />
     </button>
   );
 }
@@ -470,7 +460,9 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   // "Logged together": the rest of the scan-confirm batch this entry belongs to.
   const allLogs = await listLocalFoodLogs();
   const siblings =
-    log.logBatchId !== null ? allLogs.filter((sibling) => sibling.logBatchId === log.logBatchId && sibling.id !== log.id) : [];
+    log.logBatchId !== null ?
+      allLogs.filter((sibling) => sibling.logBatchId === log.logBatchId && sibling.id !== log.id)
+    : [];
 
   const basisPer100g = derivePer100gBasis(log, food);
 
@@ -480,13 +472,10 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   // Reading the language off the i18next singleton is safe here for the same reason
   // it is in `clientAction`: this loader only ever runs in the browser, where
   // there is one document and one language (the server gets a per-request clone).
-  const loggedAtDate = new Intl.DateTimeFormat(dateLabelLocale(i18nSingleton.language), {
-    timeZone: timezone,
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  }).format(log.loggedAt);
+  const loggedAtDate = formatRecordDay(todayInTimezone(timezone, new Date(log.loggedAt)), {
+    today: todayInTimezone(timezone),
+    language: i18nSingleton.language,
+  });
   const loggedAtTime = formatClockTime(log.loggedAt, { timezone, language: i18nSingleton.language });
 
   // Raw values for the edit form's date/time inputs (item 4) — distinct from
@@ -701,7 +690,15 @@ function formatFact(value: number | null, language: string, unit: string): strin
 }
 
 /** Muted per-portion protein/fat/kcal line for the edit preview; unknown fields are skipped. */
-function formatPreviewMuted({ preview, t, language }: { preview: MacroPreview; t: Translate; language: string }): string {
+function formatPreviewMuted({
+  preview,
+  t,
+  language,
+}: {
+  preview: MacroPreview;
+  t: Translate;
+  language: string;
+}): string {
   const parts: string[] = [];
   if (preview.proteinForPortion !== null) {
     parts.push(t('entry.preview.protein', { value: formatMacroNumberIn(language, preview.proteinForPortion) }));
@@ -787,10 +784,10 @@ export function ProvenanceNote({ log }: { log: LocalFoodLog }) {
   if (log.curatedSource) {
     return (
       <div className="space-y-1">
-        <span className="inline-flex w-fit items-center bg-muted px-2 py-0.5 font-label text-xs font-medium text-foreground">
+        <span className={cn('inline-flex w-fit items-center text-xs font-medium', CHIP_NEUTRAL)}>
           {t('entry.provenance.curated.badge')}
         </span>
-        <p className="text-xs text-muted-foreground">{t('entry.provenance.curated.note')}</p>
+        <p className="text-xs text-muted-foreground md:text-sm">{t('entry.provenance.curated.note')}</p>
         <AttributionNote log={log} />
       </div>
     );
@@ -801,7 +798,7 @@ export function ProvenanceNote({ log }: { log: LocalFoodLog }) {
         <Badge variant="secondary" className="w-fit">
           {t('entry.provenance.ai.badge')}
         </Badge>
-        <p className="text-xs text-muted-foreground">{t('entry.provenance.ai.note')}</p>
+        <p className="text-xs text-muted-foreground md:text-sm">{t('entry.provenance.ai.note')}</p>
         <AttributionNote log={log} />
       </div>
     );
@@ -809,17 +806,17 @@ export function ProvenanceNote({ log }: { log: LocalFoodLog }) {
   if (log.attribution) {
     return (
       <div className="space-y-1">
-        <span className="inline-flex w-fit items-center bg-muted px-2 py-0.5 font-label text-xs font-medium text-foreground">
+        <span className={cn('inline-flex w-fit items-center text-xs font-medium', CHIP_NEUTRAL)}>
           {t('entry.provenance.adapted.badge')}
         </span>
-        <p className="text-xs text-muted-foreground">{t('entry.provenance.adapted.note')}</p>
+        <p className="text-xs text-muted-foreground md:text-sm">{t('entry.provenance.adapted.note')}</p>
         <AttributionNote log={log} />
       </div>
     );
   }
   return (
     <div className="space-y-1">
-      <p className="text-xs text-muted-foreground">{t('entry.provenance.manual.note')}</p>
+      <p className="text-xs text-muted-foreground md:text-sm">{t('entry.provenance.manual.note')}</p>
       {/* Unreachable with a credit today (the branch above catches every
           credited entry), and kept anyway: this component's one hard rule is
           that no branch of it may swallow a licence credit, and a future
@@ -833,19 +830,22 @@ export function ProvenanceNote({ log }: { log: LocalFoodLog }) {
 function LoggedTogether({ siblings }: { siblings: LocalFoodLog[] }) {
   const { t, i18n } = useTranslation();
   return (
-    <Card>
-      <CardHeader>
+    <Card className="md:order-2">
+      <CardHeader className="md:py-4">
         <CardTitle>{t('entry.loggedTogether')}</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-2">
+      <CardContent className="max-md:space-y-2 md:divide-y md:border-t md:p-0">
         {siblings.map((sibling) => (
           <Link
             key={sibling.id}
             to={`/diary/entry/${sibling.id}`}
-            className="flex min-h-11 items-center justify-between gap-3 border p-3 transition-colors hover:border-primary/40 hover:bg-muted/50"
+            className={cn(
+              'flex min-h-11 items-center justify-between gap-3 p-3 transition-colors hover:bg-primary/5 max-md:border md:px-(--card-pad)',
+              FOCUS_RING_INSET_CLASS,
+            )}
           >
             <span className="min-w-0 truncate text-sm font-medium">{displayFoodName(sibling, i18n.language)}</span>
-            <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground font-mono tabular-nums">
+            <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground font-mono tabular-nums md:text-sm">
               {formatMeasureIn(i18n.language, sibling.quantityGrams, 'g')}
               <BrandIcon name="chevron-right" className="h-4 w-4" />
             </span>
@@ -943,8 +943,18 @@ function macroPayloadValue(value: number | null): string {
  * passing it (see `tests/unit/authoritative-net-carbs-wiring.test.ts`).
  */
 export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps['loaderData'] }) {
-  const { userId, log, siblings, cautionProfile, grams, snapshotMacros, basisPer100g, loggedAtDate, loggedAtTime, backTo } =
-    loaderData;
+  const {
+    userId,
+    log,
+    siblings,
+    cautionProfile,
+    grams,
+    snapshotMacros,
+    basisPer100g,
+    loggedAtDate,
+    loggedAtTime,
+    backTo,
+  } = loaderData;
   // Decided every render from the stored raw flags and the profile, never
   // read off the row (M219/03 D6).
   const cautions = decideCautions({
@@ -1030,35 +1040,41 @@ export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps[
     submit({ _intent: 'delete' }, { method: 'post', replace: true });
   };
 
-  return (
-    <div className="mx-auto max-w-2xl space-y-6">
+  // ONE CARD FROM `md`, FOUR BOXES ON A PHONE. The wrapper dissolves below `md`
+  // (`contents`) and each part draws its own box there, so the two read the
+  // same markup in the same order. The side column follows the card in the
+  // document, because on a phone the actions close the page.
+  const receipt = (
+    <article
+      data-slot="entry-receipt"
+      className="max-md:contents md:divide-y md:divide-border md:border md:bg-card md:text-card-foreground"
+    >
       {photoDataUrl && (
-        <figure className="space-y-1">
+        <figure className="space-y-1 md:space-y-0">
           <img
             src={photoDataUrl}
             alt={t('entry.photo.alt', { name: displayFoodName(log, i18n.language) })}
             className="max-h-80 w-full object-cover"
           />
-          <figcaption className="text-xs text-muted-foreground">{t('entry.photo.caption')}</figcaption>
+          <figcaption className="text-xs text-muted-foreground md:px-(--card-pad) md:py-2">
+            {t('entry.photo.caption')}
+          </figcaption>
         </figure>
       )}
-      <div className="space-y-2">
-        <div className="flex items-start justify-between gap-2">
+      <div className="space-y-2 md:p-(--card-pad)">
+        <div className="flex items-start justify-between gap-2 md:gap-4">
           <h2 className="text-2xl font-semibold tracking-tight">{displayFoodName(log, i18n.language)}</h2>
           <FavoriteToggle name={log.name} />
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <span className="font-mono tabular-nums">
+          <span className="tabular-nums">
             {loggedAtDate} · {loggedAtTime}
           </span>
           {log.mealType && (
             // Translated label, not the raw enum under a `capitalize` class:
             // the class only cased the English value and left every other
             // language showing the wire value.
-            <Badge
-              variant="outline"
-              className="border-transparent bg-muted text-foreground"
-            >
+            <Badge variant="outline" className="border-transparent bg-muted text-foreground">
               {t(MEAL_TYPE_LABEL_KEYS[log.mealType])}
             </Badge>
           )}
@@ -1069,134 +1085,153 @@ export function EntryReceipt({ loaderData }: { loaderData: Route.ComponentProps[
         <FoodCautionChips cautions={cautions} />
       </div>
 
-      <Card>
-        <CardContent className="space-y-1 p-6">
-          {heroPreview && carbStatus ?
-            <>
-              <p className="font-label text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                {t('entry.hero.netCarbsPerServing')}
-              </p>
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-4xl font-bold font-mono tabular-nums">
-                  {formatMacroNumberIn(i18n.language, heroPreview.netCarbsForPortion)}
-                  {/* A real (no-break) space, not a bare `ml-1`: the margin
-                      looked right but the hero's TEXT was "21,3g", which is
-                      what a screen reader speaks and a copy-paste carries. */}
-                  <span className="text-lg font-medium text-muted-foreground">{`${UNIT_SPACE}g`}</span>
-                </span>
-                <span
-                  className={cn(
-                    'inline-flex w-fit items-center px-2 py-0.5 font-label text-xs font-medium',
-                    carbStatusBadgeClass[carbStatus],
-                  )}
-                >
-                  <Figures text={t('entry.hero.per100gBadge', { value: formatMacroNumberIn(i18n.language, heroPreview.netCarbsPer100g) })} />
-                </span>
-              </div>
-            </>
-          : <p className="text-sm text-muted-foreground">{t('entry.macrosUnknown')}</p>}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardContent className="p-4">
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-            <FactRow label={t('entry.fact.portion')} value={formatPortionFact(log, grams, i18n.language)} />
-            <FactRow label={t('entry.macro.carbs')} value={formatFact(snapshotMacros.carbs, i18n.language, 'g')} />
-            <FactRow label={t('entry.macro.fiber')} value={formatFact(snapshotMacros.fiber, i18n.language, 'g')} />
-            <FactRow label={t('entry.macro.sugars')} value={formatFact(snapshotMacros.sugars, i18n.language, 'g')} />
-            {/* Sugar alcohols (polyols): null for nearly every food, so this
-                row is dropped from the default view rather than showing
-                "Sugar alcohols — g" on almost every entry (carbs-audit round,
-                item 2). Still shown, with a shopper-recognizable label
-                instead of the jargon "Polyols", on the rare entry that
-                actually reports it. */}
-            {snapshotMacros.polyols !== null && (
-              <FactRow label={t('entry.fact.polyols')} value={formatFact(snapshotMacros.polyols, i18n.language, 'g')} />
-            )}
-            <FactRow label={t('entry.macro.protein')} value={formatFact(snapshotMacros.protein, i18n.language, 'g')} />
-            <FactRow label={t('entry.macro.fat')} value={formatFact(snapshotMacros.fat, i18n.language, 'g')} />
-            {/* Label already says "Calories" — no reason to also append the
-                jargon unit "kcal" to the value (defect: rows below repeated
-                the concept in both plain English and jargon). */}
-            <FactRow label={t('entry.macro.kcal')} value={formatFact(snapshotMacros.kcal, i18n.language, '')} />
-          </dl>
-          {/* The net-carbs headline above and this Carbs/Fiber pair are two
-              different numbers with no stated relationship between them
-              (defect) — this ties them together instead of leaving a reader
-              to work out carbs minus fiber themselves. It names the formula
-              THIS entry used: an EU-basis entry subtracts no fibre, and the
-              fixed US sentence beside it said the opposite (2026-10-29). */}
-          <p className="mt-2 text-xs text-muted-foreground">{t(netCarbsFormulaKey({ log, basisPer100g }))}</p>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardContent className="p-4">
-          <ProvenanceNote log={log} />
-        </CardContent>
-      </Card>
-
-      {siblings.length > 0 && <LoggedTogether siblings={siblings} />}
-
-      <div className="space-y-2">
-        <Button asChild className="h-11 w-full">
-          <Link to="?edit=1">{t('entry.action.edit')}</Link>
-        </Button>
-        <logAgainFetcher.Form method="post">
-          <input type="hidden" name="_intent" value="log-again" />
-          <SubmitButton
-            variant="outline"
-            className="h-11 w-full"
-            pending={logAgainFetcher.state !== 'idle'}
-            pendingLabel={t('entry.action.logAgainPending')}
-          >
-            <BrandIcon name="copy-day" className="h-4 w-4" /> {t('entry.action.logAgain')}
-          </SubmitButton>
-        </logAgainFetcher.Form>
-        <Button
-          type="button"
-          variant="ghost"
-          className="h-11 w-full text-destructive-ink hover:text-destructive-ink"
-          onClick={handleDeleteClick}
-          disabled={isDeleting}
-        >
-          <BrandIcon name="trash" className="h-4 w-4" /> {t('entry.action.delete')}
-        </Button>
+      <div data-slot="entry-hero" className={cn(PHONE_BOX_CLASS, 'space-y-1 p-6 md:space-y-2 md:p-(--card-pad)')}>
+        {heroPreview && carbStatus ?
+          <>
+            <p className="font-label text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              {t('entry.hero.netCarbsPerServing')}
+            </p>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-4xl font-semibold font-mono tabular-nums md:text-[2.5rem] md:leading-none">
+                {formatMacroNumberIn(i18n.language, heroPreview.netCarbsForPortion)}
+                {/* A real (no-break) space, not a bare `ml-1`: the margin
+                    looked right but the hero's TEXT was "21,3g", which is
+                    what a screen reader speaks and a copy-paste carries. */}
+                <span className="text-lg font-medium text-muted-foreground">{`${UNIT_SPACE}g`}</span>
+              </span>
+              <span
+                className={cn(
+                  'inline-flex w-fit items-center px-2 py-0.5 text-xs font-medium tabular-nums',
+                  carbStatusBadgeClass[carbStatus],
+                )}
+              >
+                <Figures
+                  text={t('entry.hero.per100gBadge', {
+                    value: formatMacroNumberIn(i18n.language, heroPreview.netCarbsPer100g),
+                  })}
+                />
+              </span>
+            </div>
+          </>
+        : <p className="text-sm text-muted-foreground">{t('entry.macrosUnknown')}</p>}
       </div>
 
-      {/* LAST, and quiet. Reporting a wrong figure is the only thing on this
-          page that sends anything anywhere, so it sits below every ordinary
-          action rather than beside them, and it renders nothing at all on an
-          instance with no account to send from. */}
-      <ReportEstimate
-        userId={userId}
-        logId={log.id}
-        logBatchId={log.logBatchId}
-        entry={{
-          name: log.name,
-          quantityGrams: grams,
-          loggedAt: log.loggedAt,
-          source: log.source,
-          aiEstimated: log.aiEstimated,
-          macros: snapshotMacros,
-        }}
+      <div className={cn(PHONE_BOX_CLASS, 'p-4 md:px-(--card-pad) md:py-4')}>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:gap-x-12 md:gap-y-0">
+          <FactRow label={t('entry.fact.portion')} value={formatPortionFact(log, grams, i18n.language)} />
+          <FactRow label={t('entry.macro.carbs')} value={formatFact(snapshotMacros.carbs, i18n.language, 'g')} />
+          <FactRow label={t('entry.macro.fiber')} value={formatFact(snapshotMacros.fiber, i18n.language, 'g')} />
+          <FactRow label={t('entry.macro.sugars')} value={formatFact(snapshotMacros.sugars, i18n.language, 'g')} />
+          {/* Sugar alcohols (polyols): null for nearly every food, so this
+              row is dropped from the default view rather than showing an
+              empty value on almost every entry (carbs-audit round, item 2).
+              Still shown, with a shopper-recognizable label instead of the
+              jargon "Polyols", on the rare entry that actually reports it. */}
+          {snapshotMacros.polyols !== null && (
+            <FactRow label={t('entry.fact.polyols')} value={formatFact(snapshotMacros.polyols, i18n.language, 'g')} />
+          )}
+          <FactRow label={t('entry.macro.protein')} value={formatFact(snapshotMacros.protein, i18n.language, 'g')} />
+          <FactRow label={t('entry.macro.fat')} value={formatFact(snapshotMacros.fat, i18n.language, 'g')} />
+          {/* Label already says "Calories": no reason to also append the
+              jargon unit "kcal" to the value (defect: rows below repeated
+              the concept in both plain English and jargon). */}
+          <FactRow label={t('entry.macro.kcal')} value={formatFact(snapshotMacros.kcal, i18n.language, '')} />
+        </dl>
+        {/* The net-carbs headline above and this Carbs/Fiber pair are two
+            different numbers with no stated relationship between them
+            (defect): this ties them together instead of leaving a reader
+            to work out carbs minus fiber themselves. It names the formula
+            THIS entry used: an EU-basis entry subtracts no fibre, and the
+            fixed US sentence beside it said the opposite (2026-10-29). */}
+        <p className="mt-2 text-xs text-muted-foreground">{t(netCarbsFormulaKey({ log, basisPer100g }))}</p>
+      </div>
+
+      <div className={cn(PHONE_BOX_CLASS, 'p-4 md:p-(--card-pad)')}>
+        <ProvenanceNote log={log} />
+      </div>
+    </article>
+  );
+
+  return (
+    <PageColumn width="full">
+      <PageSplit
+        phoneOrder="main-first"
+        // Under 1200 px a side column stands on top of the page. Here it holds
+        // what a person does with the entry, so it stands under what the entry is.
+        className="md:max-[75rem]:[&>[data-slot=page-split-aside]]:order-none"
+        main={receipt}
+        aside={
+          <>
+            {siblings.length > 0 && <LoggedTogether siblings={siblings} />}
+
+            {/* A side column is narrower than 360 px, so its buttons fill it. Between
+                the phone and there they stand in one row, each as wide as its words. */}
+            <div className="flex flex-col gap-2 md:order-1 md:flex-row min-[75rem]:flex-col min-[75rem]:gap-3">
+              <Button asChild>
+                <Link to="?edit=1">{t('entry.action.edit')}</Link>
+              </Button>
+              <logAgainFetcher.Form method="post" className="grid">
+                <input type="hidden" name="_intent" value="log-again" />
+                <SubmitButton
+                  variant="outline"
+                  pending={logAgainFetcher.state !== 'idle'}
+                  pendingLabel={t('entry.action.logAgainPending')}
+                >
+                  <BrandIcon name="copy-day" /> {t('entry.action.logAgain')}
+                </SubmitButton>
+              </logAgainFetcher.Form>
+              <Button
+                type="button"
+                variant="ghost"
+                className="text-destructive-ink hover:text-destructive-ink"
+                onClick={handleDeleteClick}
+                disabled={isDeleting}
+              >
+                <BrandIcon name="trash" /> {t('entry.action.delete')}
+              </Button>
+            </div>
+
+            {/* LAST, and quiet. Reporting a wrong figure is the only thing on this
+                page that sends anything anywhere, so it sits below every ordinary
+                action rather than beside them, and it renders nothing at all on an
+                instance with no account to send from. */}
+            <ReportEstimate
+              userId={userId}
+              logId={log.id}
+              logBatchId={log.logBatchId}
+              className="md:order-3"
+              entry={{
+                name: log.name,
+                quantityGrams: grams,
+                loggedAt: log.loggedAt,
+                source: log.source,
+                aiEstimated: log.aiEstimated,
+                macros: snapshotMacros,
+              }}
+            />
+          </>
+        }
       />
-    </div>
+    </PageColumn>
   );
 }
+
+/** A part of the receipt draws its own box on a phone. From `md` the one card around all parts is the box. */
+const PHONE_BOX_CLASS = 'max-md:border max-md:bg-card max-md:text-card-foreground';
 
 /**
  * One fact of the receipt. `py-2` rather than `py-1`: the audit measured these
  * rows at 29 px, the tightest stack in the app, and a label that wraps had no
- * air around it at all. The value never wraps mid-figure.
+ * air around it at all. The value never wraps mid-figure. From `md` the rows
+ * touch and each has 10 px above and below its words, so the hairline stands
+ * in the middle of the space.
  *
  * The facts stand in two columns, so the bottom line is one fact or two: the
  * last one, and the one beside it when it starts that line. Neither draws a rule.
  */
 function FactRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-2 border-b py-2 last:border-b-0 [&:nth-last-child(2):nth-child(odd)]:border-b-0">
+    <div className="flex items-center justify-between gap-2 border-b py-2 last:border-b-0 md:py-2.5 [&:nth-last-child(2):nth-child(odd)]:border-b-0">
       <dt className="min-w-0 break-words text-muted-foreground">{label}</dt>
       <dd className="shrink-0 font-medium whitespace-nowrap font-mono tabular-nums">{value}</dd>
     </div>
@@ -1326,16 +1361,17 @@ export function EditEntry({
   const previewMuted = preview ? formatPreviewMuted({ preview, t, language: i18n.language }) : '';
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <PageColumn width="reading">
       {/* `replace`: saving redirects back to `/diary/entry/:id`, the SAME
           pathname this form is on, so a push would stack a second copy of one
           screen and cost a Back to leave it. */}
-      <Form method="post" replace {...getFormProps(form)} className="space-y-6">
+      <Form method="post" replace {...getFormProps(form)} className="space-y-6 md:space-y-8">
         <input type="hidden" name="_intent" value="save" />
 
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight">{t('entry.edit.title')}</h2>
-          <p className="text-sm text-muted-foreground">{t('entry.edit.subtitle')}</p>
+          {/* From `md` the header above is the page's one title, and this names the form for a screen reader. */}
+          <h2 className="text-2xl font-semibold tracking-tight md:sr-only">{t('entry.edit.title')}</h2>
+          <p className="text-sm text-muted-foreground md:text-base">{t('entry.edit.subtitle')}</p>
         </div>
 
         {/* Portion — the primary control */}
@@ -1367,32 +1403,30 @@ export function EditEntry({
 
             <div className="grid gap-2">
               <Label htmlFor={fields.quantityGrams.id}>{t('entry.edit.grams')}</Label>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 md:max-w-60">
                 <Button
                   type="button"
                   variant="outline"
                   size="icon"
-                  className="h-11 w-11 shrink-0"
                   aria-label={t('entry.edit.decreaseGrams')}
                   onClick={() => setGrams(currentGrams - GRAMS_STEP)}
                 >
-                  <BrandIcon name="minus" className="h-4 w-4" />
+                  <BrandIcon name="minus" />
                 </Button>
                 <Input
                   {...getInputProps(fields.quantityGrams, { type: 'number', step: '0.1' })}
                   inputMode="decimal"
-                  className="h-11 text-center font-mono tabular-nums"
+                  className="text-center tabular-nums"
                   onChange={(event) => setGramsInput(event.target.value)}
                 />
                 <Button
                   type="button"
                   variant="outline"
                   size="icon"
-                  className="h-11 w-11 shrink-0"
                   aria-label={t('entry.edit.increaseGrams')}
                   onClick={() => setGrams(currentGrams + GRAMS_STEP)}
                 >
-                  <BrandIcon name="add" className="h-4 w-4" />
+                  <BrandIcon name="add" />
                 </Button>
               </div>
               <FieldError id={fields.quantityGrams.errorId} errors={fields.quantityGrams.errors} />
@@ -1403,13 +1437,19 @@ export function EditEntry({
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span
                   className={cn(
-                    'inline-flex w-fit items-center px-2 py-0.5 font-label text-xs font-medium',
+                    'inline-flex w-fit items-center px-2 py-0.5 text-xs font-medium tabular-nums',
                     carbStatusBadgeClass[previewCarbStatus],
                   )}
                 >
-                  <Figures text={t('entry.preview.netCarbsBadge', { value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion) })} />
+                  <Figures
+                    text={t('entry.preview.netCarbsBadge', {
+                      value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion),
+                    })}
+                  />
                 </span>
-                {previewMuted && <span className="text-xs text-muted-foreground">{previewMuted}</span>}
+                {previewMuted && (
+                  <span className="text-xs text-muted-foreground tabular-nums md:text-sm">{previewMuted}</span>
+                )}
               </div>
             : <p className="text-xs text-muted-foreground">{t('entry.macrosUnknown')}</p>}
           </CardContent>
@@ -1417,13 +1457,16 @@ export function EditEntry({
 
         {/* Name + meal */}
         <Card>
-          <CardContent className="space-y-4 p-4">
-            <div className="grid gap-2">
+          <CardHeader className="max-md:hidden">
+            <CardTitle>{t('scan.review.foodLabel')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 p-4 md:grid md:grid-cols-[minmax(0,1fr)_14rem] md:gap-4 md:space-y-0 md:p-(--card-pad) md:pt-0">
+            <div className="grid content-start gap-2">
               <Label htmlFor={fields.name.id}>{t('entry.edit.name')}</Label>
               <Input {...getInputProps(fields.name, { type: 'text' })} />
               <FieldError id={fields.name.errorId} errors={fields.name.errors} />
             </div>
-            <div className="grid gap-2">
+            <div className="grid content-start gap-2">
               <Label htmlFor={fields.mealType.id}>{t('entry.edit.meal')}</Label>
               <Select
                 value={mealType || NO_MEAL_VALUE}
@@ -1468,20 +1511,33 @@ export function EditEntry({
           </CardContent>
         </Card>
 
-        {/* Fine-tune per 100g — single-column, full-width, never a grid. */}
-        <Collapsible>
+        {/* Fine-tune per 100 g: one full-width column on a phone. From `md` it is a
+            card with two columns, a field 624 px wide says nothing about "8.4". */}
+        <Collapsible className="md:border md:bg-card">
           <CollapsibleTrigger asChild>
-            <Button type="button" variant="ghost" size="sm" className="gap-1 px-0">
-              <BrandIcon name="chevron-down" className="h-4 w-4" /> <Figures text={t('entry.edit.fineTune')} />
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="group gap-1 px-0 md:h-12 md:w-full md:justify-between md:px-(--card-pad) md:has-[>svg]:px-(--card-pad) md:focus-visible:-outline-offset-2"
+            >
+              <BrandIcon
+                name="chevron-down"
+                className="size-4 group-data-[state=open]:rotate-180 md:order-1 md:size-5"
+              />
+              <Figures text={t('entry.edit.fineTune')} />
             </Button>
           </CollapsibleTrigger>
           {/* forceMount + data-[state=closed]:hidden (scan.tsx's pattern) keeps
               these inputs in the DOM while collapsed, so a portion-only save
               still submits every prefilled per-100g value — collapsed must mean
               "unchanged", never "absent". */}
-          <CollapsibleContent forceMount className="space-y-4 pt-2 data-[state=closed]:hidden">
+          <CollapsibleContent
+            forceMount
+            className="space-y-4 pt-2 data-[state=closed]:hidden md:grid md:grid-cols-2 md:gap-4 md:space-y-0 md:px-(--card-pad) md:pt-3 md:pb-(--card-pad)"
+          >
             {MACRO_FIELD_KEYS.map(([key, labelKey]) => (
-              <div key={key} className="grid gap-2">
+              <div key={key} className="grid content-start gap-2">
                 <Label htmlFor={fields[key].id}>{t(labelKey)}</Label>
                 <Input
                   {...getInputProps(fields[key], { type: 'number', step: '0.1' })}
@@ -1492,22 +1548,28 @@ export function EditEntry({
                 <FieldError id={fields[key].errorId} errors={fields[key].errors} />
               </div>
             ))}
-            <p className="text-xs text-muted-foreground"><Figures text={t('entry.edit.per100gHint')} /></p>
+            <p className="text-xs text-muted-foreground md:col-span-2">
+              <Figures text={t('entry.edit.per100gHint')} />
+            </p>
           </CollapsibleContent>
         </Collapsible>
 
         <FieldError id={form.errorId} errors={form.errors} />
 
-        <div className="flex flex-col gap-2 sm:flex-row-reverse">
-          <SubmitButton pending={isSaving} pendingLabel={t('entry.edit.saving')} className="h-11 w-full sm:flex-1">
+        <div className="flex flex-col gap-2 sm:flex-row-reverse md:flex-row">
+          <SubmitButton
+            pending={isSaving}
+            pendingLabel={t('entry.edit.saving')}
+            className="w-full sm:flex-1 md:w-auto md:flex-none"
+          >
             {t('entry.edit.save')}
           </SubmitButton>
-          <Button asChild variant="outline" className="h-11 w-full sm:flex-1">
+          <Button asChild variant="outline" className="w-full sm:flex-1 md:w-auto md:flex-none">
             <Link to={`/diary/entry/${log.id}`}>{t('entry.edit.cancel')}</Link>
           </Button>
         </div>
       </Form>
-    </div>
+    </PageColumn>
   );
 }
 

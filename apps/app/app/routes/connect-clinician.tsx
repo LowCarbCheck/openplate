@@ -38,6 +38,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
 import { BrandIcon } from '#app/components/brand-icons';
+import { DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
@@ -97,10 +98,10 @@ export default function ConnectClinician() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-md py-16">
-      <Card>
+    <DoorShell className="mx-auto max-w-md py-16">
+      <Card className={DOOR_CARD_CLASS}>
         <CardHeader>
-          <CardTitle>{t('connectClinician.title')}</CardTitle>
+          <CardTitle className={DOOR_TITLE_CLASS}>{t('connectClinician.title')}</CardTitle>
           <CardDescription>{t('connectClinician.description')}</CardDescription>
         </CardHeader>
         {link.status === 'loading' && <LoadingCard />}
@@ -108,14 +109,14 @@ export default function ConnectClinician() {
         {link.status === 'invalid' && <InvalidLinkCard />}
         {link.status === 'ok' && <ConnectSection invite={link.invite} />}
       </Card>
-    </div>
+    </DoorShell>
   );
 }
 
 function LoadingCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
+    <CardContent className="flex flex-col items-center gap-3 py-10 text-center lg:flex-row lg:py-0 lg:text-left">
       <BrandIcon name="loader" className="h-6 w-6 animate-spin text-primary" />
       <p className="text-sm text-muted-foreground">{t('connectClinician.reading')}</p>
     </CardContent>
@@ -133,7 +134,7 @@ function LoadingCard() {
 function QueryStringCard({ parameters }: { parameters: readonly string[] }) {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6">
+    <CardContent className="space-y-4 py-6 lg:py-0">
       <Alert variant="warning">
         <BrandIcon name="shield-question" className="h-4 w-4" />
         <AlertTitle>{t('connectClinician.queryString.title')}</AlertTitle>
@@ -151,7 +152,7 @@ function QueryStringCard({ parameters }: { parameters: readonly string[] }) {
 function InvalidLinkCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6 text-center">
+    <CardContent className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('connectClinician.invalidLink.title')}</p>
       <p className="text-sm text-muted-foreground">{t('connectClinician.invalidLink.body')}</p>
       <BackToSharingLink />
@@ -162,7 +163,7 @@ function InvalidLinkCard() {
 function BackToSharingLink() {
   const { t } = useTranslation();
   return (
-    <div className="text-center">
+    <div className="text-center lg:text-left">
       <Link
         to="/settings/sharing"
         className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -219,7 +220,7 @@ function ConnectSection({ invite }: { invite: ClinicianInvite }) {
   if (phase.status === 'refused' && phase.reason === 'sharing-off') return <SharingOffCard />;
 
   return (
-    <CardContent className="space-y-4 py-6">
+    <CardContent className="space-y-4 py-6 lg:py-0">
       <ClaimedIdentityNotice invite={invite} />
       {phase.status === 'key-changed' && (
         <Alert variant="warning">
@@ -267,7 +268,7 @@ function refusalMessage(
 function ClaimedIdentityNotice({ invite }: { invite: ClinicianInvite }) {
   const { t } = useTranslation();
   return (
-    <div className="space-y-1 border bg-muted/30 p-4">
+    <div className="space-y-1 border bg-muted/30 p-4 md:border-0 md:bg-muted/50">
       <p className="text-sm font-medium">
         {invite.claimedLabel === null ?
           t('connectClinician.claimed.unnamed')
@@ -284,13 +285,13 @@ function ClaimedIdentityNotice({ invite }: { invite: ClinicianInvite }) {
 function GrantedCard({ fingerprintDisplay }: { fingerprintDisplay: string }) {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6">
+    <CardContent className="space-y-4 py-6 lg:py-0">
       <p className="text-sm font-medium">{t('connectClinician.granted.title')}</p>
       {/* Computed by the ceremony from the key bytes this device received —
           never taken from the link, which carries no fingerprint at all. */}
       <p className="font-mono text-lg tracking-widest">{fingerprintDisplay}</p>
       <p className="text-sm text-muted-foreground">{t('connectClinician.granted.body')}</p>
-      <Button asChild className="h-11 w-full">
+      <Button asChild className="w-full">
         <Link to="/settings/sharing">{t('connectClinician.granted.cta')}</Link>
       </Button>
     </CardContent>
@@ -308,7 +309,7 @@ function GrantedCard({ fingerprintDisplay }: { fingerprintDisplay: string }) {
 function SharingOffCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6">
+    <CardContent className="space-y-4 py-6 lg:py-0">
       <p className="text-sm font-medium">{t('connectClinician.sharingOff.title')}</p>
       <p className="text-sm text-muted-foreground">{t('connectClinician.sharingOff.body')}</p>
       <BackToSharingLink />
@@ -320,7 +321,7 @@ function SharingOffCard() {
 function NoSyncCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6 text-center">
+    <CardContent className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('connectClinician.noSync.title')}</p>
       <p className="text-sm text-muted-foreground">{t('connectClinician.noSync.body')}</p>
     </CardContent>
@@ -331,9 +332,9 @@ function NoSyncCard() {
 function SignedOutCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6">
+    <CardContent className="space-y-4 py-6 lg:py-0">
       <p className="text-sm text-muted-foreground">{t('connectClinician.signedOut.body')}</p>
-      <Button asChild variant="outline" className="h-11 w-full">
+      <Button asChild variant="outline" className="w-full">
         <Link to="/settings/account">{t('sharing.needsSessionCta')}</Link>
       </Button>
     </CardContent>

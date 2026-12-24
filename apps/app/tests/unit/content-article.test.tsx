@@ -136,6 +136,30 @@ describe('the article', () => {
   });
 });
 
+function heading(text: string): ContentBlock {
+  return { kind: 'heading', level: 2, children: [{ kind: 'text', text }] };
+}
+
+describe('the list of sections beside a long page', () => {
+  const page = { title: 'A long page', updated: '2026-01-15', language: 'en' };
+
+  it('links each section to the heading that carries its id, and is hidden below lg', () => {
+    const blocks = ['One', 'Two', 'Three', 'Four'].map(heading);
+    const markup = render(createElement(ContentArticle, { ...page, blocks }));
+    assert.match(markup, /<nav aria-label="A long page"[^>]*class="[^"]*\bhidden\b[^"]*\blg:block\b/);
+    for (const id of ['one', 'two', 'three', 'four']) {
+      assert.match(markup, new RegExp(`<h2 [^>]*id="${id}"`), `no heading carries ${id}`);
+      assert.match(markup, new RegExp(`<a href="#${id}"`), `no link goes to ${id}`);
+    }
+  });
+
+  it('CONTROL: a short page draws no list and no ids', () => {
+    const markup = render(createElement(ContentArticle, { ...page, blocks: ['One', 'Two'].map(heading) }));
+    assert.doesNotMatch(markup, /<nav\b/);
+    assert.doesNotMatch(markup, /<h2 [^>]*id=/);
+  });
+});
+
 /** The part of a shipped catalog the subtitle checks read, parsed so a renamed key fails here. */
 const subtitleCatalogSchema = z.looseObject({
   declarations: z.looseObject({

@@ -17,13 +17,16 @@
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
+import { IconTile } from '#app/components/icon-tile';
 import { Link } from '#app/components/link';
+import { PageSplit } from '#app/components/page-frame';
 import { AdherenceGridCard } from '#app/components/trends/adherence-grid-card';
 import { GoalFastingCard } from '#app/components/trends/goal-fasting-card';
 import { GoalStatCard } from '#app/components/trends/goal-stat-card';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent } from '#app/components/ui/card';
 import { isGamificationHidden } from '#app/lib/gamification/surfaces';
+import { MAIN_ON_TOP_CLASS } from '#app/components/main-on-top';
 import { WIDE_CLASS } from '#app/components/trends/insights-grid';
 import type { GamificationVisibility } from '#app/lib/gamification/surfaces';
 import { computeGoalStats } from '#app/lib/goal-stats';
@@ -36,9 +39,10 @@ function GoalInviteCard(): ReactElement {
   const { t } = useTranslation();
   return (
     <Card data-slot="goals-invite">
-      <CardContent className="space-y-3 pt-6">
-        <p className="text-sm text-foreground">{t('trends.goals.invite')}</p>
-        <Button variant="outline" size="sm" asChild>
+      <CardContent className="space-y-3 pt-6 md:flex md:items-center md:gap-4 md:space-y-0">
+        <IconTile name="goals" size="lg" className="max-md:hidden" />
+        <p className="text-sm text-foreground md:min-w-0 md:flex-1 md:text-base">{t('trends.goals.invite')}</p>
+        <Button variant="outline" size="sm" asChild className="md:h-9 md:px-4">
           <Link to="/settings/nutrition">{t('trends.grid.noGoalsCta')}</Link>
         </Button>
       </CardContent>
@@ -67,38 +71,44 @@ export function GoalTabContent({
   const stats = computeGoalStats({ grid, goals });
   const showRuns = !isGamificationHidden(visibility);
 
-  if (stats.length === 0) {
-    return (
-      <>
-        <div className="space-y-6">
-          <GoalInviteCard />
-          <GoalFastingCard share={fastTargets} />
-        </div>
-        <AdherenceGridCard grid={grid} goals={goals} />
-      </>
-    );
-  }
-
   return (
     <>
-      {/* Two columns from 48rem of room: the per-goal records and the fasting
-          card on the left, the 13-week grid on the right. The grid's cells are
-          squares that fill their card, so it stays at one column's width and
-          does not stretch to a 1100 px slab of 80 px squares. */}
+      {/* The records in the main column, the 13-week grid beside them: its cells
+          are squares, so it keeps the side column's width and does not stretch
+          to a 1100 px slab of 80 px squares. */}
       {/* No headline sentence here: `AdherenceGridCard` below already prints
           the same one under its grid, and it was being read twice. */}
-      <div className="space-y-6">
-        <div className="space-y-3">
-          {stats.map((stat) => (
-            <GoalStatCard key={stat.key} stat={stat} showRuns={showRuns} />
-          ))}
-        </div>
-        <GoalFastingCard share={fastTargets} />
+      <div className={WIDE_CLASS}>
+        <PageSplit
+          phoneOrder="main-first"
+          className={MAIN_ON_TOP_CLASS}
+          main={
+            <div className="@container space-y-6 md:space-y-8">
+              {stats.length === 0 ?
+                <GoalInviteCard />
+              : <div className="space-y-3 md:space-y-0">
+                  {/* From `md` one card with a hairline between two goals. */}
+                  {stats.map((stat) => (
+                    <GoalStatCard
+                      key={stat.key}
+                      stat={stat}
+                      showRuns={showRuns}
+                      className="md:[&:not(:first-child)]:border-t-0"
+                    />
+                  ))}
+                </div>
+              }
+              <GoalFastingCard share={fastTargets} />
+            </div>
+          }
+          aside={<AdherenceGridCard grid={grid} goals={goals} />}
+        />
       </div>
-      <AdherenceGridCard grid={grid} goals={goals} />
-      <p data-slot="goals-honesty" className={cn('text-xs text-muted-foreground', WIDE_CLASS)}>
-        {t('trends.goals.honesty')}
-      </p>
+      {stats.length > 0 && (
+        <p data-slot="goals-honesty" className={cn('text-xs text-muted-foreground', WIDE_CLASS)}>
+          {t('trends.goals.honesty')}
+        </p>
+      )}
     </>
   );
 }

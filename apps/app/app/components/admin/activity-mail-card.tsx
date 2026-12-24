@@ -123,7 +123,12 @@ export function ActivityMailCard({
           const daysId = `activity-mail-${kind}-days`;
           const errorId = `${daysId}-error`;
           return (
-            <fieldset key={kind} data-slot="activity-mail-kind" data-kind={kind} className="space-y-3">
+            <fieldset
+              key={kind}
+              data-slot="activity-mail-kind"
+              data-kind={kind}
+              className="space-y-3 md:border-t md:pt-6"
+            >
               <div className="flex items-center justify-between gap-4">
                 <Label htmlFor={switchId} className="font-medium">
                   {t(KIND_KEYS[kind].title)}
@@ -139,54 +144,57 @@ export function ActivityMailCard({
                 {stats === null ? '' : t('admin.activityMail.stats.kind', stats[kind])}
               </p>
 
-              <div className="space-y-1.5">
-                <Label htmlFor={daysId}>{t('admin.activityMail.daysLabel')}</Label>
-                <Input
-                  id={daysId}
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  className="h-11 w-28"
-                  value={draft.days}
-                  aria-invalid={!isDaysValid}
-                  aria-describedby={errorId}
-                  onChange={(event) => change(kind, { days: event.target.value })}
-                />
-                <p
-                  id={errorId}
-                  data-slot="activity-mail-days-error"
-                  className={
-                    isDaysValid ? 'invisible min-h-5 text-sm' : 'min-h-5 text-sm text-red-600 dark:text-red-400'
-                  }
-                >
-                  <Figures text={t('admin.activityMail.daysRange', { min: bounds.min, max: bounds.max })} />
-                </p>
-              </div>
+              {/* From `md` the number and its test share a line. */}
 
-              <div className="space-y-1.5">
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-11"
-                  disabled={testStatus[kind] === 'sending'}
-                  onClick={() => onTest(kind)}
-                >
-                  {t('admin.activityMail.test.button')}
-                </Button>
-                <output data-slot="activity-mail-test-status" className="block min-h-5 text-sm text-muted-foreground">
-                  {statusKey === null ? '' : t(statusKey)}
-                </output>
+              <div className="space-y-3 md:flex md:items-end md:justify-between md:gap-x-6 md:space-y-0">
+                <div className="space-y-1.5">
+                  <Label htmlFor={daysId}>{t('admin.activityMail.daysLabel')}</Label>
+                  <Input
+                    id={daysId}
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    className="w-28"
+                    value={draft.days}
+                    aria-invalid={!isDaysValid}
+                    aria-describedby={errorId}
+                    onChange={(event) => change(kind, { days: event.target.value })}
+                  />
+                  <p
+                    id={errorId}
+                    data-slot="activity-mail-days-error"
+                    className={
+                      isDaysValid ? 'invisible min-h-5 text-sm' : 'min-h-5 text-sm text-red-600 dark:text-red-400'
+                    }
+                  >
+                    <Figures text={t('admin.activityMail.daysRange', { min: bounds.min, max: bounds.max })} />
+                  </p>
+                </div>
+
+                <div className="space-y-1.5 md:text-right">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={testStatus[kind] === 'sending'}
+                    onClick={() => onTest(kind)}
+                  >
+                    {t('admin.activityMail.test.button')}
+                  </Button>
+                  <output data-slot="activity-mail-test-status" className="block min-h-5 text-sm text-muted-foreground">
+                    {statusKey === null ? '' : t(statusKey)}
+                  </output>
+                </div>
               </div>
             </fieldset>
           );
         })}
 
-        <div className="space-y-2">
+        <div className="space-y-2 md:flex md:flex-row-reverse md:items-center md:justify-end md:gap-4 md:space-y-0">
           <output data-slot="activity-mail-save-status" className="block min-h-5 text-sm">
             {state === 'saved' && <span className="font-medium">{t('admin.activityMail.saved')}</span>}
             {failure !== null && <span className="text-red-600 dark:text-red-400">{failure}</span>}
           </output>
-          <Button type="button" className="h-11" disabled={state === 'working'} onClick={save}>
+          <Button type="button" disabled={state === 'working'} onClick={save}>
             {state === 'working' && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
             {state === 'working' ? t('admin.activityMail.saving') : t('admin.activityMail.save')}
           </Button>

@@ -46,9 +46,9 @@ export function UsualSlotFoodsCard({ slot, foods }: { slot: MealType; foods: rea
       <CardContent>
         {foods.length === 0 ?
           <p className="text-sm text-muted-foreground">{t('trends.meals.usual.empty')}</p>
-        : <ol className="space-y-2">
+        : <ol className="space-y-2 md:space-y-0 md:divide-y md:border-t">
             {foods.map((food) => (
-              <li key={food.key} data-slot="usual-slot-food" className="flex items-baseline justify-between gap-3 text-sm">
+              <li key={food.key} data-slot="usual-slot-food" className="flex items-baseline justify-between gap-3 text-sm md:py-3 md:last:pb-0">
                 <span className="min-w-0 truncate">{displayFoodName(food, i18n.language)}</span>
                 <span className="shrink-0 text-xs text-muted-foreground">
                   <Figures text={t('trends.meals.usual.timesLogged', { count: food.logCount })} />

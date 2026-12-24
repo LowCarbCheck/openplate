@@ -8,8 +8,10 @@
  */
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { SIDE_CARD_HEADER_CLASS } from '#app/components/trends/insights-grid';
 import { dateLabelLocale } from '#app/i18n/date-locale';
 import type { SlotShareRow } from '#app/lib/slot-stats';
+import { cn } from '#app/lib/utils';
 
 /**
  * @param rows - `computeSlotShares`'s weekly, kcal-metric rows, oldest first.
@@ -21,7 +23,7 @@ export function SnackShareCard({ rows, hasEnoughWeeks }: { rows: readonly SlotSh
   if (!hasEnoughWeeks) {
     return (
       <Card data-slot="snack-share-card" data-state="sparse">
-        <CardHeader>
+        <CardHeader className={SIDE_CARD_HEADER_CLASS}>
           <CardTitle>{t('trends.meals.snack.title')}</CardTitle>
         </CardHeader>
         <CardContent>
@@ -36,18 +38,18 @@ export function SnackShareCard({ rows, hasEnoughWeeks }: { rows: readonly SlotSh
 
   return (
     <Card data-slot="snack-share-card" data-state="chart">
-      <CardHeader className="space-y-1">
+      <CardHeader className={cn('space-y-1', SIDE_CARD_HEADER_CLASS)}>
         <CardTitle>{t('trends.meals.snack.title')}</CardTitle>
         <CardDescription>{t('trends.meals.snack.description')}</CardDescription>
       </CardHeader>
       <CardContent>
-        <ul className="space-y-1.5">
+        <ul className="space-y-1.5 md:space-y-2.5">
           {rows.map((row) => {
             const share = row.shares?.snack ?? null;
             const dateLabel = t('trends.chart.bar.week', { date: labelOf(row.date) });
             return (
               <li key={row.date} data-slot="snack-share-row" data-date={row.date} className="flex items-center gap-3">
-                <span aria-hidden="true" className="w-24 shrink-0 truncate text-xs font-mono tabular-nums text-muted-foreground">
+                <span aria-hidden="true" className="w-32 shrink-0 text-xs tabular-nums text-muted-foreground">
                   {dateLabel}
                 </span>
                 <span className="sr-only">

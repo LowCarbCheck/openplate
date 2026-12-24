@@ -80,7 +80,7 @@ export function PasswordFields<TForm extends PasswordPairForm>({
           {...getInputProps(passphrase, { type: 'password', ariaDescribedBy: strengthId })}
           autoComplete="new-password"
           onChange={(event) => setTyped(event.target.value)}
-          className="h-11"
+          className="md:max-w-80"
         />
         <p
           id={strengthId}
@@ -107,7 +107,7 @@ export function PasswordFields<TForm extends PasswordPairForm>({
         <Input
           {...getInputProps(confirmPassphrase, { type: 'password' })}
           autoComplete="new-password"
-          className="h-11"
+          className="md:max-w-80"
         />
         <FieldError id={confirmPassphrase.errorId} errors={confirmPassphrase.errors} />
       </div>

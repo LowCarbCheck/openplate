@@ -28,7 +28,9 @@
  * a bare "9/6/2026" under a person is as likely to be read as a joining date.
  * Wide enough, a header row names the columns; below that the row reflows and
  * each value carries its own label instead. Same rule, same shape, as the
- * people list.
+ * people list, and the same switch: the width the LIST is given (`@2xl`), not
+ * the window's. At 768 px the sidebar leaves the list 464 px, and a header that
+ * asked the window drew 544 px of columns there and pushed the page sideways.
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +44,7 @@ import { Badge } from '#app/components/ui/badge';
 import { Button } from '#app/components/ui/button';
 import { activityTotal, orderByRecentActivity, type ActivityByAccount } from '#app/lib/admin/activity-strip';
 import type { AdminAccountView, AdminActivityWindow } from '#app/lib/admin/admin-wire';
+import { SettingsEmpty } from '#app/components/settings/settings-empty';
 
 /** The three windows the control offers. Days, because that is the unit the service counts in. */
 export const ACTIVITY_WINDOW_DAYS: readonly number[] = [7, 30, 90];
@@ -64,8 +67,8 @@ export const ACTIVITY_WINDOW_DAYS: readonly number[] = [7, 30, 90];
 const COLUMN_CLASS = {
   person: 'min-w-0 flex-1 basis-56',
   strip: 'flex max-w-full shrink-0 items-center gap-2',
-  photosRead: 'flex max-w-full shrink-0 flex-wrap items-center gap-x-2 sm:block sm:w-24 sm:text-right',
-  lastSeen: 'flex max-w-full shrink-0 flex-wrap items-center gap-x-2 sm:block sm:w-28 sm:text-right',
+  photosRead: 'flex max-w-full shrink-0 flex-wrap items-center gap-x-2 @2xl:block @2xl:w-24 @2xl:text-right',
+  lastSeen: 'flex max-w-full shrink-0 flex-wrap items-center gap-x-2 @2xl:block @2xl:w-36 @2xl:text-right',
 };
 
 /** Where the whole-instance activity read is. One `kind`, so a spinner and a list can never be on screen together. */
@@ -88,99 +91,116 @@ export function ActivityOverview({ people, state, requestedDays, onRequestDays, 
   const rows = orderByRecentActivity({ people, activity: state.kind === 'ready' ? state.activity : null });
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm text-muted-foreground">{t('admin.activity.windowLabel')}</span>
-        {ACTIVITY_WINDOW_DAYS.map((days) => (
-          <Button
-            key={days}
-            type="button"
-            size="sm"
-            variant={days === requestedDays ? 'picked' : 'outline'}
-            aria-pressed={days === requestedDays}
-            onClick={() => onRequestDays(days)}
-          >
-            <Figures text={t('admin.activity.windowDays', { days })} />
-          </Button>
-        ))}
+    <div className="space-y-3 md:space-y-4">
+      {/* From `md` the days it covers stand at the end of the switch's own line. */}
+      <div className="space-y-3 md:flex md:flex-wrap md:items-center md:justify-between md:gap-x-6 md:gap-y-3 md:space-y-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted-foreground">{t('admin.activity.windowLabel')}</span>
+          {ACTIVITY_WINDOW_DAYS.map((days) => (
+            <Button
+              key={days}
+              type="button"
+              size="sm"
+              variant={days === requestedDays ? 'picked' : 'outline'}
+              aria-pressed={days === requestedDays}
+              onClick={() => onRequestDays(days)}
+            >
+              <Figures text={t('admin.activity.windowDays', { days })} />
+            </Button>
+          ))}
+        </div>
+
+        {state.kind === 'loading' && (
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
+            {t('admin.person.activityLoading')}
+          </p>
+        )}
+
+        {state.kind === 'failed' && (
+          <div className="space-y-2">
+            <p className="text-sm text-muted-foreground">{t('admin.activity.failed')}</p>
+            <Button type="button" variant="outline" size="sm" onClick={onRetry}>
+              {t('admin.person.activityRetry')}
+            </Button>
+          </div>
+        )}
+
+        {state.kind === 'ready' && (
+          <p className="text-sm text-muted-foreground">
+            <Figures
+              text={t('admin.person.activityWindow', {
+                days: state.window.days,
+                from: state.window.fromDay,
+                to: state.window.toDay,
+              })}
+            />
+          </p>
+        )}
       </div>
 
-      {state.kind === 'loading' && (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <BrandIcon name="loader" className="h-4 w-4 animate-spin" />
-          {t('admin.person.activityLoading')}
-        </p>
-      )}
-
-      {state.kind === 'failed' && (
-        <div className="space-y-2">
-          <p className="text-sm text-muted-foreground">{t('admin.activity.failed')}</p>
-          <Button type="button" variant="outline" size="sm" className="h-11" onClick={onRetry}>
-            {t('admin.person.activityRetry')}
-          </Button>
-        </div>
-      )}
-
-      {state.kind === 'ready' && (
-        <p className="text-sm text-muted-foreground">
-          <Figures text={t('admin.person.activityWindow', {
-            days: state.window.days,
-            from: state.window.fromDay,
-            to: state.window.toDay,
-          })} />
-        </p>
-      )}
-
       {people.length === 0 ?
-        <p className="text-sm text-muted-foreground">{t('admin.people.empty')}</p>
-      : <div className="border">
-          <ActivityHeader windowDays={state.kind === 'ready' ? state.window.days : null} />
-          <ul className="divide-y">
-            {rows.map((row) => (
-              <li key={row.account.id}>
-                <Link
-                  to={`/admin/people/${row.account.id}`}
-                  className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:bg-muted/50 focus-visible:bg-muted/50"
-                >
-                  <div className={COLUMN_CLASS.person}>
-                    <p className="flex items-center gap-2 truncate font-medium">
-                      <span className="truncate">{row.account.displayName ?? t('admin.noName')}</span>
-                      {row.account.suspendedAt !== null && (
-                        <Badge variant="destructive" className="shrink-0">
-                          {t('admin.standing.suspended')}
-                        </Badge>
-                      )}
-                    </p>
-                  </div>
-
-                  {row.days !== null && (
-                    <div className={COLUMN_CLASS.strip}>
-                      <InlineLabel><Figures text={t('admin.columns.recentDays', { days: row.days.length })} /></InlineLabel>
-                      <ActivityStrip days={row.days} size="row" />
+        <SettingsEmpty icon="users">{t('admin.people.empty')}</SettingsEmpty>
+      : <div className="@container md:-mx-(--card-pad) md:-mb-(--card-pad)">
+          <div className="border md:border-x-0 md:border-b-0">
+            <ActivityHeader windowDays={state.kind === 'ready' ? state.window.days : null} />
+            <ul className="divide-y">
+              {rows.map((row) => (
+                <li key={row.account.id}>
+                  <Link
+                    to={`/admin/people/${row.account.id}`}
+                    className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 md:px-(--card-pad) @2xl:flex-nowrap transition-colors hover:bg-muted/50 focus-visible:bg-muted/50"
+                  >
+                    <div className={COLUMN_CLASS.person}>
+                      <p className="flex items-center gap-2 truncate font-medium md:text-sm">
+                        <span className="truncate">{row.account.displayName ?? t('admin.noName')}</span>
+                        {row.account.suspendedAt !== null && (
+                          <Badge variant="destructive" className="shrink-0">
+                            {t('admin.standing.suspended')}
+                          </Badge>
+                        )}
+                      </p>
                     </div>
-                  )}
 
-                  {row.days !== null && (
-                    <div className={`${COLUMN_CLASS.photosRead} text-sm font-mono tabular-nums`}>
-                      <InlineLabel>{t('admin.columns.photosRead')}</InlineLabel>
-                      <span>{activityTotal(row.days)}</span>
+                    {row.days !== null && (
+                      <div className={`${COLUMN_CLASS.strip} ${stripWidthClass(row.days.length)}`}>
+                        <InlineLabel>
+                          <Figures text={t('admin.columns.recentDays', { days: row.days.length })} />
+                        </InlineLabel>
+                        <ActivityStrip days={row.days} size="row" />
+                      </div>
+                    )}
+
+                    {row.days !== null && (
+                      <div className={`${COLUMN_CLASS.photosRead} text-sm tabular-nums`}>
+                        <InlineLabel>{t('admin.columns.photosRead')}</InlineLabel>
+                        <span>{activityTotal(row.days)}</span>
+                      </div>
+                    )}
+
+                    <div className={`${COLUMN_CLASS.lastSeen} text-sm tabular-nums`}>
+                      <InlineLabel>{t('admin.columns.lastSeen')}</InlineLabel>
+                      <span className="text-muted-foreground">
+                        <LastSeenValue lastSeenAt={row.account.lastSeenAt} />
+                      </span>
                     </div>
-                  )}
-
-                  <div className={`${COLUMN_CLASS.lastSeen} text-sm font-mono tabular-nums`}>
-                    <InlineLabel>{t('admin.columns.lastSeen')}</InlineLabel>
-                    <span className="text-muted-foreground">
-                      <LastSeenValue lastSeenAt={row.account.lastSeenAt} />
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       }
     </div>
   );
+}
+
+/**
+ * How wide the strip's column is under the header row, so its heading stands over it. A week is one line of squares; a longer
+ * window wraps at 15 squares, or at 30 where the list is wide.
+ */
+function stripWidthClass(days: number): string {
+  return days <= 7 ? '@2xl:w-24' : '@2xl:w-52 @4xl:w-[26.125rem]';
 }
 
 /**
@@ -194,10 +214,12 @@ function ActivityHeader({ windowDays }: { windowDays: number | null }) {
   const { t } = useTranslation();
 
   return (
-    <div className="hidden items-center gap-x-4 border-b px-4 py-2 text-xs font-medium text-muted-foreground sm:flex">
+    <div className="hidden items-center gap-x-4 border-b px-4 py-2 md:px-(--card-pad) text-xs font-medium text-muted-foreground @2xl:flex">
       <span className={COLUMN_CLASS.person}>{t('admin.columns.person')}</span>
       {windowDays !== null && (
-        <span className={COLUMN_CLASS.strip}><Figures text={t('admin.columns.recentDays', { days: windowDays })} /></span>
+        <span className={`${COLUMN_CLASS.strip} ${stripWidthClass(windowDays)}`}>
+          <Figures text={t('admin.columns.recentDays', { days: windowDays })} />
+        </span>
       )}
       {windowDays !== null && <span className={COLUMN_CLASS.photosRead}>{t('admin.columns.photosRead')}</span>}
       <span className={COLUMN_CLASS.lastSeen}>{t('admin.columns.lastSeen')}</span>
@@ -212,5 +234,5 @@ function ActivityHeader({ windowDays }: { windowDays: number | null }) {
  * way and wrap, not the label, which would otherwise break into one word a line.
  */
 function InlineLabel({ children }: { children: ReactNode }) {
-  return <span className="shrink-0 text-xs text-muted-foreground sm:hidden">{children}</span>;
+  return <span className="shrink-0 text-xs text-muted-foreground @2xl:hidden">{children}</span>;
 }

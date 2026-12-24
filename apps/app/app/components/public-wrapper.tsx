@@ -38,15 +38,12 @@ const FOOTER_LINK_CLASS = 'inline-flex min-h-11 items-center transition-colors h
  * regions, so the logo, the page and the footer share a single left edge at
  * every breakpoint.
  *
- * ── `wide` ───────────────────────────────────────────────────────────────
+ * ── One width, on every page ─────────────────────────────────────────────
  *
- * `max-w-3xl` is DESIGN.md §5's page container, and it is right for the app's
- * focused single-column pages and for the legal pages, which are prose. The
- * LANDING page is not prose: it is a hero screenshot, a three-column step row
- * and a two-column feature grid, all of which were being squeezed into a
- * reading measure. `wide` swaps the container to `max-w-5xl` for that one
- * route. Hero COPY still caps itself at a reading measure inside it — a wide
- * container is not permission to set a 1024px-long sentence.
+ * The container is `max-w-5xl` everywhere. It was `max-w-3xl` on every page
+ * but the landing, so the logo jumped 128 px on the way from `/` to
+ * `/terms`. A page of text caps ITSELF at a reading measure at the left of
+ * the container (`ContentArticle`), as a page of the app does in its frame.
  *
  * ── `showDoors` ──────────────────────────────────────────────────────────
  *
@@ -59,20 +56,17 @@ export default function PublicWrapper({
   children,
   showLogo = true,
   showDoors = true,
-  wide = false,
 }: {
   children: React.ReactNode;
   showLogo?: boolean;
   /** `false` on the managed account door only, which draws its doors in the page. See the component doc. */
   showDoors?: boolean;
-  /** The landing route only — see the component doc. */
-  wide?: boolean;
 }) {
   const { t } = useTranslation();
   const { headerOffersSignIn, serverHoldsTheDiary, frontDoorIsTheAccountDoor } = useInstancePolicy();
   const hasLegalPages = useHasLegalPages();
   const projectSiteHref = useProjectSiteUrl('/');
-  const container = cn('container mx-auto w-full px-4', wide ? 'max-w-5xl' : 'max-w-3xl');
+  const container = 'mx-auto w-full max-w-5xl px-4 md:px-6';
 
   return (
     // `overflow-x-clip` rather than `overflow-x-hidden`: it clips a decorative
@@ -155,10 +149,8 @@ export default function PublicWrapper({
                   other (M253/02). `AccountDoor` reads the handshake and draws
                   nothing until it has answered. */}
               {headerOffersSignIn && <AccountDoor />}
-              {/* `md:h-10` keeps the pointer-sized box this corner has always
-                  drawn. The phone height comes from the `sm` size itself now
-                  (44px below `md`), which is what the hand-written `h-10` here
-                  used to be for and was quietly capping at 40.
+              {/* 36 px from `md`, the default size; `sm` gives it the phone's
+                  44 px and its 14 px of text.
 
                   The destination changes WITH the label, the same trade the
                   landing page's mid-page call to action already made: on a
@@ -168,7 +160,7 @@ export default function PublicWrapper({
               {/* `px-3` below `sm`, the size's own padding: with the word gone
                   the managed row still needs 362 px in Spanish at `px-4`, two
                   more than a 360 px phone has. */}
-              <Button asChild variant="outline" size="sm" className="px-3 sm:px-4 md:h-10">
+              <Button asChild variant="outline" size="sm" className="px-3 sm:px-4 md:h-9">
                 <Link to={headerOffersSignIn ? '/sign-in' : '/dashboard'}>
                   {headerOffersSignIn ? t('chrome.signIn') : t('chrome.openTracker')}
                 </Link>
@@ -179,7 +171,7 @@ export default function PublicWrapper({
       </header>
       {/* The page's one landmark for its main content. Every public route gets
           it from here rather than remembering to emit its own. */}
-      <main className={cn(container, 'flex-1 py-12 md:py-16')}>{children}</main>
+      <main className={cn(container, 'flex-1 py-12')}>{children}</main>
       <footer className="border-t bg-background/80 backdrop-blur-sm">
         <div
           className={cn(
@@ -267,13 +259,7 @@ export default function PublicWrapper({
                 real labelled link, and the licence next to it. Both are plain
                 external anchors (not the in-app `Link`) and both stay muted
                 like the rest of this row. */}
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener"
-              title={t('chrome.source')}
-              className={FOOTER_LINK_CLASS}
-            >
+            <a href={REPO_URL} target="_blank" rel="noopener" title={t('chrome.source')} className={FOOTER_LINK_CLASS}>
               {t('chrome.sourceShort')}
             </a>
             <a
@@ -321,10 +307,7 @@ export default function PublicWrapper({
                     apart as a bordered pill so it reads as its own control
                     rather than an eighth word in this row. A plain outline, not
                     a thick left border. */}
-                <Link
-                  to="/widerrufen"
-                  className={cn(FOOTER_LINK_CLASS, 'border border-border px-3 md:min-h-0 md:py-0.5')}
-                >
+                <Link to="/widerrufen" className={cn(FOOTER_LINK_CLASS, 'border border-border px-3 md:min-h-8')}>
                   {t('chrome.withdrawContract')}
                 </Link>
               </>

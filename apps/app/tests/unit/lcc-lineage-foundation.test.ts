@@ -268,14 +268,8 @@ describe('the font roles', () => {
 
   it('lets no rule name a face: every font-family declaration reads a role', () => {
     const families = valuesOf({ css: withoutFontFaces(APP_CSS), property: 'font-family' });
-    // The figure fields and their placeholder, h1 to h3, then th, in the base layer, then `.prose`.
-    assert.deepEqual(families, [
-      'var(--font-mono)',
-      'var(--font-body)',
-      'var(--font-title)',
-      'var(--font-label)',
-      'var(--font-prose)',
-    ]);
+    // h1 to h3, then th, in the base layer, then `.prose`. A number field names none: it is Inter.
+    assert.deepEqual(families, ['var(--font-title)', 'var(--font-label)', 'var(--font-prose)']);
   });
 
   it('declares only the two fallback faces the stacks name, with every metric override, in its @font-face blocks', () => {

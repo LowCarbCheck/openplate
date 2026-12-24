@@ -8,9 +8,10 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router';
 
 import { withI18n } from './trends-i18n-harness';
-import { MacroBreakdown } from '../../app/components/day-summary-details';
+import { MacroBreakdown, WhatYouAte } from '../../app/components/day-summary-details';
 import type { MacroShareBasis } from '../../app/lib/macro-share-basis';
 
 const DAY = { carbs: 100, netCarbs: 80, protein: 100, fat: 100, fiber: 20 };
@@ -23,7 +24,7 @@ function render(basis: MacroShareBasis, grams = DAY): string {
 function cellsOf(html: string): [string, boolean, string][] {
   return [
     ...html.matchAll(
-      /data-slot="macro-share-cell" data-macro="(\w+)" class="([^"]*)">.*?<dd data-slot="macro-share"[^>]*>([^<]*)<\/dd>/g,
+      /data-slot="macro-share-cell" data-macro="(\w+)" class="([^"]*)">.*?<span data-slot="macro-share"[^>]*>([^<]*)<\/span>/g,
     ),
   ].map((match) => [match[1] ?? '', /\binvisible\b/.test(match[2] ?? ''), match[3] ?? '']);
 }
@@ -71,6 +72,14 @@ describe('MacroBreakdown', () => {
     assert.equal(kcalFibre?.[2], gramsFibre?.[2]);
   });
 
+  it('holds the figure of the other basis unseen, so a cell keeps its width when the basis changes', () => {
+    const carbs = /data-macro="carbs".*?<\/div>/.exec(render('kcal'))?.[0] ?? '';
+    assert.match(carbs, /<span aria-hidden="true" class="invisible [^"]*">31%<\/span>/);
+    // Control: the fibre has one figure in all, and says it once.
+    const fibre = /data-macro="fiber".*?<\/div>/.exec(render('kcal'))?.[0] ?? '';
+    assert.equal([...fibre.matchAll(/%/g)].length, 1);
+  });
+
   it('says unknown in all four cells, none invisible, when nothing is logged', () => {
     const none = { carbs: 0, netCarbs: 0, protein: 0, fat: 0, fiber: 0 };
     for (const basis of ['kcal', 'grams'] as const) {
@@ -86,5 +95,33 @@ describe('MacroBreakdown', () => {
   it('reports the basis on the grid, for the browser tier', () => {
     assert.match(render('kcal'), /data-slot="macro-breakdown" data-basis="kcal"/);
     assert.match(render('grams'), /data-slot="macro-breakdown" data-basis="grams"/);
+  });
+});
+
+/** The sentences of a block, in order. */
+function sentencesOf(html: string): string[] {
+  return [...html.matchAll(/<p[^>]*>(.*?)<\/p>/g)].map((match) => (match[1] ?? '').replace(/<[^>]+>/g, ''));
+}
+
+describe('WhatYouAte on a day with nothing logged', () => {
+  const NOTHING = { ...DAY, carbs: 0, netCarbs: 0, protein: 0, fat: 0, fiber: 0 };
+  const summary = { ...NOTHING, polyols: 0, kcal: 0, hasUnknowns: false, hasEstimates: false };
+
+  function renderBlock(isDayEmpty: boolean): string {
+    const block = createElement(WhatYouAte, { summary, caveat: null, kcalLine: null, isDayEmpty });
+    return renderToStaticMarkup(withI18n(createElement(MemoryRouter, null, block)));
+  }
+
+  it('says one sentence, and draws no zeros and no notes about them', () => {
+    const html = renderBlock(true);
+    assert.deepEqual(sentencesOf(html), ['No macros logged yet']);
+    assert.doesNotMatch(html, /data-slot="macro-breakdown"/);
+    assert.doesNotMatch(html, /data-slot="day-summary-insights-link"/);
+  });
+
+  it('draws the figures and the notes on any other day (control)', () => {
+    const html = renderBlock(false);
+    assert.ok(sentencesOf(html).length > 1);
+    assert.match(html, /data-slot="macro-breakdown"/);
   });
 });

@@ -140,6 +140,11 @@
   --radius-2xl: var(--radius);
   --radius-3xl: var(--radius);
 
+  /* THE READING COLUMN (`max-w-reading`): 672 px, or the whole frame while the frame has less than
+     80 px more than that. At 1024 px the cards ended 17 px before the header did, which reads as a
+     mistake and not as a margin. 100% is the frame, so it holds with the sidebar open and as a rail. */
+  --container-reading: max(42rem, min(100%, (47rem - 100%) * 999));
+
   /* THE FONT ROLES (operator decision, 2026-12-23). Two faces, split by what the text is FOR. A
      screen asks for a role, never for a face, so a change of taste is an edit here and not a sweep.
 
@@ -152,13 +157,15 @@
      STRUCTURE is Victor Mono, and nothing else is.
        title: h1 to h3, a card title, the page title in the header. The base layer sets the three
               heading elements; `CardTitle` and the dialog titles ask for it by class.
-       label: a section eyebrow, a table header, a category tag, a step number.
-       mono:  a figure (always with `tabular-nums`), a date in a column, code, a URL, a token.
+       label: a section eyebrow and a table header.
+       mono:  a figure that stands alone with its unit (a hero number, a stat tile, the value column
+              of a row; always with `tabular-nums`), code, a URL, a token.
        brand: the wordmark, and only the wordmark. Exposed as the `font-display` Tailwind utility,
               which the `Wordmark` component owns and sets at the face's lowest weight.
 
-     A sentence that holds a number is READING: its words stay in Inter, and `Figures` sets the number
-     in the mono face. `tests/unit/font-roles.test.ts` holds that line. */
+     ONE LINE, ONE FACE (operator, 2026-12-24). A line that holds words is READING, its digits
+     included: a sentence, a meta line, a chip, a button, a legend, a field. Mono digits inside an
+     Inter sentence read as a font that failed to load. `tests/unit/font-roles.test.ts` holds it. */
   --font-sans: 'Inter Variable', 'Inter Fallback', sans-serif;
   --font-body: 'Inter Variable', 'Inter Fallback', sans-serif;
   --font-prose: 'Inter Variable', 'Inter Fallback', sans-serif;
@@ -310,6 +317,11 @@
        15:1 on both the card and the tinted page; `--muted-foreground` was
        LIGHTENED nowhere, it moved from 46% L neutral to 38% L teal-grey,
        i.e. strictly more contrast than before (~7.6:1 on the card). */
+
+    /* The padding of every card (`ui/card`, `list-row.ts`). One variable, so a
+       side column sets it to 1.25rem once and all the cards in it follow. */
+    --card-pad: 1.5rem;
+
     --background: 192 34% 96%;
     --foreground: 200 18% 8%;
     --card: 192 50% 98.5%;
@@ -511,18 +523,22 @@
   * {
     @apply border-border;
   }
-  /* A field that holds a figure shows it in the mono face, like every other
-     figure (DESIGN.md section 4). Its hint is words, so the hint stays in Inter. */
+  /* A field that holds a figure is Inter like every other field, with digits of
+     one width, so a column of fields lines up and a digit typed moves nothing. */
   input[inputmode='numeric'],
   input[inputmode='decimal'],
   input[type='number'] {
-    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
-  input[inputmode='numeric']::placeholder,
-  input[inputmode='decimal']::placeholder,
-  input[type='number']::placeholder {
-    font-family: var(--font-body);
+  /* No browser arrows in a number field: they are grey, 14 px and in another
+     style than every control here. The arrow keys still count up and down. */
+  input[type='number'] {
+    appearance: textfield;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
   }
   /* A box and a dot to tick, drawn by us. The browser's own are a filled grey
      square in dark, which reads as switched off, and rounded in light. The edge
@@ -685,6 +701,15 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* The same 2 px line every control has (`app/lib/focus-class.ts`), for a
+     link or a summary that names no focus class of its own. Without it the
+     browser drew its own thin ring in the half-strength colour above. A class
+     is in a later layer, so an inset ring still wins. */
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
   /* The page keeps the width of a scrollbar whether or not it draws one.
      Without this, a route change between a page that scrolls and one that
      does not (the admin console's People and Invitations tabs, found on
@@ -762,29 +787,6 @@
 }
 
 @layer components {
-  /*
-   * A figure inside a sentence (`app/components/figures.tsx`), one step heavier
-   * than the words around it. Victor Mono draws thinner strokes than Inter at the
-   * same weight, so at an equal one the numbers of a sentence, the part a person
-   * compares, looked like its faintest part. Every weight of Victor Mono has the
-   * same width, so the step moves nothing. A title or a label is Victor Mono
-   * throughout and keeps one weight.
-   */
-  .figure-inline {
-    font-weight: 500;
-  }
-  :is(.font-medium, strong) .figure-inline {
-    font-weight: 600;
-  }
-  :is(.font-semibold, .font-bold) .figure-inline {
-    font-weight: 700;
-  }
-  .font-normal .figure-inline {
-    font-weight: 500;
-  }
-  :is(h1, h2, h3, th, .font-title, .font-label, .font-mono) .figure-inline {
-    font-weight: inherit;
-  }
   /*
    * The three surfaces that mark a hero, an empty panel and the landing
    * backdrop. All three keep their names and the one-hero rule keeps its

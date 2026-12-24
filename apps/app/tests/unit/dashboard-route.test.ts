@@ -121,13 +121,13 @@ describe('the Wie gestern door on the today card (M217/02)', () => {
     // The row sits under the composer so the photo button, which the composer
     // draws, is at the same height on every day the offer appears (2026-10-11).
     // Above it, the dashed card pushed the camera down by its own height.
-    const composerAt = dashboardSource.indexOf('<IntakeComposer describeTo={ADD_DESCRIBE_PATH} />', hero);
-    const rowAt = dashboardSource.indexOf('<RepeatYesterdayRow offer={repeatYesterday} />', hero);
-    const pantryAt = dashboardSource.indexOf('<ScreenDoor to="/pantry"', hero);
+    const composerAt = dashboardSource.indexOf('<IntakeComposer describeTo={ADD_DESCRIBE_PATH}', hero);
+    const rowAt = dashboardSource.indexOf('<RepeatYesterdayRow offer={repeatYesterday}', hero);
+    const pantryAt = dashboardSource.slice(hero).search(/<ScreenDoor\s+to="\/pantry"/) + hero;
 
     assert.notEqual(rowAt, -1, 'the today card lost its Wie gestern row');
     assert.notEqual(composerAt, -1, 'the today card lost its add actions');
-    assert.notEqual(pantryAt, -1, 'the today card lost its pantry door');
+    assert.notEqual(pantryAt, hero - 1, 'the today card lost its pantry door');
     assert.ok(composerAt < rowAt, 'the row rose above the composer, which moves the photo button');
     assert.ok(rowAt < pantryAt, 'the row sank below the pantry door');
     // The control for the ordering above: all three are real positions in the

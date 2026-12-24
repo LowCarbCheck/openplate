@@ -75,7 +75,7 @@ export function StudyCohortPanel({
         )}
 
         <div className="space-y-2">
-          <Button type="button" variant="outline" className="h-11 w-full" onClick={onExport}>
+          <Button type="button" variant="outline" className="h-11 w-full md:w-auto" onClick={onExport}>
             <BrandIcon name="download" className="mr-2 h-4 w-4" />
             {t('research.console.cohort.export')}
           </Button>

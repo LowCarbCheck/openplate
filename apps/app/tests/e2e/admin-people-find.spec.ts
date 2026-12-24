@@ -23,7 +23,8 @@
  *
  * ALIGNMENT AND ONE LINE (2026-10-11, at 1280 px): the search box and the two
  * menus share one top and one height, their labels share one top, and "Never
- * signed in" is one line tall in the Last sign-in column.
+ * signed in" is one line tall in the Last sign-in column, in English and in
+ * Italian, whose sentence is the longest of the six.
  *
  * THE ROWS MOVE, AND MUST. Narrowing a list is the change the person asked for,
  * so its rows shifting is not a finding, and the browser's own total counts
@@ -42,7 +43,10 @@
  *
  * @area admin
  */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { z } from 'zod';
 
 import {
   EXPIRED_INVITE_EMAIL,
@@ -53,7 +57,7 @@ import {
   routeAdminConsole,
   type AdminConsoleStub,
 } from './admin-console-stub';
-import { completeOnboarding, signInFixtureAccount } from './helpers';
+import { completeOnboarding, signInFixtureAccount, useLanguage } from './helpers';
 import {
   installShiftObserver,
   readShiftEntries,
@@ -70,6 +74,18 @@ const ROW_SELECTOR = 'main a[href^="/admin/people/"]';
 
 /** The box the rows sit in. */
 const LIST_SELECTOR = 'main [data-people-list]';
+
+/** The language whose "Never signed in" is the longest of the six, and does not fit the column on one line. */
+const LONGEST_NEVER_LANGUAGE = 'it';
+
+/** That sentence, from the shipped bundle. */
+const LONGEST_NEVER = z
+  .object({ admin: z.object({ lastSeen: z.object({ never: z.string() }) }) })
+  .parse(
+    JSON.parse(
+      readFileSync(resolve(process.cwd(), `app/i18n/locales/${LONGEST_NEVER_LANGUAGE}/common.json`), 'utf8'),
+    ),
+  ).admin.lastSeen.never;
 
 /** Sub-pixel slack for an edge that sits exactly on another. */
 const EDGE_TOLERANCE_PX = 0.5;
@@ -373,13 +389,14 @@ test('at 1280 px the search box and the two menus share one top and one height, 
   const aligned = await readAll();
   for (const box of aligned.controls) {
     expect(box.top).toBe(aligned.controls[0]?.top);
-    expect(box.height).toBe(44);
+    // The 36 px default of the desktop control scale.
+    expect(box.height).toBe(36);
   }
   for (const box of aligned.labels) expect(box.top).toBe(aligned.labels[0]?.top);
 
-  // CONTROL: a search box at the primitive's old md height (36 px) sits lower, and both readings see it.
+  // CONTROL: a search box under the scale (28 px) sits lower, and both readings see it.
   await page.locator('#admin-people-search').evaluate((node) => {
-    node.style.height = '36px';
+    node.style.height = '28px';
   });
   await settleFrames(page);
   const squeezed = await readAll();
@@ -413,10 +430,19 @@ test('at 1280 px "Never signed in" is one line in the Last sign-in column, and t
   // The sentence is in the accessibility tree whatever is drawn.
   await expect(page.getByRole('link', { name: /Fresh Signup/ })).toContainText('Never signed in');
 
-  // CONTROL: the old long sentence in the same cell wraps to two lines, and the same reading sees it.
-  await cells.first().evaluate((node) => {
-    node.textContent = 'Never signed in';
-  });
+  // The same in the language whose sentence is the longest.
+  await useLanguage(page, LONGEST_NEVER_LANGUAGE);
+  await openPeople(page);
+  await expect(page.locator('html')).toHaveAttribute('lang', LONGEST_NEVER_LANGUAGE);
+  await expect(cells).toHaveCount(2);
+  const shortest = await read();
+  expect(shortest.height, 'the value is one line box tall there too').toBeLessThanOrEqual(shortest.lineHeight + 0.5);
+  await expect(page.getByRole('link', { name: /Fresh Signup/ })).toContainText(LONGEST_NEVER);
+
+  // CONTROL: that sentence drawn in the same cell wraps to two lines, and the same reading sees it.
+  await cells.first().evaluate((node, sentence) => {
+    node.textContent = sentence;
+  }, LONGEST_NEVER);
   await settleFrames(page);
   const long = await read();
   expect(long.height).toBeGreaterThan(long.lineHeight * 1.5);

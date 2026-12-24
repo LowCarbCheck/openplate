@@ -9,7 +9,7 @@
  * `MicronutrientSnapshotBlock`, reads the reference list from the network, so
  * it is not mounted here; the loading card passes the same flag it would.
  *
- * The last group composes the diary's day card the way `DaySummaryCard` in
+ * The last group composes the diary's day card the way `DaySummaryColumn` in
  * `app/routes/diary.tsx` does (that component is not exported): "What you
  * ate", then this block, each under a hairline, inside the same
  * `.surface-brand` card. The verdict chip, the budget rows and the
@@ -22,7 +22,11 @@ import { WhatYouAte } from '#app/components/day-summary-details';
 import { MicronutrientSnapshotCard } from '#app/components/micronutrient-snapshot-card';
 import type { SnapshotScope } from '#app/components/micronutrient-snapshot-card';
 import { Card as AppCard, CardContent } from '#app/components/ui/card';
-import { computeDailyTotals, computeMicronutrientsInWindow, DEFAULT_MIN_COVERAGE_FRACTION } from '#app/lib/local-store/aggregates';
+import {
+  computeDailyTotals,
+  computeMicronutrientsInWindow,
+  DEFAULT_MIN_COVERAGE_FRACTION,
+} from '#app/lib/local-store/aggregates';
 import { buildMicronutrientSnapshot } from '#app/lib/micronutrient-snapshot';
 import type { MicronutrientSnapshot } from '#app/lib/micronutrient-snapshot';
 import { buildNutrientRows } from '#app/lib/nutrient-reference';
@@ -106,7 +110,8 @@ const DAY_CARDS: readonly SnapshotCardDef[] = [
   {
     state: 'nutrients-sodium-over',
     label: 'Sodium above its limit',
-    reach: 'Log a large salty dish from the database search, such as ramen or cured ham, and open that day in the diary.',
+    reach:
+      'Log a large salty dish from the database search, such as ramen or cured ham, and open that day in the diary.',
     scenario: SODIUM_OVER,
   },
   {
@@ -130,7 +135,8 @@ const DAY_CARDS: readonly SnapshotCardDef[] = [
   {
     state: 'nutrients-references-unreachable',
     label: 'Reference amounts unreachable',
-    reach: 'Run an instance with no FOOD_DB_API_KEY, or go offline before the diary opens, on a day with database foods.',
+    reach:
+      'Run an instance with no FOOD_DB_API_KEY, or go offline before the diary opens, on a day with database foods.',
     scenario: REFERENCES_UNREACHABLE,
   },
   {
@@ -142,13 +148,15 @@ const DAY_CARDS: readonly SnapshotCardDef[] = [
   {
     state: 'nutrients-empty-day',
     label: 'Nothing logged',
-    reach: 'Not reachable on the diary: the day card shows only once a day has an entry. /nutrients?day= on an empty day shows the same words.',
+    reach:
+      'Not reachable on the diary: the day card shows only once a day has an entry. /nutrients?day= on an empty day shows the same words.',
     scenario: EMPTY_DAY,
   },
   {
     state: 'nutrients-loading',
     label: 'Loading: the reserved box',
-    reach: 'Open a day with database foods on a slow connection; the block holds this box until the reference amounts arrive.',
+    reach:
+      'Open a day with database foods on a slow connection; the block holds this box until the reference amounts arrive.',
     scenario: THREE_GAPS,
     isLoading: true,
   },
@@ -173,7 +181,7 @@ function SnapshotCardFor({ def }: { def: SnapshotCardDef }): ReactElement {
   );
 }
 
-/** The diary's day card, "What you ate" then the block, composed as `DaySummaryCard` composes them. */
+/** The diary's day card, "What you ate" then the block, composed as `DaySummaryColumn` composes them. */
 function DiaryPanePreview({ scenario }: { scenario: NutrientScenario }): ReactElement {
   const { t } = useTranslation();
   const summary = computeDailyTotals(scenario.logs, NUTRIENT_TODAY).summary ?? EMPTY_DAY_SUMMARY;
@@ -192,7 +200,13 @@ function DiaryPanePreview({ scenario }: { scenario: NutrientScenario }): ReactEl
           />
         </div>
         <div className="border-t pt-4">
-          <MicronutrientSnapshotCard snapshot={snapshotOf(scenario)} to={DAY_LINK} scope={DAY_SCOPE} isLoading={false} fillReserve="none" />
+          <MicronutrientSnapshotCard
+            snapshot={snapshotOf(scenario)}
+            to={DAY_LINK}
+            scope={DAY_SCOPE}
+            isLoading={false}
+            fillReserve="none"
+          />
         </div>
       </CardContent>
     </AppCard>
@@ -232,7 +246,7 @@ export default function NutrientsSection(): ReactElement {
           state="nutrients-diary-pane"
           label="What you ate, then vitamins and minerals"
           reach="Open the diary on a day with database foods. The day card sits under the date bar and the habit strip."
-          note="Composed here: DaySummaryCard is not exported. The verdict chip, the budget rows and the suggestions are left out."
+          note="Composed here: DaySummaryColumn is not exported. The verdict chip, the budget rows and the suggestions are left out."
           span={2}
         >
           <DiaryPanePreview scenario={THREE_GAPS} />

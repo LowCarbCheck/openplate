@@ -38,7 +38,10 @@ export default function AddLayout() {
 
   return (
     <AddMethodBusyProvider value={setIsBusy}>
-      <div data-slot="add-layout" className="grid min-h-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] gap-4">
+      <div
+        data-slot="add-layout"
+        className="grid min-h-full grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] gap-4 md:gap-6"
+      >
         <AddMethodSwitcher isBusy={isBusy} />
         {/* ONE grid item for whatever the screen renders, fragments and
             all, so a screen with two top-level siblings never lands them in

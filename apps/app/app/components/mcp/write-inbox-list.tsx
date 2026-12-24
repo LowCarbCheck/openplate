@@ -42,7 +42,7 @@ function InboxContent({ item }: { item: HostedMcpInboxWireItem }): ReactElement 
       {readable.foods.map((food) => (
         <li key={food.position} className="flex flex-wrap items-baseline gap-x-2">
           <span>{food.name}</span>
-          <span className="font-mono text-[13px] tabular-nums text-muted-foreground">
+          <span className="text-[13px] tabular-nums text-muted-foreground">
             {formatMeasureIn(i18n.language, food.grams, 'g')}
             {food.kcal === null ? '' : ` · ${formatMeasureIn(i18n.language, food.kcal, 'kcal')}`}
           </span>
@@ -75,23 +75,23 @@ export function WriteInboxList({
   const { t, i18n } = useTranslation();
   const timezone = browserTimezone();
   return (
-    <ul className="divide-y divide-border border border-border">
+    <ul className="divide-y divide-border border border-border md:-mx-(--card-pad) md:border-x-0 md:-mt-(--card-pad) md:border-t-0">
       {items.map((item) => {
         const dayKey = readDayKey(item);
         return (
-          <li key={item.id} className="flex items-start gap-3 p-3.5 text-sm">
+          <li key={item.id} className="flex items-start gap-3 p-3.5 text-sm md:px-(--card-pad) md:py-4">
             <IconTile name={KIND_ICONS[item.kind]} />
             <div className="min-w-0 flex-1 space-y-1">
               <p className="font-medium text-foreground">
                 {t(KIND_LABEL_KEYS[item.kind])}
                 {dayKey !== null && (
-                  <span className="ml-2 font-mono text-[13px] font-normal tabular-nums text-muted-foreground">
+                  <span className="ml-2 text-[13px] font-normal tabular-nums text-muted-foreground">
                     {formatDayLabel(dayKey, i18n.language)}
                   </span>
                 )}
               </p>
               <InboxContent item={item} />
-              <p className="font-mono text-xs tabular-nums text-muted-foreground">
+              <p className="text-xs tabular-nums text-muted-foreground">
                 {formatInstant(item.createdAt, { timezone, language: i18n.language })}
               </p>
             </div>
@@ -99,7 +99,7 @@ export function WriteInboxList({
               type="button"
               variant="ghost"
               size="sm"
-              className="-mr-2 h-10 text-muted-foreground"
+              className="-mr-2 h-10 text-muted-foreground md:h-8"
               disabled={isBusy}
               onClick={() => onDismiss(item.id)}
             >

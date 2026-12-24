@@ -21,7 +21,8 @@
  *
  * BOTH ANSWERS, AT 390 AND 320 PX, AND IN GERMAN, the longest language: the
  * notice and the hint wrap to a different number of lines at each, so a box
- * sized for one would move things for another.
+ * sized for one would move things for another. And at 1311 px, where the
+ * button is placed inside the field and leaves the box to the two texts.
  *
  * THE CONTROL is a 40 px block put above the button by hand after the same
  * baseline: both readings must see it, so the zeros above are a page that
@@ -115,6 +116,8 @@ const CASES = [
   { width: 390, language: 'en' },
   { width: 320, language: 'en' },
   { width: 320, language: 'de' },
+  // The wide form, where the button stands inside the field and only the hint and the notice share the cell.
+  { width: 1311, language: 'en' },
 ] as const;
 
 for (const outcome of ['absent', 'connected'] as const) {
@@ -189,9 +192,46 @@ for (const outcome of ['absent', 'connected'] as const) {
       expect(await toggle.evaluate((element) => element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(
         toggleTop + CONTROL_BLOCK_PX,
       );
-      await expect
-        .poll(async () => shiftScoreAfter(await readShiftEntries(page), controlSince))
-        .toBeGreaterThan(0);
+      await expect.poll(async () => shiftScoreAfter(await readShiftEntries(page), controlSince)).toBeGreaterThan(0);
     });
   }
+}
+
+// From `md` the cross that clears the field stands left of the AI button, or at the field's end where there is no
+// button. A search that comes back with the page has a cross from the start, and it jumped 208 px on the answer.
+for (const { width, isHeldBack } of [
+  { width: 1311, isHeldBack: true },
+  // CONTROL: on a phone its place never depends on the answer, so it is there at once and the locator can see it.
+  { width: 390, isHeldBack: false },
+] as const) {
+  test(`the cross of a restored search is never drawn in one place and then in another (${width} px)`, async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width, height: PHONE_HEIGHT });
+    await routeManagedCore(page, accountStub('connected'));
+    await signInManaged(page, server.url);
+    const gate = createGate();
+    const held = { refreshes: 0 };
+    await page.route(`${E2E_CORE_URL}/v1/auth/refresh`, async (route) => {
+      if (route.request().method() !== 'POST') return route.fallback();
+      held.refreshes += 1;
+      await gate.promise;
+      return route.fallback();
+    });
+
+    await page.goto(`${server.url}/add/search?q=cheddar`);
+    await expect(page.locator('input#food-search')).toHaveValue('cheddar');
+    await expect.poll(() => held.refreshes, { message: 'the resume never asked for a refresh' }).toBeGreaterThan(0);
+    const cross = page.locator('main [data-slot="clear-search"]');
+    await expect(outcomeLocator(page, 'connected', 'en')).toBeHidden();
+    await expect(cross).toBeVisible({ visible: !isHeldBack });
+    const placeBefore = await cross.boundingBox();
+
+    gate.open();
+    await expect(outcomeLocator(page, 'connected', 'en')).toBeVisible();
+    await expect(cross).toBeVisible();
+    if (!isHeldBack) expect(await cross.boundingBox(), 'the cross moved on the answer').toEqual(placeBefore);
+    // It works in its place: nothing lies over it.
+    await cross.click();
+    await expect(page.locator('input#food-search')).toHaveValue('');
+  });
 }

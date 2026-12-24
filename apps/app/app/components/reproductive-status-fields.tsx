@@ -169,7 +169,6 @@ export function ReproductiveStatusFields({
           onChange={(event) => onChange({ ...value, pregnancyDueDate: event.target.value })}
           aria-invalid={dueDateField.errors && dueDateField.errors.length > 0 ? true : undefined}
           aria-describedby={dueDateField.errors && dueDateField.errors.length > 0 ? dueDateField.errorId : undefined}
-          className="h-11 sm:h-9"
         />
         <FieldError id={dueDateField.errorId} errors={dueDateField.errors} />
 
@@ -190,7 +189,6 @@ export function ReproductiveStatusFields({
           max={FULL_TERM_WEEKS}
           value={weeksAlong}
           onChange={(event) => handleWeeksAlongChange(event.target.value)}
-          className="h-11 sm:h-9"
         />
       </div>
     );
@@ -214,7 +212,6 @@ export function ReproductiveStatusFields({
               lactationStartDateField.errorId
             : undefined
           }
-          className="h-11 sm:h-9"
         />
         <FieldError id={lactationStartDateField.errorId} errors={lactationStartDateField.errors} />
       </div>

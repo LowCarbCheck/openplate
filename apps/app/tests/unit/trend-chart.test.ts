@@ -30,9 +30,13 @@ function makeLog(overrides: Partial<FoodLogMacroSnapshot> = {}): FoodLogMacroSna
   };
 }
 
+/**
+ * A day's summary. Its total carbs are its net carbs, as for an entry whose fiber
+ * is not part of its carbs, unless a test names both: the axis covers the total.
+ */
 function makeSummary(overrides: Partial<DaySummary> = {}): DaySummary {
   return {
-    carbs: 30,
+    carbs: overrides.netCarbs ?? 25,
     fiber: 5,
     polyols: 0,
     netCarbs: 25,
@@ -465,7 +469,7 @@ describe('buildTrendChart, goalDirection per metric (M239/03)', () => {
 
 describe('buildTrendChart, the total-carbs outline behind net carbs (M239/03)', () => {
   it('draws total carbs above the net-carbs bar, so the fiber is the gap', () => {
-    // A taller day sets the axis at 60, so neither figure below is capped.
+    // A taller day sets the axis at 60.
     const tall = loggedDay('2026-07-12', { summary: makeSummary({ carbs: 60, fiber: 0, netCarbs: 60 }) });
     const day = loggedDay('2026-07-13', { summary: makeSummary({ carbs: 30, fiber: 10, netCarbs: 20 }) });
     const [, bar] = buildTrendChart({ days: [tall, day], metric: 'net-carbs', goalValue: null }).bars;
@@ -474,12 +478,19 @@ describe('buildTrendChart, the total-carbs outline behind net carbs (M239/03)', 
     assert.strictEqual(bar.outlineFraction, 30 / 60);
   });
 
-  it('keeps the axis on net carbs and caps a tall total at the top of the plot', () => {
+  it('makes the axis tall enough for the outline, so its top edge is on the plot', () => {
     const day = loggedDay('2026-07-13', { summary: makeSummary({ carbs: 90, netCarbs: 20 }) });
     const { domainMax, bars } = buildTrendChart({ days: [day], metric: 'net-carbs', goalValue: null });
 
-    assert.strictEqual(domainMax, 20);
-    assert.strictEqual(bars[0].outlineFraction, 1);
+    assert.strictEqual(domainMax, 100);
+    assert.strictEqual(bars[0].outlineFraction, 90 / 100);
+    assert.strictEqual(bars[0].heightFraction, 20 / 100);
+  });
+
+  it('leaves the total out of the axis of every other metric', () => {
+    const day = loggedDay('2026-07-13', { summary: makeSummary({ carbs: 90, netCarbs: 20, protein: 20 }) });
+
+    assert.strictEqual(buildTrendChart({ days: [day], metric: 'protein', goalValue: null }).domainMax, 20);
   });
 
   it('draws no outline for any other metric, or for an unlogged day', () => {

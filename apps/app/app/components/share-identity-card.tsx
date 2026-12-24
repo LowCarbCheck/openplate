@@ -41,7 +41,7 @@ export function ShareIdentityCard({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <BrandIcon name="fingerprint" className="h-5 w-5 text-primary" /> {t('sharing.identity.title')}
+          <BrandIcon name="fingerprint" className="h-5 w-5" /> {t('sharing.identity.title')}
         </CardTitle>
         <CardDescription>{t('sharing.identity.description')}</CardDescription>
       </CardHeader>
@@ -49,8 +49,8 @@ export function ShareIdentityCard({
         {identity === null ?
           <>
             <p className="text-sm text-muted-foreground">{t('sharing.identity.none')}</p>
-            <Button type="button" className="h-11" disabled={isBusy} onClick={onGenerate}>
-              {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
+            <Button type="button" disabled={isBusy} onClick={onGenerate}>
+              {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin md:mr-0" />}
               {t('sharing.identity.generate')}
             </Button>
           </>
@@ -66,7 +66,7 @@ export function ShareIdentityCard({
               <p className="font-label text-xs uppercase tracking-wide text-muted-foreground">
                 {t('sharing.identity.publicKeyLabel')}
               </p>
-              <p className="break-all font-mono text-xs text-muted-foreground">{identity.publicKeyBase64}</p>
+              <p className="break-all font-mono text-xs text-muted-foreground md:text-sm">{identity.publicKeyBase64}</p>
               <p className="text-xs text-muted-foreground">{t('sharing.identity.publicKeyHint')}</p>
             </div>
             <p className="text-xs text-muted-foreground">{t('sharing.identity.recoveryNote')}</p>

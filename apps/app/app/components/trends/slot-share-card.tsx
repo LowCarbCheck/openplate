@@ -79,12 +79,14 @@ function ShareBar({ shares, date }: { shares: SlotShareBucket | null; date: stri
       data-state="split"
       className="flex h-2.5 w-full overflow-hidden bg-muted"
     >
-      {SLOT_SHARE_KEYS.map((key, index) => (
+      {/* The seam is a segment's own left border. An empty segment would be nothing but a seam, and one under 2 px
+          too, and the row would end short of the others: the first is left out, the second is at least 4 px. */}
+      {SLOT_SHARE_KEYS.filter((key) => shares[key] > 0).map((key, index) => (
         <div
           key={key}
           data-slot="slot-share-segment"
           data-meal={key}
-          className={cn(SLOT_SEGMENT_CLASS[key], index > 0 && 'border-l-2 border-card')}
+          className={cn('min-w-1', SLOT_SEGMENT_CLASS[key], index > 0 && 'border-l-2 border-card')}
           style={{ width: `${shares[key]}%` }}
         />
       ))}
@@ -136,9 +138,9 @@ export function SlotShareCard({
           {t(metric === 'kcal' ? 'trends.meals.share.descriptionCalories' : 'trends.meals.share.descriptionNetCarbs')}
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 md:space-y-6">
         <ShareLegend t={t} />
-        <ul className="space-y-1.5">
+        <ul className="space-y-1.5 md:space-y-2.5">
           {rows.map((row) => {
             const dateLabel = isWeekly ? t('trends.chart.bar.week', { date: labelOf(row.date) }) : labelOf(row.date);
             return (
@@ -151,10 +153,14 @@ export function SlotShareCard({
                   <li data-slot="slot-share-row" data-date={row.date} className="flex items-center gap-3">
                     {/* `w-32` and no `truncate`: "Woche vom 14. Sept." needs 121px,
                     and every German row used to read "Woche vom 22..." with the
-                    one thing that tells the rows apart cut off. */}
+                    one thing that tells the rows apart cut off. A single
+                    day is short, and from `md` it leaves its room to the bar. */}
                     <span
                       aria-hidden="true"
-                      className="w-32 shrink-0 break-words text-xs font-mono tabular-nums text-muted-foreground"
+                      className={cn(
+                        'w-32 shrink-0 break-words text-xs tabular-nums text-muted-foreground',
+                        !isWeekly && 'md:w-14',
+                      )}
                     >
                       {dateLabel}
                     </span>

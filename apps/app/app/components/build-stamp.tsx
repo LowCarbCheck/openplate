@@ -50,7 +50,8 @@ export function BuildStamp({
       )}
     >
       {/* Tabular figures: this is a version string, not prose. */}
-      <span className="font-mono tabular-nums">{label}</span>
+      {/* The stamp is code while it stands alone. Beside a word the line takes the word's face. */}
+      <span className={cn('tabular-nums', !hasUpdate && 'font-mono')}>{label}</span>
       {hasUpdate && (
         <span className="inline-flex items-center gap-1 font-medium text-primary">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />

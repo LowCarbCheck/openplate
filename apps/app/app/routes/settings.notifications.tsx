@@ -33,6 +33,7 @@ import { useTranslation } from 'react-i18next';
 import type { Route } from './+types/settings.notifications';
 
 import { InstallAffordanceAction } from '#app/components/install-card';
+import { PageColumn } from '#app/components/page-frame';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { ActivityMailSetting } from '#app/components/settings/activity-mail-setting';
 import { useSyncSession } from '#app/components/sync-status';
@@ -281,7 +282,7 @@ export function CatchUpPreview({ previewLines }: { previewLines: readonly string
   return (
     // `data-slot` so the browser tier can count the previews on screen in any
     // language: there must be exactly one, whichever branch drew it.
-    <div data-slot="catch-up-preview" className="border bg-muted/40 p-3">
+    <div data-slot="catch-up-preview" className="border bg-muted/40 p-3 md:border-0 md:bg-muted/50 md:px-4">
       <p className="text-xs font-medium">{t('settings.notifications.catchUp.preview')}</p>
       {previewLines.length === 0 && (
         <p className="mt-1 text-sm text-muted-foreground">{t('settings.notifications.catchUp.previewEmpty')}</p>
@@ -351,7 +352,7 @@ export function NotificationKinds({
               <Input
                 id="catch-up-time"
                 type="time"
-                className="h-11 w-40 sm:h-9"
+                className="w-40 md:w-32"
                 value={formatRoutineMinute(catchUpMinute)}
                 onChange={(event) => {
                   const minute = parseTimeInput(event.target.value);
@@ -378,7 +379,7 @@ export function NotificationKinds({
         </div>
       </FeatureGate>
 
-      <Button type="button" onClick={onSave} disabled={isSaving} className="h-11 sm:h-9">
+      <Button type="button" onClick={onSave} disabled={isSaving}>
         {t(isSaving ? 'settings.notifications.saving' : 'settings.notifications.save')}
       </Button>
     </div>
@@ -613,10 +614,15 @@ export default function SettingsNotifications() {
      * the states that never got to show it. When the content outgrows the
      * area, `mt-auto` has no free space left and everything behaves as before.
      */
-    <div data-slot="notifications-page" className="mx-auto flex min-h-full max-w-2xl flex-col gap-5">
+    <PageColumn
+      width="reading"
+      data-slot="notifications-page"
+      className="flex min-h-full flex-col gap-5 md:min-h-0 md:gap-8"
+    >
       <SettingsSection
         label={t('settings.notifications.title')}
         description={t('settings.notifications.lead')}
+        repeatsPageTitle
         contentClassName="space-y-6"
       >
         {availability !== null && (
@@ -668,9 +674,12 @@ export default function SettingsNotifications() {
       {/* The promise that closes the page, in every state. `mt-auto` is what
           makes a two-sentence page end at the bottom of the screen rather than
           a third of the way down it. */}
-      <p data-slot="notifications-cap" className="mt-auto pt-2 text-xs text-muted-foreground">
+      <p
+        data-slot="notifications-cap"
+        className="mt-auto pt-2 text-xs text-muted-foreground md:-mt-4 md:pt-0 md:text-sm"
+      >
         {t('settings.notifications.cap')}
       </p>
-    </div>
+    </PageColumn>
   );
 }

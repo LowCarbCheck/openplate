@@ -49,6 +49,7 @@ import {
   parseNutrientSourceFoods,
   pickLightestNutrients,
   resolveReferenceAmount,
+  selectSharedReference,
   NUTRIENT_REFERENCE_BASES,
   NutrientReferenceParseError,
 } from '../../app/lib/nutrient-reference';
@@ -438,6 +439,71 @@ describe('buildNutrientRows', () => {
 
     const magnesium = rows.find((row) => row.key === 'magnesium');
     assert.equal(magnesium?.share, 2);
+  });
+});
+
+describe('selectSharedReference', () => {
+  /** The rows of a man of 36 whose references name these sources. */
+  function rowsWithSources(sources: Partial<Record<NutrientKey, string>>) {
+    const references = NUTRIENT_KEYS.flatMap((key) => {
+      const source = sources[key];
+      const reference = referenceFor(key);
+      return source === undefined || reference.rda === null ?
+          []
+        : [{ ...reference, rda: { ...reference.rda, source } }];
+    });
+    return buildNutrientRows({
+      byNutrient: byNutrient(intake()),
+      loggedDays: 7,
+      references,
+      metrics: metricsFor({ biologicalSex: 'male', birthYear: 1990 }),
+      currentYear: CURRENT_YEAR,
+    });
+  }
+
+  it('states a table once, without the nutrient each of its sources ends in, and leaves out a second document', () => {
+    const shared = selectSharedReference(
+      rowsWithSources({
+        potassium: 'DGE Referenzwerte für die Nährstoffzufuhr, 3. Auflage (2025), Kalium',
+        vitaminB6: 'DGE Referenzwerte für die Nährstoffzufuhr, 3. Auflage (2025), Vitamin B6',
+        sodium: 'DGE Orientierungswert für die Speisesalzzufuhr (6 g Speisesalz als Natrium)',
+      }),
+    );
+
+    assert.equal(shared?.source, 'DGE Referenzwerte für die Nährstoffzufuhr, 3. Auflage (2025)');
+    assert.deepEqual(shared?.segment, { kind: 'sex-age', sex: 'male', band: '31-50' });
+    assert.deepEqual([...(shared?.keys ?? [])].toSorted(), ['potassium', 'vitaminB6']);
+  });
+
+  it('spans the years of one table, and keeps a source that says how its amount was chosen', () => {
+    const shared = selectSharedReference(
+      rowsWithSources({
+        calcium: 'EFSA Dietary Reference Values (2015)',
+        vitaminC: 'EFSA Dietary Reference Values (2013)',
+        zinc: 'EFSA Dietary Reference Values (2014), 600 mg/day phytate level',
+      }),
+    );
+
+    assert.equal(shared?.source, 'EFSA Dietary Reference Values (2013-2015)');
+    assert.deepEqual([...(shared?.keys ?? [])].toSorted(), ['calcium', 'vitaminC']);
+  });
+
+  it('keeps two publishers of one series apart', () => {
+    const shared = selectSharedReference(
+      rowsWithSources({
+        calcium: 'US Dietary Reference Intakes (IOM, 2011)',
+        magnesium: 'US Dietary Reference Intakes (IOM, 1997)',
+        potassium: 'US Dietary Reference Intakes (NASEM, 2019)',
+      }),
+    );
+
+    assert.equal(shared?.source, 'US Dietary Reference Intakes (IOM, 1997-2011)');
+    assert.equal(shared?.keys.has('potassium'), false);
+  });
+
+  it('shares nothing when no two rows have a table in common', () => {
+    assert.equal(selectSharedReference(rowsWithSources({ calcium: 'EFSA Dietary Reference Values (2015)' })), null);
+    assert.equal(selectSharedReference([]), null);
   });
 });
 

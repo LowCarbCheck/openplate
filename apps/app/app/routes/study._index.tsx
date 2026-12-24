@@ -34,8 +34,10 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
+import { DOOR_ACTION_CLASS, DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 import { BrandIcon } from '#app/components/brand-icons';
 
+import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { HealthConsentField } from '#app/components/health-consent-field';
 import { StudyCohortPanel } from '#app/components/study-cohort-panel';
@@ -52,6 +54,7 @@ import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
 import { isConsentRequiredRefusal, isHealthConsentRefusal } from '#app/lib/health-consent/health-consent';
 import { canonicalizeEmail } from '#app/lib/sync/email';
 import { describeErrorForUser } from '#app/lib/sync/error-text';
+import { cn } from '#app/lib/utils';
 import {
   buildExportHeaderLines,
   buildResearchExportStrings,
@@ -78,6 +81,12 @@ export const handle = {
   titleKey: 'research.console.title',
   title: 'Study console',
 };
+
+/** A button of the console: a phone's full width, and from `md` as wide as its words. */
+const STUDY_ACTION_CLASS = 'h-11 w-full md:h-10 md:w-auto';
+
+/** The phone's column. */
+const STUDY_COLUMN_CLASS = 'mx-auto max-w-xl px-4 py-10';
 
 /** Where the console is. `open` is the only state that has a vault behind it. */
 type ConsoleState = { status: 'signed-out' } | { status: 'open'; identity: StudyConsoleIdentity };
@@ -204,11 +213,11 @@ function StudyConsoleBody({ serverUrl }: { serverUrl: string }) {
     }, 'research.console.identity.failed');
   }
 
-  return (
-    <div className="mx-auto max-w-xl space-y-6 px-4 py-10">
+  const intro = (
+    <>
       <header className="space-y-2">
-        <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <BrandIcon name="experiments" className="h-6 w-6 text-primary" /> {t('research.console.title')}
+        <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
+          <BrandIcon name="experiments" className="size-6" /> {t('research.console.title')}
         </h1>
         <p className="text-sm text-muted-foreground">{t('research.console.description')}</p>
         {/* `research.console.separateAccount` used to be repeated here, word for
@@ -225,40 +234,54 @@ function StudyConsoleBody({ serverUrl }: { serverUrl: string }) {
           <AlertDescription>{t('research.console.created.body')}</AlertDescription>
         </Alert>
       )}
+    </>
+  );
 
-      {state.status === 'signed-out' && instanceRead.isSettled && (
-        <SignInCard
-          onSubmit={handleSignIn}
-          isBusy={isBusy}
-          consentVersion={consentVersion}
-          isConsentMessageShown={isConsentMessageShown}
-          onConsentTicked={() => setIsConsentMessageShown(false)}
-        />
-      )}
-
-      {state.status === 'open' && (
-        <>
-          <StudyKeyCard identity={state.identity} onGenerate={handleGenerate} isBusy={isBusy} />
-          <CohortSection onConsentRefused={askForConsentAgain} />
-        </>
-      )}
-    </div>
+  // Signed out it is a door like the others. Open, it is a page of cards with nothing beside it.
+  if (state.status === 'signed-out') {
+    return (
+      <DoorShell className={STUDY_COLUMN_CLASS}>
+        <div className="space-y-6 lg:w-full lg:max-w-88">
+          {intro}
+          {instanceRead.isSettled && (
+            <SignInCard
+              onSubmit={handleSignIn}
+              isBusy={isBusy}
+              consentVersion={consentVersion}
+              isConsentMessageShown={isConsentMessageShown}
+              onConsentTicked={() => setIsConsentMessageShown(false)}
+            />
+          )}
+        </div>
+      </DoorShell>
+    );
+  }
+  return (
+    <main className={cn(STUDY_COLUMN_CLASS, 'space-y-6 md:max-w-3xl md:space-y-8 md:py-16')}>
+      {intro}
+      <StudyKeyCard identity={state.identity} onGenerate={handleGenerate} isBusy={isBusy} />
+      <CohortSection onConsentRefused={askForConsentAgain} />
+    </main>
   );
 }
 
 function NoSyncCard() {
   const { t } = useTranslation();
   return (
-    <div className="mx-auto max-w-xl px-4 py-16">
-      <Card>
+    <DoorShell className="mx-auto max-w-xl px-4 py-16">
+      <Card className={DOOR_CARD_CLASS}>
         <CardHeader>
-          <CardTitle>{t('research.console.noSync.title')}</CardTitle>
+          <CardTitle className={DOOR_TITLE_CLASS}>{t('research.console.noSync.title')}</CardTitle>
+          <CardDescription>{t('research.console.noSync.body')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">{t('research.console.noSync.body')}</p>
+          {/* The one way on, as on `/sign-in` with accounts off. */}
+          <Button asChild variant="outline" className="h-11 md:h-10 md:px-6">
+            <Link to="/welcome">{t('chrome.back')}</Link>
+          </Button>
         </CardContent>
       </Card>
-    </div>
+    </DoorShell>
   );
 }
 
@@ -306,7 +329,7 @@ function SignInCard({
   };
 
   return (
-    <Card>
+    <Card className={cn(DOOR_CARD_CLASS, 'lg:border-t lg:pt-6')}>
       <CardHeader>
         <CardTitle>{t('research.console.signIn.title')}</CardTitle>
         <CardDescription>{t('research.console.separateAccount')}</CardDescription>
@@ -377,27 +400,32 @@ function SignInCard({
               nobody has filled in, and it would stop holding the moment
               somebody seeded a field. The guard that is ABOUT the leak lives
               in `credential-submit-button.tsx`. */}
-          <CredentialSubmitButton className="h-11 w-full" disabled={isBusy || email === '' || passphrase === ''}>
-            {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
-            {t('research.console.signIn.signIn')}
-          </CredentialSubmitButton>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 w-full"
-            disabled={isBusy || inviteToken === '' || passphrase === ''}
-            onClick={() =>
-              onSubmit({
-                email: canonicalizeEmail(email),
-                inviteToken: inviteToken.trim(),
-                passphrase,
-                isNewAccount: true,
-                isConsentTicked,
-              })
-            }
-          >
-            {t('research.console.signIn.create')}
-          </Button>
+          <div className="flex flex-col gap-4 md:gap-3">
+            <CredentialSubmitButton
+              className={DOOR_ACTION_CLASS}
+              disabled={isBusy || email === '' || passphrase === ''}
+            >
+              {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
+              {t('research.console.signIn.signIn')}
+            </CredentialSubmitButton>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 w-full"
+              disabled={isBusy || inviteToken === '' || passphrase === ''}
+              onClick={() =>
+                onSubmit({
+                  email: canonicalizeEmail(email),
+                  inviteToken: inviteToken.trim(),
+                  passphrase,
+                  isNewAccount: true,
+                  isConsentTicked,
+                })
+              }
+            >
+              {t('research.console.signIn.create')}
+            </Button>
+          </div>
         </form>
       </CardContent>
     </Card>
@@ -484,7 +512,7 @@ function CohortSection({ onConsentRefused }: { onConsentRefused: () => void }) {
 
           <Button
             type="button"
-            className="h-11 w-full"
+            className={STUDY_ACTION_CLASS}
             disabled={isPulling || fromDayKey === '' || toDayKey === ''}
             onClick={() => void handlePull()}
           >

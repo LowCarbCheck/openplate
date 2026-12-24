@@ -65,18 +65,30 @@ export const ROW_TRACK_CLASS = {
 } satisfies Record<DayBudgetRowKey, string>;
 
 /**
- * The shared look of the small uppercase tag under a row's label.
- *
- * `text-xs` is the app's smallest readable step. It was `text-[10px]`, which
- * the mobile audit measured at 10 CSS px and called unreadable; the tag also
- * used to sit INSIDE the label cell, where a German or Turkish label pushed it
- * on to a second line and made the row 22 px taller on some days than on
- * others. It has its own cell on the sub-line row now, named rather than left
- * to auto-placement, so a row is the same height whether it carries a tag or
- * not.
+ * The small chip that says where a target came from: "Reference" or
+ * "Calculated". Inter in sentence case, the face of the label it stands beside
+ * (operator, 2026-12-24); it was mono small caps, a second face in the line.
+ * The catalogs hold the words in lower case, for the sentence they also appear
+ * in, so the capital is drawn here.
  */
-const REFERENCE_TAG_CLASS =
-  'col-start-1 row-start-2 min-w-0 font-label text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground';
+const TARGET_TAG_CLASS =
+  'inline-block bg-muted px-1 text-xs leading-tight text-muted-foreground first-letter:uppercase md:px-1.5 md:leading-[18px]';
+
+/**
+ * The chip in the stack of filled rows, on the card's own ground because the
+ * row is already `bg-muted`.
+ *
+ * It has a cell of its own on the sub-line row. Inside the label cell a German
+ * or Turkish label pushed it on to a second line, and the row was 22 px taller
+ * on some days than on others.
+ */
+const REFERENCE_TAG_CLASS = cn(
+  TARGET_TAG_CLASS,
+  'col-start-1 row-start-2 min-w-0 justify-self-start bg-card md:bg-muted',
+);
+
+/** The same footnote where it is a whole request and a link: quiet words, never a chip of two lines. */
+const TARGET_REQUEST_CLASS = 'text-xs leading-tight text-muted-foreground first-letter:uppercase';
 
 /**
  * The tag beside a reference row's label.
@@ -90,14 +102,24 @@ const REFERENCE_TAG_CLASS =
  */
 export function ReferenceTag({ row, className = REFERENCE_TAG_CLASS }: { row: DayBudgetRow; className?: string }) {
   const { t } = useTranslation();
-  if (!row.referenceDateMissing) return <span className={className}>{t('diary.drilldown.referenceTag')}</span>;
+  if (!row.referenceDateMissing) {
+    return (
+      <span data-slot="target-tag" className={className}>
+        {t('diary.drilldown.referenceTag')}
+      </span>
+    );
+  }
 
   const key =
     row.missingReferenceDate === 'birth-date' ?
       'diary.drilldown.referenceTagBirthDateMissing'
     : 'diary.drilldown.referenceTagDateMissing';
   return (
-    <Link to="/settings/life-phase" className={cn(className, 'underline underline-offset-2 hover:text-foreground')}>
+    <Link
+      to="/settings/life-phase"
+      data-slot="target-tag"
+      className={cn(className, 'underline underline-offset-2 hover:text-foreground')}
+    >
       {t(key)}
     </Link>
   );
@@ -153,7 +175,12 @@ function BudgetRow({ row, animated }: { row: DayBudgetRow; animated: AnimatedHea
 
   return (
     <li
-      className={cn(DATA_ROW_CLASS, 'relative grid grid-cols-[minmax(0,1fr)_auto_auto] gap-y-0.5 overflow-hidden p-2')}
+      className={cn(
+        DATA_ROW_CLASS,
+        'relative grid grid-cols-[minmax(0,1fr)_auto_auto] gap-y-0.5 overflow-hidden p-2',
+        // On a desktop card the fill made a stack of boxes in a box: the meter alone closes the row there.
+        'md:grid-cols-[minmax(0,1fr)_auto] md:bg-transparent md:p-0 md:pb-3',
+      )}
       data-slot="budget-row"
       data-metric={row.key}
     >
@@ -167,7 +194,8 @@ function BudgetRow({ row, animated }: { row: DayBudgetRow; animated: AnimatedHea
       <span
         className={cn(
           DATA_ROW_VALUE_CLASS,
-          'col-start-2 row-start-1 flex shrink-0 items-center gap-1.5 text-right leading-tight',
+          // The headline is a phrase ("up to 24.9 g more"), so it is Inter like the label.
+          'col-start-2 row-start-1 flex shrink-0 items-center gap-1.5 text-right font-body leading-tight',
           // Over-goal is amber and only amber: the day describes the food,
           // never the person (DESIGN.md §2b).
           isOver ? 'text-accent-amber'
@@ -185,14 +213,14 @@ function BudgetRow({ row, animated }: { row: DayBudgetRow; animated: AnimatedHea
         metric and the caption states the figures.
       */}
       <span
-        className={cn(DATA_ROW_DOT_CLASS, 'col-start-3 row-span-2 row-start-1 self-center', fillClass)}
+        className={cn(DATA_ROW_DOT_CLASS, 'col-start-3 row-span-2 row-start-1 self-center md:hidden', fillClass)}
         aria-hidden="true"
       />
 
       {row.fraction !== null && (
         <div
           data-slot="budget-track"
-          className={cn('absolute inset-x-0 bottom-0 h-1.5 overflow-hidden', ROW_TRACK_CLASS[row.key])}
+          className={cn('absolute inset-x-0 bottom-0 h-1.5 overflow-hidden md:h-1', ROW_TRACK_CLASS[row.key])}
         >
           <div
             className={cn('h-full motion-safe:transition-[width] motion-safe:duration-500', fillClass)}
@@ -210,13 +238,15 @@ function BudgetRow({ row, animated }: { row: DayBudgetRow; animated: AnimatedHea
         targets page, so there is no one place to send anyone.
       */}
       {row.targetSource === 'derived' && (
-        <span className={REFERENCE_TAG_CLASS}>{t('diary.drilldown.derivedTag')}</span>
+        <span data-slot="target-tag" className={REFERENCE_TAG_CLASS}>
+          {t('diary.drilldown.derivedTag')}
+        </span>
       )}
 
       <span
         data-slot="budget-subline"
         aria-hidden={subline === null ? true : undefined}
-        className="col-start-2 row-start-2 justify-self-end text-right text-xs text-muted-foreground font-mono tabular-nums"
+        className="col-start-2 row-start-2 justify-self-end text-right text-xs text-muted-foreground tabular-nums"
       >
         {subline ?? '\u00a0'}
       </span>
@@ -287,14 +317,24 @@ function LeadViewMeter({ row, heightClass }: { row: DayBudgetRow; heightClass: s
  */
 function InlineTargetTag({ row }: { row: DayBudgetRow }) {
   const { t } = useTranslation();
-  if (row.targetSource === 'default') return <ReferenceTag row={row} className={INLINE_TAG_CLASS} />;
+  if (row.targetSource === 'default')
+    return (
+      <ReferenceTag
+        row={row}
+        className={row.referenceDateMissing ? cn(TARGET_REQUEST_CLASS, 'ms-2 inline-block') : INLINE_TAG_CLASS}
+      />
+    );
   if (row.targetSource === 'derived')
-    return <span className={INLINE_TAG_CLASS}>{t('diary.drilldown.derivedTag')}</span>;
+    return (
+      <span data-slot="target-tag" className={INLINE_TAG_CLASS}>
+        {t('diary.drilldown.derivedTag')}
+      </span>
+    );
   return null;
 }
 
-/** The tag recipe in the quiet list: the reference tag's type, placed after the label rather than under it. */
-const INLINE_TAG_CLASS = 'ms-2 font-label text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground';
+/** The chip after a label in the quiet list. `align-top` with the 1 px keeps the line as tall as a line with no chip. */
+const INLINE_TAG_CLASS = cn(TARGET_TAG_CLASS, 'ms-2 mt-px align-top');
 
 /**
  * The caption under the lead figure.
@@ -313,7 +353,7 @@ function LeadCaption({ row, headline }: { row: DayBudgetRow; headline: string })
       <Link
         to="/settings/nutrition"
         data-slot="budget-lead-no-target"
-        className="inline-flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline"
+        className="inline-flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline md:min-h-5 md:text-sm"
       >
         {t('diary.budget.leadNoTarget')}
       </Link>
@@ -321,14 +361,14 @@ function LeadCaption({ row, headline }: { row: DayBudgetRow; headline: string })
   }
   const isMet = row.tone === 'met';
   return (
-    <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground md:text-sm">
       <span className={cn('inline-flex items-center gap-1', row.tone === 'default' ? undefined : toneTextClass(row))}>
         <Figures text={headline} />
         {isMet && <BrandIcon name="check" className="size-3.5 shrink-0" />}
       </span>
       {row.targetSource === 'default' &&
         (row.referenceDateMissing ?
-          <ReferenceTag row={row} className="text-xs text-muted-foreground" />
+          <ReferenceTag row={row} className={TARGET_REQUEST_CLASS} />
         : <span>{t('diary.budget.referenceTarget')}</span>)}
     </p>
   );
@@ -346,12 +386,21 @@ function LeadCaption({ row, headline }: { row: DayBudgetRow; headline: string })
  */
 function BudgetLead({ row, headline, figure }: { row: DayBudgetRow; headline: string; figure: BudgetFigure }) {
   return (
-    <div data-slot="budget-lead" data-metric={row.key} className="space-y-2 border-b pb-3">
+    <div
+      data-slot="budget-lead"
+      data-metric={row.key}
+      className="space-y-2 border-b pb-3 md:space-y-3 md:pb-4 md:@xl/day:border-b-0 md:@xl/day:pb-0"
+    >
       <div>
-        <p className="text-xs text-muted-foreground">{row.label}</p>
-        <p className={cn('mt-1 text-[2rem] font-semibold leading-tight font-mono tabular-nums', toneTextClass(row))}>
+        <p className="text-xs text-muted-foreground md:text-sm">{row.label}</p>
+        <p
+          className={cn(
+            'mt-1 text-[2rem] font-semibold leading-tight font-mono tabular-nums md:mt-1.5 md:text-[2.5rem] md:leading-none',
+            toneTextClass(row),
+          )}
+        >
           {figure.value}
-          <span className="text-sm font-normal text-muted-foreground"> {figure.suffix}</span>
+          <span className="text-sm font-normal text-muted-foreground md:text-base"> {figure.suffix}</span>
         </p>
       </div>
       <LeadViewMeter row={row} heightClass="h-2" />
@@ -382,7 +431,7 @@ function QuietRow({ row }: { row: DayBudgetRow }) {
     <li
       data-slot="budget-row"
       data-metric={row.key}
-      className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5 py-2 last:pb-0"
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5 py-2 last:pb-0 md:gap-y-2 md:py-2.5 md:@xl/day:first:pt-0"
     >
       <span className="min-w-0 translate-y-px break-words text-sm">
         {row.label}
@@ -452,6 +501,10 @@ function ledgerStatusClass(tone: DayBudgetRow['tone']): string {
  * are rems, the meter takes the rest, and a long German label wraps inside its
  * cell instead of pushing the meter. A row is 36 to 44 px tall.
  *
+ * THE WIDER COLUMNS FOLLOW THE LEDGER'S OWN WIDTH, not the window's: beside a
+ * main column it is 300 px wide on a 1440 px screen, and columns meant for a
+ * wide page left the meter 30 px there.
+ *
  * No status dot: the meter already carries the colour, and a dot beside it said
  * the same thing a second time. A reference or derived target keeps its small
  * tag beside the label, so a figure the person did not set is never mistaken
@@ -465,9 +518,11 @@ function LedgerRow({ row }: { row: DayBudgetRow }) {
     <li
       data-slot="budget-row"
       data-metric={row.key}
-      className="grid min-h-9 grid-cols-[5.5rem_minmax(0,1fr)_5.5rem] items-center gap-x-2.5 border-t px-3 py-1 first:border-t-0 sm:grid-cols-[7.5rem_minmax(0,1fr)_6.5rem] sm:gap-x-3"
+      /* From `md` the outer columns hold "Ballaststoffe" with its chip and "83,5 g verbleibend" on one line, so every
+         row is as tall as the next. The meter pays for it. */
+      className="grid min-h-9 grid-cols-[5.5rem_minmax(0,1fr)_5.5rem] items-center gap-x-2.5 border-t px-3 py-1 first:border-t-0 @sm:grid-cols-[7.5rem_minmax(0,1fr)_6.5rem] @sm:gap-x-3 md:@lg:grid-cols-[10rem_minmax(0,1fr)_7.5rem]"
     >
-      <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 break-words text-sm leading-tight text-muted-foreground">
+      <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 break-words text-sm md:gap-y-1 leading-tight text-muted-foreground">
         {row.label}
         <LedgerTag row={row} />
       </span>
@@ -479,22 +534,22 @@ function LedgerRow({ row }: { row: DayBudgetRow }) {
         </span>
         <span
           data-slot="budget-status"
-          className={cn('inline-flex items-center gap-1 font-body text-xs leading-tight', ledgerStatusClass(status.tone))}
+          className={cn(
+            'inline-flex items-center gap-1 font-body text-xs leading-tight md:whitespace-nowrap',
+            ledgerStatusClass(status.tone),
+          )}
         >
           <Figures text={status.text} />
           {isMet && <BrandIcon name="check" className="size-3 shrink-0" />}
         </span>
       </span>
       {row.targetSource === 'default' && row.referenceDateMissing && (
-        <ReferenceTag row={row} className={cn(LEDGER_TAG_CLASS, 'col-span-3 pt-0.5')} />
+        <ReferenceTag row={row} className={cn(TARGET_REQUEST_CLASS, 'col-span-3 pt-0.5')} />
       )}
       <RowSemantics row={row} />
     </li>
   );
 }
-
-/** The footnote tag's type in the ledger: the reference tag's recipe, set inline after the label. */
-const LEDGER_TAG_CLASS = 'font-label text-xs font-medium leading-tight uppercase tracking-[0.08em] text-muted-foreground';
 
 /**
  * The tag after a ledger label: "reference" for a population figure,
@@ -508,8 +563,17 @@ const LEDGER_TAG_CLASS = 'font-label text-xs font-medium leading-tight uppercase
 function LedgerTag({ row }: { row: DayBudgetRow }) {
   const { t } = useTranslation();
   if (row.targetSource === 'default' && !row.referenceDateMissing)
-    return <span className={LEDGER_TAG_CLASS}>{t('diary.drilldown.referenceTag')}</span>;
-  if (row.targetSource === 'derived') return <span className={LEDGER_TAG_CLASS}>{t('diary.drilldown.derivedTag')}</span>;
+    return (
+      <span data-slot="target-tag" className={TARGET_TAG_CLASS}>
+        {t('diary.drilldown.referenceTag')}
+      </span>
+    );
+  if (row.targetSource === 'derived')
+    return (
+      <span data-slot="target-tag" className={TARGET_TAG_CLASS}>
+        {t('diary.drilldown.derivedTag')}
+      </span>
+    );
   return null;
 }
 
@@ -551,7 +615,7 @@ export function DayBudgetRows({
 }) {
   if (density === 'ledger') {
     return (
-      <ul data-slot="budget-ledger" className="border bg-card">
+      <ul data-slot="budget-ledger" className="@container border bg-card">
         {rows.map((row) => (
           <LedgerRow key={row.key} row={row} />
         ))}
@@ -565,8 +629,14 @@ export function DayBudgetRows({
     // band only (DESIGN.md section 5b): the lead figure stands on it, as the
     // Overview's does, and the paper has faded out where the rows start. A
     // tinted block here read as a second card inside the first.
+    //
+    // Where the diary's card is as wide as the page (a window under 1200 px),
+    // the lead stands at the left and the rows at the right.
     return (
-      <div data-slot="budget-lead-view">
+      <div
+        data-slot="budget-lead-view"
+        className="md:@xl/day:grid md:@xl/day:grid-cols-2 md:@xl/day:items-start md:@xl/day:gap-x-12"
+      >
         <BudgetLead
           row={first}
           headline={headlineFor(first, animatedHeadlines)}
@@ -581,7 +651,7 @@ export function DayBudgetRows({
     );
   }
   return (
-    <ul className="space-y-1">
+    <ul className="space-y-1 md:space-y-4">
       {rows.map((row) => (
         <BudgetRow key={row.key} row={row} animated={animatedHeadlines} />
       ))}

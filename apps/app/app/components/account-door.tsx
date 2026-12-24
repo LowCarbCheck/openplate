@@ -11,7 +11,7 @@ import { cn } from '#app/lib/utils';
 export const SIGN_UP_PATH = '/sign-up';
 
 /** The muted, unfilled look both doors share. Teal carries CTAs (DESIGN.md §1), and this is the secondary one. */
-const DOOR_CLASS = 'h-10 px-3 text-muted-foreground';
+const DOOR_CLASS = 'h-10 px-3 text-muted-foreground md:h-9';
 
 /** Which door the handshake leaves open. `unknown` until it has answered. */
 type Door = 'unknown' | 'invite-only' | 'sign-up';

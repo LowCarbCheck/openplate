@@ -56,7 +56,11 @@ import { formatNumericDate } from '#app/i18n/date-locale';
 export function ScanLoading() {
   const { t } = useTranslation();
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    // From `md` it stands where the page's first line will stand, not in a centre of its own.
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('scan.loading')}
     </output>
   );
@@ -341,9 +345,11 @@ export function ConnectCardView({
             {allowanceDoor.kind === 'ask-admin' && <p>{t('scan.setup.managedMissing.askAdmin')}</p>}
             {allowanceDoor.kind === 'allowance-ended' && (
               <p>
-                <Figures text={t('scan.setup.managedMissing.expired', {
-                  date: formatNumericDate(allowanceDoor.endedAt, i18n.language),
-                })} />
+                <Figures
+                  text={t('scan.setup.managedMissing.expired', {
+                    date: formatNumericDate(allowanceDoor.endedAt, i18n.language),
+                  })}
+                />
               </p>
             )}
           </div>
@@ -365,7 +371,7 @@ export function ConnectCardView({
             answer arrives. */}
         {!isManaged && <InstancePresetConnect onConnected={() => void revalidator.revalidate()} />}
         {sharedPhotoPreviewUrl && (
-          <div className="flex items-center gap-3 border bg-muted/40 p-3">
+          <div className="flex items-center gap-3 bg-muted/50 p-3">
             <img
               src={sharedPhotoPreviewUrl}
               alt={t('scan.setup.sharedPhotoAlt')}
@@ -374,7 +380,7 @@ export function ConnectCardView({
             <p className="text-sm text-muted-foreground">{t('scan.setup.sharedPhotoNote')}</p>
           </div>
         )}
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row md:flex-wrap md:items-center md:gap-x-2 md:gap-y-4 md:[&>[data-slot=oauth-needs-https]]:basis-full">
           {/* Primary CTA: openrouter is the only provider with a one-click OAuth
               connect (`vision/registry.ts`), rendered off that capability,
               never a hardcoded provider check here. Absent on a managed
@@ -382,22 +388,22 @@ export function ConnectCardView({
               offering one reads as "your OpenRouter connection is missing"
               when the real answer is a new invite link. */}
           {!isManaged && supportsOauthPkce('openrouter') && (
-            <OAuthConnectButton className="h-11 w-full sm:flex-1">
+            <OAuthConnectButton className="h-11 w-full sm:flex-1 md:h-10 md:w-auto md:flex-none">
               {t('scan.setup.connectOpenRouter')}
             </OAuthConnectButton>
           )}
-          <Button asChild variant="outline" className="h-11 w-full sm:flex-1">
+          <Button asChild variant="outline" className="h-11 w-full sm:flex-1 md:h-10 md:w-auto md:flex-none">
             <Link to={addHref}>{t('scan.capture.addWithoutPhoto')}</Link>
           </Button>
         </div>
         {!isManaged && (
-          <div className="text-center">
+          <div className="text-center md:text-left">
             {/* `?next=scan` returns the user here once their key is connected.
                 Dropped on a managed instance for the same reason as the OAuth
                 button: there is no key for this user to set up by hand. */}
             <Link
               to="/settings/ai?next=scan"
-              className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              className="text-sm text-muted-foreground underline-offset-4 hover:underline max-md:hover:text-foreground md:text-primary md:underline md:hover:no-underline"
             >
               {t('scan.setup.manualSetup')}
             </Link>

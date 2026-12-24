@@ -329,14 +329,15 @@ describe('the 13-week grid on Overview', () => {
     const banner = positionOf(body, '<ReproductiveStatusPromptBanner', 'the reproductive status banner');
     const grid = positionOf(body, '<StreakGridCard', 'the streak grid card');
     const fast = positionOf(body, '<FastStrip', 'the fast strip');
-    // One column on a phone, two from `sm`: the row is still the same row and
-    // still the last of the four, which is all this position check is about.
-    const glanceRow = positionOf(body, '<div className="grid grid-cols-1 gap-4 sm:grid-cols-2', 'the glance row');
+    // The week and the weight stand in the board after the grid. The board places them, and the phone draws
+    // them in this order, which is all this position check is about.
+    const week = positionOf(body, '<WeekGlanceCard', 'the week tile');
+    const weight = positionOf(body, '<WeightGlanceCard', 'the weight tile');
 
     assert.ok(hero < grid, 'the hero still leads the page');
     assert.ok(banner < grid, 'the status banner stays with the hero, above the grid');
     assert.ok(grid < fast, 'the grid sits above the conditional fast strip');
-    assert.ok(grid < glanceRow, 'the grid sits above the two glance tiles');
+    assert.ok(grid < week && week < weight, 'the grid sits above the two glance tiles');
   });
 
   it('feeds the card the loader-built grid, not a second store read', () => {
@@ -344,7 +345,7 @@ describe('the 13-week grid on Overview', () => {
 
     assert.match(
       body,
-      /<StreakGridCard grid=\{grid\} goals=\{adherenceGoals\} streak=\{streak\} \/>/,
+      /<StreakGridCard\s+grid=\{grid\}\s+goals=\{adherenceGoals\}\s+streak=\{streak\}/,
       'every figure the card draws arrives as a prop from the client loader',
     );
     // Control: the three props are really destructured off `loaderData` here,

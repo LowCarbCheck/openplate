@@ -27,13 +27,14 @@
  *
  * ── Every tab stays on screen, so a narrow bar wraps ─────────────────────
  *
- * Five labels in the body font (Victor Mono, 0.6em a character) need about
- * 470 px in English and 556 px in German as one underlined row. A phone gives
- * the bar 328 to 358 px, and a tablet with the sidebar open gives it about 464.
- * The single row used to run off the right edge there and widen the whole
- * page. A sideways scroller would hide the last tabs and a menu would hide all
- * of them, and a tab nobody can see is the discoverability problem this bar
- * exists to solve. So below {@link WIDE_BAR_MIN_PX} the bar wraps instead.
+ * Five labels in the body font (Inter, `text-sm`, medium) need about 412 px in
+ * English and 502 px in German, the widest, as one underlined row. A phone
+ * gives the bar 328 to 358 px, and a tablet with the sidebar open gives it
+ * about 449. The single row used to run off the right edge there and widen the
+ * whole page. A sideways scroller would hide the last tabs and a menu would
+ * hide all of them, and a tab nobody can see is the discoverability problem
+ * this bar exists to solve. So below {@link WIDE_BAR_MIN_PX} the bar wraps
+ * instead.
  *
  * A wrapped underline row reads as broken: the lit tab's underline floats in
  * the middle of the block, and the bar's own hairline runs under the last row
@@ -99,7 +100,7 @@ export function activeAdminTab(pathname: string): AdminTab {
 /**
  * The narrowest bar that draws the one underlined row: 42rem, Tailwind's
  * `@2xl` container size, which the classes below name. The widest set of
- * labels today is German at about 556 px, so this leaves room for a longer
+ * labels today is German at about 502 px, so this leaves room for a longer
  * translation before the row would have to wrap. The browser tier reads this
  * number to know which form it is measuring.
  */

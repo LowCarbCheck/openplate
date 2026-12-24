@@ -53,11 +53,12 @@ const FLAT_TAB_LABEL_CLASS = 'max-w-full text-[11px]';
 
 /**
  * A lit flat slot: the brand in three places (a top rule, a faint wash, and
- * the text color) so it never depends on hue alone. The More tab lights the
- * same way on the pages it holds.
+ * the icon) so it never depends on hue alone. The label is ink: 11 px in teal
+ * on the wash measured 4.46:1 in light, under the 4.5:1 small text needs. The
+ * More tab lights the same way on the pages it holds.
  */
 const FLAT_TAB_ACTIVE_CLASS =
-  'bg-primary/5 text-primary after:absolute after:inset-x-5 after:top-0 after:h-0.5 after:bg-primary after:content-[""]';
+  'bg-primary/5 text-primary [&>span]:text-foreground after:absolute after:inset-x-5 after:top-0 after:h-0.5 after:bg-primary after:content-[""]';
 
 /** An unlit flat slot. */
 const FLAT_TAB_IDLE_CLASS = 'text-muted-foreground hover:text-foreground';

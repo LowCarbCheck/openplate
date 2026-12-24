@@ -21,6 +21,10 @@
  *  5. one quiet line to openplate.de, in the reader's language, for what
  *     openplate is and what it costs.
  *
+ * FROM `lg` the page is two columns: what this is at the left, the doors at the
+ * right behind one hairline. It had been the phone's column alone in the middle
+ * of the window. The doors start on the line the name starts on.
+ *
  * No screenshots, no "how it works", no newsletter form, no `/dashboard`. The
  * header's two doors step aside here (`showDoors`), so no door is drawn twice.
  *
@@ -89,7 +93,7 @@ function useDoorRead(): DoorRead {
 const DOOR_STACK_CLASS = 'flex w-full flex-col gap-3';
 
 /** Each door's box: the phone tap height, the label centred. */
-const DOOR_CLASS = 'h-11 w-full justify-center';
+const DOOR_CLASS = 'h-11 w-full justify-center md:h-10';
 
 /**
  * The height the small print keeps from the first paint: the offer at its
@@ -106,7 +110,8 @@ const DOOR_CLASS = 'h-11 w-full justify-center';
  * lets them through, and requires a layout-shift total of 0 at 320, 390 and
  * 412 px in all six languages, so a longer translation fails there.
  */
-const SMALL_PRINT_RESERVE = 'min-h-[6.25rem] min-[390px]:min-h-[5.25rem] min-[412px]:min-h-[4.25rem]';
+const SMALL_PRINT_RESERVE =
+  'min-h-[6.25rem] min-[390px]:min-h-[5.25rem] min-[412px]:min-h-[4.25rem] lg:min-h-[5.25rem]';
 
 /**
  * The doors cell. The invite-only pair is always in it, so its box is there
@@ -121,7 +126,7 @@ function Doors({ door, onPasteInviteLink }: { door: Door; onPasteInviteLink: () 
   const { t } = useTranslation();
   const isInviteOnlyShown = door.kind === 'invite-only';
   return (
-    <div data-slot="account-door-doors" className="mt-8 grid w-full [&>*]:col-start-1 [&>*]:row-start-1">
+    <div data-slot="account-door-doors" className="mt-8 grid w-full lg:mt-0 [&>*]:col-start-1 [&>*]:row-start-1">
       <div
         className={cn(DOOR_STACK_CLASS, !isInviteOnlyShown && 'invisible [&_*]:transition-none')}
         inert={!isInviteOnlyShown}
@@ -230,23 +235,31 @@ export function AccountDoorPage(): ReactElement {
 
   return (
     <PublicWrapper showDoors={false}>
-      <div data-slot="account-door-page" className="mx-auto flex w-full max-w-sm flex-col items-center text-center">
+      <div
+        data-slot="account-door-page"
+        className="mx-auto flex w-full max-w-sm flex-col items-center text-center lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-x-16 lg:pt-[14vh] lg:text-left"
+      >
         {/* The one lockup this app draws (the public header, the sidebar,
             `/welcome`): the icon asset and `Wordmark`, never a second recipe.
             `alt=""` because the word beside it says the name. */}
         <span data-slot="account-door-brand" className="flex items-center gap-3">
-          <img src="/icons/icon-192.png?v=2" alt="" className="h-10 w-10" />
-          <Wordmark as="h1" besideMark className="text-4xl" />
+          <img src="/icons/icon-192.png?v=2" alt="" className="size-10 lg:size-14" />
+          <Wordmark as="h1" besideMark className="text-4xl lg:text-6xl" />
         </span>
-        <p data-slot="account-door-lead" className="mt-6 leading-relaxed text-foreground">
+        <p
+          data-slot="account-door-lead"
+          className="mt-6 leading-relaxed text-foreground lg:mt-8 lg:max-w-[30rem] lg:text-lg"
+        >
           {t('landing.hero.taglineManaged')}
         </p>
-        {isPastingLink ?
-          <div data-slot="account-door-paste" className="mt-8 w-full text-left">
-            <PasteInviteLink onCancel={() => setIsPastingLink(false)} />
-          </div>
-        : <Doors door={read.door} onPasteInviteLink={() => setIsPastingLink(true)} />}
-        <SmallPrint read={read} />
+        <div className="w-full lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-stretch lg:border-l lg:pl-16">
+          {isPastingLink ?
+            <div data-slot="account-door-paste" className="mt-8 w-full text-left lg:mt-0">
+              <PasteInviteLink onCancel={() => setIsPastingLink(false)} />
+            </div>
+          : <Doors door={read.door} onPasteInviteLink={() => setIsPastingLink(true)} />}
+          <SmallPrint read={read} />
+        </div>
         <SiteLine />
       </div>
     </PublicWrapper>

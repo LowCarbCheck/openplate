@@ -84,6 +84,8 @@ describe('Coin-Flip Self-Experiments, Printable Summary, and AI Digest (Specs 06
     assert.equal(tally.controlDaysLogged, 5);
     assert.equal(tally.controlDaysDiscomfort, 1);
     assert.match(tally.shareCardLine, /5 of 6 test days, 1 of 6|5 of 6 test days, 1 of 5/);
+    // The line is copied and sent, so the stored mode reads as words.
+    assert.match(tally.shareCardLine, /\(coin flip\)/);
   });
 
   it('builds a descriptive 30-day printable summary with zero lag claims and a clean Copy-for-my-AI digest', () => {

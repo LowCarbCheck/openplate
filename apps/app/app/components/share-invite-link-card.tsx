@@ -63,7 +63,7 @@ export function ShareInviteLinkCard({ identity, accountId }: { identity: ShareId
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <BrandIcon name="qr-code" className="h-5 w-5 text-primary" /> {t('clinicianLink.title')}
+          <BrandIcon name="qr-code" className="h-5 w-5" /> {t('clinicianLink.title')}
         </CardTitle>
         <CardDescription>{t('clinicianLink.description')}</CardDescription>
       </CardHeader>
@@ -84,7 +84,7 @@ export function ShareInviteLinkCard({ identity, accountId }: { identity: ShareId
         </div>
 
         <div className="space-y-2">
-          <p className="break-all border bg-muted/30 p-3 font-mono text-xs">{link}</p>
+          <p className="break-all border bg-muted/30 p-3 font-mono text-xs md:border-0 md:bg-muted/50">{link}</p>
           <CopyLinkButton link={link} />
         </div>
 

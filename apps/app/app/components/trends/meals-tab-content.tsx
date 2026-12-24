@@ -18,6 +18,7 @@
 import { ALL_MEALS } from '#app/lib/trend-chart';
 import type { TrendMetric, TrendSlot } from '#app/lib/trend-chart';
 import { MEAL_TYPES } from '#app/lib/meal-choice';
+import { cn } from '#app/lib/utils';
 import { computeSlotAverages, computeSlotShares, topFoodsForSlot } from '#app/lib/slot-stats';
 import type { DateRange, SlotShareMetric } from '#app/lib/slot-stats';
 import type { LocalFoodLog } from '#app/lib/local-store/schema';
@@ -74,21 +75,23 @@ export function MealsTabContent({
 
   const shareMetric = _shareMetricFor(metric);
   return (
-    <>
-      <div className={WIDE_CLASS}>
-        <SlotAveragesCard slots={MEAL_TYPES} averages={averages} />
-      </div>
-      <div className={PAIR_CLASS}>
+    // From 1200 px of window the snacks stand beside the averages, on the seam a
+    // `PageSplit` has, and the day by day bars get the whole row under both.
+    <div className={cn(WIDE_CLASS, 'grid gap-6 md:gap-8 min-[75rem]:grid-cols-[minmax(0,1fr)_21.25rem]')}>
+      <SlotAveragesCard slots={MEAL_TYPES} averages={averages} />
+      <div className="min-[75rem]:col-span-2 min-[75rem]:row-start-2">
         <SlotShareCard
           rows={computeSlotShares({ logs, range, metric: shareMetric, isWeekly })}
           isWeekly={isWeekly}
           metric={shareMetric}
         />
+      </div>
+      <div className="min-[75rem]:[--card-pad:1.25rem] min-[75rem]:*:h-full">
         <SnackShareCard
           rows={computeSlotShares({ logs, range, metric: 'kcal', isWeekly: true })}
           hasEnoughWeeks={rangeDays >= SNACK_SHARE_MIN_RANGE_DAYS}
         />
       </div>
-    </>
+    </div>
   );
 }

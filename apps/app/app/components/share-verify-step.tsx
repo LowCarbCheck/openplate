@@ -112,6 +112,7 @@ export function ShareVerifyStep({
               inputMode="numeric"
               value={draft.granteeAccountId}
               onChange={(event) => setDraft({ ...draft, granteeAccountId: event.target.value })}
+              className="md:max-w-40"
             />
             <p className="text-xs text-muted-foreground">{t('sharing.grant.accountHint')}</p>
           </div>
@@ -134,13 +135,14 @@ export function ShareVerifyStep({
           id="share-label"
           value={draft.label}
           onChange={(event) => setDraft({ ...draft, label: event.target.value })}
+          className="md:max-w-80"
         />
         <p className="text-xs text-muted-foreground">{t('sharing.grant.labelHint')}</p>
       </div>
 
-      <div className="space-y-2 border border-primary/30 bg-primary/5 p-4">
+      <div className="space-y-2 border border-primary/30 bg-primary/5 p-4 md:border-0 md:bg-muted/50">
         <Label htmlFor="share-typed-fingerprint" className="flex items-center gap-2">
-          <BrandIcon name="key" className="h-4 w-4 text-primary" />
+          <BrandIcon name="key" className="h-4 w-4" />
           {t('sharing.grant.fingerprintLabel')}
         </Label>
         <p className="text-sm text-muted-foreground">{t('sharing.grant.fingerprintHint')}</p>
@@ -151,6 +153,7 @@ export function ShareVerifyStep({
           placeholder={t('sharing.grant.fingerprintPlaceholder')}
           value={draft.typedFingerprint}
           onChange={(event) => setDraft({ ...draft, typedFingerprint: event.target.value })}
+          className="md:max-w-60"
         />
         <p className="text-xs text-muted-foreground">{t('sharing.grant.fingerprintWhy')}</p>
       </div>
@@ -160,8 +163,8 @@ export function ShareVerifyStep({
       {/* The typed value must match the key that actually arrived. There is no
           "share anyway" beside this button, and adding one would be the
           regression prohibition 6 names. */}
-      <Button type="submit" className="h-11 w-full" disabled={!isMatch || isSubmitting}>
-        {isSubmitting && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
+      <Button type="submit" className="w-full md:w-auto" disabled={!isMatch || isSubmitting}>
+        {isSubmitting && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin md:mr-0" />}
         {t('sharing.grant.submit')}
       </Button>
     </form>

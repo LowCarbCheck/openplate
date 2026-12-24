@@ -154,4 +154,11 @@ describe('the stats row', () => {
     assert.ok(markup.includes('Fasts completed'), markup);
     assert.ok(markup.includes('>0</dd>'), markup);
   });
+
+  it('writes no longest fast in hours, the unit every later answer has', () => {
+    assert.ok(renderStats(statsWith(0)).includes('>0 h</dd>'));
+    // CONTROL: a real one is written as it is, minutes and all.
+    const markup = renderStats({ ...statsWith(0), longestMs: 16 * HOUR + 4 * MINUTE });
+    assert.ok(markup.includes('>16 h 4 min</dd>'), markup);
+  });
 });

@@ -35,7 +35,14 @@ import { ShareGrantsPanel } from '#app/components/share-grants-panel';
 import { ShareVerifyStep, type ShareInviteDraft } from '#app/components/share-verify-step';
 import { useSyncSession } from '#app/components/sync-status';
 import { Button } from '#app/components/ui/button';
-import { SETTINGS_INSET_CLASS, SettingsSection } from '#app/components/settings/settings-section';
+import {
+  SETTINGS_INSET_CLASS,
+  SETTINGS_PAD_CLASS,
+  SETTINGS_PART_CLASS,
+  SettingsSection,
+} from '#app/components/settings/settings-section';
+import { SettingsEmpty } from '#app/components/settings/settings-empty';
+import { SettingsSplit } from '#app/components/settings/settings-split';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Switch } from '#app/components/ui/switch';
@@ -106,24 +113,29 @@ export default function SettingsSharing() {
   }, [refresh]);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      <SettingsSection label={t('sharing.title')} description={t('sharing.intro')}>
-        {state.status === 'loading' && <BrandIcon name="loader" className="h-5 w-5 animate-spin" />}
-        {state.status === 'signed-out' && <SignedOutNotice />}
-        {state.status === 'unavailable' && <UnavailableNotice />}
-        {state.status === 'ready' && <GrantsSection grants={state.grants} onChanged={() => void refresh()} />}
-      </SettingsSection>
-
-      {/* The pulse sits on this page because it is the other thing that can
+    <SettingsSplit
+      main={
+        <SettingsSection label={t('sharing.title')} description={t('sharing.intro')} repeatsPageTitle>
+          {state.status === 'loading' && <BrandIcon name="loader" className="h-5 w-5 animate-spin" />}
+          {state.status === 'signed-out' && <SignedOutNotice />}
+          {state.status === 'unavailable' && <UnavailableNotice />}
+          {state.status === 'ready' && <GrantsSection grants={state.grants} onChanged={() => void refresh()} />}
+        </SettingsSection>
+      }
+      aside={
+        <div className="space-y-5 md:space-y-8">
+          {/* The pulse sits on this page because it is the other thing that can
           leave this device, and it is offered only to a device that HAS an
           account: the counts are posted with the account's own token, so there
           is nothing to switch on without one. The route already 404s on an
           instance with no core server, so that half of the condition is the
           loader's. */}
-      {session.account !== null && <PulseCard />}
+          {session.account !== null && <PulseCard />}
 
-      {state.status === 'ready' && <RotationCard onRotated={() => void refresh()} />}
-    </div>
+          {state.status === 'ready' && <RotationCard onRotated={() => void refresh()} />}
+        </div>
+      }
+    />
   );
 }
 
@@ -157,10 +169,10 @@ function PulseCard() {
   // `SettingsSection`: the switch's own `Label` names the setting, and a
   // heading above it would be the same words twice (DESIGN.md 10.7).
   return (
-    <div className={cn(SETTINGS_INSET_CLASS, 'space-y-3 px-4 py-4')}>
+    <div className={cn(SETTINGS_INSET_CLASS, SETTINGS_PAD_CLASS, 'space-y-3')}>
       <div className="flex items-center justify-between gap-4">
         <Label htmlFor="sharing-pulse" className="flex items-center gap-2 text-sm font-medium">
-          <BrandIcon name="activity" className="h-5 w-5 text-primary" />
+          <BrandIcon name="activity" className="h-5 w-5" />
           {t('sharing.pulse.label')}
         </Label>
         <Switch id="sharing-pulse" checked={enabled} onCheckedChange={handleToggle} />
@@ -176,7 +188,7 @@ function SignedOutNotice() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">{t('sharing.needsSession')}</p>
-      <Button asChild variant="outline" className="h-11">
+      <Button asChild variant="outline">
         <Link to="/settings/account">{t('sharing.needsSessionCta')}</Link>
       </Button>
     </div>
@@ -186,7 +198,7 @@ function SignedOutNotice() {
 /** The honest answer for a deployment whose operator has not enabled sharing, which, while it ships dark, is all of them. */
 function UnavailableNotice() {
   const { t } = useTranslation();
-  return <p className="text-sm text-muted-foreground">{t('sharing.unavailable')}</p>;
+  return <SettingsEmpty icon="server-off">{t('sharing.unavailable')}</SettingsEmpty>;
 }
 
 function GrantsSection({ grants, onChanged }: { grants: readonly ShareGrantView[]; onChanged: () => void }) {
@@ -238,7 +250,7 @@ function GrantsSection({ grants, onChanged }: { grants: readonly ShareGrantView[
   return (
     <div className="space-y-6">
       <section className="space-y-3">
-        <h2 className="text-sm font-medium">{t('sharing.grants.title')}</h2>
+        <h2 className="text-sm font-medium md:text-lg">{t('sharing.grants.title')}</h2>
         <ShareGrantsPanel
           grants={grants}
           busyAccountId={revoking}
@@ -246,8 +258,8 @@ function GrantsSection({ grants, onChanged }: { grants: readonly ShareGrantView[
         />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-medium">{t('sharing.grant.title')}</h2>
+      <section className={cn(SETTINGS_PART_CLASS, 'space-y-3 max-md:border-0 max-md:pt-0')}>
+        <h2 className="text-sm font-medium md:text-lg">{t('sharing.grant.title')}</h2>
         <ShareVerifyStep onSubmit={handleGrant} isSubmitting={isGranting} message={message} />
       </section>
     </div>
@@ -326,7 +338,7 @@ function RotationCard({ onRotated }: { onRotated: () => void }) {
       {outcome === null ?
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button type="button" variant="outline" className="h-11">
+            <Button type="button" variant="outline">
               {t('sharing.rotate.open')}
             </Button>
           </AlertDialogTrigger>
@@ -341,7 +353,6 @@ function RotationCard({ onRotated }: { onRotated: () => void }) {
                 id="sharing-rotate-passphrase"
                 type="password"
                 autoComplete="current-password"
-                className="h-11"
                 value={passphrase}
                 onChange={(event) => setPassphrase(event.target.value)}
               />
@@ -351,13 +362,13 @@ function RotationCard({ onRotated }: { onRotated: () => void }) {
             <AlertDialogFooter>
               <AlertDialogCancel disabled={isBusy}>{t('sharing.cancel')}</AlertDialogCancel>
               <Button disabled={isBusy || passphrase === ''} onClick={() => void handleRotate()}>
-                {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
+                {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin md:mr-0" />}
                 {t('sharing.rotate.confirmCta')}
               </Button>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-      : <div className="space-y-2 border border-primary/30 bg-primary/5 p-4">
+      : <div className="space-y-2 border border-primary/30 bg-primary/5 p-4 md:border-0 md:bg-muted/50">
           <p className="text-sm font-medium">{t('sharing.rotate.doneTitle')}</p>
           {/* THE COUNTS, and nothing else (M192). A rotation still mints a
               fresh recovery code, and the card used to print it with a

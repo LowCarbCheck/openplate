@@ -17,6 +17,7 @@
  */
 import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { IconTile } from '#app/components/icon-tile';
 import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
@@ -194,13 +195,11 @@ const CROP_FADE = '[mask-image:linear-gradient(to_bottom,black_84%,transparent_1
  * The ONE frame recipe for every non-hero screenshot on this page.
  *
  * The hero's frame is heavier on purpose (`.surface-brand`, `shadow-2xl`, an
- * inset ring) because it is the page's one hero card. Everything else was
- * `border bg-card shadow-sm`, a neutral hairline that disappeared into the
- * light theme's pale-teal page, so half the product shots on the page had no
- * visible frame at all in the theme most visitors arrive in. One brand-tinted
- * recipe, stated once, used everywhere below the hero.
+ * inset ring) because it is the page's one hero card. Everything else lies flat
+ * on the page. The tint is what a plain hairline lacked: in the light theme it
+ * disappeared into the pale teal ground.
  */
-const SHOT_FRAME = 'border border-primary/25 bg-card p-1 shadow-md shadow-primary/5';
+const SHOT_FRAME = 'border border-primary/25 bg-card p-1';
 
 /**
  * The one rendered shape every "how it works" step shot is drawn into.
@@ -234,7 +233,7 @@ const STEP_SHOT_ASPECT = 'aspect-[39/56]';
  */
 const SECONDARY_ACTION =
   'inline-flex min-h-11 items-center text-base text-foreground/80 underline decoration-primary/30 ' +
-  'underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary md:min-h-0';
+  'underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary md:min-h-0 md:text-sm';
 
 /**
  * The page's recurring SECOND action: "read the source".
@@ -487,7 +486,7 @@ function StepShot({
   cropped?: boolean;
 }): ReactElement {
   return (
-    <div className={cn(SHOT_FRAME, 'mx-auto w-full max-w-[11rem] sm:mx-0 sm:max-w-[15rem]')}>
+    <div className={cn(SHOT_FRAME, 'mx-auto w-full max-w-[11rem] sm:mx-0 sm:max-w-[15rem] md:max-w-none')}>
       <div className={cn('relative overflow-hidden', STEP_SHOT_ASPECT, cropped && CROP_FADE)}>
         <ThemedShot
           srcDark={srcDark}
@@ -594,7 +593,8 @@ function HowStep({
         nothing to align a left edge to.
 
         From `sm` the order flips (picture above copy, as a row of three
-        parallel steps) and the cap goes to the page's one step-shot width.
+        parallel steps) and the cap is wider, until from `md` the shot fills its
+        column and ends where the copy under it may end.
         `mx-0` at that breakpoint is the point of the flip: `mx-auto` there
         floated each shot ~38px away from the left edge of its own caption, so
         three pictures and three captions made six different left edges.
@@ -618,9 +618,7 @@ function HowStep({
         </div>
       : null}
       <div className="order-1 min-w-0 space-y-2 sm:order-2 sm:row-start-2 sm:mt-0 sm:space-y-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center bg-primary/10 text-primary">
-          <BrandIcon name={icon} className="h-5 w-5" />
-        </span>
+        <IconTile name={icon} className="size-10" />
         <h3 className="text-lg font-semibold tracking-tight text-balance">{title}</h3>
         <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
       </div>
@@ -631,15 +629,8 @@ function HowStep({
 /**
  * One card of the feature grid.
  *
- * The icon chip is the SAME recipe as every other chip on this page,
- * `bg-primary/10 text-primary`, and that is a reversal. The previous pass
- * made these six neutral (`bg-muted` + `text-foreground/70`) on the argument
- * that six teal chips would turn the page's one accent into wallpaper. In
- * dark mode that argument held; in light mode `--muted` is a pale teal at 93%
- * lightness sitting on a `bg-card` white, so the chips simply vanished and
- * six of the page's icons had no container at all. One recipe, both themes,
- * everywhere: a 10%-alpha brand tint is quiet enough at six repetitions and
- * is the only version that is visible in both.
+ * The icon stands on the app's own neutral tile (`IconTile`). These were teal
+ * chips, ten of them on one page, beside the two buttons teal is there for.
  *
  * No `foot` slot any more. The source card used to carry a "read the source"
  * link, which put a second GitHub destination three sections above the closing
@@ -648,10 +639,8 @@ function HowStep({
  */
 function FeatureCard({ icon, title, body }: { icon: BrandIconName; title: string; body: string }): ReactElement {
   return (
-    <div className="border bg-card p-5 shadow-sm">
-      <span className="inline-flex h-9 w-9 items-center justify-center bg-primary/10 text-primary">
-        <BrandIcon name={icon} className="h-5 w-5" />
-      </span>
+    <div className="border bg-card p-5 md:p-6">
+      <IconTile name={icon} />
       {/* `text-lg`, one step up from the body it sits on. At `text-base` these
           six titles were the same size as nothing else on the page and only a
           weight apart from their own paragraphs, so the grid read as six
@@ -668,7 +657,7 @@ function FeatureCard({ icon, title, body }: { icon: BrandIconName; title: string
 function GoalPoint({ children }: { children: ReactNode }): ReactElement {
   return (
     <li className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
-      <BrandIcon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+      <BrandIcon name="check" className="mt-0.5 size-4 shrink-0 text-foreground" />
       <span>{children}</span>
     </li>
   );
@@ -678,20 +667,17 @@ function GoalPoint({ children }: { children: ReactNode }): ReactElement {
  * One numbered step of the setup ladder. An ordered list, because the order is
  * the point.
  *
- * The number sits on an OPAQUE `bg-background` disc with the brand tint painted
- * over it, rather than being a single translucent `bg-primary/10` chip. That is
- * what lets `SetupSpine` (below) run a hairline straight down the column
- * without it showing through the middle of each number.
+ * The number sits on an OPAQUE disc. That is what lets the spine (below) run a
+ * hairline straight down the column without it showing through the number.
  */
 function SetupStep({ step, title, body }: { step: number; title: string; body: string }): ReactElement {
   return (
     <li className="flex gap-4">
       <span
         aria-hidden="true"
-        className="relative mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-background"
+        className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border bg-card"
       >
-        <span className="absolute inset-0 rounded-full bg-primary/10" />
-        <span className="relative text-sm font-semibold font-mono tabular-nums text-primary">{step}</span>
+        <span className="font-mono text-sm font-semibold tabular-nums">{step}</span>
       </span>
       <div className="space-y-1.5">
         <h3 className="text-lg font-semibold tracking-tight text-balance">{title}</h3>
@@ -774,15 +760,13 @@ function LadderCard({
     <Card>
       <CardContent
         className={cn(
-          'grid gap-8 p-6 sm:items-center sm:gap-10 sm:p-8',
+          'grid gap-8 p-6 sm:items-center sm:gap-10 sm:p-8 md:gap-12 md:p-12',
           mediaWide ? 'sm:grid-cols-[minmax(0,1fr)_20rem]' : 'sm:grid-cols-[minmax(0,65ch)_minmax(0,1fr)]',
         )}
       >
         <div className="min-w-0 max-w-[65ch] space-y-4">
-          <span className="inline-flex h-10 w-10 items-center justify-center bg-primary/10 text-primary">
-            <BrandIcon name={icon} className="h-5 w-5" />
-          </span>
-          <h2 className="text-2xl font-bold tracking-tight text-balance sm:text-[28px]">{title}</h2>
+          <IconTile name={icon} className="size-10" />
+          <h2 className="text-2xl font-semibold tracking-tight text-balance">{title}</h2>
           {children}
         </div>
         {media}
@@ -793,7 +777,10 @@ function LadderCard({
 
 /** The classes of the hero's one filled button. See the comments where the hero draws it. */
 const HERO_PRIMARY_CLASS =
-  'h-auto min-h-12 max-w-full whitespace-normal px-7 py-2 text-center text-base shadow-lg shadow-primary/20 md:h-auto';
+  'h-auto min-h-12 max-w-full whitespace-normal px-7 py-2 text-center text-base md:h-auto md:min-h-10 md:px-6 md:text-sm';
+
+/** The heading of a section. */
+const SECTION_TITLE_CLASS = 'mt-2 text-3xl font-semibold tracking-tight text-balance';
 
 /** The hero's row of one button and one quieter link. */
 const HERO_ROW_CLASS = 'flex w-full flex-wrap items-center justify-center gap-4';
@@ -835,7 +822,7 @@ const HERO_ROW_CLASS = 'flex w-full flex-wrap items-center justify-center gap-4'
  *
  * ── Rhythm (this pass) ───────────────────────────────────────────────────
  *
- * Sections are `py-12 sm:py-16`, and the hero has no minimum height at all.
+ * Sections are `py-12 sm:py-16 md:py-12`, and the hero has no minimum height at all.
  * It used to be `min-h-[70vh]` with the copy and a card centred inside it,
  * which on a laptop produced a screen and a half of teal-black nothing before
  * the first word of substance. What fills a hero is the product, not padding.
@@ -845,7 +832,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
   const shot = useLandingShot();
 
   return (
-    <PublicWrapper wide>
+    <PublicWrapper>
       {/* `overflow-x-clip`, not just `overflow-hidden`: the decorative glyph
           below is a fixed 22rem wide and centred, so on a 320 to 390 px viewport it
           hangs ~20px past each edge. Unclipped, that extra width became a real
@@ -1008,11 +995,9 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
           plus a hairline of air. This section is the only current anchor
           target, but a heading is a link target the moment someone copies its
           URL, so the whole page carries it. */}
-      <section id="how" className="scroll-mt-20 py-12 sm:py-16">
+      <section id="how" className="scroll-mt-20 py-12 sm:py-16 md:py-12">
         <SectionEyebrow>{t('landing.how.eyebrow')}</SectionEyebrow>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-          {t('landing.how.title')}
-        </h2>
+        <h2 className={SECTION_TITLE_CLASS}>{t('landing.how.title')}</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">{t('landing.how.subtitle')}</p>
         {/* `gap-14` below `sm`, `gap-6` from `sm`. The wide mobile gap is not
             breathing room, it is the grouping cue: each shot is `mt-4` under
@@ -1084,11 +1069,9 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
           you do first. Their eyebrows and subtitles now say which is which,
           in both locales, that is the fix, rather than deleting one of
           them. */}
-      <section className="scroll-mt-20 py-12 sm:py-16">
+      <section className="scroll-mt-20 py-12 sm:py-16 md:py-12">
         <SectionEyebrow>{t('landing.setup.eyebrow')}</SectionEyebrow>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-          {t('landing.setup.title')}
-        </h2>
+        <h2 className={SECTION_TITLE_CLASS}>{t('landing.setup.title')}</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">{t('landing.setup.subtitle')}</p>
         {/* `sm:items-start`, and the shot's top now sits on the `<ol>`'s top.
             The previous pass centred the two columns against each other, which
@@ -1108,7 +1091,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
                 first and last. `aria-hidden`: the ordered list is the
                 semantics; this is a drawing of them. */}
             <div className="relative">
-              <div aria-hidden="true" className="absolute bottom-4 left-4 top-4 border-l border-primary/15" />
+              <div aria-hidden="true" className="absolute bottom-4 left-4 top-4 border-l" />
               <ol className="relative space-y-6">
                 <SetupStep
                   step={1}
@@ -1154,11 +1137,9 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
           ("our server has one table") no longer even accurate after the
           database was removed entirely. Everything here is checkable in the
           repository; nothing here is a roadmap item. */}
-      <section className="scroll-mt-20 py-12 sm:py-16">
+      <section className="scroll-mt-20 py-12 sm:py-16 md:py-12">
         <SectionEyebrow>{t('landing.features.eyebrow')}</SectionEyebrow>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-          {t('landing.features.title')}
-        </h2>
+        <h2 className={SECTION_TITLE_CLASS}>{t('landing.features.title')}</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">{t('landing.features.subtitle')}</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {/* "It has no database at all" is a specific, checkable claim about
@@ -1223,7 +1204,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
             asChild
             variant="outline"
             size="lg"
-            className="h-auto min-h-12 max-w-full whitespace-normal py-2 text-center md:h-auto"
+            className="h-auto min-h-12 max-w-full whitespace-normal py-2 text-center md:h-auto md:min-h-10"
           >
             <Link to="/dashboard" onClick={() => trackLandingCtaClicked('mid')}>
               {t('landing.cta.tryItFree')}
@@ -1252,7 +1233,7 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
         at least one card in it, and an instance with neither sync nor a
         newsletter simply has a one-card chapter rather than an empty section.
       */}
-      <section className="scroll-mt-20 space-y-6 py-12 sm:py-16">
+      <section className="scroll-mt-20 space-y-6 py-12 sm:py-16 md:py-12">
         {/* The goal-setting screen itself, which is where every claim in this
             card is kept: the carb ceiling, the protein floor, the calorie
             target, and the fact that all three are optional. It is NOT the
@@ -1341,32 +1322,22 @@ export function LandingOpen({ syncEnabled, newsletter, analyticsLevel }: Landing
           `SourceLink` second action the hero and the feature grid carry:
           subordinate to the button, never a second filled primary, and teal
           stays reserved for the way in (DESIGN.md §1). */}
-      <section className="scroll-mt-20 border-t py-12 text-center sm:py-16">
+      <section className="scroll-mt-20 border-t py-12 text-center sm:py-16 md:py-16">
         {/* Eyebrow → h2 → muted line, at the same sizes as every other section
             on the page. This heading used to be one step smaller than the four
             above it and had no eyebrow at all, which made the page's closing
             argument look like a footnote to the newsletter card. */}
         <SectionEyebrow>{t('landing.close.eyebrow')}</SectionEyebrow>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-          {t('landing.close.title')}
-        </h2>
+        <h2 className={SECTION_TITLE_CLASS}>{t('landing.close.title')}</h2>
         {/* `mx-auto max-w-[65ch]`: a centred line running the full width of a
             `max-w-5xl` container is the same over-long measure the cards had,
             and centring makes it worse, every line starts in a different
             place, so the eye has nothing to return to. */}
         <p className="mx-auto mt-3 max-w-[65ch] text-muted-foreground">{t('landing.close.body')}</p>
-        {/* `shadow-md`, where the hero's CTA has `shadow-lg`. Both are the same
-            label and the same destination, so the two cannot compete on colour
-            or on wording, the only thing left to rank them by is weight, and
-            the one above the fold has to win it. */}
         {/* The same wrapping label as the hero's, for the same reason: this
             is the hero's button restated, and a fixed height with no wrapping
             cut the last two words of it on every phone (M243 spec 06). */}
-        <Button
-          asChild
-          size="lg"
-          className="mt-7 h-auto min-h-12 max-w-full whitespace-normal px-7 py-2 text-center text-base shadow-md shadow-primary/20 md:h-auto"
-        >
+        <Button asChild size="lg" className={cn('mt-7 md:mt-8', HERO_PRIMARY_CLASS)}>
           <Link to="/dashboard" onClick={() => trackLandingCtaClicked('footer')}>
             {t('landing.cta.tryIt')}
           </Link>

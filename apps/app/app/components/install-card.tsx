@@ -29,11 +29,7 @@ export function InstallAffordanceAction({ affordance, promptInstall }: InstallAf
 
   if (affordance === 'prompt') {
     return (
-      <Button
-        type="button"
-        onClick={() => void promptInstall()}
-        className="h-11 w-full justify-center sm:h-10 sm:w-auto"
-      >
+      <Button type="button" onClick={() => void promptInstall()} className="w-full justify-center sm:w-auto">
         <BrandIcon name="download" />
         {t('install.action', { appName: APP_NAME })}
       </Button>

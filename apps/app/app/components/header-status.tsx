@@ -192,11 +192,11 @@ export function HeaderStatusRow({ status }: { status: StatusMessage }): ReactNod
   const isCompact = isError || status.action !== null;
   // A COMPACT STATUS WITH A SECOND LINE SHARES FOUR LINES (M265/08). The
   // recap line under the trial countdown used to be one `truncate` line, and
-  // at 390 px it ended in an ellipsis in every language, English included:
-  // the status face is Victor Mono, a flat 7.2px a character at `text-xs`, so
-  // the 208px column holds 28 of them. It now wraps to a second line, and all
-  // four lines drop to `leading-tight` so they fit the header's box (the file
-  // comment has the sum). `tests/e2e/trial-recap-line-fits.spec.ts` writes
+  // at 390 px it ended in an ellipsis: the status face is Inter, about 6px a
+  // character at `text-xs`, so the 208px column holds some 34 of them and a
+  // recap is longer. It now wraps to a second line, and all four lines drop
+  // to `leading-tight` so they fit the header's box (the file comment has the
+  // sum). `tests/e2e/trial-recap-line-fits.spec.ts` writes
   // every day sentence and recap of all six languages into that row.
   const hasFourLines = isCompact && hasDescription;
   const textRowClass = compactTextRowClass({ isCompact, hasFourLines });

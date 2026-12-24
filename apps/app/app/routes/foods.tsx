@@ -34,6 +34,11 @@ import { createOptionalNonNegativeNumberSchema } from '#app/lib/zod-numeric';
 import { deleteLocalFood, getLocalFood, listLocalFoods, putLocalFood } from '#app/lib/local-store';
 import type { DeleteFoodResult, EditFoodResult } from '#app/components/add/manage-custom-foods';
 import { CustomFoodsList } from '#app/components/add/manage-custom-foods';
+import { Link } from '#app/components/link';
+import { PageColumn } from '#app/components/page-frame';
+import { PAGE_LEAD_CLASS } from '#app/components/typography';
+import { Button } from '#app/components/ui/button';
+import { ADD_SEARCH_PATH } from '#app/lib/intake-consumers';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { trackCustomFoodDeleted, trackCustomFoodEdited } from '#app/lib/matomo-events';
 import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
@@ -168,11 +173,18 @@ export default function Foods({ loaderData }: Route.ComponentProps) {
   const { foods } = loaderData;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <PageColumn width="reading" className="space-y-4 md:space-y-6">
       {/* No own heading: the app chrome already renders this route's title
           from `handle.title` — see `settings.data.tsx` for the same pattern. */}
-      <p className="text-sm text-muted-foreground">{t('add.custom.description')}</p>
-      <CustomFoodsList foods={foods} />
-    </div>
+      <p className={PAGE_LEAD_CLASS}>{t('add.custom.description')}</p>
+      <CustomFoodsList
+        foods={foods}
+        emptyAction={
+          <Button asChild size="lg">
+            <Link to={ADD_SEARCH_PATH}>{t('add.title')}</Link>
+          </Button>
+        }
+      />
+    </PageColumn>
   );
 }

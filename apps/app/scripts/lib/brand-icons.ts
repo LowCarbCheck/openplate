@@ -70,8 +70,6 @@ export const BRAND_ICON_NAMES = [
   'refresh',
   'sync',
   'repeat',
-  'export',
-  'import',
   'share',
   'print',
   'download',
@@ -170,9 +168,14 @@ type PartTag = keyof typeof PART_GEOMETRY;
 
 const PAINTS = new Set(['fill', 'stroke']);
 const PAINT_VALUES = new Set(['none', 'currentColor']);
+/**
+ * The one opacity an icon may carry, on its one soft shape. The brand's `ICON_SOFT_OPACITY`, written
+ * out, so a second tone cannot arrive here even if the brand repository's own check let it through.
+ */
+export const SOFT_OPACITY = '0.18';
 const SAFE_VALUE = /^[A-Za-z0-9 .,-]+$/;
-const PART_LINE = /^ {2}<([a-z]+)((?: [a-z0-9]+="[^"]*")+)\/>$/;
-const ATTRIBUTE = / ([a-z0-9]+)="([^"]*)"/g;
+const PART_LINE = /^ {2}<([a-z]+)((?: [a-z0-9-]+="[^"]*")+)\/>$/;
+const ATTRIBUTE = / ([a-z0-9-]+)="([^"]*)"/g;
 
 /** One drawn element of an icon, its attributes in the order the brand wrote them. */
 export interface IconPart {
@@ -215,6 +218,11 @@ function parsePart(line: string): IconPart {
         throw new Error(`<${tag} ${name}="${value}"> paints with something other than none or currentColor.`);
       return [name, value] as const;
     }
+    if (name === 'fill-opacity') {
+      if (value !== SOFT_OPACITY)
+        throw new Error(`<${tag} ${name}="${value}"> is not the soft tone of the set, ${name}="${SOFT_OPACITY}".`);
+      return [name, value] as const;
+    }
     if (!geometry.includes(name))
       throw new Error(`<${tag}> carries ${name}, which the drawing contract does not allow.`);
     if (!SAFE_VALUE.test(value)) throw new Error(`<${tag} ${name}="${value}"> holds a character no geometry needs.`);
@@ -236,15 +244,23 @@ export function parseShippedIcon(svg: string): IconPart[] {
   if (lines.at(-1) !== '' || lines.at(-2) !== '</svg>') throw new Error('it does not end in </svg> and a newline.');
   const body = lines.slice(1, -2);
   if (body.length === 0) throw new Error('it draws nothing.');
-  return body.map(parsePart);
+  const parts = body.map(parsePart);
+  const soft = parts.filter((part) => part.attributes.some(([name]) => name === 'fill-opacity'));
+  if (soft.length > 1) throw new Error(`it has ${soft.length} soft shapes, and an icon has one.`);
+  return parts;
 }
 
 function quoteKey(name: string): string {
   return /^[a-z]+$/.test(name) ? name : `'${name}'`;
 }
 
+/** React's name for a shipped attribute. `fill-opacity` is the only one the contract hyphenates. */
+function jsxName(name: string): string {
+  return name === 'fill-opacity' ? 'fillOpacity' : name;
+}
+
 function renderPart(part: IconPart): string {
-  const attributes = part.attributes.map(([name, value]) => `${name}="${value}"`).join(' ');
+  const attributes = part.attributes.map(([name, value]) => `${jsxName(name)}="${value}"`).join(' ');
   return `      <${part.tag} ${attributes} />`;
 }
 
@@ -267,8 +283,12 @@ const HEADER = `/**
  * It never shrinks in a flex row (\`shrink-0\` is built in). \`data-icon\` carries its name, which is
  * how a test finds it. A loader turns only when the caller adds \`animate-spin\`.
  *
- * The drawing contract (24 grid, 2 unit round stroke, the mark's portions solid) is the brand's, in
- * \`openplate-brand\` README, "Line icons".
+ * A product icon carries one soft shape, \`currentColor\` at ${SOFT_OPACITY}, so it follows the text colour like
+ * the outline does. \`fill-current\` on the icon makes that shape solid, which is how a switched-on
+ * star or bookmark looks.
+ *
+ * The drawing contract (24 grid, 2 unit round stroke, one soft shape, the mark's portions solid) is
+ * the brand's, in \`openplate-brand\` README, "Line icons".
  */
 import type { JSX } from 'react';
 
@@ -321,7 +341,7 @@ export function BrandIcon({ name, size = 24, className, label }: BrandIconProps)
       strokeLinecap="round"
       strokeLinejoin="round"
       focusable={false}
-      className={cn('shrink-0', className)}
+      className={cn('shrink-0 [&.fill-current>*]:[fill-opacity:1]', className)}
       data-icon={name}
       {...naming}
     >

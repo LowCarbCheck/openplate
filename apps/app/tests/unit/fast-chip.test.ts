@@ -16,11 +16,13 @@
  *    outcome; colouring it as a warning would turn a win into an alarm.
  * 2. **The height contract.** `min-h-9` inside the header's `min-h-16` is what
  *    keeps the bar from growing when a fast starts.
- * 3. **The stage label is `md:` only**, so a narrow phone keeps the pill short
+ * 3. **The stage label is `lg:` only**, so a narrow header keeps the pill short
  *    enough for the `h1` to truncate first.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
@@ -79,7 +81,7 @@ describe('FastChip, a running fast', () => {
   const html = render(fastStartedHoursAgo(8));
 
   it('shows the elapsed figure', () => {
-    assert.ok(textOf(html).includes('8h'), `expected an 8h elapsed figure: ${html}`);
+    assert.ok(textOf(html).includes('8 h'), `expected an 8 h elapsed figure: ${html}`);
   });
 
   it('hands off to the timer screen', () => {
@@ -88,7 +90,7 @@ describe('FastChip, a running fast', () => {
 
   it('names the state in a full sentence for assistive tech', () => {
     assert.ok(
-      html.includes(`aria-label="${ACTIVE_LABEL_STEM} 8h, open the timer"`),
+      html.includes(`aria-label="${ACTIVE_LABEL_STEM} 8 h, open the timer"`),
       `expected the active aria-label sentence: ${html}`,
     );
   });
@@ -105,7 +107,7 @@ describe('FastChip past its target', () => {
   const html = render(fastStartedHoursAgo(18));
 
   it('still shows only the elapsed figure', () => {
-    assert.ok(textOf(html).includes('18h'), `expected the elapsed figure to keep counting: ${html}`);
+    assert.ok(textOf(html).includes('18 h'), `expected the elapsed figure to keep counting: ${html}`);
   });
 
   it('never turns amber', () => {
@@ -124,12 +126,12 @@ describe('FastChip, a scheduled fast', () => {
   const html = render(scheduled);
 
   it('counts down to the start rather than showing a zero-length fast', () => {
-    assert.ok(textOf(html).includes('in 3h 12m'), `expected a "starts in" countdown: ${html}`);
+    assert.ok(textOf(html).includes('in 3 h 12 min'), `expected a "starts in" countdown: ${html}`);
   });
 
   it('carries the scheduled sentence, and NOT the active one', () => {
     assert.ok(
-      html.includes(`aria-label="${SCHEDULED_LABEL_STEM} 3h 12m, open the timer"`),
+      html.includes(`aria-label="${SCHEDULED_LABEL_STEM} 3 h 12 min, open the timer"`),
       `expected the scheduled aria-label sentence: ${html}`,
     );
     // The control for the pair above: the two labels are different strings, so
@@ -138,19 +140,89 @@ describe('FastChip, a scheduled fast', () => {
   });
 });
 
+/** Under 360 px "15 h 12 min" cut the page title, so there the pill names the full hours only. */
+describe('FastChip on a phone under 360 px', () => {
+  /** The words the pill draws there, and the words it draws from 360 px. */
+  const words = (fast: LocalFast): [string | undefined, string | undefined] => {
+    const html = render(fast);
+    return [
+      /<span class="min-\[360px\]:hidden">([^<]*)</u.exec(html)?.[1],
+      /<span class="max-\[360px\]:hidden">([^<]*)</u.exec(html)?.[1],
+    ];
+  };
+
+  it('drops the minutes once there is a full hour', () => {
+    assert.deepEqual(words(fastStartedHoursAgo(15.2)), ['15 h', '15 h 12 min']);
+    const planned = fastStartedHoursAgo(0, { startedAt: null, plannedStartAt: NOW + 3 * HOUR + 12 * MINUTE });
+    assert.deepEqual(words(planned), ['in 3 h', 'in 3 h 12 min']);
+  });
+
+  it('keeps the minutes of the first hour, which has no others', () => {
+    assert.deepEqual(words(fastStartedHoursAgo(0.7)), ['42 min', '42 min']);
+  });
+
+  it('still reads out the whole figure', () => {
+    assert.ok(render(fastStartedHoursAgo(15.2)).includes(`aria-label="${ACTIVE_LABEL_STEM} 15 h 12 min, open the timer"`));
+  });
+});
+
 describe('FastChip stage label', () => {
-  it('renders the caller`s stage after a middle dot, from md up only', () => {
+  it('renders the caller`s stage after a middle dot, from lg up only', () => {
     const html = render(fastStartedHoursAgo(8), 'Fat burning');
 
     assert.ok(textOf(html).includes('· Fat burning'), `expected the stage after a middle dot: ${html}`);
-    assert.ok(html.includes('hidden md:inline'), `the stage must be md:-only so the pill stays short: ${html}`);
+    assert.ok(html.includes('hidden lg:inline'), `the stage must be lg:-only so the pill stays short: ${html}`);
+  });
+
+  it('has a word space on both sides of the dot', () => {
+    // The dot was a flex item: 6 px of gap before it and a space after it.
+    const html = render(fastStartedHoursAgo(8), 'Fat burning');
+    assert.match(html, /8 h<span class="hidden lg:inline"> · Fat burning<\/span>/u);
   });
 
   it('renders no stage and no stray dot when the caller passes none', () => {
     const html = render(fastStartedHoursAgo(8));
 
     assert.ok(!textOf(html).includes('·'), `no separator without a stage to separate: ${html}`);
-    assert.ok(!html.includes('md:inline'), `no md:-only span exists without a stage: ${html}`);
+    assert.ok(!html.includes('lg:inline'), `no lg:-only span exists without a stage: ${html}`);
+  });
+});
+
+/**
+ * The avatar button beside the chip draws the account's name, which arrives late. A chip drawn before it would stand
+ * 160 px from the circle and then jump, so where the button draws a name the chip waits for it.
+ */
+describe('FastChip and the account name beside it', () => {
+  /** The classes on the pill itself. */
+  const pillClasses = (isNamePending: boolean): string[] => {
+    const html = renderToStaticMarkup(
+      createElement(
+        MemoryRouter,
+        { initialEntries: ['/diary'] },
+        withI18n(createElement(FastChip, { fast: fastStartedHoursAgo(8), nowMs: NOW, isNamePending })),
+      ),
+    );
+    return (/<a\b[^>]*class="([^"]*)"/.exec(html)?.[1] ?? '').split(/\s+/);
+  };
+
+  it('is not drawn while the name is on its way, at the widths that show a name', () => {
+    const waiting = pillClasses(true);
+    assert.ok(waiting.includes('lg:hidden') && waiting.includes('sm:max-md:hidden'), waiting.join(' '));
+    // A phone shows no name, so there the chip never waits.
+    assert.ok(!waiting.includes('hidden'), waiting.join(' '));
+  });
+
+  it('the control: with the name settled it is drawn at every width', () => {
+    assert.deepEqual(
+      pillClasses(false).filter((cls) => cls.endsWith('hidden')),
+      [],
+    );
+  });
+
+  it('waits at exactly the widths at which the avatar button draws a name', () => {
+    // The two class lists live in two files, so the pair is read here.
+    const source = readFileSync(fileURLToPath(new URL('../../app/components/avatar-menu.tsx', import.meta.url)), 'utf8');
+    assert.match(source, /'hidden h-5 [^']*\bsm:block md:max-lg:hidden'/);
   });
 });
 
@@ -164,7 +236,7 @@ describe('FastChip and the pulse count', () => {
     const html = renderWithOthers(fastStartedHoursAgo(8), 2);
 
     assert.ok(
-      html.includes(`aria-label="${ACTIVE_LABEL_STEM} 8h, open the timer 2 others are fasting right now"`),
+      html.includes(`aria-label="${ACTIVE_LABEL_STEM} 8 h, open the timer 2 others are fasting right now"`),
       `expected the state sentence then the count sentence: ${html}`,
     );
   });
@@ -173,7 +245,7 @@ describe('FastChip and the pulse count', () => {
     const html = renderWithOthers(fastStartedHoursAgo(8), 1);
 
     assert.ok(
-      html.includes(`aria-label="${ACTIVE_LABEL_STEM} 8h, open the timer 1 other person is fasting right now"`),
+      html.includes(`aria-label="${ACTIVE_LABEL_STEM} 8 h, open the timer 1 other person is fasting right now"`),
       `expected the singular form, not "1 others": ${html}`,
     );
   });
@@ -184,7 +256,7 @@ describe('FastChip and the pulse count', () => {
     const html = renderWithOthers(fastStartedHoursAgo(8), null);
 
     assert.ok(
-      html.includes(`aria-label="${ACTIVE_LABEL_STEM} 8h, open the timer"`),
+      html.includes(`aria-label="${ACTIVE_LABEL_STEM} 8 h, open the timer"`),
       `the state sentence must be the whole label: ${html}`,
     );
     assert.ok(!html.includes('fasting right now'), `no count sentence without a count: ${html}`);

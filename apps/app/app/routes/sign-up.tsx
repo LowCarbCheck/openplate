@@ -55,6 +55,7 @@ import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountsNeedHttps } from '#app/components/accounts-need-https';
 import { CredentialSubmitButton } from '#app/components/credential-submit-button';
+import { DOOR_ACTION_CLASS, DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 import { FieldError } from '#app/components/field-error';
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
@@ -77,7 +78,11 @@ import { hasOpenSignup, offeredTrialDays, offeredTrialScans, signupCaptchaOf } f
 import type { PlanKey } from '#app/lib/sync/engine/client/plans-wire';
 import { canonicalizeEmail } from '#app/lib/sync/email';
 import type { SignupCaptcha } from '#app/lib/sync/engine/protocol';
-import { describeSignupFailure, makeSignupRequestSchema, type SignupProblem } from '#app/lib/sync/signup-request-schema';
+import {
+  describeSignupFailure,
+  makeSignupRequestSchema,
+  type SignupProblem,
+} from '#app/lib/sync/signup-request-schema';
 import type { Translate } from '#app/lib/sync/setup-flow';
 import { requestOpenSignup } from '#app/lib/sync/sync-actions';
 import { loadTurnstile } from '#app/lib/turnstile';
@@ -108,10 +113,10 @@ export default function SignUp() {
     // TOP-ALIGNED rather than centred like `/sign-in`: a centred card moves
     // its title up when its body grows, and this body grows once, when the
     // handshake answers and the form replaces the spinner.
-    <main className="flex min-h-screen flex-col items-center bg-background px-4 pb-10 pt-16 text-foreground sm:pt-24">
-      <Card className="w-full max-w-md">
+    <DoorShell className="flex min-h-screen flex-col items-center bg-background px-4 pb-10 pt-16 text-foreground sm:pt-24">
+      <Card className={cn(DOOR_CARD_CLASS, 'max-w-md')}>
         <CardHeader>
-          <CardTitle>{t('signUp.title')}</CardTitle>
+          <CardTitle className={DOOR_TITLE_CLASS}>{t('signUp.title')}</CardTitle>
           <CardDescription>{t('signUp.body')}</CardDescription>
         </CardHeader>
         <CardContent>
@@ -128,7 +133,7 @@ export default function SignUp() {
             // same sentence the header's dialog says, and a way back.
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">{t('chrome.requestAccessBody')}</p>
-              <SignInLink />
+              <SignInLink className="lg:text-left" />
             </div>
           )}
           {ready && isSettled && hasOpenSignup(instance) && (
@@ -144,18 +149,21 @@ export default function SignUp() {
           )}
         </CardContent>
       </Card>
-    </main>
+    </DoorShell>
   );
 }
 
 /** The link under the box. The element a layout measurement reads below the change. */
-function SignInLink() {
+function SignInLink({ className }: { className?: string }) {
   const { t } = useTranslation();
   return (
     <Link
       to={SIGN_IN_PATH}
       data-slot="sign-up-sign-in"
-      className="block text-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+      className={cn(
+        'block text-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline',
+        className,
+      )}
     >
       {t('welcome.haveAccount')}
     </Link>
@@ -163,7 +171,8 @@ function SignInLink() {
 }
 
 /** Where the request is. `sent` is terminal: the sentence stays until the page is left. */
-type SendState = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'problem'; problem: SignupProblem };
+type SendState =
+  { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'problem'; problem: SignupProblem };
 
 function SignUpForm({
   serverUrl,
@@ -271,7 +280,6 @@ function SignUpForm({
               autoComplete="email"
               spellCheck={false}
               autoCapitalize="none"
-              className="h-11"
             />
             {/* One reserved line, so a message that appears while typing
                 moves nothing under it. */}
@@ -288,11 +296,11 @@ function SignUpForm({
           )}
           {/* THE PROBLEM LINE, two lines reserved: a wait, a refused
               challenge, a blocked domain, or a failure to reach the service. */}
-          <output data-slot="sign-up-problem" className="block min-h-10 text-sm text-red-600 dark:text-red-400">
+          <output data-slot="sign-up-problem" className="block min-h-10 text-sm text-destructive-ink">
             {state.kind === 'problem' && describeProblem(state.problem, t)}
             {state.kind !== 'problem' && challenge.hasFailed && t('signUp.captchaUnavailable')}
           </output>
-          <CredentialSubmitButton className="h-11 w-full" disabled={isSending || isWaitingForChallenge}>
+          <CredentialSubmitButton className={DOOR_ACTION_CLASS} disabled={isSending || isWaitingForChallenge}>
             {isSending && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
             {t('signUp.submit')}
           </CredentialSubmitButton>

@@ -50,13 +50,13 @@ function entryRow(page: Page, name: string) {
 }
 
 /**
- * Opens the entry's own page from its diary row and returns the card that
+ * Opens the entry's own page from its diary row and returns the receipt, which
  * holds its macro rows and the formula line under them.
  */
 async function openEntry(page: Page, name: string) {
   await entryRow(page, name).first().click();
   await page.waitForURL('**/diary/entry/**');
-  return page.locator('main [data-slot="card"]');
+  return page.locator('main [data-slot="entry-receipt"]');
 }
 
 test('a manual food left on the default basis keeps carbs that already exclude fibre', async ({ page }) => {
@@ -79,15 +79,15 @@ test('a manual food left on the default basis keeps carbs that already exclude f
     .soft(row, 'the diary row does not take the fibre out twice')
     .not.toContainText(fill(EN.diary.netCarbsValue, { value: US_NET_CARBS }));
 
-  const cards = await openEntry(page, name);
+  const receipt = await openEntry(page, name);
   await expect
     .soft(page.locator('main'), 'the entry page keeps all 10 g per 100 g')
     .toContainText(fill(EN.entry.hero.per100gBadge, { value: EU_NET_CARBS }));
   await expect
-    .soft(cards.getByText(EN.entry.netCarbsFormulaAvailable, { exact: true }), 'the page states the EU formula')
+    .soft(receipt.getByText(EN.entry.netCarbsFormulaAvailable, { exact: true }), 'the page states the EU formula')
     .toBeVisible();
   await expect
-    .soft(cards.getByText(EN.entry.netCarbsFormulaTotal, { exact: true }), 'and not the US one')
+    .soft(receipt.getByText(EN.entry.netCarbsFormulaTotal, { exact: true }), 'and not the US one')
     .toHaveCount(0);
 });
 
@@ -98,8 +98,8 @@ test('CONTROL: the same food with US style pressed takes the fibre out', async (
 
   await expect(entryRow(page, name)).toContainText(fill(EN.diary.netCarbsValue, { value: US_NET_CARBS }));
 
-  const cards = await openEntry(page, name);
+  const receipt = await openEntry(page, name);
   await expect(page.locator('main')).toContainText(fill(EN.entry.hero.per100gBadge, { value: US_NET_CARBS }));
-  await expect(cards.getByText(EN.entry.netCarbsFormulaTotal, { exact: true })).toBeVisible();
-  await expect(cards.getByText(EN.entry.netCarbsFormulaAvailable, { exact: true })).toHaveCount(0);
+  await expect(receipt.getByText(EN.entry.netCarbsFormulaTotal, { exact: true })).toBeVisible();
+  await expect(receipt.getByText(EN.entry.netCarbsFormulaAvailable, { exact: true })).toHaveCount(0);
 });

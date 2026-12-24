@@ -54,12 +54,7 @@ import { useId, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
 import { Figures } from '#app/components/figures';
-import {
-  CHIP_NEUTRAL,
-  DATA_ROW_CLASS,
-  DATA_ROW_LABEL_CLASS,
-  DATA_ROW_VALUE_CLASS,
-} from '#app/components/list-row';
+import { CHIP_NEUTRAL, DATA_ROW_CLASS, DATA_ROW_LABEL_CLASS, DATA_ROW_VALUE_CLASS } from '#app/components/list-row';
 import { SectionEyebrow } from '#app/components/typography';
 import { DEFAULT_MIN_COVERAGE_FRACTION } from '#app/lib/local-store';
 import { SNAPSHOT_GAP_LIMIT } from '#app/lib/micronutrient-snapshot';
@@ -271,9 +266,11 @@ function ReadyBody({
           <div className="space-y-2">
             <Reason>
               <p>
-                <Figures text={t('nutrients.snapshot.noGaps', {
-                  share: formatSharePercent(SUGGESTION_SHARE_CEILING, { language: i18next.language }),
-                })} />
+                <Figures
+                  text={t('nutrients.snapshot.noGaps', {
+                    share: formatSharePercent(SUGGESTION_SHARE_CEILING, { language: i18next.language }),
+                  })}
+                />
               </p>
             </Reason>
             {snapshot.overLimits.length > 0 && (
@@ -290,7 +287,7 @@ function ReadyBody({
             <p>{t('nutrients.snapshot.noBodyMetrics')}</p>
             <Link
               to="/settings/profile"
-              className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
+              className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline md:min-h-5"
             >
               {t('nutrients.reference.noBodyMetricsAction')}
             </Link>
@@ -303,7 +300,9 @@ function ReadyBody({
         </Layer>
         <Layer isShown={shown === 'age-out-of-bands'}>
           <Reason>
-            <p><Figures text={t('nutrients.reference.ageOutOfBands')} /></p>
+            <p>
+              <Figures text={t('nutrients.reference.ageOutOfBands')} />
+            </p>
           </Reason>
         </Layer>
       </div>
@@ -419,7 +418,7 @@ export function MicronutrientSnapshotCard({
       <Link
         to={to}
         data-slot="micronutrient-snapshot-link"
-        className="inline-flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline"
+        className="inline-flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline md:min-h-5 md:text-sm"
       >
         {scope.kind === 'day' ?
           t('nutrients.snapshot.linkDay')

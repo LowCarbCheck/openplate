@@ -1,3 +1,4 @@
+import { DoorShell } from '#app/components/door-shell';
 import { Link } from '#app/components/link';
 import { BrandIcon } from '#app/components/brand-icons';
 import type { MetaFunction } from 'react-router';
@@ -14,6 +15,10 @@ export const meta: MetaFunction = ({ matches }) => [{ title: metaTitle(metaLangu
  * page and serves it for document navigations that fail while offline, so it
  * must render without a loader or any authenticated chrome. Semantic tokens
  * carry both light and dark themes (DESIGN.md §2, §9).
+ *
+ * NO PICTURE FILE. The worker serves this page when a saved page has lost its
+ * files, and the mark's file is one of them, so the mark is drawn in the page
+ * (`hasDrawnMark`).
  *
  * The copy here has to be true: the diary, add, goals, and trends routes are
  * `clientLoader`-only against on-device storage (M117/03), so they keep
@@ -56,15 +61,20 @@ export default function Offline() {
   const { serverHoldsTheDiary } = useInstancePolicy();
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center text-foreground">
-      <BrandIcon name="wifi-off" className="h-10 w-10 text-muted-foreground" />
-      <h1 className="text-2xl font-semibold tracking-tight">{t('offline.heading')}</h1>
-      <p className="max-w-sm text-sm text-muted-foreground">
-        {t(serverHoldsTheDiary ? 'offline.bodyManaged' : 'offline.body')}
-      </p>
-      <Button asChild className="h-11">
-        <Link to="/diary">{t('offline.cta')}</Link>
-      </Button>
-    </main>
+    <DoorShell
+      hasDrawnMark
+      className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center text-foreground"
+    >
+      <div className="contents lg:block lg:w-full lg:max-w-88 lg:space-y-2 lg:text-left">
+        <BrandIcon name="wifi-off" className="size-10 text-muted-foreground lg:hidden" />
+        <h1 className="text-2xl font-semibold tracking-tight">{t('offline.heading')}</h1>
+        <p className="max-w-sm text-sm text-muted-foreground lg:leading-relaxed">
+          {t(serverHoldsTheDiary ? 'offline.bodyManaged' : 'offline.body')}
+        </p>
+        <Button asChild className="h-11 md:h-10 md:px-6 lg:mt-4">
+          <Link to="/diary">{t('offline.cta')}</Link>
+        </Button>
+      </div>
+    </DoorShell>
   );
 }

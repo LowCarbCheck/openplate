@@ -57,6 +57,7 @@ import { feedbackConsentLines, recordFeedbackConsent } from '#app/lib/feedback/f
 import { buildFeedbackMeasurements, type FeedbackMeasurementsInput } from '#app/lib/feedback/feedback-report';
 import { drainFeedbackOutboxOnce, enqueueFeedbackReport } from '#app/lib/local-store/feedback-outbox';
 import { createComponentLogger } from '#app/lib/logger';
+import { cn } from '#app/lib/utils';
 
 const log = createComponentLogger('report-estimate');
 
@@ -65,9 +66,11 @@ export interface ReportEstimateProps {
   logId: string;
   logBatchId: string | null;
   entry: FeedbackMeasurementsInput;
+  /** Where the page puts the button. */
+  className?: string;
 }
 
-export function ReportEstimate({ userId, logId, logBatchId, entry }: ReportEstimateProps) {
+export function ReportEstimate({ userId, logId, logBatchId, entry, className }: ReportEstimateProps) {
   const { t } = useTranslation();
   const session = useSyncSession();
   const photoDataUrl = usePlatePhoto({ userId, logBatchId });
@@ -122,10 +125,10 @@ export function ReportEstimate({ userId, logId, logBatchId, entry }: ReportEstim
       <Button
         type="button"
         variant="ghost"
-        className="h-11 w-full text-muted-foreground"
+        className={cn('text-muted-foreground md:max-[75rem]:self-start', className)}
         onClick={() => setIsOpen(true)}
       >
-        <BrandIcon name="feedback" className="h-4 w-4" /> {t('entry.report.button')}
+        <BrandIcon name="feedback" /> {t('entry.report.button')}
       </Button>
       <AlertDialogContent>
         <AlertDialogHeader>

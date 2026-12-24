@@ -19,6 +19,7 @@ import { FieldError } from '#app/components/field-error';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { choiceChipClass } from '#app/lib/choice-class';
+import { OPTION_LIST_CLASS, RadioMark, optionRowClass } from '#app/components/settings/option-list';
 import { cn } from '#app/lib/utils';
 
 /** The Conform metadata a sub question needs, passed as plain values so this file never imports Conform. */
@@ -46,14 +47,6 @@ export interface EatingStylePickerProps {
   needsWeight: boolean;
 }
 
-/** One row of the style list. Bordered and tinted when picked, never a left rule. */
-function styleRowClass(isSelected: boolean): string {
-  return cn(
-    'block cursor-pointer border p-3 transition-colors',
-    isSelected ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40',
-  );
-}
-
 export function EatingStylePicker({
   selectedStyle,
   onSelectStyle,
@@ -73,11 +66,11 @@ export function EatingStylePicker({
     <div className="space-y-6">
       <fieldset className="space-y-2">
         <legend className="text-sm font-medium">{t('onboarding.style.title')}</legend>
-        <div className="space-y-2 pt-1">
+        <div className={cn(OPTION_LIST_CLASS, 'mt-1 md:mt-3')}>
           {EATING_STYLES.map((style) => {
             const isSelected = style.id === selectedStyle;
             return (
-              <label key={style.id} className={styleRowClass(isSelected)}>
+              <label key={style.id} className={optionRowClass(isSelected)}>
                 <input
                   type="radio"
                   name={styleFieldName}
@@ -86,9 +79,12 @@ export function EatingStylePicker({
                   onChange={() => onSelectStyle(style.id)}
                   className="sr-only"
                 />
-                <span className="block text-sm font-medium">{t(style.labelKey)}</span>
-                <span className="block text-xs text-muted-foreground">
-                  <Figures text={t(style.detailKey)} />
+                <RadioMark isPicked={isSelected} className="hidden md:flex" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium">{t(style.labelKey)}</span>
+                  <span className="block text-xs text-muted-foreground md:text-sm">
+                    <Figures text={t(style.detailKey)} />
+                  </span>
                 </span>
               </label>
             );
@@ -146,7 +142,7 @@ export function EatingStylePicker({
             onChange={(event) => onKcalTargetChange(event.target.value)}
             aria-describedby={kcalField.errorId}
             aria-invalid={kcalField.errors?.length ? true : undefined}
-            className="h-11 sm:h-9"
+            className="md:max-w-40"
           />
           <FieldError id={kcalField.errorId} errors={kcalField.errors} />
         </div>

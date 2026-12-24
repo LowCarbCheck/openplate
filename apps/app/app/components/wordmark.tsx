@@ -59,9 +59,9 @@ function WaveLetters(): ReactElement[] {
  * two places can drift. Size stays with the caller through `className`, because the sidebar, the
  * app header, the public header, onboarding and the landing hero each set the word at their own scale.
  *
- * WHY A ROLE AND NOT THE BODY CLASS. `font-display` resolves to `--font-brand` in app.css, which
- * today names the same Victor Mono the body uses. It stays a role of its own so that changing the
- * face of the name is still one line, and `tests/unit/wordmark-brand-role.test.ts` fails if the
+ * WHY A ROLE OF ITS OWN. `font-display` resolves to `--font-brand` in app.css, which today names
+ * the same Victor Mono as the titles and the labels (body text is Inter). It stays apart so that
+ * changing the face of the name is still one line, and `tests/unit/wordmark-brand-role.test.ts` fails if the
  * class appears in any other file under `app/`. The face was Fraunces until 2026-09-21.
  *
  * WHY THE WEIGHT IS SAFE ON A MONOSPACE FACE. Every letter is 0.6em wide at every weight, so the

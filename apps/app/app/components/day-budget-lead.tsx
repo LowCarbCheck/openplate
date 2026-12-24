@@ -95,7 +95,7 @@ export function DayBudgetLead({ lead }: { lead: HeroLead }) {
       {/*
         The caption sits at the figure's baseline edge (`items-end`) and wraps
         UPWARD inside the figure's own height, so a caption of one line or two
-        never makes this row taller than the 46 px figure. A third line would;
+        never makes this row taller than the figure (46 px, 40 px from `md`). A third line would;
         `tests/e2e/dashboard-lead.spec.ts` walks the longest captions in three
         languages at 360 px to keep that from happening unseen.
       */}
@@ -103,7 +103,7 @@ export function DayBudgetLead({ lead }: { lead: HeroLead }) {
         <p
           data-slot="budget-lead-figure"
           className={cn(
-            'shrink-0 text-[2.875rem] font-semibold leading-none tracking-tight font-mono tabular-nums',
+            'shrink-0 text-[2.875rem] font-semibold leading-none tracking-tight font-mono tabular-nums md:text-[2.5rem]',
             figureInkClass(lead.tone),
           )}
         >

@@ -58,7 +58,7 @@ export function AgentPrivacyFacts({ source }: { source: AgentSource }): ReactEle
       <ul data-slot="agent-privacy-facts" data-source={source} className="space-y-3">
         {FACTS_BY_SOURCE[source].map((fact) => (
           <li key={fact.icon} className="flex items-start gap-3 text-sm leading-relaxed text-foreground/90">
-            <BrandIcon name={fact.icon} className="mt-px size-5 text-primary" />
+            <BrandIcon name={fact.icon} className="mt-px size-5" />
             <span className="min-w-0">
               {t(fact.text)
                 .split(CODE_WORDS)

@@ -35,6 +35,7 @@ import { Link } from '#app/components/link';
 import type { AdminFeedbackReport } from '#app/lib/admin/admin-wire';
 import { reportDeletesAt } from '#app/lib/admin/feedback-console';
 import { formatNumericDate } from '#app/i18n/date-locale';
+import { SettingsEmpty } from '#app/components/settings/settings-empty';
 
 export interface FeedbackQueueProps {
   reports: AdminFeedbackReport[];
@@ -48,20 +49,22 @@ export interface FeedbackQueueProps {
 export function FeedbackQueue({ reports, retentionDays, deletingId, onDelete }: FeedbackQueueProps) {
   const { t } = useTranslation();
 
-  if (reports.length === 0) return <p className="text-sm text-muted-foreground">{t('admin.feedback.empty')}</p>;
+  if (reports.length === 0) return <SettingsEmpty icon="inbox">{t('admin.feedback.empty')}</SettingsEmpty>;
 
   return (
-    <ul className="divide-y border">
-      {reports.map((report) => (
-        <FeedbackRow
-          key={report.id}
-          report={report}
-          retentionDays={retentionDays}
-          isDeleting={deletingId === report.id}
-          onDelete={() => onDelete(report.id)}
-        />
-      ))}
-    </ul>
+    <div className="@container md:-mx-(--card-pad) md:-mb-(--card-pad)">
+      <ul className="divide-y border md:border-x-0 md:border-b-0">
+        {reports.map((report) => (
+          <FeedbackRow
+            key={report.id}
+            report={report}
+            retentionDays={retentionDays}
+            isDeleting={deletingId === report.id}
+            onDelete={() => onDelete(report.id)}
+          />
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -81,9 +84,9 @@ function FeedbackRow({
   const deletesAt = reportDeletesAt({ createdAt: report.createdAt, retentionDays });
 
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:px-(--card-pad) @2xl:grid @2xl:grid-cols-[minmax(7rem,1fr)_minmax(0,12rem)_14rem_auto]">
       <div className="min-w-0 flex-1 basis-56 space-y-1">
-        <p className="font-medium">
+        <p className="font-medium md:text-sm">
           <Link to={`/admin/feedback/${report.id}`} className="underline-offset-4 hover:underline">
             {t('admin.feedback.reportTitle', { id: report.id })}
           </Link>
@@ -105,9 +108,17 @@ function FeedbackRow({
       {/* Capped at the row, so the two date lines wrap. "Si cancella
           automaticamente il 20/10/2026" is 328 px on one line, and a 360 px
           phone gives the row 294. */}
-      <div className="max-w-full shrink-0 space-y-1 text-sm text-muted-foreground sm:text-right">
-        <p><Figures text={t('admin.feedback.reportedAt', { date: formatNumericDate(report.createdAt, i18n.language) })} /></p>
-        {deletesAt !== null && <p><Figures text={t('admin.feedback.deletesAt', { date: formatNumericDate(deletesAt, i18n.language) })} /></p>}
+      <div className="max-w-full shrink-0 space-y-1 text-sm text-muted-foreground max-md:sm:text-right">
+        <p>
+          <Figures
+            text={t('admin.feedback.reportedAt', { date: formatNumericDate(report.createdAt, i18n.language) })}
+          />
+        </p>
+        {deletesAt !== null && (
+          <p>
+            <Figures text={t('admin.feedback.deletesAt', { date: formatNumericDate(deletesAt, i18n.language) })} />
+          </p>
+        )}
       </div>
       <ConfirmButton
         label={t('admin.feedback.deleteCta')}

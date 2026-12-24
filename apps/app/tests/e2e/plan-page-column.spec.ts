@@ -10,16 +10,13 @@
  * - "Dein Tarif ist bezahlt und aktiv." sat right above "Du hast gekündigt...",
  *   which reads as a contradiction.
  *
- * WHAT THIS TIER FOUND FOR THE FIRST. It does not reproduce as a difference
- * between pages. At 1960 px the plan page's column is 820 to 1396, the same as
- * `/settings/account`. At 2545 px it is 1113 to 1689, which is the reported
- * position, and every settings page is at exactly that position too: each one
- * centres a `max-w-xl` column in the main area. So the column is checked here,
- * at both widths, as a guard that the plan page stays in the column every
- * other settings page uses. The account page is the control: a reader that
- * could not see a column in the wrong place would read the two pages alike
- * whatever the plan page did, and the control run that moved the plan page's
- * column (`ml-auto` in place of `mx-auto`) failed this check.
+ * WHAT THIS TIER FOUND FOR THE FIRST. It did not reproduce as a difference
+ * between pages: every settings page centred the same column in the main area.
+ * Since the desktop pass every one of them puts a reading column at the LEFT of
+ * the page frame instead. So the column is checked here, at both widths, as a
+ * guard that the plan page stays in the column every other settings page uses.
+ * The account page is the control: a reader that could not see a column in the
+ * wrong place would read the two pages alike whatever the plan page did.
  *
  * THE SECOND reproduced and is fixed: a plan set to stop now says it is paid
  * until the end date and does not renew.

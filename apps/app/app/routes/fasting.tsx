@@ -95,11 +95,11 @@ import { FeatureGate } from '#app/components/plans/feature-gate';
 import { ConfirmAction } from '#app/components/confirm-action';
 import { FieldError } from '#app/components/field-error';
 import { CareSheet, PregnancyNotice } from '#app/components/fasting/care-notice';
-import { choiceChipClass } from '#app/lib/choice-class';
+import { choiceChipClass, SEGMENTED_CLASS, segmentClass } from '#app/lib/choice-class';
 import { EndFastSheet, endLabelKey } from '#app/components/fasting/end-fast-sheet';
 import type { EndFastReflection } from '#app/components/fasting/end-fast-sheet';
 import { FastingStatsRow } from '#app/components/fasting/fasting-stats-row';
-import { StageLines, StageList } from '#app/components/fasting/stage-panel';
+import { StageLadderCard, StageLines, StageList } from '#app/components/fasting/stage-panel';
 import { PulseFastingLineSlot } from '#app/components/pulse-fasting-line';
 import { RingProgress } from '#app/components/ring-progress';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
@@ -107,6 +107,8 @@ import { SubmitButton } from '#app/components/submit-button';
 import { SectionEyebrow } from '#app/components/typography';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
+import { EmptyPanel } from '#app/components/empty-panel';
+import { PageColumn, PageSplit } from '#app/components/page-frame';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import i18n from '#app/i18n/i18n';
@@ -285,7 +287,10 @@ export function HydrateFallback(): ReactElement {
   const { t } = useTranslation();
 
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:text-left"
+      aria-live="polite"
+    >
       {t('fasting.loading')}
     </output>
   );
@@ -545,10 +550,26 @@ function formatFastMoment(atMs: number, { timezone, language }: { timezone: stri
   return `${formatDayLabel(dayKey, language)} ${formatClockTime(atMs, { timezone, language })}`;
 }
 
+/**
+ * WHERE THE PAPER IS, from `md`: in the top corner that the words leave free. The band of `.surface-brand` runs
+ * the whole width, and no shift of it stays clear of these cards: the paper has a line every 28 px, the sentence of
+ * the plan takes two lines in German, the countdown is 32 px high, and beside the ring the words stand in the middle
+ * of the card. So the cover layer lets one corner through and hides the rest. The paper itself is unchanged.
+ */
+const HERO_PAPER_CLASS =
+  'md:[background-image:var(--paper-cover),linear-gradient(to_right,hsl(var(--border)/0.9)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.9)_1px,transparent_1px)]';
+
+/** The corner of each state: at the right, over the big figure of a planned fast it is lower, behind the ring at the left. */
+const HERO_CORNER_CLASS = {
+  plan: '[--paper-cover:radial-gradient(50%_92px_at_100%_0,transparent_40%,hsl(var(--card))_100%)]',
+  scheduled: '[--paper-cover:radial-gradient(50%_46px_at_100%_0,transparent_40%,hsl(var(--card))_100%)]',
+  active: '[--paper-cover:radial-gradient(260px_88px_at_0_0,transparent_40%,hsl(var(--card))_100%)]',
+} as const;
+
 /** The one hero panel on this screen, whichever state it is in. */
-function HeroCard({ children }: { children: ReactElement }): ReactElement {
+function HeroCard({ state, children }: { state: keyof typeof HERO_CORNER_CLASS; children: ReactElement }): ReactElement {
   return (
-    <Card className="surface-brand overflow-hidden shadow-sm">
+    <Card className={cn('surface-brand overflow-hidden', HERO_PAPER_CLASS, HERO_CORNER_CLASS[state])}>
       <CardContent className="space-y-5 p-5 sm:p-6">{children}</CardContent>
     </Card>
   );
@@ -617,27 +638,31 @@ function AdjustStartInline({
 
   if (!isOpen) {
     return (
-      <p className="flex flex-wrap items-baseline gap-1 text-sm text-muted-foreground">
-        {inlinePrefix !== undefined && (
-          <>
-            <span>{inlinePrefix}</span>
-            {/* Decorative: the separator carries no meaning a screen reader needs. */}
-            <span aria-hidden="true">·</span>
-          </>
-        )}
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          className="-my-3 inline-flex min-h-11 items-center py-3 font-medium text-primary underline-offset-4 hover:underline"
-        >
-          {linkLabel}
-        </button>
+      // THE DOT HANGS IN THE GAP before the button. Where the button takes a line of its own, that place is outside the
+      // paragraph and is clipped, so no line starts or ends with a dot.
+      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted-foreground [clip-path:inset(-1rem_-1rem_-1rem_-0.25rem)]">
+        {inlinePrefix !== undefined && <span>{inlinePrefix}</span>}
+        <span className="whitespace-nowrap">
+          {/* Decorative: the separator carries no meaning a screen reader needs. */}
+          {inlinePrefix !== undefined && (
+            <span aria-hidden="true" className="-ml-2 inline-block w-2">
+              ·
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            className="-my-3 inline-flex min-h-11 items-center py-3 font-medium text-primary underline-offset-4 hover:underline"
+          >
+            {linkLabel}
+          </button>
+        </span>
       </p>
     );
   }
 
   return (
-    <fetcher.Form method="post" {...getFormProps(form)} className="space-y-2">
+    <fetcher.Form method="post" {...getFormProps(form)} className="space-y-2 md:basis-full">
       <input type="hidden" name="_intent" value={intent} />
       <input type="hidden" name="fastId" value={fast.id} />
       <Label htmlFor={fields.startLocal.id}>{fieldLabel}</Label>
@@ -652,14 +677,14 @@ function AdjustStartInline({
         {...getInputProps(fields.startLocal, { type: 'datetime-local' })}
         min={min}
         max={max}
-        className="h-11 sm:h-9"
+        className="md:max-w-64"
       />
       <FieldError id={fields.startLocal.errorId} errors={fields.startLocal.errors} />
       <div className="flex flex-wrap gap-2">
-        <SubmitButton pending={isSaving} pendingLabel={t('fasting.plan.saving')} className="h-11 sm:h-9">
+        <SubmitButton pending={isSaving} pendingLabel={t('fasting.plan.saving')}>
           {saveLabel}
         </SubmitButton>
-        <Button type="button" variant="ghost" className="h-11 sm:h-9" onClick={() => setIsOpen(false)}>
+        <Button type="button" variant="ghost" onClick={() => setIsOpen(false)}>
           {t('confirm.cancel')}
         </Button>
       </div>
@@ -702,7 +727,9 @@ function FastSummaryLine({
   return (
     <div className="space-y-1">
       <p className="text-sm">
-        <span className="font-semibold"><Figures text={t('fasting.summary.line', { achieved })} /></span>{' '}
+        <span className="font-semibold">
+          <Figures text={t('fasting.summary.line', { achieved })} />
+        </span>{' '}
         <span className="text-muted-foreground">
           {timeline.status === 'completed' ?
             <Figures text={t('fasting.summary.metTarget', { target })} />
@@ -783,6 +810,9 @@ function PlanFastCard({
 
   const presets = presetsForStatus(reproductiveStatus);
   const maxCustomHours = maxCustomHoursForStatus(reproductiveStatus);
+  const customHint = (
+    <Figures text={t('fasting.plan.customHint', { min: FAST_MIN_CUSTOM_HOURS, max: maxCustomHours })} />
+  );
   const routineStartMinute = fastingSettings.routineStartMinute;
 
   const [form, fields] = useForm({
@@ -877,8 +907,8 @@ function PlanFastCard({
     // takes one element, and a Radix portal has no business rendering from
     // inside the card's padding either way.
     <>
-      <HeroCard>
-        <fetcher.Form method="post" {...getFormProps(form)} className="space-y-5">
+      <HeroCard state="plan">
+        <fetcher.Form method="post" {...getFormProps(form)} className="space-y-5 md:space-y-6">
           <input type="hidden" name="_intent" value={INTENT.START} />
           <input type="hidden" name={fields.protocolId.name} value={protocolId} />
           <input type="hidden" name={fields.startMode.name} value={startMode} />
@@ -901,7 +931,14 @@ function PlanFastCard({
           )}
 
           <div className="space-y-2">
-            <p className="text-xs text-muted-foreground">{t('fasting.plan.description')}</p>
+            {/* ONE LINE, TWO SENTENCES from `md`: what the chips mean, or how far a custom window goes. They share one
+                cell, so the change moves nothing. A phone keeps the second one under its field. */}
+            <div className="md:grid md:[&>*]:col-start-1 md:[&>*]:row-start-1">
+              <p className={cn('text-xs text-muted-foreground md:text-sm', protocolId === 'custom' && 'md:invisible')}>
+                {t('fasting.plan.description')}
+              </p>
+              {protocolId === 'custom' && <p className="text-sm text-muted-foreground max-md:hidden">{customHint}</p>}
+            </div>
             <fieldset className="flex flex-wrap gap-2" aria-label={t('fasting.plan.protocolGroup')}>
               {presets.map((protocol) => (
                 <button
@@ -942,10 +979,16 @@ function PlanFastCard({
             </fieldset>
           </div>
 
-          {protocolId === 'custom' && (
-            <div className="space-y-2">
-              <Label htmlFor={fields.customHours.id}>{t('fasting.plan.customLabel')}</Label>
-              {/*
+          {/*
+            ONE ROW FROM `md`: when it starts, the date and time, and the hours of a custom window. Each stands
+            beside the one before it, so picking "Start later" or "Custom" with a mouse moves nothing that is
+            already there. A phone has no room beside anything and stacks them, the hours field first.
+          */}
+          <div className="space-y-5 md:flex md:flex-wrap md:items-start md:gap-x-3 md:gap-y-4 md:space-y-0">
+            {protocolId === 'custom' && (
+              <div className="space-y-2 md:order-last md:flex md:w-28 md:shrink-0 md:flex-col md:gap-2 md:space-y-0">
+                <Label htmlFor={fields.customHours.id}>{t('fasting.plan.customLabel')}</Label>
+                {/*
               Conform owns this field end to end, `getInputProps` supplies the
               name, the `defaultValue` and the `aria-invalid`/`aria-describedby`
               pair from the SAME metadata `FieldError` reads. Bound to local
@@ -953,63 +996,53 @@ function PlanFastCard({
               value while Conform kept the error, so a corrected value still
               rendered red until the next submit.
             */}
-              <Input
-                {...getInputProps(fields.customHours, { type: 'text' })}
-                ref={customHoursRef}
-                inputMode="numeric"
-                placeholder={t('fasting.plan.customPlaceholder')}
-                className="h-11 sm:h-9"
-              />
-              <p className="text-xs text-muted-foreground">
-                <Figures text={t('fasting.plan.customHint', { min: FAST_MIN_CUSTOM_HOURS, max: maxCustomHours })} />
-              </p>
-              <FieldError id={fields.customHours.errorId} errors={fields.customHours.errors} />
-            </div>
-          )}
+                <Input
+                  {...getInputProps(fields.customHours, { type: 'text' })}
+                  ref={customHoursRef}
+                  inputMode="numeric"
+                  placeholder={t('fasting.plan.customPlaceholder')}
+                />
+                <p className="text-xs text-muted-foreground md:hidden">{customHint}</p>
+                <FieldError id={fields.customHours.errorId} errors={fields.customHours.errors} />
+              </div>
+            )}
 
-          <div className="space-y-2">
-            <p className="text-sm font-medium">{t('fasting.plan.startModeLabel')}</p>
-            <fieldset
-              className="inline-flex shrink-0 border p-0.5 text-xs font-medium"
-              aria-label={t('fasting.plan.startModeLabel')}
-            >
-              {(['now', 'later'] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  aria-pressed={startMode === mode}
-                  onClick={() => setStartMode(mode)}
-                  className={cn(
-                    'min-h-11 min-w-11 px-4 py-1 transition-colors',
-                    startMode === mode ?
-                      'bg-foreground text-background'
-                    : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  {mode === 'now' ? t('fasting.plan.startNow') : t('fasting.plan.startLater')}
-                </button>
-              ))}
-            </fieldset>
-          </div>
-
-          {startMode === 'later' && (
             <div className="space-y-2">
-              <Label htmlFor={fields.plannedStartLocal.id}>{t('fasting.plan.plannedStartLabel')}</Label>
-              <Input
-                id={fields.plannedStartLocal.id}
-                name={fields.plannedStartLocal.name}
-                type="datetime-local"
-                value={plannedStartLocal}
-                onChange={(event) => setPlannedStartLocal(event.target.value)}
-                min={bounds.min}
-                max={bounds.max}
-                aria-describedby={fields.plannedStartLocal.errorId}
-                aria-invalid={fields.plannedStartLocal.errors?.length ? true : undefined}
-                className="h-11 sm:h-9"
-              />
-              <FieldError id={fields.plannedStartLocal.errorId} errors={fields.plannedStartLocal.errors} />
+              <p className="text-sm font-medium md:leading-none">{t('fasting.plan.startModeLabel')}</p>
+              <fieldset className={cn(SEGMENTED_CLASS, 'shrink-0')} aria-label={t('fasting.plan.startModeLabel')}>
+                {(['now', 'later'] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={startMode === mode}
+                    onClick={() => setStartMode(mode)}
+                    className={cn(segmentClass(startMode === mode), 'max-md:px-4')}
+                  >
+                    {mode === 'now' ? t('fasting.plan.startNow') : t('fasting.plan.startLater')}
+                  </button>
+                ))}
+              </fieldset>
             </div>
-          )}
+
+            {startMode === 'later' && (
+              // 224 px: a date, a time and the browser's calendar button. At 200 the minutes were cut.
+              <div className="space-y-2 md:w-56 md:shrink-0">
+                <Label htmlFor={fields.plannedStartLocal.id}>{t('fasting.plan.plannedStartLabel')}</Label>
+                <Input
+                  id={fields.plannedStartLocal.id}
+                  name={fields.plannedStartLocal.name}
+                  type="datetime-local"
+                  value={plannedStartLocal}
+                  onChange={(event) => setPlannedStartLocal(event.target.value)}
+                  min={bounds.min}
+                  max={bounds.max}
+                  aria-describedby={fields.plannedStartLocal.errorId}
+                  aria-invalid={fields.plannedStartLocal.errors?.length ? true : undefined}
+                />
+                <FieldError id={fields.plannedStartLocal.errorId} errors={fields.plannedStartLocal.errors} />
+              </div>
+            )}
+          </div>
 
           <FieldError id={form.errorId} errors={form.errors} />
 
@@ -1017,7 +1050,8 @@ function PlanFastCard({
             <SubmitButton
               pending={isSaving}
               pendingLabel={t('fasting.plan.saving')}
-              className="h-11 w-full sm:h-9 sm:w-auto"
+              size="lg"
+              className="max-md:h-11 max-md:px-4 max-sm:w-full"
               // The care sheet REPLACES this submit rather than following it:
               // the fast must not start behind a sheet the person has not read.
               // `buildStartFormData` reproduces what the native submit would
@@ -1037,7 +1071,8 @@ function PlanFastCard({
               <Button
                 type="button"
                 variant="outline"
-                className="h-11 w-full sm:h-9 sm:w-auto"
+                size="lg"
+                className="max-md:h-11 max-md:px-4 max-sm:w-full"
                 disabled={isSaving}
                 onClick={() => {
                   if (routineOccurrenceMs === null) return;
@@ -1087,7 +1122,7 @@ function ScheduledFastCard({
   const when = formatFastMoment(timeline.startAt, { timezone, language: i18next.language });
 
   return (
-    <HeroCard>
+    <HeroCard state="scheduled">
       <div className="space-y-4">
         <div className="space-y-1.5">
           <SectionEyebrow>{t('fasting.scheduled.eyebrow')}</SectionEyebrow>
@@ -1097,41 +1132,44 @@ function ScheduledFastCard({
             created-at) would be exactly the fabricated goal the hero rules
             exist to prevent. A plain figure is the truthful shape.
           */}
-          <p className="text-3xl font-semibold font-mono tabular-nums tracking-tight">
+          <p className="text-3xl font-semibold tabular-nums tracking-tight text-balance md:text-[2.5rem] md:leading-tight">
             {timeline.startsInMs === 0 ?
               t('fasting.scheduled.startsNow')
             : t('fasting.scheduled.startsIn', { duration: formatFastDuration(timeline.startsInMs, t) })}
           </p>
-          <p className="text-sm text-muted-foreground">
-            {t('fasting.scheduled.detail', { protocol: fastTargetLabel(fast, t), when })}
+          <p className="text-sm text-muted-foreground md:text-base">
+            <Figures text={t('fasting.scheduled.detail', { protocol: fastTargetLabel(fast, t), when })} />
           </p>
         </div>
 
-        <AdjustStartInline
-          fast={fast}
-          intent={INTENT.ADJUST_PLANNED}
-          allowFuture
-          linkLabel={t('fasting.scheduled.adjust')}
-          fieldLabel={t('fasting.active.adjustLabel')}
-          saveLabel={t('fasting.scheduled.adjustSave')}
-          seededValue={toLocalDateTimeInputValue(timeline.startAt)}
-        />
-
-        <div>
-          <ConfirmAction
-            trigger={
-              <Button variant="ghost" size="sm">
-                {t('fasting.scheduled.cancel')}
-              </Button>
-            }
-            title={t('fasting.scheduled.cancelTitle')}
-            description={t('fasting.scheduled.cancelBody')}
-            confirmText={t('fasting.scheduled.cancel')}
-            // NOT destructive: nothing that ever ran is being destroyed, and a
-            // red button here would read as "you failed".
-            confirmVariant="default"
-            formData={{ _intent: INTENT.CANCEL_PLAN, fastId: fast.id }}
+        {/* The two things to do about a plan, side by side from `md`. */}
+        <div className="space-y-4 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-4 md:space-y-0">
+          <AdjustStartInline
+            fast={fast}
+            intent={INTENT.ADJUST_PLANNED}
+            allowFuture
+            linkLabel={t('fasting.scheduled.adjust')}
+            fieldLabel={t('fasting.active.adjustLabel')}
+            saveLabel={t('fasting.scheduled.adjustSave')}
+            seededValue={toLocalDateTimeInputValue(timeline.startAt)}
           />
+
+          <div>
+            <ConfirmAction
+              trigger={
+                <Button variant="ghost" size="sm" className="md:-ml-3">
+                  {t('fasting.scheduled.cancel')}
+                </Button>
+              }
+              title={t('fasting.scheduled.cancelTitle')}
+              description={t('fasting.scheduled.cancelBody')}
+              confirmText={t('fasting.scheduled.cancel')}
+              // NOT destructive: nothing that ever ran is being destroyed, and a
+              // red button here would read as "you failed".
+              confirmVariant="default"
+              formData={{ _intent: INTENT.CANCEL_PLAN, fastId: fast.id }}
+            />
+          </div>
         </div>
       </div>
     </HeroCard>
@@ -1156,11 +1194,12 @@ function FastClockStat({ timeline, target }: { timeline: FastTimeline; target: s
       <span
         role="timer"
         aria-live="off"
-        className="text-2xl font-semibold leading-none tracking-tight font-mono tabular-nums text-foreground sm:text-3xl"
+        className="text-2xl font-semibold leading-none tracking-tight font-mono tabular-nums text-foreground sm:text-3xl lg:text-4xl"
       >
         {formatFastClock(timeline.elapsedMs)}
       </span>
-      <span className="mt-1.5 text-xs font-medium leading-none text-muted-foreground">
+      {/* From `md` the line may take two rows: "3 h 12 min past your 16:8 goal" is wider than the ring's opening. */}
+      <span className="mt-1.5 text-xs font-medium leading-none text-muted-foreground md:mt-3 md:max-w-44 md:text-center md:text-sm md:leading-snug md:text-balance">
         <Figures
           text={
             timeline.hasReachedTarget ?
@@ -1170,8 +1209,9 @@ function FastClockStat({ timeline, target }: { timeline: FastTimeline; target: s
         />
       </span>
       {/* Tier 3 is what makes the elapsed-first framing legible: the big number
-          is labelled, so nobody has to guess which way it counts. */}
-      <span className="mt-1 font-label text-[10px] font-medium uppercase leading-none tracking-[0.1em] text-muted-foreground">
+          is labelled, so nobody has to guess which way it counts. From `md` it stands over the number it names,
+          under the hours to go it read as their label. */}
+      <span className="mt-1 font-label text-[10px] font-medium uppercase leading-none tracking-[0.1em] text-muted-foreground md:order-first md:mt-0 md:mb-3 md:text-xs md:leading-none">
         {t('fasting.active.elapsedLabel')}
       </span>
     </>
@@ -1212,8 +1252,8 @@ function ActiveFastCard({
 
   return (
     <>
-      <HeroCard>
-        <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-8">
+      <HeroCard state="active">
+        <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-8 md:gap-10">
           {/*
           A CLAMPED percentage, deliberately. `RingProgress` reports the raw
           value/max through `aria-valuenow`/`aria-valuemax`, which is right for
@@ -1226,7 +1266,7 @@ function ActiveFastCard({
             max={100}
             size={220}
             strokeWidth={14}
-            className="[--ring-box:180px] sm:[--ring-box:220px]"
+            className="[--ring-box:180px] sm:[--ring-box:220px] md:[--ring-box:220px] lg:[--ring-box:248px]"
             trackClassName="text-primary/20"
             // Never amber: amber means over a ceiling you set as a limit, and a
             // fast target is a floor you are clearing.
@@ -1243,9 +1283,7 @@ function ActiveFastCard({
             <SectionEyebrow>{t('fasting.active.eyebrow')}</SectionEyebrow>
             {timeline.hasReachedTarget && (
               <p>
-                <span className={cn(CHIP_NEUTRAL, 'text-xs font-medium')}>
-                  {t('fasting.active.goalReached')}
-                </span>
+                <span className={cn(CHIP_NEUTRAL, 'text-xs font-medium')}>{t('fasting.active.goalReached')}</span>
               </p>
             )}
             {/* What is happening right now, under the clock that says how long.
@@ -1284,7 +1322,8 @@ function ActiveFastCard({
             <Button
               type="button"
               variant="outline"
-              className="h-11 w-full sm:h-9 sm:w-auto"
+              size="lg"
+              className="max-md:h-11 max-md:px-4 max-sm:w-full md:max-lg:px-3.5"
               onClick={() => setIsEndOpen(true)}
             >
               {t(endLabelKey(timeline.hasReachedTarget))}
@@ -1308,6 +1347,16 @@ function ActiveFastCard({
 // History
 //////////////////////////////////////////////////////////////////////////////
 
+/**
+ * The columns of the history: when it started, how long it ran, the goal, how it felt, and the button that removes
+ * it. The header and every row take the same string, so a figure stands under its own name.
+ *
+ * BY THE WIDTH OF THE CARD, not of the window. The main column is narrower at 1200 px of window, beside the side
+ * column, than at 1100 px without it. Under 528 px of card a row keeps the phone's two lines.
+ */
+const HISTORY_COLUMNS_CLASS =
+  'md:px-(--card-pad) md:@min-[33rem]:grid md:@min-[33rem]:grid-cols-[minmax(0,1fr)_7.5rem_4.25rem_4.5rem_2rem] md:@min-[33rem]:items-center md:@min-[33rem]:gap-x-3';
+
 function FastHistoryRow({ fast, nowMs, timezone }: { fast: LocalFast; nowMs: number; timezone: string }): ReactElement {
   const { t, i18n: i18next } = useTranslation();
   const timeline = resolveFastTimeline(fast, nowMs);
@@ -1320,27 +1369,37 @@ function FastHistoryRow({ fast, nowMs, timezone }: { fast: LocalFast; nowMs: num
   // way, and this row is the whole answer to them: the person sees it, and
   // removes it if they want to. Nothing adjudicates it for them.
   const isStillOpen = timeline.status === 'active' || timeline.status === 'scheduled';
+  const isCancelled = timeline.status === 'cancelled';
 
   const mood = fast.mood ?? null;
   const note = fast.note ?? null;
 
   return (
-    <div data-slot="fast-history-row" className="border-b border-border/60 py-2.5 last:border-0">
-      {/* The start date owns a full line of its own. It is what tells one fast
-          from another, and every language longer than English used to lose it
-          to a truncated column that collapsed to nothing. */}
+    <div
+      data-slot="fast-history-row"
+      className={cn('border-b border-border/60 py-2.5 last:border-0 md:border-border md:py-2', HISTORY_COLUMNS_CLASS)}
+    >
+      {/* The start date owns a full line of its own on a phone, and the wide
+          column beside a mouse. It is what tells one fast from another, and
+          every language longer than English used to lose it to a truncated
+          column that collapsed to nothing. */}
       <p
         data-slot="fast-history-date"
-        className={cn('break-words text-sm', !isStillOpen && 'font-mono font-medium tabular-nums')}
+        className={cn('break-words text-sm', !isStillOpen && 'font-medium tabular-nums')}
       >
         {isStillOpen ? t('fasting.history.stillOpenHint', { when }) : when}
       </p>
-      <div className="mt-1 flex items-center gap-3">
-        <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+      {/* `md:contents`: the same parts, each in a column of the row's own grid. */}
+      <div className="mt-1 flex items-center gap-3 md:@min-[33rem]:contents">
+        <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-0.5 md:@min-[33rem]:contents">
           {/* One small word, never a colour and never an icon. How a fast felt is
           the person's own reading, and grading it with a face would hand it
           back to them as a score (DESIGN.md section 10.1). */}
-          {mood !== null && <span className="text-xs text-muted-foreground">{t(`fasting.end.mood.${mood}`)}</span>}
+          {mood !== null && (
+            <span className="text-xs text-muted-foreground md:text-sm md:@min-[33rem]:order-3">
+              {t(`fasting.end.mood.${mood}`)}
+            </span>
+          )}
           {/*
         A completed fast reads in the brand colour; an early end reads the SAME
         sentence in plain foreground, not amber, not destructive. Ending early
@@ -1348,10 +1407,12 @@ function FastHistoryRow({ fast, nowMs, timezone }: { fast: LocalFast; nowMs: num
         The colour is applied to the whole "9h of 16:8" phrase rather than to
         the achieved figure alone, because splitting a translated sentence to
         style one interpolation is how a locale ends up with a stray space.
+        A PHONE'S SENTENCE. From `md` the two figures stand in columns with a
+        header, and the sentence is not drawn.
       */}
-          <span className="min-w-0 text-sm">
-            {timeline.status === 'cancelled' ?
-              <span className="font-mono tabular-nums text-muted-foreground">{target}</span>
+          <span className="min-w-0 text-sm md:@min-[33rem]:hidden">
+            {isCancelled ?
+              <span className="tabular-nums text-muted-foreground">{target}</span>
             : isStillOpen ?
               <span className="text-muted-foreground">{t('fasting.history.stillOpen')}</span>
             : <span
@@ -1360,12 +1421,24 @@ function FastHistoryRow({ fast, nowMs, timezone }: { fast: LocalFast; nowMs: num
                   timeline.status === 'completed' ? 'font-medium text-primary' : 'text-foreground',
                 )}
               >
-                {/* One face for the whole phrase: two durations round a two-letter word is a figure line. */}
-                <span className="font-mono tabular-nums">{t('fasting.history.achieved', { achieved, target })}</span>
+                <span className="tabular-nums">{t('fasting.history.achieved', { achieved, target })}</span>
                 {/* The tick says "reached" to an eye that does not see the teal. */}
                 {timeline.status === 'completed' && <BrandIcon name="check" className="size-4" />}
               </span>
             }
+          </span>
+          {/* Two figures alone in their columns, so both are in the mono face. */}
+          <span className="hidden text-sm md:@min-[33rem]:order-1 md:@min-[33rem]:inline">
+            {isStillOpen && <span className="text-muted-foreground">{t('fasting.history.stillOpen')}</span>}
+            {!isStillOpen && !isCancelled && (
+              <span className="whitespace-nowrap font-mono font-semibold tabular-nums [word-spacing:-0.2em]">
+                {achieved}
+              </span>
+            )}
+          </span>
+          <span className="hidden items-center gap-2 text-sm md:@min-[33rem]:order-2 md:@min-[33rem]:inline-flex">
+            <span className="whitespace-nowrap font-mono tabular-nums text-muted-foreground">{target}</span>
+            {timeline.status === 'completed' && <BrandIcon name="check" className="size-4 text-primary" />}
           </span>
         </span>
         <ConfirmAction
@@ -1373,10 +1446,10 @@ function FastHistoryRow({ fast, nowMs, timezone }: { fast: LocalFast; nowMs: num
             <Button
               variant="ghost"
               size="icon-sm"
-              className="size-11 shrink-0"
+              className="shrink-0 md:@min-[33rem]:order-4 md:@min-[33rem]:col-start-5"
               aria-label={t('fasting.history.deleteLabel', { when })}
             >
-              <BrandIcon name="trash" className="size-4 text-muted-foreground" />
+              <BrandIcon name="trash" className="size-4 text-muted-foreground md:size-5" />
             </Button>
           }
           title={t('fasting.history.deleteTitle')}
@@ -1389,7 +1462,11 @@ function FastHistoryRow({ fast, nowMs, timezone }: { fast: LocalFast; nowMs: num
       {/* The person's own words, under the row rather than truncated into it:
           a note is a sentence, and a sentence cut at a column boundary is a
           sentence nobody can read. */}
-      {note !== null && <p className="mt-1 whitespace-pre-line text-xs text-muted-foreground">{note}</p>}
+      {note !== null && (
+        <p className="mt-1 whitespace-pre-line text-xs text-muted-foreground md:text-sm md:@min-[33rem]:order-5 md:@min-[33rem]:col-span-4 md:@min-[33rem]:mt-0 md:@min-[33rem]:pb-1">
+          {note}
+        </p>
+      )}
     </div>
   );
 }
@@ -1406,20 +1483,36 @@ function FastHistoryCard({
   const { t } = useTranslation();
 
   return (
-    <Card>
+    <Card data-slot="fast-history" className="@container max-[75rem]:order-2">
       <CardHeader>
         <CardTitle>{t('fasting.history.title')}</CardTitle>
       </CardHeader>
-      <CardContent>
-        {fasts.length === 0 ?
-          <p className="text-sm text-muted-foreground">{t('fasting.history.empty')}</p>
-        : <div>
-            {fasts.slice(0, HISTORY_DISPLAY_LIMIT).map((fast) => (
-              <FastHistoryRow key={fast.id} fast={fast} nowMs={nowMs} timezone={timezone} />
-            ))}
+      {fasts.length === 0 && (
+        <CardContent>
+          <p className="text-sm text-muted-foreground md:hidden">{t('fasting.history.empty')}</p>
+          <EmptyPanel icon="fasting" className="max-md:hidden">
+            {t('fasting.history.empty')}
+          </EmptyPanel>
+        </CardContent>
+      )}
+      {fasts.length > 0 && (
+        // From `md` the hairlines run from edge to edge, and the row brings the card's padding itself.
+        <CardContent className="md:px-0 md:pb-2">
+          <div
+            className={cn(
+              'hidden border-b border-border pb-2 text-xs font-medium text-muted-foreground',
+              HISTORY_COLUMNS_CLASS,
+            )}
+          >
+            <span>{t('fasting.active.adjustLabel')}</span>
+            <span>{t('fasting.history.length')}</span>
+            <span>{t('fasting.history.goal')}</span>
           </div>
-        }
-      </CardContent>
+          {fasts.slice(0, HISTORY_DISPLAY_LIMIT).map((fast) => (
+            <FastHistoryRow key={fast.id} fast={fast} nowMs={nowMs} timezone={timezone} />
+          ))}
+        </CardContent>
+      )}
     </Card>
   );
 }
@@ -1440,6 +1533,9 @@ export default function Fasting({ loaderData }: Route.ComponentProps) {
   const history = selectFastHistory(fasts);
   const stats = selectFastingStats({ fasts, nowMs, timezone });
 
+  /** ms fasted so far, or null while nothing is running. */
+  const runningMs = timeline !== null && timeline.status === 'active' ? timeline.elapsedMs : null;
+
   // Keyed on the STATUS, so it announces on a transition (plan → scheduled →
   // active) and stays silent through every tick in between.
   const announcement =
@@ -1451,41 +1547,58 @@ export default function Fasting({ loaderData }: Route.ComponentProps) {
     : t('fasting.active.srAnnounce');
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <PageColumn width="full" className="space-y-6 md:space-y-8">
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>
 
-      {/* ABOVE the plan card, not inside it: it is a fact about the person's
-          situation, not a property of the fast they are about to plan. It
-          never blocks a start. */}
-      {isCareStatus(reproductiveStatus) && <PregnancyNotice />}
+      {/* THE CLOCK IS FIRST UNTIL THERE ARE TWO COLUMNS. `PageSplit` puts its side column on top between `md` and
+          1200 px, and a person opens this page for the fast, not for the totals. So up to there both columns
+          dissolve and the parts stand in one: the fast, the stages, the figures, the history. */}
+      <PageSplit
+        phoneOrder="main-first"
+        className="max-[75rem]:[&>*]:contents"
+        main={
+          <>
+            {/* ABOVE the plan card, not inside it: it is a fact about the person's
+                situation, not a property of the fast they are about to plan. It
+                never blocks a start. */}
+            {isCareStatus(reproductiveStatus) && <PregnancyNotice />}
 
-      {timeline === null || current === null ?
-        // STARTING IS THE ONLY THING A CLOSED PLAN TAKES AWAY (M2/05). A fast
-        // that is scheduled or running is shown below in every case, so it can
-        // be ended and is never lost, and the history and the stats are the
-        // person's own record and stay.
-        <FeatureGate feature="fasting" isOpen={fastingGate.isOpen}>
-          <PlanFastCard
-            recentlyEnded={selectRecentlyEndedFast(fasts, nowMs)}
-            nowMs={nowMs}
-            timezone={timezone}
-            fastingSettings={fastingSettings}
-            reproductiveStatus={reproductiveStatus}
-          />
-        </FeatureGate>
-      : timeline.status === 'scheduled' ?
-        <ScheduledFastCard fast={current} timeline={timeline} timezone={timezone} />
-      : <ActiveFastCard fast={current} timeline={timeline} timezone={timezone} />}
+            {timeline === null || current === null ?
+              // STARTING IS THE ONLY THING A CLOSED PLAN TAKES AWAY (M2/05). A fast
+              // that is scheduled or running is shown below in every case, so it can
+              // be ended and is never lost, and the history and the stats are the
+              // person's own record and stay.
+              <FeatureGate feature="fasting" isOpen={fastingGate.isOpen}>
+                <PlanFastCard
+                  recentlyEnded={selectRecentlyEndedFast(fasts, nowMs)}
+                  nowMs={nowMs}
+                  timezone={timezone}
+                  fastingSettings={fastingSettings}
+                  reproductiveStatus={reproductiveStatus}
+                />
+              </FeatureGate>
+            : timeline.status === 'scheduled' ?
+              <ScheduledFastCard fast={current} timeline={timeline} timezone={timezone} />
+            : <ActiveFastCard fast={current} timeline={timeline} timezone={timezone} />}
 
-      {/* Only while something is running: the list marks where you are, and
-          "where you are" is a question a fast has to be open to answer. */}
-      {timeline !== null && timeline.status === 'active' && <StageList elapsedMs={timeline.elapsedMs} />}
+            {/* Only while something is running: the list marks where you are, and
+                "where you are" is a question a fast has to be open to answer. */}
+            {runningMs !== null && <StageList elapsedMs={runningMs} className="min-[75rem]:hidden" />}
 
-      <FastingStatsRow stats={stats} />
-
-      <FastHistoryCard fasts={history} nowMs={nowMs} timezone={timezone} />
-    </div>
+            <FastHistoryCard fasts={history} nowMs={nowMs} timezone={timezone} />
+          </>
+        }
+        aside={
+          <>
+            <FastingStatsRow stats={stats} className="max-[75rem]:order-1" />
+            {/* THE SIDE COLUMN HAS THE ROOM, so the six stages stand open there and before a fast as well: they
+                are what a person reads while picking a window. Nothing is marked until something runs. */}
+            <StageLadderCard elapsedMs={runningMs} className="max-[75rem]:hidden" />
+          </>
+        }
+      />
+    </PageColumn>
   );
 }

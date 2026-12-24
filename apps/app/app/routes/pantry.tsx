@@ -28,10 +28,17 @@
  *
  * The provider call is this browser's own (BYOK, or the account's allowance on
  * a managed instance) and the list lives in the on-device primary store, so
- * there is nothing for a server loader to do. The not-connected card and the
- * failure alert are `/scan`'s, shared rather than copied
- * (`components/intake/`), because a second set of sentences about one missing
- * connection would drift the first time the allowance rules moved.
+ * there is nothing for a server loader to do. The failure alert is `/scan`'s,
+ * shared rather than copied (`components/intake/`), and so are the sentences
+ * about a missing connection (`NoAiIntakeNotice`), because a second set of them
+ * would drift the first time the allowance rules moved.
+ *
+ * ── The list needs no AI ─────────────────────────────────────────────────
+ *
+ * A saved list is the person's own data, and "Add an item" writes it by hand.
+ * Without an AI, and on a server that reads no pantry, the composer is all that
+ * goes: a line over the list says what an AI would add. The plate photo card
+ * stood in place of the whole screen before, and hid what was saved.
  *
  * ── The pantry never reaches a food log ──────────────────────────────────
  *
@@ -46,23 +53,29 @@ import { useTranslation } from 'react-i18next';
 import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
+import { IconTile } from '#app/components/icon-tile';
+import { PageColumn, PageSplit } from '#app/components/page-frame';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent } from '#app/components/ui/card';
+import { PAGE_LEAD_CLASS } from '#app/components/typography';
 import { cn } from '#app/lib/utils';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
 import { IntakeComposer } from '#app/components/intake/intake-composer';
-import { ConnectCard, ScanLoading } from '#app/components/intake/intake-connect-card';
+import { ScanLoading } from '#app/components/intake/intake-connect-card';
 import { IntakeFailureAlert } from '#app/components/intake/intake-failure-alert';
-import { IntakeUnsupportedCard } from '#app/components/intake/intake-unsupported-card';
+import { NoAiIntakeNotice, TaskUnsupportedNotice } from '#app/components/add/no-ai-intake-notice';
+import { useAiIntake } from '#app/components/add/use-ai-connection';
 import { useProviderCapabilities } from '#app/components/add/use-provider-capabilities';
+import { useSyncSession } from '#app/components/sync-status';
 import { useEffectiveAiSettings } from '#app/hooks/use-effective-ai-settings';
 import { useFeatureGate } from '#app/hooks/use-feature-gate';
 import { useServerInstance } from '#app/hooks/use-server-instance';
 import { ClosedFeatureNote, FeatureGate } from '#app/components/plans/feature-gate';
 import { hasPlansDoor } from '#app/lib/plans/plans-door';
+import { describeIntakeFailure } from '#app/lib/ai/intake-failure';
 import { taskSupported, type ProviderCapabilities } from '#app/lib/ai/provider-capabilities';
 import { managedAiCredential, type EffectiveAiSettings } from '#app/lib/ai/managed-ai-settings';
 import { newIntakeId } from '#app/lib/plans/trial-scans';
@@ -132,7 +145,8 @@ type PantryReadResult =
   | { ok: true; identification: PantryIdentification }
   // `isFeatureClosed`: the core refused the request because the plan lacks the
   // pantry (`403 capability-required`), shown as the closed-feature note and not as a failure.
-  | { ok: false; error: string; isFeatureClosed?: boolean };
+  // `canRetry`: the same intake may work a second time (`describeIntakeFailure`).
+  | { ok: false; error: string; canRetry: boolean; isFeatureClosed?: boolean };
 
 /** The hand-off with its photo re-encoded, or `null` when the photo could not be. A sentence passes as it is. */
 async function withPreparedPhoto(handoff: ScanHandoff): Promise<ScanHandoff | null> {
@@ -154,6 +168,7 @@ async function readPantry({
   effective,
   language,
   failedMessage,
+  unreadableMessage,
   notPreparedMessage,
 }: {
   handoff: ScanHandoff;
@@ -162,17 +177,19 @@ async function readPantry({
   language: LanguageCode;
   /** The generic "that did not work" sentence, already translated by the caller. */
   failedMessage: string;
+  /** The sentence for an answer that did not parse, already translated by the caller. */
+  unreadableMessage: string;
   /** The sentence for a photo this device could not re-encode, already translated by the caller. */
   notPreparedMessage: string;
 }): Promise<PantryReadResult> {
   const triple = resolveProviderTriple(effective);
-  if (triple === null) return { ok: false, error: failedMessage };
+  if (triple === null) return { ok: false, error: failedMessage, canRetry: false };
   // A PHOTO IS RE-ENCODED BEFORE IT LEAVES, and one that cannot be is not sent.
   // The shelf photo used to go out as the camera wrote it, EXIF and all
   // (M3/05). Done before the `try` below on purpose: nothing was attempted, so
   // no usage row is written for it.
   const intake = await withPreparedPhoto(handoff);
-  if (intake === null) return { ok: false, error: notPreparedMessage };
+  if (intake === null) return { ok: false, error: notPreparedMessage, canRetry: false };
 
   const record = async (usage: ScanTokenUsage | undefined, outcome: 'identified' | 'no_foods' | 'error') => {
     await recordLocalAiUsageEvent({
@@ -217,12 +234,11 @@ async function readPantry({
     // THE CORE WANTS THE CONSENT FIRST (2026-09-29): told to the layout, which
     // sends the person to the consent screen, as a refused scan does.
     if (error instanceof VisionProviderFailure && error.failureCause === 'consent-required') signalConsentRefusal();
-    // A `VisionProviderError`'s own message is authored provider-neutrally in
-    // the adapter layer and is already the actionable detail; anything else is
-    // a throw this screen cannot explain, so it gets the generic sentence.
+    const failure = describeIntakeFailure(error, { failed: failedMessage, unreadable: unreadableMessage });
     return {
       ok: false,
-      error: error instanceof VisionProviderError ? error.message : failedMessage,
+      error: failure.message,
+      canRetry: failure.canRetry,
       isFeatureClosed: error instanceof VisionProviderFailure && error.failureCause === 'capability-required',
     };
   }
@@ -295,22 +311,77 @@ export function draftFromReading(
 
 /** The columns of the list, for its head and for every line in it. */
 const PANTRY_ROW_GRID =
-  'grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2.75rem] items-center gap-2 px-3 sm:grid-cols-[minmax(0,1fr)_5.5rem_9rem_2.25rem]';
+  'grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2.75rem] items-center gap-2 px-3 md:grid-cols-[minmax(0,1fr)_6rem_10rem_2rem]';
+
+/**
+ * A field in the list. On a phone it is a box like every other field.
+ *
+ * FROM `md` THE LIST READS AS A LIST: a field shows its words and no box. Its
+ * edge arrives when it can be used, a hairline on the three fields of the line
+ * under the pointer, the full 3:1 edge on the field itself, and the focus line on
+ * the one being typed in. A tablet has no pointer to rest, so there the hairline
+ * is always drawn.
+ */
+const PANTRY_FIELD_CLASS =
+  'md:border-transparent md:bg-transparent md:pointer-coarse:border-border md:group-hover:border-border md:hover:border-input md:focus-visible:border-ring md:aria-expanded:border-ring dark:md:bg-transparent';
 
 /** An empty line, for "add a line". */
 function blankRow(key: string): PantryDraftRow {
   return { key, name: '', amount: '', unit: null, category: 'other' };
 }
 
-function PantryRows({
+/** The ref of a line somebody just asked for: the cursor goes into its name once, as the line appears. */
+function focusNewLine(field: HTMLInputElement | null): void {
+  field?.focus();
+}
+
+interface PantryLines {
+  /** The newest line that asked for the cursor, or null. */
+  focusKey: string | null;
+  /** Adds an empty line at the top and puts the cursor in it: the button stands over the list. */
+  addFirst: () => void;
+  /** Adds an empty line at the end: the button stands under the list. */
+  addLast: () => void;
+}
+
+/** The two ways to add a line by hand, shared by the stored list and the review of a reading. */
+function usePantryLines({
   rows,
   onChange,
 }: {
   rows: readonly PantryDraftRow[];
   onChange: (rows: PantryDraftRow[]) => void;
+}): PantryLines {
+  const nextKey = useRef(0);
+  const [focusKey, setFocusKey] = useState<string | null>(null);
+  const mint = (): string => {
+    nextKey.current += 1;
+    return `new-${nextKey.current}`;
+  };
+  return {
+    focusKey,
+    addFirst: () => {
+      const key = mint();
+      setFocusKey(key);
+      onChange([blankRow(key), ...rows]);
+    },
+    addLast: () => onChange([...rows, blankRow(mint())]),
+  };
+}
+
+function PantryRows({
+  rows,
+  onChange,
+  lines,
+  actions,
+}: {
+  rows: readonly PantryDraftRow[];
+  onChange: (rows: PantryDraftRow[]) => void;
+  lines: PantryLines;
+  /** What finishes the list: save, and in a review also discard. */
+  actions: ReactNode;
 }): ReactElement {
   const { t } = useTranslation();
-  const nextKey = useRef(0);
 
   const patch = (key: string, change: Partial<PantryDraftRow>): void =>
     onChange(rows.map((row) => (row.key === key ? { ...row, ...change } : row)));
@@ -318,54 +389,63 @@ function PantryRows({
   return (
     // ONE LIST, not a card a line. Nine cards with three labels each were three
     // phone screens of the words "Item", "Amount" and "Unit". The labels are
-    // now the head of the list from `sm`, and on a phone the hint in an empty
+    // now the head of the list from `md`, and on a phone the hint in an empty
     // field; every field keeps its own label for a screen reader.
     //
     // A FIXED SHAPE, not a wrapping flex row. Wrapping put the unit select and
     // the delete button side by side in the middle of the card, so the button
     // that throws a line away moved with the width of the unit word beside it.
     // On a phone the name and the button share the first line, the amount and
-    // its unit the second. From `sm` the four of them are one line.
-    <div className="space-y-3">
+    // its unit the second. From `md` the four of them are one line.
+    //
+    // THE CARD GROWS A FOOT from `md`: on a phone the list is the card and the
+    // buttons stand under it, and in a wide window the buttons are the last row
+    // of the same card, which stays on screen while a long list scrolls.
+    <div className="space-y-3 md:space-y-0 md:border md:bg-card">
       {rows.length > 0 && (
-        <Card data-slot="pantry-rows">
+        <Card data-slot="pantry-rows" className="md:border-0">
           <CardContent className="divide-y divide-border p-0">
             <div
               aria-hidden="true"
-              className={cn(PANTRY_ROW_GRID, 'hidden py-2 font-label text-xs font-medium text-muted-foreground sm:grid')}
+              className={cn(PANTRY_ROW_GRID, 'hidden py-2 text-xs font-medium text-muted-foreground md:grid')}
             >
-              <span>{t('pantry.review.nameLabel')}</span>
-              <span>{t('pantry.review.amountLabel')}</span>
-              <span>{t('pantry.review.unitLabel')}</span>
+              <span className="pl-3.25">{t('pantry.review.nameLabel')}</span>
+              <span className="pr-3.25 text-right">{t('pantry.review.amountLabel')}</span>
+              <span className="pl-3.25">{t('pantry.review.unitLabel')}</span>
             </div>
             {rows.map((row) => (
-              <div key={row.key} className={cn(PANTRY_ROW_GRID, 'grid py-3 sm:py-2')}>
-                <div className="col-span-2 col-start-1 row-start-1 min-w-0 sm:col-span-1">
+              <div key={row.key} className={cn(PANTRY_ROW_GRID, 'group grid py-3 md:py-1.5')}>
+                <div className="col-span-2 col-start-1 row-start-1 min-w-0 md:col-span-1">
                   <Label htmlFor={`pantry-name-${row.key}`} className="sr-only">
                     {t('pantry.review.nameLabel')}
                   </Label>
                   <Input
                     id={`pantry-name-${row.key}`}
-                    className="h-11 sm:h-9"
+                    className={cn(PANTRY_FIELD_CLASS, 'text-ellipsis md:font-medium')}
                     placeholder={t('pantry.review.nameLabel')}
                     value={row.name}
+                    ref={row.key === lines.focusKey ? focusNewLine : undefined}
                     onChange={(event) => patch(row.key, { name: event.target.value })}
                   />
                 </div>
-                <div className="col-start-1 row-start-2 min-w-0 sm:col-start-2 sm:row-start-1">
+                <div className="col-start-1 row-start-2 min-w-0 md:col-start-2 md:row-start-1">
                   <Label htmlFor={`pantry-amount-${row.key}`} className="sr-only">
                     {t('pantry.review.amountLabel')}
                   </Label>
                   <Input
                     id={`pantry-amount-${row.key}`}
-                    className="h-11 sm:h-9"
+                    // An empty amount is an answer ("no amount", said beside it), so from `md` its hint waits for the cursor.
+                    className={cn(
+                      PANTRY_FIELD_CLASS,
+                      'tabular-nums md:text-right md:not-focus:placeholder:text-transparent',
+                    )}
                     inputMode="decimal"
                     placeholder={t('pantry.review.amountLabel')}
                     value={row.amount}
                     onChange={(event) => patch(row.key, { amount: event.target.value })}
                   />
                 </div>
-                <div className="col-span-2 col-start-2 row-start-2 min-w-0 sm:col-span-1 sm:col-start-3 sm:row-start-1">
+                <div className="col-span-2 col-start-2 row-start-2 min-w-0 md:col-span-1 md:col-start-3 md:row-start-1">
                   <Label htmlFor={`pantry-unit-${row.key}`} className="sr-only">
                     {t('pantry.review.unitLabel')}
                   </Label>
@@ -373,7 +453,10 @@ function PantryRows({
                     value={row.unit ?? NO_UNIT_VALUE}
                     onValueChange={(value) => patch(row.key, { unit: readUnitValue(value) })}
                   >
-                    <SelectTrigger id={`pantry-unit-${row.key}`} className="h-11 w-full sm:h-9">
+                    <SelectTrigger
+                      id={`pantry-unit-${row.key}`}
+                      className={cn('w-full', PANTRY_FIELD_CLASS, row.unit === null && 'md:text-muted-foreground')}
+                    >
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -390,30 +473,39 @@ function PantryRows({
                   type="button"
                   variant="ghost"
                   size="icon-sm"
-                  className="col-start-3 row-start-1 size-11 sm:col-start-4 sm:size-9"
+                  className="col-start-3 row-start-1 md:col-start-4"
                   aria-label={t('pantry.review.removeAria', { name: row.name })}
                   onClick={() => onChange(rows.filter((other) => other.key !== row.key))}
                 >
-                  <BrandIcon name="trash" className="size-4 text-muted-foreground" />
+                  <BrandIcon name="trash" className="size-4 text-muted-foreground md:size-5" />
                 </Button>
               </div>
             ))}
           </CardContent>
         </Card>
       )}
-      <Button
-        type="button"
-        variant="outline"
-        className="h-11 w-full sm:h-9"
-        onClick={() => {
-          nextKey.current += 1;
-          onChange([...rows, blankRow(`new-${nextKey.current}`)]);
-        }}
-      >
+      <Button type="button" variant="outline" className="w-full md:hidden" onClick={lines.addLast}>
         <BrandIcon name="add" className="h-4 w-4" />
         {t('pantry.review.addLine')}
       </Button>
+      <div
+        data-slot="pantry-actions"
+        className="flex gap-2 pt-1 md:sticky md:bottom-0 md:z-10 md:flex-row-reverse md:border-t md:bg-card md:px-6 md:py-3"
+      >
+        {actions}
+      </div>
     </div>
+  );
+}
+
+/** "Add an item" in the toolbar over the list. A phone has the same button under the rows. */
+function AddLineButton({ onClick, className }: { onClick: () => void; className?: string }): ReactElement {
+  const { t } = useTranslation();
+  return (
+    <Button type="button" variant="outline" className={cn('max-md:hidden', className)} onClick={onClick}>
+      <BrandIcon name="add" />
+      {t('pantry.review.addLine')}
+    </Button>
   );
 }
 
@@ -424,9 +516,8 @@ function PantryRows({
 /**
  * Which of the pantry's two ways in the connected AI server reads.
  *
- * A UNION, not two booleans: "reads neither" has no strip to draw, the card
- * replaces the whole screen (`IntakeUnsupportedCard`), and a pair of booleans
- * would carry a fourth state the list can do nothing with.
+ * A UNION, not two booleans: "reads neither" is `null`, the same as no AI at
+ * all, and the list is then kept by hand.
  *
  * `photo` and `words` are two different tasks on the wire (`pantryImage`,
  * `pantryText`), and a server can run one and not the other. Only the way it
@@ -475,13 +566,30 @@ export function pantryLeadKey({
 function PantryComposer({ intakeWays }: { intakeWays: PantryIntakeWays }): ReactElement {
   const { t } = useTranslation();
   if (intakeWays === 'photo') {
-    return <IntakeComposer variant="photoOnly" scanTo="/pantry" photoLabel={t('launcher.photo')} />;
+    return (
+      <IntakeComposer
+        variant="photoOnly"
+        layout="row"
+        className="md:w-auto"
+        scanTo="/pantry"
+        photoLabel={t('launcher.photo')}
+      />
+    );
   }
   if (intakeWays === 'words') {
-    return <IntakeComposer variant="wordsOnly" describeTo={PANTRY_DESCRIBE_HREF} label={t('pantry.composerLabel')} />;
+    return (
+      <IntakeComposer
+        variant="wordsOnly"
+        className="md:w-75"
+        describeTo={PANTRY_DESCRIBE_HREF}
+        label={t('pantry.composerLabel')}
+      />
+    );
   }
   return (
     <IntakeComposer
+      layout="row"
+      className="md:w-auto"
       describeTo={PANTRY_DESCRIBE_HREF}
       scanTo="/pantry"
       label={t('pantry.composerLabel')}
@@ -506,6 +614,7 @@ export function PantryList({
   hasStoredItems,
   intakeWays,
   isPantryOpen = true,
+  intakeNote = null,
   alert = null,
 }: {
   rows: readonly PantryDraftRow[];
@@ -523,13 +632,16 @@ export function PantryList({
    */
   hasStoredItems: boolean;
   /**
-   * Which ways in the connected AI server reads (`pantryIntakeWays`).
+   * Which ways in the connected AI server reads (`pantryIntakeWays`). `null`
+   * is no AI, or a server that reads neither: no composer, the list by hand.
    *
    * REQUIRED, with no default. A default of `'both'` would compile at every
    * call site and keep offering a way in the server has said it cannot run,
    * which is the confusing failure this prop exists to end.
    */
-  intakeWays: PantryIntakeWays;
+  intakeWays: PantryIntakeWays | null;
+  /** What an AI would add, and the way to one. Drawn over the list, and only when `intakeWays` is null. */
+  intakeNote?: ReactNode;
   /**
    * `false` when the plan does not include the pantry scan (M2/05). The AI
    * composer is replaced by the closed-feature note; the stored list, its
@@ -539,47 +651,130 @@ export function PantryList({
   isPantryOpen?: boolean;
 }): ReactElement {
   const { t } = useTranslation();
-  return (
-    <div data-slot="pantry-page" className="mx-auto max-w-2xl space-y-4">
-      {alert}
-      <p className="text-sm text-muted-foreground">
-        {isPantryOpen ? t(pantryLeadKey({ intakeWays, hasStoredItems })) : t('pantry.leadClosed')}
-      </p>
-      <FeatureGate feature="pantry" isOpen={isPantryOpen}>
-        <PantryComposer intakeWays={intakeWays} />
-      </FeatureGate>
-      {/* A CLOSED PLAN KEEPS THE LIST BY HAND, EMPTY OR NOT: with no scan to
-          start a list from, the rows and their add line are the only way in. */}
-      {(hasStoredItems || !isPantryOpen) && (
-        <>
-          <PantryRows rows={rows} onChange={onChange} />
-          <Button type="button" className="h-11 w-full sm:h-9" onClick={onSave} disabled={isSaving}>
-            {isSaving ? t('pantry.review.saving') : t('pantry.review.saveList')}
-          </Button>
-        </>
-      )}
-      {/* THE DOOR TO THE RECIPES (spec 04). Disabled while the pantry is empty,
-          and disabled means it does not navigate: a `Link` with
-          `aria-disabled` still follows its href, so the empty state renders a
-          `span` with no href at all rather than a link that looks refused and
-          then goes anyway. */}
-      {hasStoredItems ?
-        <Link
-          to={PANTRY_RECIPES_HREF}
-          className="-my-3 inline-flex min-h-11 items-center gap-1 py-3 text-sm font-medium text-primary underline-offset-4 hover:underline"
+  const lines = usePantryLines({ rows, onChange });
+  const lead =
+    isPantryOpen && intakeWays !== null ? t(pantryLeadKey({ intakeWays, hasStoredItems })) : t('pantry.leadClosed');
+  // A CLOSED PLAN KEEPS THE LIST BY HAND, EMPTY OR NOT: with no scan to
+  // start a list from, the rows and their add line are the only way in. With no
+  // AI the empty shelf asks for its first line, and that line opens the list.
+  const hasList = hasStoredItems || !isPantryOpen || rows.length > 0;
+
+  if (!hasList) {
+    return (
+      <PageColumn data-slot="pantry-page" width="full" className="space-y-4 md:space-y-8">
+        {alert}
+        {/* THE EMPTY SHELF. A phone says it in one line over the composer. From `md` the page has a whole window
+            to fill, so the same line and the same composer stand in the panel every empty page has (`EmptyPanel`,
+            DESIGN.md section 6). */}
+        <section className="space-y-4 md:flex md:min-h-88 md:items-center md:gap-8 md:space-y-0 md:border md:bg-card md:p-12">
+          <IconTile name="pantry" size="lg" className="max-md:hidden" />
+          <div className="min-w-0 flex-1 space-y-4 md:space-y-6">
+            <div className="md:space-y-2">
+              <h2 className="text-xl font-semibold tracking-tight max-md:hidden">{t('pantry.door.title')}</h2>
+              <p className="text-sm text-muted-foreground md:max-w-[52ch] md:text-base md:leading-relaxed">{lead}</p>
+            </div>
+            {intakeWays === null ?
+              <>
+                <Button type="button" size="lg" className="max-md:w-full" onClick={lines.addFirst}>
+                  <BrandIcon name="add" />
+                  {t('pantry.review.addLine')}
+                </Button>
+                {intakeNote}
+              </>
+            : <PantryComposer intakeWays={intakeWays} />}
+          </div>
+        </section>
+        {/* THE DOOR TO THE RECIPES (spec 04), shut while the pantry is empty,
+            and shut means it does not navigate: a `Link` with `aria-disabled`
+            still follows its href, so the empty state renders a `span` with no
+            href at all rather than a link that looks refused and then goes
+            anyway. From `md` the empty page asks for one thing only. */}
+        <span
+          aria-disabled="true"
+          className="-my-3 inline-flex min-h-11 cursor-not-allowed items-center gap-1 py-3 text-sm font-medium text-muted-foreground md:hidden"
         >
+          {t('pantry.recipes.link')}
+        </span>
+      </PageColumn>
+    );
+  }
+
+  return (
+    <PageColumn data-slot="pantry-page" width="full" className="space-y-4 md:space-y-8">
+      {alert}
+      <div className="space-y-4">
+        <div className="space-y-2">
+          <p className={PAGE_LEAD_CLASS}>{lead}</p>
+          {intakeWays === null && intakeNote}
+        </div>
+        {/* ONE TOOLBAR FROM `md`: every way to put something on the shelf, at one height. */}
+        <div className="md:flex md:flex-wrap md:items-center md:gap-2">
+          {intakeWays !== null && (
+            <FeatureGate feature="pantry" isOpen={isPantryOpen}>
+              <PantryComposer intakeWays={intakeWays} />
+            </FeatureGate>
+          )}
+          <AddLineButton onClick={lines.addFirst} className="md:h-10" />
+        </div>
+      </div>
+      <PageSplit
+        phoneOrder="main-first"
+        className="gap-5"
+        main={
+          <PantryRows
+            rows={rows}
+            onChange={onChange}
+            lines={lines}
+            actions={
+              <Button type="button" className="flex-1 md:flex-none" onClick={onSave} disabled={isSaving}>
+                {isSaving ? t('pantry.review.saving') : t('pantry.review.saveList')}
+              </Button>
+            }
+          />
+        }
+        aside={<RecipesDoor hasStoredItems={hasStoredItems} />}
+      />
+    </PageColumn>
+  );
+}
+
+/**
+ * The door to the recipes (spec 04): a line of text under the list on a phone,
+ * and from `md` a card that says what is behind it.
+ *
+ * Shut while the store holds nothing, and shut means it does not navigate: a
+ * `Link` with `aria-disabled` still follows its href, so that state renders a
+ * `span` with no href at all.
+ */
+function RecipesDoor({ hasStoredItems }: { hasStoredItems: boolean }): ReactElement {
+  const { t } = useTranslation();
+  return (
+    <section className="flex md:items-center md:justify-between md:gap-6 md:border md:bg-card md:p-(--card-pad) min-[75rem]:flex-col min-[75rem]:items-stretch min-[75rem]:gap-4">
+      <div className="space-y-1 max-md:hidden">
+        <h2 className="text-lg font-semibold tracking-tight">{t('recipes.title')}</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">{t('recipes.lead')}</p>
+      </div>
+      {hasStoredItems ?
+        <Link to={PANTRY_RECIPES_HREF} className={cn(RECIPES_DOOR_CLASS, RECIPES_DOOR_OPEN_CLASS)}>
           {t('pantry.recipes.link')}
         </Link>
       : <span
           aria-disabled="true"
-          className="-my-3 inline-flex min-h-11 cursor-not-allowed items-center gap-1 py-3 text-sm font-medium text-muted-foreground"
+          className={cn(RECIPES_DOOR_CLASS, 'cursor-not-allowed text-muted-foreground md:border-border md:bg-muted/50')}
         >
           {t('pantry.recipes.link')}
         </span>
       }
-    </div>
+    </section>
   );
 }
+
+/** A text link with a thumb's height on a phone, and the outline button's shape from `md`. */
+const RECIPES_DOOR_CLASS =
+  '-my-3 inline-flex min-h-11 items-center gap-1 py-3 text-sm font-medium md:my-0 md:h-9 md:min-h-0 md:shrink-0 md:justify-center md:border md:px-4 md:py-0';
+
+const RECIPES_DOOR_OPEN_CLASS =
+  'text-primary underline-offset-4 hover:underline md:border-muted-foreground/45 md:bg-background md:text-foreground md:hover:bg-accent md:hover:no-underline';
 
 /**
  * The review form for a fresh reading: the same rows, with confirm and cancel.
@@ -614,24 +809,41 @@ export function PantryReview({
   alert?: ReactNode;
 }): ReactElement {
   const { t } = useTranslation();
+  const lines = usePantryLines({ rows, onChange });
   return (
-    <div data-slot="pantry-page" className="mx-auto max-w-2xl space-y-4">
+    // A reading column, not the full frame: the name and its amount are checked as one line, so they stand close.
+    <PageColumn data-slot="pantry-page" width="reading" className="space-y-4">
       {alert}
-      <div className="space-y-1">
-        <h1 className="text-xl font-semibold">{t('pantry.review.title')}</h1>
-        <p className="text-sm text-muted-foreground">{t('pantry.review.lead')}</p>
+      <div className="md:flex md:items-end md:justify-between md:gap-6">
+        <div className="space-y-1">
+          <h1 className="text-xl font-semibold">{t('pantry.review.title')}</h1>
+          <p className="text-sm text-muted-foreground">{t('pantry.review.lead')}</p>
+        </div>
+        <AddLineButton onClick={lines.addFirst} className="md:shrink-0" />
       </div>
       {notes !== null && <p className="text-xs text-muted-foreground">{notes}</p>}
-      <PantryRows rows={rows} onChange={onChange} />
-      <div className="flex gap-2">
-        <Button type="button" className="h-11 flex-1 sm:h-9" onClick={onConfirm} disabled={isSaving}>
-          {isSaving ? t('pantry.review.saving') : t('pantry.review.confirm')}
-        </Button>
-        <Button type="button" variant="outline" className="h-11 flex-1 sm:h-9" onClick={onDiscard} disabled={isSaving}>
-          {t('pantry.review.discard')}
-        </Button>
-      </div>
-    </div>
+      <PantryRows
+        rows={rows}
+        onChange={onChange}
+        lines={lines}
+        actions={
+          <>
+            <Button type="button" className="flex-1 md:flex-none" onClick={onConfirm} disabled={isSaving}>
+              {isSaving ? t('pantry.review.saving') : t('pantry.review.confirm')}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="flex-1 md:flex-none"
+              onClick={onDiscard}
+              disabled={isSaving}
+            >
+              {t('pantry.review.discard')}
+            </Button>
+          </>
+        }
+      />
+    </PageColumn>
   );
 }
 
@@ -644,12 +856,16 @@ type PantryPhase =
   | { kind: 'list' }
   | { kind: 'reading'; subject: 'photo' | 'text' }
   | { kind: 'review'; subject: 'photo' | 'text'; notes: string | null }
-  | { kind: 'failed'; subject: 'photo' | 'text'; message: string; isFeatureClosed: boolean };
+  // `retry`: the intake to send again, or null where a second try cannot help.
+  | { kind: 'failed'; retry: ScanHandoff | null; message: string; isFeatureClosed: boolean };
 
 export default function Pantry({ loaderData }: Route.ComponentProps): ReactElement {
   const { t, i18n } = useTranslation();
   const location = useLocation();
   const effective = useEffectiveAiSettings(loaderData.settings);
+  // WHY THERE IS NO AI, for the line over the list. Read only when there is none.
+  const { door } = useAiIntake();
+  const { isResuming } = useSyncSession();
   // THE PANTRY SCAN'S GATE (M2/05). A person on their OWN key is never gated
   // (`source: 'stored'`), and the answer is taken once the connection is known
   // so that fact is in it. The stored list is not behind this gate.
@@ -662,7 +878,9 @@ export default function Pantry({ loaderData }: Route.ComponentProps): ReactEleme
   // not a self-hosted server, and settled at once for all of them.
   const providerCapabilities = useProviderCapabilities(effective);
   const [stored, setStored] = useState<LocalPantryItem[]>(loaderData.items);
-  const [rows, setRows] = useState<PantryDraftRow[]>(() => loaderData.items.map((item) => draftFromStored(item, i18n.language)));
+  const [rows, setRows] = useState<PantryDraftRow[]>(() =>
+    loaderData.items.map((item) => draftFromStored(item, i18n.language)),
+  );
   const [phase, setPhase] = useState<PantryPhase>({ kind: 'list' });
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -679,8 +897,8 @@ export default function Pantry({ loaderData }: Route.ComponentProps): ReactEleme
       const subject = handoff.kind === 'photo' ? 'photo' : 'text';
       const settings = effectiveRef.current;
       // NO CONNECTION, so nothing was spent and nothing can be: the screen
-      // falls back to the connect card below, which is the same answer `/scan`
-      // gives, and the intake is dropped rather than parked for later.
+      // stays on the list, which says that an AI is missing, and the intake is
+      // dropped rather than parked for later.
       if (settings === null) return;
       setPhase({ kind: 'reading', subject });
       void (async () => {
@@ -689,17 +907,30 @@ export default function Pantry({ loaderData }: Route.ComponentProps): ReactEleme
           effective: settings,
           language: toLanguageCode(i18n.language),
           failedMessage: t('pantry.errors.failed'),
+          unreadableMessage: t('scan.errors.provider.unreadable'),
           notPreparedMessage: t('scan.errors.photo.notPrepared'),
         });
         if (!result.ok) {
-          setPhase({ kind: 'failed', subject, message: result.error, isFeatureClosed: result.isFeatureClosed === true });
+          setPhase({
+            kind: 'failed',
+            retry: result.canRetry ? handoff : null,
+            message: result.error,
+            isFeatureClosed: result.isFeatureClosed === true,
+          });
           return;
         }
         if (result.identification.items.length === 0) {
-          setPhase({ kind: 'failed', subject, message: t('pantry.errors.nothingFound'), isFeatureClosed: false });
+          setPhase({
+            kind: 'failed',
+            retry: null,
+            message: t('pantry.errors.nothingFound'),
+            isFeatureClosed: false,
+          });
           return;
         }
-        setRows(result.identification.items.map((item, index) => draftFromReading(item, `read-${index}`, i18n.language)));
+        setRows(
+          result.identification.items.map((item, index) => draftFromReading(item, `read-${index}`, i18n.language)),
+        );
         setPhase({ kind: 'review', subject, notes: result.identification.notes ?? null });
       })();
     };
@@ -754,23 +985,48 @@ export default function Pantry({ loaderData }: Route.ComponentProps): ReactEleme
 
   /** The last save's failure, or null. Rendered above whichever surface is showing. */
   const saveAlert =
-    saveError === null ? null : (
-      <IntakeFailureAlert subject="text" title={t('pantry.errors.title')}>
-        {saveError}
-      </IntakeFailureAlert>
-    );
+    saveError === null ? null : <IntakeFailureAlert title={t('pantry.errors.title')}>{saveError}</IntakeFailureAlert>;
 
+  // THE LIST, THE SAME ONE ON EVERY PATH BELOW: with an AI, without one, and under a failed reading.
+  const drawList = (intake: { ways: PantryIntakeWays | null; note?: ReactNode }): ReactElement => (
+    <PantryList
+      rows={rows}
+      onChange={setRows}
+      onSave={() => void save('manual')}
+      isSaving={isSaving}
+      hasStoredItems={stored.length > 0}
+      intakeWays={intake.ways}
+      intakeNote={intake.note}
+      isPantryOpen={pantryGate.isOpen}
+      alert={saveAlert}
+    />
+  );
+
+  // NO AI IS NOT NO PANTRY. The list is the person's own data and needs none,
+  // so it is drawn with the line that says what an AI would add. A session
+  // that is still being reopened looks the same as no AI for a moment, so the
+  // screen waits for it.
   if (effective === null) {
-    return (
-      <div className="mx-auto max-w-2xl">
-        <ConnectCard logDate={null} />
-      </div>
-    );
+    if (isResuming) return <ScanLoading />;
+    return drawList({
+      ways: null,
+      note: (
+        <NoAiIntakeNotice
+          door={door}
+          byokMessage={t('pantry.needsProvider')}
+          byokLinkLabel={t('add.aiIntake.connect')}
+          byokHref="/settings/ai"
+        />
+      ),
+    });
   }
 
   if (phase.kind === 'reading') {
     return (
-      <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+      <output
+        className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:max-w-none md:border md:bg-card md:py-36"
+        aria-live="polite"
+      >
         {t('pantry.reading')}
       </output>
     );
@@ -804,45 +1060,40 @@ export default function Pantry({ loaderData }: Route.ComponentProps): ReactEleme
   // timeout for one that is.
   if (!providerCapabilities.settled) return <ScanLoading />;
   const intakeWays = pantryIntakeWays(providerCapabilities.capabilities);
-  // THE SERVER READS NEITHER A PHOTO NOR WORDS, so there is nothing to offer
-  // and the screen says so in place of the list, as it does for no connection.
-  if (intakeWays === null) return <IntakeUnsupportedCard subject="pantry" />;
+  // THE SERVER READS NEITHER A PHOTO NOR WORDS: the same list by hand, with a
+  // line that says so in the place of the composer.
+  if (intakeWays === null) {
+    return drawList({
+      ways: null,
+      note: (
+        <TaskUnsupportedNotice
+          message={t('intakeUnsupported.pantry')}
+          linkLabel={t('intakeUnsupported.choose')}
+          href="/settings/ai"
+        />
+      ),
+    });
+  }
 
   if (phase.kind === 'failed') {
+    const { retry } = phase;
     return (
-      <div data-slot="pantry-page" className="mx-auto max-w-2xl space-y-4">
+      <PageColumn data-slot="pantry-page" width="full" className="space-y-4 md:space-y-6">
         {/* THE CORE'S REFUSAL OF A CLOSED FEATURE takes the error slot's place
             with the same note the gate draws (M2/05). */}
         {phase.isFeatureClosed ?
           <ClosedFeatureNote feature="pantry" hasPlansLink={plansAvailable} />
-        : <IntakeFailureAlert subject={phase.subject} title={t('pantry.errors.title')}>
+        : <IntakeFailureAlert
+            title={t('pantry.errors.title')}
+            onRetry={retry === null ? undefined : () => readRef.current(retry)}
+          >
             {phase.message}
           </IntakeFailureAlert>
         }
-        <PantryList
-          rows={rows}
-          onChange={setRows}
-          onSave={() => void save('manual')}
-          isSaving={isSaving}
-          hasStoredItems={stored.length > 0}
-          intakeWays={intakeWays}
-          isPantryOpen={pantryGate.isOpen}
-          alert={saveAlert}
-        />
-      </div>
+        {drawList({ ways: intakeWays })}
+      </PageColumn>
     );
   }
 
-  return (
-    <PantryList
-      rows={rows}
-      onChange={setRows}
-      onSave={() => void save('manual')}
-      isSaving={isSaving}
-      hasStoredItems={stored.length > 0}
-      intakeWays={intakeWays}
-      isPantryOpen={pantryGate.isOpen}
-      alert={saveAlert}
-    />
-  );
+  return drawList({ ways: intakeWays });
 }

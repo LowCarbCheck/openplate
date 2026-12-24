@@ -6,7 +6,7 @@
  * `{{achieved}}` immediately before the sentence's own period — so a saved fast
  * announced itself as "Fasten gespeichert — 0 Min..". The same collision was
  * latent in four more templates, and only for a CUSTOM protocol, whose
- * `fastTargetLabel` is a duration ("9 Std") where a preset's is "16:8".
+ * `fastTargetLabel` is a duration ("9 h") where a preset's is "16:8".
  *
  * The fix was to drop the periods from `fasting.duration.*`, which is a
  * property of the catalog rather than of any function — so this test asserts
@@ -130,7 +130,7 @@ describe('fasting duration copy', () => {
   it('[de] the once-broken toast now reads with a single period', () => {
     // The literal that shipped wrong, pinned as the regression it was.
     const t = makeTranslate(loadCatalog('de'));
-    assert.equal(t('fasting.toast.ended', { achieved: formatFastDuration(0, t) }), 'Fastenzeit gespeichert, 0 Min.');
-    assert.equal(t('fasting.summary.targetWas', { target: formatFastDuration(9 * HOUR, t) }), 'Dein Ziel waren 9 Std.');
+    assert.equal(t('fasting.toast.ended', { achieved: formatFastDuration(0, t) }), 'Fastenzeit gespeichert, 0 min.');
+    assert.equal(t('fasting.summary.targetWas', { target: formatFastDuration(9 * HOUR, t) }), 'Dein Ziel waren 9 h.');
   });
 });

@@ -32,7 +32,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { z } from 'zod';
 
 import { BRAND_ICON_NAMES as INSTALLED_NAMES, BrandIcon } from '../../app/components/brand-icons';
-import { BRAND_ICON_NAMES, parseShippedIcon, renderBrandIconsModule, sha256Text } from '../../scripts/lib/brand-icons';
+import {
+  BRAND_ICON_NAMES,
+  CANONICAL_ROOT,
+  parseShippedIcon,
+  renderBrandIconsModule,
+  sha256Text,
+} from '../../scripts/lib/brand-icons';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const MODULE_FILE = 'app/components/brand-icons.tsx';
@@ -142,12 +148,12 @@ describe('the installed icons', () => {
   });
 
   it('control: one changed byte in the module fails twice, by hash and by regeneration', () => {
-    const tampered = edited({ text: moduleText, needle: 'M3 8V5', replacement: 'M3 8V4' });
+    const tampered = edited({ text: moduleText, needle: 'M3 8V4', replacement: 'M3 8V5' });
     assert.equal(handEdits({ module: tampered, provenance }).length, 2);
   });
 
   it('control: a hand edit whose recorded hash was updated to match still fails by regeneration', () => {
-    const tampered = edited({ text: moduleText, needle: 'M3 8V5', replacement: 'M3 8V4' });
+    const tampered = edited({ text: moduleText, needle: 'M3 8V4', replacement: 'M3 8V5' });
     const covered = { ...provenance, module: { ...provenance.module, sha256: sha256Text(tampered) } };
     assert.deepEqual(handEdits({ module: tampered, provenance: covered }), [
       `${MODULE_FILE} is not what the sync writes from the provenance`,
@@ -163,6 +169,38 @@ describe('the installed icons', () => {
       provenance: { ...provenance, icons: { ...provenance.icons, check: swapped } },
     });
     assert.ok(problems.includes('the check icon is not the file the brand manifest published'), problems.join('; '));
+  });
+});
+
+/** One shipped icon file around the lines a case draws. */
+function shipped(...lines: string[]): string {
+  return `${CANONICAL_ROOT}\n${lines.map((line) => `  ${line}\n`).join('')}</svg>\n`;
+}
+
+/** A soft shape at any opacity, so a case can write the ones the contract refuses. */
+function soft(opacity: string): string {
+  return `<path d="M4 4h16" fill="currentColor" fill-opacity="${opacity}"/>`;
+}
+
+describe('the soft shape of a shipped icon', () => {
+  it('is accepted at the one tone of the set', () => {
+    assert.equal(parseShippedIcon(shipped(soft('0.18'), '<path d="M4 8h16"/>')).length, 2);
+  });
+
+  for (const opacity of ['0.2', '.18', '0.5', '1', '18%']) {
+    it(`is refused at ${opacity}`, () => {
+      assert.throws(() => parseShippedIcon(shipped(soft(opacity))), /not the soft tone of the set/);
+    });
+  }
+
+  it('is refused twice in one icon', () => {
+    assert.throws(() => parseShippedIcon(shipped(soft('0.18'), soft('0.18'))), /2 soft shapes/);
+  });
+
+  it('is the only opacity: opacity and stroke-opacity are refused', () => {
+    for (const name of ['opacity', 'stroke-opacity']) {
+      assert.throws(() => parseShippedIcon(shipped(`<path d="M4 4h16" ${name}="0.18"/>`)), /drawing contract does not allow/);
+    }
   });
 });
 
@@ -184,7 +222,17 @@ describe('BrandIcon', () => {
     assert.match(markup, /aria-label="Not included"/);
     assert.doesNotMatch(markup, /aria-hidden/);
     assert.match(markup, /width="20" height="20"/);
-    assert.match(markup, /class="shrink-0 text-muted-foreground"/);
+    assert.match(markup, /class="shrink-0 [^"]*text-muted-foreground"/);
+  });
+
+  it('gives a product icon its soft shape, and leaves an arrow a plain line', () => {
+    assert.match(renderToStaticMarkup(createElement(BrandIcon, { name: 'diary' })), /fill="currentColor" fill-opacity="0\.18"/);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(BrandIcon, { name: 'arrow-right' })), /<[^>]+ fill-opacity=/);
+  });
+
+  it('turns the soft shape solid under fill-current, so a switched-on star does not look switched off', () => {
+    const markup = renderToStaticMarkup(createElement(BrandIcon, { name: 'star', className: 'fill-current' }));
+    assert.match(markup, /class="[^"]*\[&amp;\.fill-current&gt;\*\]:\[fill-opacity:1\] fill-current"/);
   });
 
   for (const name of BRAND_ICON_NAMES) {

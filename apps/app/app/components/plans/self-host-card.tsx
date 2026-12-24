@@ -24,15 +24,15 @@ import { SELF_HOSTING_DOCS_URL } from '#app/lib/brand';
 export function SelfHostCard() {
   const { t } = useTranslation();
   return (
-    <div data-slot="plan-self-host" className="space-y-1 border border-border p-3">
+    <div data-slot="plan-self-host" className="space-y-1 border border-border p-3 md:border-0 md:bg-muted/50 md:p-4">
       <p className="flex items-baseline gap-2">
         <span className="flex-1 text-sm font-medium">{t('plan.selfHost.title')}</span>
         <span data-slot="plan-self-host-price" className="text-sm font-semibold">
           {t('plan.selfHost.price')}
         </span>
       </p>
-      <p className="text-xs text-muted-foreground">{t('plan.selfHost.body')}</p>
-      <p className="text-xs">
+      <p className="text-xs text-muted-foreground md:text-sm">{t('plan.selfHost.body')}</p>
+      <p className="text-xs md:text-sm">
         <a
           href={SELF_HOSTING_DOCS_URL}
           target="_blank"

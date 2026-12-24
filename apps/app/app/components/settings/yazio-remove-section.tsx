@@ -175,7 +175,7 @@ export function YazioRemoveSection() {
             <Button
               type="button"
               variant="outline"
-              className="h-11 w-full justify-center sm:h-10 sm:w-auto"
+              className="w-full justify-center sm:w-auto"
               disabled={isRemoving}
               data-slot="yazio-remove"
             >

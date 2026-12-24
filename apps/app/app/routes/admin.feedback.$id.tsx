@@ -38,6 +38,7 @@ import { NotAnAdministratorCard } from '#app/components/admin/not-an-administrat
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader } from '#app/components/ui/card';
 import { readCachedServerInstance } from '#app/hooks/use-server-instance';
+import { ADMIN_HANDLE } from '#app/lib/admin/admin-handle';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import type { AdminFeedbackReportDetail } from '#app/lib/admin/admin-wire';
 import { requireFeedbackWindow } from '#app/lib/admin/feedback-console';
@@ -73,6 +74,8 @@ type ReportState =
   | { kind: 'missing' }
   | { kind: 'failed' }
   | { kind: 'ready'; report: AdminFeedbackReportDetail };
+
+export const handle = ADMIN_HANDLE;
 
 export default function AdminFeedbackReport() {
   const { t } = useTranslation();
@@ -198,7 +201,7 @@ export default function AdminFeedbackReport() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Button type="button" variant="outline" className="h-11" onClick={() => void load()}>
+          <Button type="button" variant="outline" onClick={() => void load()}>
             {t('admin.feedback.retry')}
           </Button>
         </CardContent>

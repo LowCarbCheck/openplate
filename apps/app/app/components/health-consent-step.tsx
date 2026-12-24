@@ -23,6 +23,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { DOOR_ACTION_CLASS } from '#app/components/door-shell';
 import { HealthConsentField } from '#app/components/health-consent-field';
 import { Button } from '#app/components/ui/button';
 
@@ -67,7 +68,7 @@ export function HealthConsentStep({ onAgree }: HealthConsentStepProps) {
         message={t('healthConsent.requiredToContinue')}
         isMessageShown={isMessageShown}
       />
-      <Button type="submit" className="h-11 w-full">
+      <Button type="submit" className={DOOR_ACTION_CLASS}>
         {t('healthConsent.agree')}
       </Button>
     </form>

@@ -40,6 +40,7 @@ import { useOfferSeen } from '#app/hooks/use-offer-seen';
 import { trackPlanPicked, type OfferPlacement } from '#app/lib/matomo-events';
 import { planCardFigures, type PlanCardFigures } from '#app/lib/plans/plan-prices';
 import type { OfferPlan, PlanKey } from '#app/lib/sync/engine/client/plans-wire';
+import { OPTION_LIST_CLASS, optionRowClass, RadioMark } from '#app/components/settings/option-list';
 import { cn } from '#app/lib/utils';
 
 /** The catalog key for each interval's name. A `Record`, so a third interval fails to compile here. */
@@ -72,15 +73,6 @@ export interface PlanChoiceProps {
   placement?: OfferPlacement | null;
 }
 
-/** One card's border and fill. Bordered and tinted when picked, never a left rule. */
-function cardClass(isSelected: boolean): string {
-  return cn(
-    'block cursor-pointer border p-3 transition-colors',
-    'has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring',
-    isSelected ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40',
-  );
-}
-
 export function PlanChoice({ plans, selectedKey, onSelect, name = 'plan', placement = null }: PlanChoiceProps) {
   const { t, i18n } = useTranslation();
   const baseId = useId();
@@ -91,7 +83,7 @@ export function PlanChoice({ plans, selectedKey, onSelect, name = 'plan', placem
   return (
     <fieldset ref={groupRef} data-slot="plan-choice" className="space-y-2">
       <legend className="text-sm font-medium">{t('plan.choice.legend')}</legend>
-      <div className="space-y-2 pt-1">
+      <div className={cn(OPTION_LIST_CLASS, 'mt-1 md:mt-3')}>
         {cards.map((card) => {
           const isSelected = card.key === selectedKey;
           const id = `${baseId}-${card.key}`;
@@ -100,7 +92,12 @@ export function PlanChoice({ plans, selectedKey, onSelect, name = 'plan', placem
             card.saving === null ? null : `${id}-saving`,
           ].filter((part) => part !== null);
           return (
-            <label key={card.key} data-slot="plan-card" data-plan-key={card.key} className={cardClass(isSelected)}>
+            <label
+              key={card.key}
+              data-slot="plan-card"
+              data-plan-key={card.key}
+              className={cn(optionRowClass(isSelected), 'block')}
+            >
               <input
                 type="radio"
                 name={name}
@@ -120,19 +117,11 @@ export function PlanChoice({ plans, selectedKey, onSelect, name = 'plan', placem
                 {/* THE PICK IS NOT HUE ALONE: a filled dot inside the ring
                     says which card is chosen to somebody who cannot tell teal
                     from grey. A true circle, so `rounded-full` is allowed. */}
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'flex size-4 shrink-0 translate-y-0.5 items-center justify-center rounded-full border',
-                    isSelected ? 'border-primary' : 'border-muted-foreground/60',
-                  )}
-                >
-                  <span className={cn('size-2 rounded-full bg-primary', !isSelected && 'invisible')} />
-                </span>
+                <RadioMark isPicked={isSelected} className="mt-0 translate-y-0.5 md:-translate-y-px" />
                 <span id={`${id}-name`} className="flex-1 text-sm font-medium">
                   {t(INTERVAL_NAME_KEY[card.interval])}
                 </span>
-                <span id={`${id}-price`} data-slot="plan-price" className="text-sm font-semibold font-mono tabular-nums">
+                <span id={`${id}-price`} data-slot="plan-price" className="text-sm font-semibold tabular-nums">
                   {t(PRICE_LINE_KEY[card.interval], { price: card.price })}
                 </span>
               </span>
@@ -141,7 +130,7 @@ export function PlanChoice({ plans, selectedKey, onSelect, name = 'plan', placem
                 data-slot="plan-monthly-equivalent"
                 className={cn(
                   'block pl-6 text-xs text-muted-foreground',
-                  card.monthlyEquivalent === null && 'invisible',
+                  card.monthlyEquivalent === null && 'invisible md:hidden',
                 )}
               >
                 {card.monthlyEquivalent === null ?
@@ -151,7 +140,7 @@ export function PlanChoice({ plans, selectedKey, onSelect, name = 'plan', placem
               <span
                 id={`${id}-saving`}
                 data-slot="plan-saving"
-                className={cn('block pl-6 text-xs font-medium', card.saving === null && 'invisible')}
+                className={cn('block pl-6 text-xs font-medium', card.saving === null && 'invisible md:hidden')}
               >
                 {card.saving === null ? EMPTY_LINE : t('plan.choice.saving', { saving: card.saving })}
               </span>

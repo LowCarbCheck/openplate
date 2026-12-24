@@ -200,21 +200,22 @@ test('the usual shelf is drawn heavier than the recently logged list', async ({ 
   await expect(pill, 'the habit must be offered').toBeVisible();
   await expect(row, 'the same food must also be in the recent list').toBeVisible();
 
+  // THE LIST'S SURFACE IS THE CARD EACH FOOD HAS ON A PHONE: the button inside it paints nothing.
   const surfaces = await pill.evaluate((chip, rowSelector) => {
-    const listRow = document.querySelector(rowSelector);
-    if (listRow === null) throw new Error('no search result row to compare against');
+    const list = document.querySelector(rowSelector)?.closest('li') ?? null;
+    if (list === null) throw new Error('no search result row in a list to compare against');
     const chipStyle = getComputedStyle(chip);
-    const rowStyle = getComputedStyle(listRow);
+    const listStyle = getComputedStyle(list);
     return {
       chip: {
         background: chipStyle.backgroundColor,
         borderWidth: Number.parseFloat(chipStyle.borderTopWidth),
         borderStyle: chipStyle.borderTopStyle,
       },
-      row: {
-        background: rowStyle.backgroundColor,
-        borderWidth: Number.parseFloat(rowStyle.borderTopWidth),
-        borderStyle: rowStyle.borderTopStyle,
+      list: {
+        background: listStyle.backgroundColor,
+        borderWidth: Number.parseFloat(listStyle.borderTopWidth),
+        borderStyle: listStyle.borderTopStyle,
       },
     };
   }, '[data-slot="search-result-row"]');
@@ -222,12 +223,14 @@ test('the usual shelf is drawn heavier than the recently logged list', async ({ 
   // NON-VACUITY: a reader that came back with two empty strings would satisfy
   // an inequality and say nothing.
   expect(surfaces.chip.background, 'the chip must resolve a real fill').toMatch(/^rgb/u);
-  expect(surfaces.row.background, 'the row must resolve a real fill').toMatch(/^rgb/u);
-  expect(surfaces.chip.background, 'the shelf and the list must not share a surface').not.toBe(surfaces.row.background);
-  // The chip is a solid block, the row is a hairline box. Two ways of being a
+  expect(surfaces.list.background, 'the list must resolve a real fill').toMatch(/^rgb\(/u);
+  expect(surfaces.chip.background, 'the shelf and the list must not share a surface').not.toBe(
+    surfaces.list.background,
+  );
+  // The chip is a solid block, the list is a hairline box. Two ways of being a
   // surface, so the eye ranks them without reading either.
   expect(surfaces.chip.borderWidth === 0 || surfaces.chip.borderStyle === 'none').toBe(true);
-  expect(surfaces.row.borderWidth, 'the list row keeps its hairline').toBeGreaterThan(0);
+  expect(surfaces.list.borderWidth, 'the list keeps its hairline').toBeGreaterThan(0);
 
   // THE ROW IS TWO BLOCKS. The per-100g footnote moved into the facts line, so
   // a name over a facts line is the whole row; it used to be a third line.

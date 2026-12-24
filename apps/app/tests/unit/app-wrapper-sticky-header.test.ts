@@ -107,8 +107,23 @@ describe('the header status row can shrink below its text width', () => {
   });
 });
 
+describe('the title and the page start on one line', () => {
+  it('the header row, the Back link and the box around the page wear the same frame', () => {
+    // The render never measures x, so the string they share is what is held here. The number is read in a browser
+    // by `tests/e2e/desktop-frame.spec.ts`.
+    const inner = source.slice(source.indexOf('function InnerContent('));
+    const uses = inner.match(/\bPAGE_FRAME_CLASS,/g) ?? [];
+    assert.equal(uses.length, 3, 'InnerContent must draw exactly three boxes with PAGE_FRAME_CLASS');
+    assert.doesNotMatch(inner, /max-w-6xl|max-w-\[76rem\]|lg:px-8/, 'the frame is written once, in page-frame.tsx');
+  });
+
+  it('nothing stands left of the title on a desktop: the sidebar carries its own toggle', () => {
+    assert.doesNotMatch(source, /SidebarTrigger|Separator/, 'the toggle and its rule belong to app-sidebar.tsx');
+  });
+});
+
 describe('the fast chip is a sibling of the avatar group, not a member of it', () => {
-  const groupOpening = '<div className="flex shrink-0 items-center gap-3">';
+  const groupOpening = '<div className="flex shrink-0 flex-row-reverse items-center gap-3 [direction:rtl]">';
 
   it('is mounted before the avatar group opens, so a late chip cannot widen the group', () => {
     const chipAt = source.indexOf('<FastChipSlot />');

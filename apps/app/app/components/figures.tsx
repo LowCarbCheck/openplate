@@ -1,27 +1,24 @@
 /**
- * A translated sentence with its figures in Victor Mono and its words in Inter
- * (DESIGN.md section 4, operator decision 2026-12-23).
+ * A translated sentence that keeps each number together with its unit
+ * (DESIGN.md section 4).
  *
  * Use it where a sentence carries numbers a person compares: a goal line, a
- * portion, a streak. A label that is ONLY a figure needs no component, it takes
- * `font-mono tabular-nums` itself.
+ * portion, a streak. A line breaks between words and never inside "4.3 g".
+ *
+ * ONE LINE, ONE FACE (operator, 2026-12-24). The digits take the face of the
+ * line they stand in, so this component names no face at all. It used to draw
+ * them in Victor Mono inside an Inter sentence, and that read as a font that
+ * failed to load.
  */
 import type { ReactElement } from 'react';
 
 import { splitFigures } from '#app/lib/split-figures';
 
 /**
- * One figure inside a sentence. The space before its unit is drawn narrower: a
- * mono space is twice as wide as one in Inter, and "50 g" read as two words.
- *
- * `leading-[0]`: the two faces sit on the baseline at different depths, so a
- * figure with a line height of its own made its line taller than the line
- * under it. The sentence's own line height is the only one that counts.
- *
- * `figure-inline` (app/app.css) gives it one step more weight than its sentence:
- * Victor Mono is the thinner face, and a "50" in it read as grey beside Inter.
+ * One figure inside a sentence: digits of one width, in the weight of the line.
+ * A step heavier looked like bold words scattered over a page of small meta lines.
  */
-export const FIGURE_CLASS = 'figure-inline whitespace-nowrap font-mono tabular-nums leading-[0] [word-spacing:-0.3em]';
+export const FIGURE_CLASS = 'whitespace-nowrap tabular-nums';
 
 /** @param text - the finished sentence, already translated and filled in. */
 export function Figures({ text }: { text: string }): ReactElement {

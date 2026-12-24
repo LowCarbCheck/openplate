@@ -20,14 +20,11 @@
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BrandIcon } from '#app/components/brand-icons';
 
-import { SETTINGS_INSET_CLASS } from '#app/components/settings/settings-section';
-import { Label } from '#app/components/ui/label';
+import { SwitchCard } from '#app/components/settings/switch-card';
 import { Switch } from '#app/components/ui/switch';
 import { useWhatsNewVisible } from '#app/hooks/use-whats-new-visible';
 import { setWhatsNewVisible } from '#app/lib/whats-new-visibility';
-import { cn } from '#app/lib/utils';
 
 /**
  * The switch, with its label and one line of explanation.
@@ -39,16 +36,13 @@ export function WhatsNewToggle(): ReactElement {
   const isVisible = useWhatsNewVisible();
 
   return (
-    <div data-slot="settings-inset" className={cn(SETTINGS_INSET_CLASS, 'space-y-3 px-4 py-4')}>
-      {/* The ROW is the target, not the 32px track. */}
-      <div className="flex min-h-11 items-center justify-between gap-4">
-        <Label htmlFor="whats-new-visible" className="flex items-center gap-2 text-sm font-medium">
-          <BrandIcon name="star" className="h-5 w-5 text-primary" />
-          {t('preferences.whatsNew.label')}
-        </Label>
-        <Switch id="whats-new-visible" checked={isVisible} onCheckedChange={setWhatsNewVisible} />
-      </div>
-      <p className="text-sm text-muted-foreground">{t('preferences.whatsNew.description')}</p>
-    </div>
+    <SwitchCard
+      htmlFor="whats-new-visible"
+      icon="star"
+      label={t('preferences.whatsNew.label')}
+      control={<Switch id="whats-new-visible" checked={isVisible} onCheckedChange={setWhatsNewVisible} />}
+    >
+      <p>{t('preferences.whatsNew.description')}</p>
+    </SwitchCard>
   );
 }

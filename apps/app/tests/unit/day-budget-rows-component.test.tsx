@@ -192,7 +192,7 @@ describe('a budget row is one grid, whether or not it has a target', () => {
     const rows = rowMarkup(html);
     assert.equal(rows.length, 5, 'the day fixture draws all five rows');
     assert.ok(
-      rows.every((row) => classTokens(rowClass(row)).includes('bg-muted/40')),
+      rows.every((row) => classTokens(rowClass(row)).includes('bg-muted/50')),
       'every row must carry the data row fill from `DATA_ROW_CLASS`',
     );
     assert.ok(!html.includes('divide-y'), 'filled blocks separate by their gap, not by an invisible hairline');
@@ -204,9 +204,9 @@ describe('a budget row is one grid, whether or not it has a target', () => {
 
     // CONTROL 2: markup with one row stripped of the fill fails the surface
     // claim, so "every row" is not a claim that passes on any markup at all.
-    const stripped = rowMarkup(html.replace('bg-muted/40', 'bg-transparent'));
+    const stripped = rowMarkup(html.replace('bg-muted/50', 'bg-transparent'));
     assert.ok(
-      !stripped.every((row) => classTokens(rowClass(row)).includes('bg-muted/40')),
+      !stripped.every((row) => classTokens(rowClass(row)).includes('bg-muted/50')),
       'CONTROL: a row that lost the data row fill must fail this check',
     );
   });
@@ -227,8 +227,8 @@ describe('a budget row is one grid, whether or not it has a target', () => {
 const GERMAN_FIBER_LABEL = 'Ballaststoffe';
 const GERMAN_PROTEIN_LABEL = 'Eiweiß';
 
-/** The reference tag's own tracking value, so counting tags never pins its copy. */
-const REFERENCE_TAG_MARKER = /tracking-\[0\.08em\]/g;
+/** The reference tag's own slot, so counting tags pins neither its copy nor its look. */
+const REFERENCE_TAG_MARKER = /data-slot="target-tag"/g;
 
 /** Protein and fiber, both left on a reference target, relabelled in German. */
 function buildGermanReferenceRows(): DayBudgetRow[] {
@@ -304,7 +304,7 @@ function assertLabelWraps({ markup, label }: { markup: string; label: string }):
 
 /** The class list of the element carrying the reference tag, wherever it sits in the row. */
 function referenceTagClass(markup: string): string {
-  const match = /<(?:span|a) class="([^"]*tracking-\[0\.08em\][^"]*)"/.exec(markup);
+  const match = /<(?:span|a) data-slot="target-tag" class="([^"]*)"/.exec(markup);
   const classList = match?.[1];
   if (classList === undefined) throw new Error('expected a reference tag carrying a class list');
   return classList;
@@ -328,7 +328,7 @@ const PRE_FIX_ROW_MARKUP =
   '<span class="flex min-w-0 items-center gap-2 text-sm font-medium text-foreground">' +
   '<span class="h-2 w-2 shrink-0 rounded-full bg-macro-fiber" aria-hidden="true"></span>' +
   `<span class="truncate">${GERMAN_FIBER_LABEL}</span>` +
-  '<span class="shrink-0 text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">reference</span>' +
+  '<span data-slot="target-tag" class="shrink-0 text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">reference</span>' +
   '</span></li>';
 
 /** A fixed cell whose label span carries a class that merely CONTAINS "truncate". */

@@ -11,7 +11,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { clockLocale, dateLabelLocale, formatNumericDate, numberLocale } from '../../app/i18n/date-locale';
-import { formatDayLabel, formatWeekdayName } from '../../app/lib/format-day-label';
+import { formatDatedDay, formatDayLabel, formatRecordDay, formatWeekdayName } from '../../app/lib/format-day-label';
 
 describe('dateLabelLocale', () => {
   it('keeps English day labels in day-before-month order (en-GB)', () => {
@@ -81,6 +81,26 @@ describe('formatDayLabel', () => {
 
   it('throws on a malformed date regardless of language', () => {
     assert.throws(() => formatDayLabel('12/07/2026', 'de'), /Invalid date/);
+  });
+});
+
+/** Two forms of a date and no third: the weekday in this year, the year everywhere else. */
+describe('formatRecordDay and formatDatedDay', () => {
+  it('writes a day of this year like the diary does, and an older day with its year', () => {
+    const today = '2026-12-24';
+    assert.equal(formatRecordDay('2026-12-24', { today, language: 'en' }), 'Thu 24 Dec');
+    assert.equal(formatRecordDay('2025-12-24', { today, language: 'en' }), '24 Dec 2025');
+    // CONTROL: the year is read from `today`, so the same day turns over with it.
+    assert.equal(formatRecordDay('2026-12-24', { today: '2027-01-01', language: 'en' }), '24 Dec 2026');
+  });
+
+  it('follows the UI language, and never shifts with the runtime zone', () => {
+    assert.equal(formatDatedDay('2026-01-01', 'de'), '01.01.2026');
+    assert.equal(formatDatedDay('2026-01-01', 'en'), '1 Jan 2026');
+  });
+
+  it('throws on a malformed date', () => {
+    assert.throws(() => formatDatedDay('24/12/2026'), /Invalid date/);
   });
 });
 

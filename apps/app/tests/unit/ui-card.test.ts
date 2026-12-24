@@ -1,10 +1,9 @@
 /**
  * Unit tests for `#app/components/ui/card`, the shared Card/CardTitle surface
  * used by every card-based screen (diary, add, trends, settings). Pins the
- * DESIGN.md-aligned defaults (square corners plus a `shadow-sm` resting
- * elevation, a real `text-lg` CardTitle size in the title role, never the
- * wordmark's) so a future edit can't silently revert Card to the flat,
- * unsized state the design audit called out. A plain SSR render (no DOM needed)
+ * DESIGN.md-aligned defaults (square corners, a hairline and no shadow, one
+ * padding, a real `text-lg` CardTitle size in the title role, never the
+ * wordmark's) so a future edit can't silently bring a second kind of card back. A plain SSR render (no DOM needed)
  * is enough to assert on the emitted class list.
  *
  * M243 spec 02 changed the CardTitle half of this file: the title dropped the
@@ -24,7 +23,7 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { Card, CardTitle } from '../../app/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '../../app/components/ui/card';
 import { Wordmark } from '../../app/components/wordmark';
 
 /** Pulls the `class="..."` attribute value out of a single-element SSR render. */
@@ -39,13 +38,28 @@ function isRadiusToken(token: string): boolean {
   return /(?:^|:)rounded(?:-|$)/.test(token);
 }
 
+/** Whether `token` is a shadow utility, whole or variant-prefixed. */
+function isShadowToken(token: string): boolean {
+  return /(?:^|:)shadow(?:-|$)/.test(token);
+}
+
 describe('Card', () => {
-  it('draws no radius: corners are square', () => {
+  it('draws no radius and no shadow: one square card with a hairline', () => {
     const classes = classListOf(renderToStaticMarkup(createElement(Card, {}, 'content')));
     const radiusToken = classes.find(isRadiusToken);
     assert.equal(radiusToken, undefined, `a card must draw no radius, found "${radiusToken}"`);
-    assert.ok(classes.includes('shadow-sm'), 'expected shadow-sm');
-    assert.ok(!classes.includes('shadow'), 'the bare, unscaled shadow class should not be the resting default');
+    const shadowToken = classes.find(isShadowToken);
+    assert.equal(shadowToken, undefined, `a card at rest has no shadow, found "${shadowToken}"`);
+    assert.ok(classes.includes('border') && classes.includes('bg-card'), 'a hairline and the card fill mark it');
+    // CONTROL: both readers see what they refuse.
+    assert.ok(isRadiusToken('sm:rounded-lg') && isShadowToken('shadow-sm') && isShadowToken('hover:shadow-md'));
+  });
+
+  it('gives its header, its content and its footer the one card padding', () => {
+    for (const part of [CardHeader, CardContent, CardFooter]) {
+      const classes = classListOf(renderToStaticMarkup(createElement(part, {}, 'x')));
+      assert.ok(classes.includes('p-(--card-pad)'), classes.join(' '));
+    }
   });
 
   it('carries data-slot="card", which is how the browser tier finds a card', () => {

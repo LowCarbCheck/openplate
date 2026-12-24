@@ -21,6 +21,7 @@ import {
   resolveLocalTimezone,
   upsertLocalWeightEntryForDay,
 } from '#app/lib/local-store';
+import { cn } from '#app/lib/utils';
 import { findPatternWorthTesting } from '#app/lib/pattern-finder';
 import { PatternsAndAiCards } from '#app/components/trends/patterns-and-ai-card';
 import { readMicronutrientBackfillLedger } from '#app/lib/local-store/micronutrient-backfill';
@@ -50,6 +51,8 @@ import { resolveAdherenceGoals } from '#app/lib/adherence-goals';
 import { selectFastTargetShare } from '#app/models/fasting-stats';
 import { GRID_WEEKS, selectAdherenceGridDays } from '#app/lib/adherence-grid-days';
 import { isGamificationHidden } from '#app/lib/gamification/surfaces';
+import { PageColumn } from '#app/components/page-frame';
+import { PlateGlyph } from '#app/components/plate-glyph';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { GoalTabContent } from '#app/components/trends/goal-tab-content';
 import { InsightsTabStrip } from '#app/components/trends/insights-tab-strip';
@@ -469,11 +472,18 @@ export function HydrateFallback() {
   const { t } = useTranslation();
 
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('trends.loading')}
     </output>
   );
 }
+
+/** The door of the empty page: quiet in the phone's row, and from `md` the one main action of a page that has no other. */
+const EMPTY_DOOR_DESKTOP_CLASS =
+  'md:h-10 md:justify-self-start md:self-start md:border-transparent md:bg-primary md:px-6 md:text-primary-foreground md:hover:bg-primary/90 md:hover:text-primary-foreground dark:md:bg-primary dark:md:hover:bg-primary/90';
 
 /**
  * The empty state for a fresh device with nothing to chart yet.
@@ -498,13 +508,17 @@ function EmptyTrends() {
   const { t } = useTranslation();
 
   return (
+    // From `md` the same words and the same door are the page's own panel, in the shape of `EmptyPanel`.
     <Card data-slot="trends-empty">
-      <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-        <div className="min-w-0 space-y-0.5 sm:flex-1">
-          <CardTitle>{t('trends.empty.description')}</CardTitle>
-          <p className="text-xs text-muted-foreground">{t('trends.empty.body')}</p>
+      <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center md:grid md:min-h-88 md:grid-cols-[auto_minmax(0,1fr)] md:content-center md:gap-x-8 md:gap-y-6 md:px-12 md:py-12">
+        <PlateGlyph className="hidden size-32 shrink-0 text-primary md:row-span-2 md:block" />
+        <div className="min-w-0 space-y-0.5 sm:flex-1 md:space-y-2 md:self-end">
+          <CardTitle className="md:text-xl">{t('trends.empty.description')}</CardTitle>
+          <p className="max-w-[52ch] text-xs text-muted-foreground md:text-base md:leading-relaxed">
+            {t('trends.empty.body')}
+          </p>
         </div>
-        <Button asChild variant="outline" className="sm:shrink-0">
+        <Button asChild variant="outline" className={cn('sm:shrink-0', EMPTY_DOOR_DESKTOP_CLASS)}>
           <Link to={ADD_SEARCH_PATH}>{t('trends.empty.cta')}</Link>
         </Button>
       </CardContent>
@@ -579,7 +593,7 @@ function ChartCard({
 
   return (
     <Card data-slot="trend-chart-card">
-      <CardHeader className="space-y-4">
+      <CardHeader className="space-y-4 md:space-y-6">
         {/* FIRST IN THE CARD, so nothing above it can change height. The title
             below wraps to two lines at 30 and 90 days and gains a slot line
             under a meal; with the controls under it, every choice moved the next
@@ -663,23 +677,19 @@ export default function Trends({ loaderData }: Route.ComponentProps) {
 
   if (!hasAnyData) {
     return (
-      <div className="mx-auto max-w-2xl">
+      <PageColumn width="full">
         <EmptyTrends />
-      </div>
+      </PageColumn>
     );
   }
 
   return (
-    // A CONTAINER AND A GRID (2026-09-21). The page was `max-w-2xl` at every
-    // width, so a 1440 px window drew a 672 px column between two empty
-    // gutters, and the operator called the screen way too narrow. It now takes
-    // the room the content area has, up to 72rem, and from 48rem of card room
-    // (a viewport of about 1150 px with the sidebar open) lays its cards two
-    // across. The container query, not the viewport, decides: a collapsed
-    // sidebar gives the page more room at the same window width, and a phone
-    // and a tablet with the sidebar open both stay one column.
-    <div data-slot="insights-page" className="@container mx-auto w-full max-w-6xl">
-      <div className="grid gap-6 @3xl:grid-cols-2">
+    // A CONTAINER AND A GRID (2026-09-21). From 48rem of card room it lays its
+    // cards two across. The container query, not the viewport, decides: a
+    // collapsed sidebar gives the page more room at the same window width, and a
+    // phone and a tablet with the sidebar open both stay one column.
+    <PageColumn width="full" data-slot="insights-page" className="@container">
+      <div className="grid gap-6 md:gap-8 @3xl:grid-cols-2">
         {/* M239/02: four review sections in the URL. Every tab keeps `range`
           and `slot`, so switching sections never resets the chart window or
           the meal filter. */}
@@ -755,7 +765,7 @@ export default function Trends({ loaderData }: Route.ComponentProps) {
                 that screen, which said nothing about what was behind it. */}
             <div className="@3xl:col-span-2">
               <Card data-slot="insights-micronutrient-card">
-                <CardContent className="p-6">
+                <CardContent className="p-(--card-pad)">
                   <MicronutrientSnapshotBlock
                     {...micronutrients}
                     to={nutrientsRangeHref(nutrientRange)}
@@ -778,6 +788,6 @@ export default function Trends({ loaderData }: Route.ComponentProps) {
           />
         )}
       </div>
-    </div>
+    </PageColumn>
   );
 }

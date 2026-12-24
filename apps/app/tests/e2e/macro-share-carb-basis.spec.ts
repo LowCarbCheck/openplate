@@ -219,9 +219,9 @@ async function splitRowPercents(page: Page, date: string): Promise<number[]> {
 
 /** The range average of the Insights energy split, as the percents it prints (carbs, protein, fat). */
 async function splitAveragePercents(page: Page): Promise<number[]> {
-  const average = page.locator('[data-slot="macro-split-average"] p').last();
-  await expect(average).toBeVisible();
-  return percentsIn(await average.textContent());
+  const figures = page.locator('[data-slot="macro-split-average"] [data-slot="macro-share"]');
+  await expect(figures).toHaveCount(3);
+  return percentsIn((await figures.allTextContents()).join(' '));
 }
 
 test('a day of an EU-panel food and a US-panel food gets one calorie share in the diary and on Insights', async ({

@@ -94,6 +94,21 @@
  * The button's name is "Plate photo" by default, and the pantry passes
  * `photoLabel`, because it photographs a shelf, not a plate.
  *
+ * ── ON A DESKTOP: A 40 PX PAIR, IN ONE OF TWO LAYOUTS (2026-12-24) ───────
+ *
+ * From `md` the photo button and the text field are both 40 px, the main
+ * action of a page and its field (DESIGN.md section 6). The page says how the
+ * pair stands, because only the page knows the room it has:
+ *
+ * - `layout="row"`: the button as wide as its words, then the field, which
+ *   takes the rest of the line. For a toolbar and for any column of 360 px and
+ *   up. In a toolbar add `className="md:w-auto"`: the field then keeps its own
+ *   300 px instead of filling the line.
+ * - `layout="stacked"`, the default: the button over the field, both as wide
+ *   as the column. For a column narrower than 360 px.
+ *
+ * Below `md` the two are the same stacked strip, with the sizes a thumb needs.
+ *
  * The variant is an explicit prop rather than something inferred, so the
  * strip a call site gets can be audited at that call site.
  */
@@ -104,6 +119,7 @@ import { BrandIcon } from '#app/components/brand-icons';
 import { Link } from '#app/components/link';
 import { PhotoDoor } from '#app/components/intake/photo-door';
 import { useCameraCapture } from '#app/components/intake/use-camera-capture';
+import { FOCUS_RING_INSET_CLASS } from '#app/lib/focus-class';
 import { ADD_PHOTO_PATH, buildIntakeHref } from '#app/lib/intake-hrefs';
 import { cn } from '#app/lib/utils';
 
@@ -117,8 +133,13 @@ import { cn } from '#app/lib/utils';
  */
 export type IntakeComposerVariant = 'standalone' | 'wordsOnly' | 'photoOnly';
 
+/** How the photo button and the text field stand from `md` up. See the module header. */
+export type IntakeComposerLayout = 'stacked' | 'row';
+
 interface IntakeComposerBaseProps {
   className?: string;
+  /** Left out, `'stacked'`. */
+  layout?: IntakeComposerLayout;
 }
 
 /** The half that carries words: where typing and speaking go, and what the wide key says. */
@@ -164,12 +185,12 @@ export type IntakeComposerProps = IntakeComposerBaseProps &
   );
 
 export function IntakeComposer(props: IntakeComposerProps): ReactElement {
-  const { describeTo, className, label } = props;
+  const { describeTo, className, label, layout } = props;
   // The shared half of the props, named once so both branches carry the same
   // set and adding a base prop cannot reach one branch and miss the other.
   // `describeTo` and `label` are `undefined` for `'photoOnly'`, which is how
   // the strip knows to draw no words.
-  const base = { describeTo, className, label };
+  const base = { describeTo, className, label, layout };
   if (props.variant === 'wordsOnly') {
     return <ComposerStrip {...base} />;
   }
@@ -183,6 +204,7 @@ export function IntakeComposer(props: IntakeComposerProps): ReactElement {
 function ComposerWithOwnCamera({
   scanTo = ADD_PHOTO_PATH,
   photoLabel,
+  layout,
   ...rest
 }: IntakeComposerBaseProps &
   Partial<IntakeComposerWordsProps> & { scanTo?: string; photoLabel?: string }): ReactElement {
@@ -192,6 +214,7 @@ function ComposerWithOwnCamera({
   return (
     <ComposerStrip
       {...rest}
+      layout={layout}
       // `capture` straight onto the tap, nothing awaited before it, for the
       // gesture rule in the module header. The hook's ref rides here, where
       // focus comes back after a dismissed camera.
@@ -201,6 +224,7 @@ function ComposerWithOwnCamera({
           onClick={capture}
           dataSlot="intake-composer-photo"
           label={photoLabel ?? t('launcher.platePhoto')}
+          className={layout === 'row' ? 'md:w-auto md:shrink-0' : undefined}
         />
       }
     >
@@ -220,6 +244,7 @@ function ComposerStrip({
   describeTo,
   className,
   label,
+  layout = 'stacked',
   photoDoor,
   children,
 }: IntakeComposerBaseProps &
@@ -232,11 +257,20 @@ function ComposerStrip({
   const { t } = useTranslation();
 
   return (
-    // A COLUMN: the photo button on top, the type and speak row under it. The
-    // button is in the first paint, so nothing moves when the page settles.
+    // A COLUMN: the photo button on top, the type and speak row under it, or
+    // the two side by side from `md` in the `row` layout. The button is in the
+    // first paint, so nothing moves when the page settles.
     // The capture input is `sr-only`, out of the flow, so the gap is between
     // the two visible children only.
-    <div data-slot="intake-composer" className={cn('flex w-full flex-col gap-2', className)}>
+    <div
+      data-slot="intake-composer"
+      data-layout={layout}
+      className={cn(
+        'flex w-full flex-col gap-2',
+        layout === 'row' ? 'md:flex-row md:items-center' : 'md:gap-3',
+        className,
+      )}
+    >
       {photoDoor}
       {/* THE ROW IS A CONTROL, NOT A CARD. The box and its keys draw no
           radius, square corners app-wide (DESIGN.md section 5); it was 16px
@@ -244,11 +278,21 @@ function ComposerStrip({
           smaller cards in it. Nothing about the geometry moved: the mic key
           is the same 44 px square. Do not name that class in a comment,
           `intake-composer.test.ts` counts the literal and a mention makes it
-          two. */}
+          two.
+
+          FROM `md` IT IS A TEXT FIELD: 40 px, the edge and the ground of an
+          input, no shadow, and the two keys fill it from edge to edge. */}
       {/* NO WORDS when the strip is handed no address: the pantry draws only
           the photo button against a server that reads photos and not words. */}
       {describeTo !== undefined && (
-        <div className="flex w-full items-center gap-1 border border-primary/25 bg-card/80 p-1.5 shadow-sm transition-shadow focus-within:border-primary/60 focus-within:shadow-md">
+        <div
+          data-slot="intake-composer-field"
+          className={cn(
+            'flex w-full items-center gap-1 border border-primary/25 bg-card/80 p-1.5 shadow-sm transition-shadow focus-within:border-primary/60 focus-within:shadow-md',
+            'md:h-10 md:gap-0 md:border-input md:bg-card md:p-0 md:shadow-none md:focus-within:border-input md:focus-within:shadow-none',
+            layout === 'row' && 'md:w-75 md:min-w-0 md:grow',
+          )}
+        >
           {/* `min-w-0` is load-bearing (M243 spec 05b). The label's own box is an
               ellipsis box, but this link is the flex item, and a flex item's
               automatic minimum is its CONTENT's minimum, so the German "Essen
@@ -257,7 +301,10 @@ function ComposerStrip({
               phone. Shrinking the link is what lets the ellipsis do its job. */}
           <Link
             to={describeTo}
-            className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 px-3 text-sm text-muted-foreground transition-colors hover:bg-primary/5 hover:text-foreground"
+            className={cn(
+              'flex min-h-11 min-w-0 flex-1 items-center gap-2.5 px-3 text-sm text-muted-foreground transition-colors hover:bg-primary/5 hover:text-foreground md:h-full md:min-h-0',
+              FOCUS_RING_INSET_CLASS,
+            )}
           >
             {/* The two quiet keys take the label's own ink, not the brand colour
                 (M243 spec 05b, the teal budget). The strip already spends the
@@ -267,11 +314,14 @@ function ComposerStrip({
             <BrandIcon name="manual-entry" className="size-4 shrink-0" />
             <span className="truncate">{label ?? t('launcher.sheetTitle')}</span>
           </Link>
-          <span className="h-6 w-px shrink-0 bg-border" aria-hidden="true" />
+          <span className="h-6 w-px shrink-0 bg-border md:h-5" aria-hidden="true" />
           <Link
             to={buildIntakeHref(describeTo, { speak: true })}
             aria-label={t('launcher.speak')}
-            className="flex size-11 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground active:bg-primary/15 motion-safe:active:scale-95"
+            className={cn(
+              'flex size-11 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground active:bg-primary/15 motion-safe:active:scale-95 md:h-full md:w-10',
+              FOCUS_RING_INSET_CLASS,
+            )}
           >
             <BrandIcon name="mic" className="size-5" />
           </Link>

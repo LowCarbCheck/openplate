@@ -17,11 +17,11 @@ import type { EatingWindow } from '#app/lib/trend-eating-window';
 import type { LocalActivityMark } from '#app/lib/local-store';
 import type { WeightUnit } from '#app/lib/weight-units';
 import { ActivityStreakCard } from '#app/components/gamification/activity-streak-card';
+import { PageSplit } from '#app/components/page-frame';
 import { WIDE_CLASS } from '#app/components/trends/insights-grid';
 import { RangeSummaryCard } from '#app/components/trends/range-summary-card';
 import { WeeklyRecapCard } from '#app/components/trends/weekly-recap-card';
 import { WeightProgressCard } from '#app/components/trends/weight-progress-card';
-import { cn } from '#app/lib/utils';
 
 /**
  * @param summary - the chosen range's aggregated figures (`computeRangeSummary`).
@@ -68,28 +68,30 @@ export function OverviewTabContent({
   weightUnit: WeightUnit;
 }): ReactElement {
   return (
-    // The page is a two-column grid from 48rem of room (`trends.tsx`). Every
-    // card on this tab runs across both columns.
     <>
+      {/* This week stands in the main column, and the range with the streak beside it. A phone reads the range first. */}
       <div className={WIDE_CLASS}>
-        <RangeSummaryCard summary={summary} range={range} />
-      </div>
-
-      <div className={cn(WIDE_CLASS, 'empty:hidden')}>
-        {/* The ACTIVITY streak (M235/06), the same number `/dashboard` shows,
-            derived from the same marks by the same function. The card is also
-            the only door to `/awards`, and both go together when the person
-            has switched these surfaces off. */}
-        <ActivityStreakCard marks={marks} today={today} hidden={gamificationHidden} />
-      </div>
-
-      <div className={WIDE_CLASS}>
-        <WeeklyRecapCard
-          current={recap.current}
-          previous={recap.previous}
-          weight={weight}
-          eatingWindow={eatingWindow}
-          goals={goals}
+        <PageSplit
+          className="min-[75rem]:items-stretch"
+          aside={
+            <>
+              <RangeSummaryCard summary={summary} range={range} className="min-[75rem]:flex-1" />
+              {/* The ACTIVITY streak (M235/06), the same number `/dashboard` shows,
+                  derived from the same marks by the same function. The card is also
+                  the only door to `/awards`, and both go together when the person
+                  has switched these surfaces off. */}
+              <ActivityStreakCard marks={marks} today={today} hidden={gamificationHidden} />
+            </>
+          }
+          main={
+            <WeeklyRecapCard
+              current={recap.current}
+              previous={recap.previous}
+              weight={weight}
+              eatingWindow={eatingWindow}
+              goals={goals}
+            />
+          }
         />
       </div>
 

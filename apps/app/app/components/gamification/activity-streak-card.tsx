@@ -34,7 +34,9 @@ import { Link } from '#app/components/link';
 import { Card, CardContent, CardDescription, CardTitle } from '#app/components/ui/card';
 import { deriveActivityStreak } from '#app/lib/gamification/surfaces';
 import type { LocalActivityMark } from '#app/lib/local-store';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { describeStreak } from '#app/lib/streak-message';
+import { cn } from '#app/lib/utils';
 
 /**
  * The streak, plus a row into `/awards`.
@@ -65,17 +67,21 @@ export function ActivityStreakCard({
   return (
     <Link
       to="/awards"
-      // The ring is drawn on this wrapper, around the card inside it. Both
-      // draw a square corner (DESIGN.md section 5).
-      className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      // The mark of focus is drawn on this wrapper, around the card inside it.
+      className={cn('block', FOCUS_RING_CLASS)}
     >
       {/* One row, not a tall card: it holds one figure and one door, and a card
           stretched to its neighbour's height was mostly empty. */}
       <Card className="transition-colors hover:border-primary/40">
-        <CardContent className="flex items-center gap-3 p-4 sm:px-6">
-          <IconTile name="flame" />
+        <CardContent className="flex items-center gap-3 p-4 sm:px-(--card-pad)">
+          {/* In the 340 px side column the tile gives its 48 px to the words, and
+              the flame stands in the title, as it does on the overview. */}
+          <IconTile name="flame" className="min-[75rem]:hidden" />
           <div className="min-w-0 flex-1">
-            <CardTitle>{t('trends.streak.title')}</CardTitle>
+            <CardTitle className="min-[75rem]:flex min-[75rem]:items-center min-[75rem]:gap-2">
+              <BrandIcon name="flame" className="hidden size-5 shrink-0 text-muted-foreground min-[75rem]:block" />
+              {t('trends.streak.title')}
+            </CardTitle>
             <CardDescription className="mt-1">
               <Figures text={describeStreak(streak, t)} />
             </CardDescription>

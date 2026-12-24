@@ -46,6 +46,8 @@ import { trackAiKeyCheckFailed, trackAiProviderConnected, trackAiProviderDisconn
 import { verifyProviderKey } from '#app/services/vision/verify-key';
 import type { KeyVerificationResult } from '#app/services/vision/verify-key';
 import type { Toast } from '#app/utils/toast.server';
+import { CHOICE_IDLE_CLASS, CHOICE_PICKED_CLASS } from '#app/lib/choice-class';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { ConfirmAction } from '#app/components/confirm-action';
@@ -57,7 +59,9 @@ import { Button } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Badge } from '#app/components/ui/badge';
-import { SettingsDisclosure, SettingsSection } from '#app/components/settings/settings-section';
+import { PageColumn } from '#app/components/page-frame';
+import { OPTION_LIST_CLASS, RadioMark, optionRowClass } from '#app/components/settings/option-list';
+import { SettingsDisclosure, SettingsDisclosureList, SettingsSection } from '#app/components/settings/settings-section';
 import { ProviderCapabilitySummary } from '#app/components/settings/provider-capability-summary';
 import { useProviderCapabilities } from '#app/components/add/use-provider-capabilities';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#app/components/ui/collapsible';
@@ -126,7 +130,10 @@ export async function loader() {
 export function HydrateFallback() {
   const { t } = useTranslation();
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('settingsAi.loading')}
     </output>
   );
@@ -412,30 +419,32 @@ function ModelRadioCard({
       // The radio's own name: the vendor/blurb/cost lines stay on screen but
       // would otherwise be read out in full for every option in the list.
       aria-label={model.label}
-      className={cn(
-        'flex cursor-pointer items-start gap-3 border p-3 text-sm transition-colors hover:bg-accent/50',
-        isSelected && 'border-primary bg-accent/40',
-      )}
+      className={cn(optionRowClass(isSelected), 'text-sm')}
     >
       <input
         type="radio"
         name="catalogModelChoice"
         value={model.id}
-        // `accent-primary` paints the native control in the brand colour; without
+        // `accent-foreground` paints the native control in the brand colour; without
         // it the one selected option on this page is browser blue.
-        className="mt-1 size-4 accent-primary"
+        className="sr-only"
         checked={isSelected}
         onChange={onSelect}
       />
-      <span className="flex-1 space-y-0.5">
+      <RadioMark isPicked={isSelected} className="mt-1 md:mt-0.5" />
+      {/* From `md` the price is a column of its own at the right, so the five
+          prices are read down one edge. */}
+      <span className="flex-1 space-y-0.5 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-6">
         <span className="flex items-center gap-2 font-medium">
           {model.label}
           {model.recommended && <Badge variant="secondary">{t('settingsAi.model.recommended')}</Badge>}
         </span>
-        <span className="block text-xs text-muted-foreground">
-          {model.vendor} — {t(modelBlurbKey(model.id))}
+        <span className="block text-xs text-muted-foreground md:col-start-1 md:text-sm">
+          {model.vendor}: {t(modelBlurbKey(model.id))}
         </span>
-        <span className="block text-xs text-muted-foreground">{describeApproxScanCost({ model, t })}</span>
+        <span className="block text-xs text-muted-foreground tabular-nums md:col-start-2 md:row-start-1 md:text-right md:text-sm">
+          {describeApproxScanCost({ model, t })}
+        </span>
       </span>
     </label>
   );
@@ -501,7 +510,7 @@ function CatalogModelSection({
         )}
       </p>
 
-      <div className="space-y-2">
+      <div className={OPTION_LIST_CLASS}>
         {catalog.map((model) => (
           <ModelRadioCard
             key={model.id}
@@ -516,9 +525,13 @@ function CatalogModelSection({
         <CollapsibleTrigger asChild>
           <button
             type="button"
-            className="-my-2 flex min-h-11 items-center gap-1 py-2 text-sm text-muted-foreground underline-offset-4 hover:underline"
+            className="group -my-2 flex min-h-11 items-center gap-1 py-2 text-sm md:my-0 md:min-h-8 md:py-1 text-muted-foreground underline-offset-4 hover:underline"
           >
-            <BrandIcon name="chevron-down" className="h-3.5 w-3.5" /> {t('settingsAi.model.customToggle')}
+            <BrandIcon
+              name="chevron-down"
+              className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180"
+            />{' '}
+            {t('settingsAi.model.customToggle')}
           </button>
         </CollapsibleTrigger>
         <CollapsibleContent className="mt-2 space-y-1">
@@ -616,7 +629,7 @@ function ConnectedPanel({ settings, onDisconnected }: { settings: LocalAiSetting
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-primary/30 bg-primary/5 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-primary/30 bg-primary/5 p-3 md:border-0 md:bg-muted/50 md:px-4">
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden="true" />
           <span>
@@ -634,7 +647,7 @@ function ConnectedPanel({ settings, onDisconnected }: { settings: LocalAiSetting
         </div>
         <ConfirmAction
           trigger={
-            <Button type="button" variant="destructive" size="sm">
+            <Button type="button" variant="destructive-outline" size="sm">
               {t('settingsAi.disconnect.button')}
             </Button>
           }
@@ -673,7 +686,7 @@ function QuickstartCard({ recommendedProvider }: { recommendedProvider: AiProvid
   const providerName = t(recommendedDefinition.labelKey);
   return (
     <SettingsSection label={t('settingsAi.quickstart.title')} contentClassName="text-sm text-muted-foreground">
-      <ol className="list-decimal space-y-1 pl-5">
+      <ol className="list-decimal space-y-1 pl-5 md:grid md:grid-cols-3 md:gap-x-10 md:space-y-0">
         <li>{t('settingsAi.quickstart.step1', { provider: providerName })}</li>
         <li>
           <Trans
@@ -1058,7 +1071,7 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
     hasHiddenAdvancedFieldError || (!isConnected && (fields.apiKey.errors?.length ?? 0) > 0);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <PageColumn width="reading" className="space-y-5 md:space-y-8">
       {/* Order while disconnected: DO first (quickstart), then the form, then
           the WHY (explainer) and the WHAT-IF (troubleshooting) as reference
           below it. Connected, both first-run cards drop away entirely. */}
@@ -1102,7 +1115,7 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
               says it publishes capabilities, so every other connection leaves
               the page exactly as it was. */}
           {settings !== null && publishesCapabilities(settings.provider) && (
-            <ProviderCapabilitySummary capabilities={providerCapabilities.capabilities} />
+            <ProviderCapabilitySummary {...providerCapabilities} />
           )}
 
           {/* Primary provider tabs — recommended-first for the UI language
@@ -1119,8 +1132,9 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
                     aria-pressed={isActive}
                     onClick={() => selectProvider(definition.id)}
                     className={cn(
-                      'flex min-h-11 items-center justify-center gap-2 border px-3 py-2 text-center text-sm transition-colors hover:bg-accent/50',
-                      isActive && 'border-primary bg-accent/40 font-medium',
+                      'flex min-h-11 items-center justify-center gap-2 border px-3 py-2 text-center text-sm transition-colors md:min-h-8 md:py-1',
+                      FOCUS_RING_CLASS,
+                      isActive ? cn(CHOICE_PICKED_CLASS, 'font-medium') : CHOICE_IDLE_CLASS,
                     )}
                   >
                     {t(definition.labelKey)}
@@ -1189,9 +1203,13 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
                   see vision/registry.ts). Rendered off that capability table,
                   never off a provider literal here. */}
               {supportsOauthPkce(selectedProvider) && (
-                <div className="space-y-2">
-                  <OAuthConnectButton className="h-11 w-full" />
-                  <p className="text-center text-xs text-muted-foreground">{t('settingsAi.oauth.noCardNote')}</p>
+                <div className="space-y-2 md:flex md:flex-wrap md:items-center md:gap-x-4 md:gap-y-2 md:space-y-0">
+                  <OAuthConnectButton className="h-11 w-full md:h-10 md:w-auto" />
+                  {/* Beside the HTTPS notice, which stands where the button cannot work, the note promises
+                      nothing: from `md` it goes, and the notice has the whole row. */}
+                  <p className="text-center text-xs text-muted-foreground md:text-left md:[[data-slot=oauth-needs-https]+&]:hidden">
+                    {t('settingsAi.oauth.noCardNote')}
+                  </p>
                 </div>
               )}
 
@@ -1202,9 +1220,12 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
                 <CollapsibleTrigger asChild>
                   <button
                     type="button"
-                    className="-my-2 flex min-h-11 items-center gap-1 py-2 text-sm text-muted-foreground underline-offset-4 hover:underline"
+                    className="group -my-2 flex min-h-11 items-center gap-1 py-2 text-sm md:my-0 md:min-h-8 md:py-1 text-muted-foreground underline-offset-4 hover:underline"
                   >
-                    <BrandIcon name="chevron-down" className="h-3.5 w-3.5" />
+                    <BrandIcon
+                      name="chevron-down"
+                      className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180"
+                    />
                     {supportsOauthPkce(selectedProvider) ?
                       t('settingsAi.manualEntry.orPasteKey')
                     : t('settingsAi.manualEntry.enterKey')}
@@ -1221,20 +1242,25 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
                     blocking a submit the user can't see a reason for. */}
                 <CollapsibleContent
                   forceMount
-                  className="mt-3 space-y-4 border p-4 data-[state=closed]:hidden"
+                  // One quiet field from `md`, not a bordered box in a bordered box in the card.
+                  className="mt-3 space-y-4 border p-4 data-[state=closed]:hidden md:border-0 md:bg-muted/50"
                 >
                   <Collapsible open={isAdvancedOpen || hasHiddenAdvancedFieldError} onOpenChange={setIsAdvancedOpen}>
                     <CollapsibleTrigger asChild>
                       <button
                         type="button"
-                        className="-my-2 flex min-h-11 items-center gap-1 py-2 text-sm text-muted-foreground underline-offset-4 hover:underline"
+                        className="group -my-2 flex min-h-11 items-center gap-1 py-2 text-sm md:my-0 md:min-h-8 md:py-1 text-muted-foreground underline-offset-4 hover:underline"
                       >
-                        <BrandIcon name="chevron-down" className="h-3.5 w-3.5" /> {t('settingsAi.advanced.toggle')}
+                        <BrandIcon
+                          name="chevron-down"
+                          className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180"
+                        />{' '}
+                        {t('settingsAi.advanced.toggle')}
                       </button>
                     </CollapsibleTrigger>
                     <CollapsibleContent
                       forceMount
-                      className="mt-3 space-y-4 border p-4 data-[state=closed]:hidden"
+                      className="mt-3 space-y-4 border p-4 data-[state=closed]:hidden md:border-0 md:p-0"
                     >
                       {PROVIDER_REGISTRY[selectedProvider].placement === 'advanced' && (
                         <button
@@ -1250,11 +1276,12 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
 
                       <div className="grid gap-2">
                         {ADVANCED_PROVIDER_DEFINITIONS.map((definition) => (
-                          <label key={definition.id} className="flex min-h-11 items-center gap-2 text-sm">
+                          <label key={definition.id} className="flex min-h-11 items-center gap-2 text-sm md:min-h-8">
                             <input
                               type="radio"
                               name="advancedProviderChoice"
-                              className="size-4 accent-primary"
+                              // The look of `RadioMark`: `app.css` paints a ticked radio teal, and a picked answer is ink.
+                              className="size-4 border-muted-foreground/60 text-foreground before:size-2 checked:border-foreground checked:bg-transparent"
                               checked={selectedProvider === definition.id}
                               onChange={() => selectProvider(definition.id)}
                             />
@@ -1295,7 +1322,6 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
                     <Label htmlFor={fields.apiKey.id}>{t(API_KEY_LABEL_KEYS[selectedProvider])}</Label>
                     <Input
                       {...getInputProps(fields.apiKey, { type: 'password' })}
-                      className="h-11 sm:h-9"
                       autoComplete="off"
                       // Empty string ⇒ no placeholder at all, for a provider
                       // whose keys carry no telltale prefix (see the table).
@@ -1314,7 +1340,7 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
 
           <FieldError id={form.errorId} errors={form.errors} />
 
-          <SubmitButton pending={isSubmitting} pendingLabel={savingLabel} className="h-11 sm:h-9">
+          <SubmitButton pending={isSubmitting} pendingLabel={savingLabel}>
             {idleLabel}
           </SubmitButton>
         </Form>
@@ -1322,10 +1348,15 @@ export default function SettingsAi({ loaderData }: Route.ComponentProps) {
       {/* The person's own switch for food proposals (M251/04), only on an
           instance that sends them. */}
       <FoodDbContributionToggle isInstanceOn={isFoodDbBackfillOn} />
-      {!isConnected && (
-        <NotConnectedExplainer recommendedProvider={recommendedProvider} hasInstancePreset={instancePreset !== null} />
-      )}
-      <ScanTroubleshootingCard />
-    </div>
+      <SettingsDisclosureList>
+        {!isConnected && (
+          <NotConnectedExplainer
+            recommendedProvider={recommendedProvider}
+            hasInstancePreset={instancePreset !== null}
+          />
+        )}
+        <ScanTroubleshootingCard />
+      </SettingsDisclosureList>
+    </PageColumn>
   );
 }

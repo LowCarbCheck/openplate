@@ -15,7 +15,12 @@
 import { useTranslation } from 'react-i18next';
 import { BrandIcon } from '#app/components/brand-icons';
 import { Figures } from '#app/components/figures';
+import { PageSplit } from '#app/components/page-frame';
+import { SettingsEmpty } from '#app/components/settings/settings-empty';
 import { displayFoodName } from '#app/lib/food-name';
+import { formatDatedDay, formatDayLabel } from '#app/lib/format-day-label';
+import { formatMacroNumberIn } from '#app/lib/format-macro-number';
+import { dateLabelLocale } from '#app/i18n/date-locale';
 import { Button } from '#app/components/ui/button';
 
 import {
@@ -62,9 +67,33 @@ export function SharedDiaryView({ diary }: { diary: SharedDiary }) {
     endDayKey: latestDayKey,
     windowDays: 30,
   });
+  const lastUpdated = new Intl.DateTimeFormat(dateLabelLocale(i18n.language), {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(diary.createdAt));
+
+  // The words of `/summary`, so the two printed records name a thing the same way.
+  const figure = (value: number): string => formatMacroNumberIn(i18n.language, value);
+  const averages = [
+    `${t('trends.metric.calories')} ${figure(summary30.avgKcalPerLoggedDay)} kcal`,
+    `${t('trends.metric.netCarbs')} ${figure(summary30.avgNetCarbsGPerLoggedDay)} g`,
+    `${t('trends.metric.protein')} ${figure(summary30.avgProteinGPerLoggedDay)} g`,
+    `${t('trends.metric.fiber')} ${figure(summary30.avgFiberGPerLoggedDay)} g`,
+  ];
+  const stoolTypes = BRISTOL_SCALES.filter((scale) => summary30.bristolCounts[scale] > 0).map(
+    (scale) => `${t(`checkIn.bristolScale.${scale}`)} (${summary30.bristolCounts[scale]})`,
+  );
+  const tagsAndSymptoms = [
+    ...GI_TAGS.filter((tag) => summary30.giTagCounts[tag] > 0).map(
+      (tag) => `${t(`checkIn.giTags.${tag}`)} (${summary30.giTagCounts[tag]})`,
+    ),
+    ...BODY_SYMPTOMS.filter((symptom) => summary30.symptomCounts[symptom] > 0).map(
+      (symptom) => `${t(`checkIn.symptoms.${symptom}`)} (${summary30.symptomCounts[symptom]})`,
+    ),
+  ];
 
   return (
-    <section data-slot="shared-diary-view" className="space-y-4">
+    <section data-slot="shared-diary-view" className="space-y-4 md:space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <h2 className="text-lg font-semibold">
@@ -72,7 +101,7 @@ export function SharedDiaryView({ diary }: { diary: SharedDiary }) {
           </h2>
           <p className="text-xs text-muted-foreground">{t('sharing.clinician.readOnly')}</p>
           <p className="text-xs text-muted-foreground">
-            {t('sharing.clinician.lastUpdated', { at: new Date(diary.createdAt).toLocaleString() })}
+            {t('sharing.clinician.lastUpdated', { at: lastUpdated })}
           </p>
         </div>
         <Button type="button" variant="outline" size="sm" className="print:hidden" onClick={() => window.print()}>
@@ -81,66 +110,79 @@ export function SharedDiaryView({ diary }: { diary: SharedDiary }) {
         </Button>
       </header>
 
-      <div data-slot="shared-thirty-day-summary" className="space-y-3 border bg-card p-4 text-sm">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="font-medium">
-            {t('summary.periodLabel', { from: summary30.fromDayKey, to: summary30.toDayKey })}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            <Figures text={`${summary30.daysWithMeals}d meals · ${summary30.daysWithCheckins}d check-ins`} />
-          </p>
-        </div>
-        <p className="text-xs text-muted-foreground">
-          <Figures
-            text={`${t('summary.avgMacros')}: ${summary30.avgKcalPerLoggedDay} kcal, ${summary30.avgNetCarbsGPerLoggedDay}g net carbs, ${summary30.avgProteinGPerLoggedDay}g protein, ${summary30.avgFiberGPerLoggedDay}g fiber`}
-          />
-        </p>
-        {summary30.daysWithCheckins > 0 && (
-          <div className="grid gap-2 border-t border-border pt-2 text-xs text-muted-foreground sm:grid-cols-2">
-            <div>
-              Bristol:{' '}
-              {BRISTOL_SCALES.filter((scale) => summary30.bristolCounts[scale] > 0)
-                .map((scale) => `T${scale} (${summary30.bristolCounts[scale]})`)
-                .join(', ') || 'none'}
-            </div>
-            <div>
-              Tags/symptoms:{' '}
-              {[
-                ...GI_TAGS.filter((tag) => summary30.giTagCounts[tag] > 0).map(
-                  (tag) => `${tag} (${summary30.giTagCounts[tag]})`,
-                ),
-                ...BODY_SYMPTOMS.filter((sym) => summary30.symptomCounts[sym] > 0).map(
-                  (sym) => `${sym} (${summary30.symptomCounts[sym]})`,
-                ),
-              ].join(', ') || 'none'}
-            </div>
-          </div>
-        )}
-        <p className="text-xs text-muted-foreground">{summary30.disclaimer}</p>
-      </div>
-
-      {days.length === 0 && <p className="text-sm text-muted-foreground">{t('sharing.clinician.noEntries')}</p>}
-
-      <ul className="space-y-3">
-        {days.map((day) => (
-          <li key={day.dayKey} className="border bg-card p-4">
-            <div className="flex items-baseline justify-between gap-3">
-              <p className="text-sm font-medium">{day.dayKey}</p>
-              <p className="text-sm text-muted-foreground">
-                <Figures text={t('sharing.clinician.dayNetCarbs', { grams: Math.round(day.netCarbs) })} />
+      {/* The month beside the days from 1200px, above them on anything narrower. */}
+      <PageSplit
+        phoneOrder="aside-first"
+        className="gap-4 md:gap-8"
+        aside={
+          <div data-slot="shared-thirty-day-summary" className="space-y-3 border bg-card p-4 text-sm md:p-(--card-pad)">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-medium">
+                {t('summary.periodLabel', {
+                  from: formatDatedDay(summary30.fromDayKey, i18n.language),
+                  to: formatDatedDay(summary30.toDayKey, i18n.language),
+                })}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                <Figures
+                  text={`${t('summary.mealDays')}: ${summary30.daysWithMeals} · ${t('summary.checkinDays')}: ${summary30.daysWithCheckins}`}
+                />
               </p>
             </div>
-            <ul className="mt-2 space-y-1">
-              {day.entries.map((entry) => (
-                <li key={entry.id} className="flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
-                  <span className="min-w-0 truncate">{displayFoodName(entry, i18n.language)}</span>
-                  <span><Figures text={t('sharing.clinician.entryGrams', { grams: Math.round(entry.quantityGrams) })} /></span>
+            <p className="text-xs text-muted-foreground">
+              <Figures text={`${t('summary.avgMacros')}: ${averages.join(', ')}`} />
+            </p>
+            {stoolTypes.length + tagsAndSymptoms.length > 0 && (
+              <div className="grid gap-2 border-t border-border pt-2 text-xs text-muted-foreground sm:grid-cols-2">
+                {stoolTypes.length > 0 && (
+                  <div>
+                    {t('summary.bristolHeading')}: {stoolTypes.join(', ')}
+                  </div>
+                )}
+                {tagsAndSymptoms.length > 0 && (
+                  <div>
+                    {t('summary.tagsAndSymptomsHeading')}: {tagsAndSymptoms.join(', ')}
+                  </div>
+                )}
+              </div>
+            )}
+            <p className="text-xs text-muted-foreground">{t('sharing.clinician.disclaimer')}</p>
+          </div>
+        }
+        main={
+          <div className="space-y-4">
+            {days.length === 0 && <SettingsEmpty icon="diary">{t('sharing.clinician.noEntries')}</SettingsEmpty>}
+
+            <ul className="space-y-3 md:space-y-0 md:divide-y md:divide-border md:border md:bg-card md:empty:hidden">
+              {days.map((day) => (
+                <li key={day.dayKey} className="p-4 max-md:border max-md:bg-card md:px-(--card-pad) md:py-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="text-sm font-medium">{formatDayLabel(day.dayKey, i18n.language)}</p>
+                    <p className="text-sm text-muted-foreground">
+                      <Figures text={t('sharing.clinician.dayNetCarbs', { grams: Math.round(day.netCarbs) })} />
+                    </p>
+                  </div>
+                  <ul className="mt-2 space-y-1">
+                    {day.entries.map((entry) => (
+                      <li
+                        key={entry.id}
+                        className="flex items-baseline justify-between gap-3 text-xs text-muted-foreground md:text-sm"
+                      >
+                        <span className="min-w-0 truncate">{displayFoodName(entry, i18n.language)}</span>
+                        <span>
+                          <Figures
+                            text={t('sharing.clinician.entryGrams', { grams: Math.round(entry.quantityGrams) })}
+                          />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>
-          </li>
-        ))}
-      </ul>
+          </div>
+        }
+      />
     </section>
   );
 }

@@ -16,12 +16,19 @@ import type { ReactElement } from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import {
+  FASTING_SHEET_BODY_CLASS,
+  FASTING_SHEET_CLASS,
+  FASTING_SHEET_HEADER_CLASS,
+} from '#app/components/fasting/fasting-sheet-class';
 import { FieldError } from '#app/components/field-error';
 import { choiceChipClass } from '#app/lib/choice-class';
 import { SubmitButton } from '#app/components/submit-button';
 import { Label } from '#app/components/ui/label';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
+import { Textarea } from '#app/components/ui/textarea';
 import type { FastMood } from '#app/lib/local-store';
+import { cn } from '#app/lib/utils';
 import { FAST_NOTE_MAX_LENGTH } from '#app/models/fasting';
 
 /** The three answers, in the order they are offered: worst to best, left to right. */
@@ -87,15 +94,12 @@ export function EndFastSheet({
 
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
-      <SheetContent
-        side="bottom"
-        className="motion-reduce:transition-none motion-reduce:animate-none pb-[env(safe-area-inset-bottom)]"
-      >
-        <SheetHeader>
-          <SheetTitle>{t('fasting.end.title')}</SheetTitle>
+      <SheetContent side="bottom" className={FASTING_SHEET_CLASS}>
+        <SheetHeader className={FASTING_SHEET_HEADER_CLASS}>
+          <SheetTitle className="md:text-lg">{t('fasting.end.title')}</SheetTitle>
         </SheetHeader>
 
-        <div className="space-y-4 px-4 pb-4">
+        <div className={cn('space-y-4', FASTING_SHEET_BODY_CLASS)}>
           <div className="space-y-2">
             <p className="text-sm font-medium">{t('fasting.end.moodLabel')}</p>
             <fieldset className="flex flex-wrap gap-2" aria-label={t('fasting.end.moodLabel')}>
@@ -118,18 +122,14 @@ export function EndFastSheet({
 
           <div className="space-y-2">
             <Label htmlFor={NOTE_FIELD_ID}>{t('fasting.end.note')}</Label>
-            <textarea
+            <Textarea
               id={NOTE_FIELD_ID}
               name="note"
               rows={3}
               maxLength={FAST_NOTE_MAX_LENGTH}
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              // A field, so no radius, the same square corner `ui/input` and
-              // `ui/button` draw (DESIGN.md section 5). It was 16px, the old
-              // card radius, which made one textarea rounder than the
-              // sheet's own buttons.
-              className="w-full resize-none border border-input bg-transparent dark:bg-muted/40 px-3 py-2 text-base outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+              className="resize-none"
             />
             <FieldError id={`${NOTE_FIELD_ID}-error`} errors={noteErrors} />
           </div>
@@ -138,7 +138,8 @@ export function EndFastSheet({
             type="button"
             pending={isSaving}
             pendingLabel={t('fasting.plan.saving')}
-            className="h-11 w-full sm:h-9 sm:w-auto"
+            size="lg"
+            className="max-md:h-11 max-md:px-4 max-sm:w-full"
             onClick={confirm}
           >
             {t('fasting.end.confirm')}

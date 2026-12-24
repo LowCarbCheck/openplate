@@ -98,7 +98,7 @@ export function StudyKeyCard({
         </p>
 
         <div className="space-y-2">
-          <Button type="button" className="h-11 w-full" disabled={isBusy} onClick={onGenerate}>
+          <Button type="button" className="h-11 w-full md:w-auto" disabled={isBusy} onClick={onGenerate}>
             {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
             {isBusy ? t('research.console.identity.generating') : t('research.console.identity.generate')}
           </Button>

@@ -27,9 +27,8 @@
  * ── Client-only, like every tracker surface ──────────────────────────────
  *
  * The provider call is this browser's own and the day it reasons about is the
- * on-device diary, so there is nothing for a server loader to do. The
- * not-connected card and the failure alert are `/scan`'s, shared through
- * `components/intake/` rather than copied.
+ * on-device diary, so there is nothing for a server loader to do. The failure
+ * alert is `/scan`'s, shared through `components/intake/` rather than copied.
  */
 import { displayFoodName } from '#app/lib/food-name';
 import type { Route } from './+types/pantry.recipes';
@@ -39,21 +38,28 @@ import { useTranslation } from 'react-i18next';
 import { BrandIcon } from '#app/components/brand-icons';
 import { Figures } from '#app/components/figures';
 
+import { PageColumn } from '#app/components/page-frame';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
-import { ConnectCard, ScanLoading } from '#app/components/intake/intake-connect-card';
+import { ScanLoading } from '#app/components/intake/intake-connect-card';
 import { IntakeFailureAlert } from '#app/components/intake/intake-failure-alert';
 import { IntakeUnsupportedCard } from '#app/components/intake/intake-unsupported-card';
+import { NoAiIntakeNotice } from '#app/components/add/no-ai-intake-notice';
+import { useAiIntake, type AiIntakeDoor } from '#app/components/add/use-ai-connection';
 import { useProviderCapabilities } from '#app/components/add/use-provider-capabilities';
+import { EmptyPanel } from '#app/components/empty-panel';
+import { Link } from '#app/components/link';
 import { MealSelectField } from '#app/components/meal-select-field';
 import { useAppNavigate } from '#app/hooks/use-app-navigate';
 import { useEffectiveAiSettings } from '#app/hooks/use-effective-ai-settings';
 import { useFeatureGate } from '#app/hooks/use-feature-gate';
 import { useServerInstance, useServerInstanceRead } from '#app/hooks/use-server-instance';
+import { useSyncSession } from '#app/components/sync-status';
 import { ClosedFeatureNote } from '#app/components/plans/feature-gate';
 import { hasPlansDoor } from '#app/lib/plans/plans-door';
 import { managedAiCredential, type EffectiveAiSettings } from '#app/lib/ai/managed-ai-settings';
+import { describeIntakeFailure } from '#app/lib/ai/intake-failure';
 import { taskSupported } from '#app/lib/ai/provider-capabilities';
 import { newIntakeId } from '#app/lib/plans/trial-scans';
 import { resolveProviderTriple } from '#app/lib/ai/provider-triple';
@@ -65,10 +71,13 @@ import { buildRecipeLogEntry } from '#app/lib/recipe-log';
 import { keepServableRecipes, roundServingGramsForDisplay, servingsEatenOptions } from '#app/lib/recipe-serving';
 import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { Label } from '#app/components/ui/label';
+import { PAGE_LEAD_CLASS, SectionEyebrow } from '#app/components/typography';
 import { dayTotalsFromLogs } from '#app/lib/day-totals-from-logs';
+import type { Translate } from '#app/lib/macro-gaps';
 import { computeRemainingDay, describeRemainingDayForPrompt } from '#app/lib/remaining-day';
 import type { Remaining, RemainingDay } from '#app/lib/remaining-day';
 import { todayInTimezone } from '#app/lib/user-days';
+import { cn } from '#app/lib/utils';
 import { randomUuid } from '#app/lib/uuid';
 import {
   getLocalAiSettings,
@@ -172,7 +181,8 @@ export function HydrateFallback(): ReactElement {
 type RecipeReadResult =
   | { ok: true; proposals: RecipeProposals }
   // `isFeatureClosed`: the core refused because the plan lacks the pantry (`403 capability-required`).
-  | { ok: false; error: string; isFeatureClosed?: boolean };
+  // `canRetry`: the same question may work a second time (`describeIntakeFailure`).
+  | { ok: false; error: string; canRetry: boolean; isFeatureClosed?: boolean };
 
 /**
  * Runs ONE recipe task against the person's provider and records the usage.
@@ -188,6 +198,7 @@ async function proposeRecipes({
   language,
   effective,
   failedMessage,
+  unreadableMessage,
 }: {
   pantry: readonly LocalPantryItem[];
   day: RemainingDay;
@@ -195,9 +206,11 @@ async function proposeRecipes({
   effective: EffectiveAiSettings;
   /** The generic "that did not work" sentence, already translated by the caller. */
   failedMessage: string;
+  /** The sentence for an answer that did not parse, already translated by the caller. */
+  unreadableMessage: string;
 }): Promise<RecipeReadResult> {
   const triple = resolveProviderTriple(effective);
-  if (triple === null) return { ok: false, error: failedMessage };
+  if (triple === null) return { ok: false, error: failedMessage, canRetry: false };
 
   const record = async (usage: ScanTokenUsage | undefined, outcome: 'identified' | 'error') => {
     await recordLocalAiUsageEvent({
@@ -245,12 +258,11 @@ async function proposeRecipes({
     // THE CORE WANTS THE CONSENT FIRST (2026-09-29): told to the layout, which
     // sends the person to the consent screen, as a refused scan does.
     if (error instanceof VisionProviderFailure && error.failureCause === 'consent-required') signalConsentRefusal();
-    // A `VisionProviderError`'s own message is authored provider-neutrally in
-    // the adapter layer and is already the actionable detail; anything else is
-    // a throw this screen cannot explain, so it gets the generic sentence.
+    const failure = describeIntakeFailure(error, { failed: failedMessage, unreadable: unreadableMessage });
     return {
       ok: false,
-      error: error instanceof VisionProviderError ? error.message : failedMessage,
+      error: failure.message,
+      canRetry: failure.canRetry,
       isFeatureClosed: error instanceof VisionProviderFailure && error.failureCause === 'capability-required',
     };
   }
@@ -273,6 +285,31 @@ interface MacroLine {
 /** Whole numbers everywhere on the card: these are estimates, and decimals would dress them up. */
 function whole(value: number): number {
   return Math.round(value);
+}
+
+/**
+ * What stands beside a figure whose nutrient has a target.
+ *
+ * A TARGET WITH NOTHING LEFT IS REACHED. "24 of 0 left" compared the serving
+ * with a zero, which reads as a mistake in the sum.
+ */
+function TargetNote({ left }: { left: number }): ReactElement {
+  const { t } = useTranslation();
+  return (
+    <span className="ml-1 text-xs font-normal text-muted-foreground">
+      {left <= 0 ? t('recipes.macros.reached') : <Figures text={t('recipes.macros.ofLeft', { left })} />}
+    </span>
+  );
+}
+
+/** One ingredient with its amount, the unit in the reader's language and in the right number. */
+function ingredientLine(
+  ingredient: RecipeProposal['ingredients'][number],
+  { t, language }: { t: Translate; language: string },
+): string {
+  const { name, amount, unit } = ingredient;
+  if (amount === null || unit === null) return name;
+  return `${name}, ${t(`recipes.units.${unit}`, { count: amount, amount: formatMacroNumberIn(language, amount) })}`;
 }
 
 /** What is left of one nutrient's target, or null when the person set none. */
@@ -355,8 +392,8 @@ export function RecipeCard({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">{recipe.title}</CardTitle>
-        <p className="text-sm text-muted-foreground">{recipe.whyItFits}</p>
+        <CardTitle className="text-base md:text-lg">{recipe.title}</CardTitle>
+        <p className="text-sm text-muted-foreground md:max-w-[72ch]">{recipe.whyItFits}</p>
         {recipe.prepMinutes !== null && (
           <p className="flex items-center gap-1 text-xs text-muted-foreground">
             <BrandIcon name="clock" className="h-3 w-3" />
@@ -364,119 +401,169 @@ export function RecipeCard({
           </p>
         )}
       </CardHeader>
-      <CardContent className="space-y-4">
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3">
-          {macroLines(recipe, day, servingsEaten, t).map((line) => (
-            <div key={line.label} className="flex flex-col">
-              <dt className="text-xs text-muted-foreground">{line.label}</dt>
-              <dd>
-                {whole(line.value)}
-                {/* A NUTRIENT WITH NO TARGET GETS THE BARE FIGURE, and that is
-                    why the serving's own number is never inside the sentence:
-                    "12 of null left" is nonsense, a zero in its place would be
-                    a claim the person never made, and a phrase carrying both
-                    figures was read backwards by two of the five translators. */}
-                {line.remaining !== null && (
-                  <span className="ml-1 text-xs text-muted-foreground">
-                    <Figures text={t('recipes.macros.ofLeft', { left: whole(line.remaining) })} />
-                  </span>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        {/* THE WEIGHT, SAID AS AN ESTIMATE AND ROUNDED TO 10 G. The figures
-            above are per weight, so a card without one asks a person to log a
-            portion nobody named. "About" and the rounding are the honest
-            frame: the model estimated this from its own ingredient amounts. */}
-        <p className="text-xs text-muted-foreground">
-          <Figures text={t('recipes.servingWeight', {
-            grams: roundServingGramsForDisplay(recipe.servingGrams * servingsEaten),
-          })} />
-        </p>
-
-        <div className="space-y-1">
-          <h3 className="text-xs font-medium text-muted-foreground">{t('recipes.ingredients')}</h3>
-          <ul className="space-y-0.5 text-sm">
-            {recipe.ingredients.map((ingredient) => (
-              <li key={`${ingredient.name}-${ingredient.amount ?? 'none'}`} className="flex items-center gap-1">
-                <span>
-                  {ingredient.amount === null || ingredient.unit === null ?
-                    ingredient.name
-                  : `${ingredient.name}, ${ingredient.amount} ${ingredient.unit}`}
-                </span>
-                {/* WHAT IS NOT ON THE SHELF, said plainly. A recipe that
-                    quietly assumed an ingredient would send somebody to a shop
-                    they did not know they needed. */}
-                {!ingredient.fromPantry && (
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                    <BrandIcon name="shopping-list" className="h-3 w-3" />
-                    {t('recipes.notInPantry')}
-                  </span>
-                )}
-              </li>
+      {/* THREE COLUMNS IN A WIDE WINDOW: what to take off the shelf, what to do with it, and at the right edge what
+          one serving costs the day with the button that logs it. A phone reads the same parts one under the other:
+          the figures, the ingredients, the steps, the button. */}
+      <CardContent className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_17rem] lg:grid-rows-[auto_1fr] lg:gap-x-8">
+        <div className="space-y-4 md:space-y-2 lg:col-start-2 lg:row-start-1">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3 lg:grid-cols-1 lg:gap-y-0 lg:divide-y lg:border-y">
+            {macroLines(recipe, day, servingsEaten, t).map((line) => (
+              <div key={line.label} className="flex flex-col lg:flex-row lg:items-baseline lg:justify-between lg:py-2">
+                <dt className="text-xs text-muted-foreground lg:text-sm">{line.label}</dt>
+                <dd className="tabular-nums lg:font-medium">
+                  {whole(line.value)}
+                  {/* A NUTRIENT WITH NO TARGET GETS THE BARE FIGURE, and that is
+                      why the serving's own number is never inside the sentence:
+                      "12 of null left" is nonsense, a zero in its place would be
+                      a claim the person never made, and a phrase carrying both
+                      figures was read backwards by two of the five translators. */}
+                  {line.remaining !== null && <TargetNote left={whole(line.remaining)} />}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
+
+          {/* THE WEIGHT, SAID AS AN ESTIMATE AND ROUNDED TO 10 G. The figures
+              above are per weight, so a card without one asks a person to log a
+              portion nobody named. "About" and the rounding are the honest
+              frame: the model estimated this from its own ingredient amounts. */}
+          <p className="text-xs text-muted-foreground">
+            <Figures
+              text={t('recipes.servingWeight', {
+                grams: roundServingGramsForDisplay(recipe.servingGrams * servingsEaten),
+              })}
+            />
+          </p>
         </div>
 
-        <details className="text-sm">
-          <summary className="flex min-h-11 cursor-pointer items-center text-xs font-medium text-muted-foreground">
-            {t('recipes.steps')}
-          </summary>
-          <ol className="mt-2 list-decimal space-y-1 pl-5">
-            {recipe.steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </details>
+        <div className="space-y-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 min-[75rem]:grid min-[75rem]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] min-[75rem]:gap-x-8 min-[75rem]:space-y-0">
+          <div className="space-y-1 md:space-y-2">
+            <SectionEyebrow as="h3">{t('recipes.ingredients')}</SectionEyebrow>
+            <ul className="space-y-0.5 text-sm md:space-y-1.5">
+              {recipe.ingredients.map((ingredient) => (
+                <li
+                  key={`${ingredient.name}-${ingredient.amount ?? 'none'}`}
+                  className="flex items-center gap-1 md:flex-wrap md:gap-x-2"
+                >
+                  <span>{ingredientLine(ingredient, { t, language: i18n.language })}</span>
+                  {/* WHAT IS NOT ON THE SHELF, said plainly. A recipe that
+                      quietly assumed an ingredient would send somebody to a shop
+                      they did not know they needed. */}
+                  {!ingredient.fromPantry && (
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                      <BrandIcon name="shopping-list" className="h-3 w-3" />
+                      {t('recipes.notInPantry')}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        {/* HOW MANY SERVINGS THEY ATE. The same shape as the scan review's
-            grams stepper: two 44 px icon buttons around a read-only figure,
-            each with its own label, because a bare "+" is unreachable by
-            anyone who is not looking at it. */}
-        <div className="grid gap-1">
-          <Label htmlFor={stepperId}>{t('recipes.servingsEaten.label')}</Label>
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="h-11 w-11 shrink-0"
-              aria-label={t('recipes.servingsEaten.decrease')}
-              onClick={() => setServingsEaten((current) => stepServings(options, current, -1))}
-            >
-              <BrandIcon name="minus" className="h-4 w-4" />
-            </Button>
-            <output id={stepperId} className="w-16 text-center text-sm font-mono tabular-nums">
-              {servingsText}
-            </output>
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="h-11 w-11 shrink-0"
-              aria-label={t('recipes.servingsEaten.increase')}
-              onClick={() => setServingsEaten((current) => stepServings(options, current, 1))}
-            >
-              <BrandIcon name="add" className="h-4 w-4" />
-            </Button>
+          {/* A phone folds the steps away, a wide window has the room to show them. */}
+          <details className="group text-sm md:hidden">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between text-muted-foreground">
+              <SectionEyebrow as="h3">{t('recipes.steps')}</SectionEyebrow>
+              <BrandIcon name="chevron-down" className="size-4 transition-transform group-open:rotate-180" />
+            </summary>
+            <RecipeSteps steps={recipe.steps} className="mt-2" />
+          </details>
+          <div className="space-y-2 max-md:hidden">
+            <SectionEyebrow as="h3">{t('recipes.steps')}</SectionEyebrow>
+            <RecipeSteps steps={recipe.steps} className="max-w-[60ch] text-sm md:space-y-1.5" />
           </div>
         </div>
 
-        <Button
-          type="button"
-          className="h-11 w-full sm:h-9"
-          onClick={() => onLog(servingsEaten)}
-          disabled={isLogging}
-        >
-          {/* A RECIPE THAT MAKES ONE SERVING HIDES "of 1" (see `logLabel`):
-              there is nothing to choose between, and naming the total would
-              read as a second figure the person has to reconcile. */}
-          {isLogging ? t('recipes.logging') : logLabel}
-        </Button>
+        <div className="space-y-4 md:flex md:flex-wrap md:items-end md:gap-4 md:space-y-0 lg:col-start-2 lg:row-start-2 lg:grid lg:content-start lg:items-stretch">
+          {/* HOW MANY SERVINGS THEY ATE. The same shape as the scan review's
+              grams stepper: two icon buttons around a read-only figure,
+              each with its own label, because a bare "+" is unreachable by
+              anyone who is not looking at it. */}
+          <div className="grid gap-1 lg:flex lg:items-center lg:justify-between lg:gap-2">
+            <Label htmlFor={stepperId}>{t('recipes.servingsEaten.label')}</Label>
+            <div className="flex items-center gap-2 lg:gap-0">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="shrink-0"
+                aria-label={t('recipes.servingsEaten.decrease')}
+                onClick={() => setServingsEaten((current) => stepServings(options, current, -1))}
+              >
+                <BrandIcon name="minus" className="h-4 w-4" />
+              </Button>
+              <output id={stepperId} className="w-16 text-center text-sm font-medium tabular-nums lg:w-12">
+                {servingsText}
+              </output>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="shrink-0"
+                aria-label={t('recipes.servingsEaten.increase')}
+                onClick={() => setServingsEaten((current) => stepServings(options, current, 1))}
+              >
+                <BrandIcon name="add" className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+
+          <Button
+            type="button"
+            className="w-full md:w-auto lg:w-full"
+            onClick={() => onLog(servingsEaten)}
+            disabled={isLogging}
+          >
+            {/* A RECIPE THAT MAKES ONE SERVING HIDES "of 1" (see `logLabel`):
+                there is nothing to choose between, and naming the total would
+                read as a second figure the person has to reconcile. */}
+            {isLogging ? t('recipes.logging') : logLabel}
+          </Button>
+        </div>
       </CardContent>
     </Card>
+  );
+}
+
+function RecipeSteps({ steps, className }: { steps: readonly string[]; className: string }): ReactElement {
+  return (
+    <ol className={cn('list-decimal space-y-1 pl-5', className)}>
+      {steps.map((step) => (
+        <li key={step}>{step}</li>
+      ))}
+    </ol>
+  );
+}
+
+/**
+ * The page with no AI to write a recipe. A recipe is the one thing on it, so
+ * the page says that and where to get one. An instance whose AI comes with the
+ * account has no such page, and its own sentence stands in the button's place.
+ */
+function RecipesNeedAi({ door }: { door: AiIntakeDoor }): ReactElement {
+  const { t } = useTranslation();
+  return (
+    <PageColumn width="reading">
+      <EmptyPanel
+        variant="page"
+        icon="recipes"
+        title={t('recipes.needsAi.title')}
+        action={
+          door.kind === 'byok' ?
+            <Button asChild size="lg">
+              <Link to="/settings/ai">{t('add.aiIntake.connect')}</Link>
+            </Button>
+          : <NoAiIntakeNotice
+              door={door}
+              byokMessage={t('recipes.needsAi.body')}
+              byokLinkLabel={t('add.aiIntake.connect')}
+              byokHref="/settings/ai"
+            />
+        }
+      >
+        {t('recipes.needsAi.body')}
+      </EmptyPanel>
+    </PageColumn>
   );
 }
 
@@ -488,12 +575,15 @@ export function RecipeCard({
 type RecipePhase =
   | { kind: 'asking' }
   | { kind: 'ready'; recipes: RecipeProposal[] }
-  | { kind: 'failed'; message: string; isFeatureClosed: boolean };
+  | { kind: 'failed'; message: string; canRetry: boolean; isFeatureClosed: boolean };
 
 export default function PantryRecipes({ loaderData }: Route.ComponentProps): ReactElement {
   const { t, i18n } = useTranslation();
   const navigate = useAppNavigate();
   const effective = useEffectiveAiSettings(loaderData.settings);
+  // WHY THERE IS NO AI, for the page that stands in for the recipes then.
+  const { door } = useAiIntake();
+  const { isResuming } = useSyncSession();
   // THE PANTRY'S GATE (M2/05): recipes are built from the pantry and are part
   // of it. Taken once the connection is known, so a person on their own key
   // (`source: 'stored'`) is never closed out. This screen asks on ARRIVAL, so a
@@ -538,10 +628,12 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
     [loaderData.totals, loaderData.goals, slot],
   );
 
-  // THE SLOT THE CURRENT ANSWER WAS BOUGHT FOR. Every run costs an allowance
-  // unit, so the effect below asks once per slot and never again: a re-render,
-  // a revalidation or a StrictMode double effect all find their own slot here.
-  const boughtForRef = useRef<MealType | null>(null);
+  // THE ROUND THE CURRENT ANSWER WAS BOUGHT FOR, a slot and how often the person
+  // pressed "Try again". Every run costs an allowance unit, so the effect below
+  // asks once per round and never again: a re-render, a revalidation or a
+  // StrictMode double effect all find their own round here.
+  const [attempt, setAttempt] = useState(0);
+  const boughtForRef = useRef<string | null>(null);
   const dayRef = useRef(day);
   dayRef.current = day;
   const itemsRef = useRef(loaderData.items);
@@ -549,8 +641,8 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
 
   useEffect(() => {
     // NO CONNECTION, so nothing was spent and nothing can be: the screen falls
-    // back to the connect card below, and the ref stays empty so the answer is
-    // bought the moment a connection resolves.
+    // back to the panel below, and the ref stays empty so the answer is bought
+    // the moment a connection resolves.
     if (effective === null) return;
     // A CLOSED PLAN BUYS NOTHING: the note below is drawn instead, and the ref
     // stays empty.
@@ -562,7 +654,7 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
     // AN INSTANCE WITH NO MODEL AT ALL is a failure to show, not a wait: the
     // handshake has answered and named none, so no round can be bought.
     if (hasNoManagedModel) {
-      setPhase({ kind: 'failed', message: t('recipes.errors.noModel'), isFeatureClosed: false });
+      setPhase({ kind: 'failed', message: t('recipes.errors.noModel'), canRetry: false, isFeatureClosed: false });
       return;
     }
     // A MANAGED MODEL NOT READ YET is no answer to buy with (M253/05). The
@@ -573,8 +665,9 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
     // runs again when the model arrives, or when the handshake says there is
     // none (the branch above).
     if (effective.source === 'managed' && effective.model === null) return;
-    if (boughtForRef.current === slot) return;
-    boughtForRef.current = slot;
+    const round = `${slot}-${attempt}`;
+    if (boughtForRef.current === round) return;
+    boughtForRef.current = round;
     setPhase({ kind: 'asking' });
     void (async () => {
       const result = await proposeRecipes({
@@ -583,9 +676,15 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
         language: i18n.language,
         effective,
         failedMessage: t('recipes.errors.failed'),
+        unreadableMessage: t('scan.errors.provider.unreadable'),
       });
       if (!result.ok) {
-        setPhase({ kind: 'failed', message: result.error, isFeatureClosed: result.isFeatureClosed === true });
+        setPhase({
+          kind: 'failed',
+          message: result.error,
+          canRetry: result.canRetry,
+          isFeatureClosed: result.isFeatureClosed === true,
+        });
         return;
       }
       // A RECIPE WHOSE SERVING WEIGHT IS NOT PLAUSIBLE IS NOT SHOWN. See
@@ -596,12 +695,22 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
       // arrived, and it says so with the same alert.
       const servable = keepServableRecipes(result.proposals.recipes);
       if (servable.length === 0) {
-        setPhase({ kind: 'failed', message: t('recipes.errors.failed'), isFeatureClosed: false });
+        setPhase({ kind: 'failed', message: t('recipes.errors.failed'), canRetry: true, isFeatureClosed: false });
         return;
       }
       setPhase({ kind: 'ready', recipes: servable });
     })();
-  }, [effective, pantryGate.isOpen, haveCapabilities, isRecipesSupported, hasNoManagedModel, slot, i18n.language, t]);
+  }, [
+    effective,
+    pantryGate.isOpen,
+    haveCapabilities,
+    isRecipesSupported,
+    hasNoManagedModel,
+    slot,
+    attempt,
+    i18n.language,
+    t,
+  ]);
 
   const logRecipe = useCallback(
     async (recipe: RecipeProposal, servingsEaten: number): Promise<void> => {
@@ -637,11 +746,8 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
   );
 
   if (effective === null) {
-    return (
-      <div className="mx-auto max-w-2xl">
-        <ConnectCard logDate={null} />
-      </div>
-    );
+    if (isResuming) return <ScanLoading />;
+    return <RecipesNeedAi door={door} />;
   }
 
   // NOT YET ANSWERED: the loading screen the route arrived on, so the page or
@@ -649,56 +755,67 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
   if (!haveCapabilities) return <ScanLoading />;
   // THE SERVER DOES NOT SUGGEST RECIPES, said in place of the page and not
   // after a failed call.
-  if (!isRecipesSupported) return <IntakeUnsupportedCard subject="recipes" />;
+  if (!isRecipesSupported) {
+    return (
+      <PageColumn width="reading">
+        <IntakeUnsupportedCard />
+      </PageColumn>
+    );
+  }
 
   if (!pantryGate.isOpen) {
     return (
-      <div className="mx-auto max-w-2xl space-y-4">
+      <PageColumn width="reading">
         <ClosedFeatureNote feature="pantry" />
-      </div>
+      </PageColumn>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      <p className="text-sm text-muted-foreground">{t('recipes.lead')}</p>
-      <MealSelectField
-        id="recipes-meal"
-        name="meal"
-        label={t('recipes.slotLabel')}
-        value={slot}
-        onChange={(value) => {
-          // "NO MEAL" IS NOT AN ANSWER HERE. The shared picker offers it
-          // because a diary entry may have no slot, but a proposal is built
-          // FOR a slot: the share of the day and the whole prompt depend on
-          // one. Choosing it changes nothing, and the select falls back to the
-          // slot it already showed, which is the honest refusal.
-          const next = parseSlotParam(value);
-          if (next === null) return;
-          // REPLACE, not push: changing the slot is a correction to this
-          // screen, not a step deeper, so Back still leaves for the pantry.
-          setSearchParams({ meal: next }, { replace: true });
-        }}
-      />
+    <PageColumn width="full" className="space-y-4 md:space-y-6">
+      <div className="space-y-4 md:flex md:flex-wrap md:items-center md:justify-between md:gap-x-6 md:gap-y-4 md:space-y-0">
+        <p className={PAGE_LEAD_CLASS}>{t('recipes.lead')}</p>
+        <MealSelectField
+          className="grid gap-2 md:flex md:items-center md:gap-3 md:[&>button]:w-44"
+          id="recipes-meal"
+          name="meal"
+          label={t('recipes.slotLabel')}
+          value={slot}
+          onChange={(value) => {
+            // "NO MEAL" IS NOT AN ANSWER HERE. The shared picker offers it
+            // because a diary entry may have no slot, but a proposal is built
+            // FOR a slot: the share of the day and the whole prompt depend on
+            // one. Choosing it changes nothing, and the select falls back to the
+            // slot it already showed, which is the honest refusal.
+            const next = parseSlotParam(value);
+            if (next === null) return;
+            // REPLACE, not push: changing the slot is a correction to this
+            // screen, not a step deeper, so Back still leaves for the pantry.
+            setSearchParams({ meal: next }, { replace: true });
+          }}
+        />
+      </div>
 
       {phase.kind === 'asking' && (
-        <output className="block py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+        <output
+          className="block py-16 text-center text-sm text-muted-foreground md:border md:bg-card md:py-36"
+          aria-live="polite"
+        >
           {t('recipes.asking')}
         </output>
       )}
 
-      {logError !== null && (
-        <IntakeFailureAlert subject="text" title={t('recipes.errors.title')}>
-          {logError}
-        </IntakeFailureAlert>
-      )}
+      {logError !== null && <IntakeFailureAlert title={t('recipes.errors.title')}>{logError}</IntakeFailureAlert>}
 
       {/* THE CORE'S REFUSAL OF A CLOSED FEATURE takes the error slot's place
           with the same note the gate draws (M2/05). */}
       {phase.kind === 'failed' &&
         (phase.isFeatureClosed ?
           <ClosedFeatureNote feature="pantry" hasPlansLink={plansAvailable} />
-        : <IntakeFailureAlert subject="text" title={t('recipes.errors.title')}>
+        : <IntakeFailureAlert
+            title={t('recipes.errors.title')}
+            onRetry={phase.canRetry ? () => setAttempt((current) => current + 1) : undefined}
+          >
             {phase.message}
           </IntakeFailureAlert>)}
 
@@ -712,6 +829,6 @@ export default function PantryRecipes({ loaderData }: Route.ComponentProps): Rea
             onLog={(servingsEaten) => void logRecipe(recipe, servingsEaten)}
           />
         ))}
-    </div>
+    </PageColumn>
   );
 }

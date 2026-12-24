@@ -631,7 +631,7 @@ test('the chevron is hidden below the wide form, where it would sit alone in a c
 
   assert.match(
     html,
-    /class="hidden h-4 w-4 shrink-0 text-muted-foreground @2xl:block" data-icon="chevron-right"/,
+    /class="(?:[^"]* )?hidden h-4 w-4 shrink-0 text-muted-foreground @2xl:block" data-icon="chevron-right"/,
     'hidden by default, shown again once the container is wide enough for columns',
   );
 });

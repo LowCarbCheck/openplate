@@ -202,12 +202,13 @@ describe('the places that draw the word', () => {
     };
   }
 
-  it('lifts the word wherever the mark is beside it: sidebar, public header, onboarding, the account door', () => {
+  it('lifts the word wherever the mark is beside it: sidebar, public header, onboarding, both doors', () => {
     for (const path of [
       'app/components/app-sidebar.tsx',
       'app/components/public-wrapper.tsx',
       'app/routes/onboarding.tsx',
       'app/routes/account-door-page.tsx',
+      'app/components/door-shell.tsx',
     ]) {
       assert.deepEqual(usesOf(path), { lifted: 1, alone: 0 }, `${path} draws the word beside the mark`);
     }
@@ -247,6 +248,7 @@ describe('the places that draw the word', () => {
       'app/routes/onboarding.tsx',
       'app/routes/landing-open.tsx',
       'app/routes/account-door-page.tsx',
+      'app/components/door-shell.tsx',
     ]) {
       const tags = readFileSync(join(ROOT, path), 'utf8').match(/<Wordmark\b[^>]*>/g) ?? [];
       for (const tag of tags) {

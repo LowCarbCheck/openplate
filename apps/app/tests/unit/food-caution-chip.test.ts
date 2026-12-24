@@ -390,10 +390,11 @@ describe('a database-search food, which has no flags, still logs and renders wit
       tags.map((tag) => attribute(tag, 'data-caution-kind')),
       ['pregnancy', 'allergen'],
     );
-    // The chips sit in the header, before the hero card's first figure.
+    // The chips sit in the header, before the hero's first figure.
     const header = markup.indexOf('Cheese board');
-    const hero = markup.indexOf('data-slot="card"');
+    const hero = markup.indexOf('data-slot="entry-hero"');
     const chip = markup.indexOf('data-slot="food-caution-chip"');
+    assert.ok(hero !== -1, 'the receipt drew no hero to measure against');
     assert.ok(header < chip && chip < hero, 'the chips are not in the header');
   });
 

@@ -14,11 +14,12 @@ import { cn } from '#app/lib/utils';
 const TILE_SIZE_CLASS = {
   sm: { tile: 'size-9', icon: 'size-5' },
   md: { tile: 'size-11', icon: 'size-6' },
+  lg: { tile: 'size-16', icon: 'size-8' },
 } as const;
 
 /**
  * @param name - the brand icon to draw.
- * @param size - `sm` for a row in a list, `md` for an empty panel.
+ * @param size - `sm` for a row in a list, `md` for an empty list, `lg` for a page with nothing on it yet.
  */
 export function IconTile({
   name,

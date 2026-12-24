@@ -16,8 +16,12 @@ import { AwardsVisibilityToggle } from '#app/components/gamification/awards-visi
 import { AnalyticsOptOutToggle } from '#app/components/settings/analytics-opt-out-toggle';
 import { WhatsNewToggle } from '#app/components/settings/whats-new-toggle';
 import { ThemeSelector } from '#app/components/theme-selector';
+import { PageColumn } from '#app/components/page-frame';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
-import { SettingsGroup, SettingsSection } from '#app/components/settings/settings-section';
+import { SETTINGS_INSET_CLASS, SETTINGS_STACK_CLASS, SettingsSection } from '#app/components/settings/settings-section';
+import { SwitchCardList } from '#app/components/settings/switch-card';
+import { SectionEyebrow } from '#app/components/typography';
+import { FOCUS_RING_INSET_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 import {
   DEFAULT_LANGUAGE,
@@ -44,9 +48,9 @@ export const handle = {
 };
 
 /**
- * One language, as a row in the inset list rather than a box of its own: the
- * box and its own border were the hub's old per-item look, and the hairline
- * dividers now come from the container (M225).
+ * One language: a row in the inset list on a phone, a cell in a grid of three
+ * from `md`, where six rows of one word each were 288px of empty line. The
+ * hairlines come from the container (M225).
  */
 function LanguageRow({ code, isActive }: { code: LanguageCode; isActive: boolean }) {
   return (
@@ -61,13 +65,14 @@ function LanguageRow({ code, isActive }: { code: LanguageCode; isActive: boolean
       }}
       aria-current={isActive ? 'true' : undefined}
       className={cn(
-        'flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm transition-colors',
+        'flex min-h-12 w-full items-center justify-between gap-3 bg-card px-4 py-3 text-left text-sm transition-colors md:min-h-11 md:px-(--card-pad) md:py-2 md:hover:bg-muted',
+        FOCUS_RING_INSET_CLASS,
         isActive ? 'font-medium text-foreground' : 'text-muted-foreground hover:text-foreground',
       )}
     >
       {/* The language is named in its own language, never translated. */}
       <span lang={code}>{LANGUAGE_LABELS[code]}</span>
-      {isActive && <BrandIcon name="check" className="h-4 w-4 shrink-0 text-primary" />}
+      {isActive && <BrandIcon name="check" className="h-4 w-4 shrink-0" />}
     </button>
   );
 }
@@ -78,26 +83,35 @@ export default function SettingsPreferences() {
   const active: LanguageCode = isLanguageCode(raw) ? raw : DEFAULT_LANGUAGE;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <PageColumn width="reading" className="space-y-5 md:space-y-8">
       <SettingsSection label={t('preferences.theme.title')} description={t('preferences.theme.description')}>
         <ThemeSelector />
       </SettingsSection>
 
-      {/* A GROUP, not a section: these are choices in a list, so they get the
-          list's hairline dividers and no padding of their own. */}
-      <div className="space-y-2">
+      {/* Choices in a list, so no padding of their own. From `md` the hairlines
+          are the container's own ground in a 1px gap: a grid of three has lines
+          in two directions, and `divide-y` draws only one. */}
+      <section className={SETTINGS_STACK_CLASS}>
         {/* "Display language", not "Language": naming the setting precisely
             draws the line against the food-data language, which this does not
             change. */}
-        <SettingsGroup label={t('preferences.language.title')}>
+        <SectionEyebrow as="h2">{t('preferences.language.title')}</SectionEyebrow>
+        <div
+          data-slot="settings-inset"
+          className={cn(
+            SETTINGS_INSET_CLASS,
+            'divide-y divide-border overflow-hidden md:grid md:grid-cols-3 md:gap-px md:divide-y-0 md:bg-border',
+          )}
+        >
           {SUPPORTED_LANGUAGES.map((code) => (
             <LanguageRow key={code} code={code} isActive={code === active} />
           ))}
-        </SettingsGroup>
-        <p className="px-4 text-xs text-muted-foreground">{t('preferences.language.reloadNote')}</p>
-      </div>
+        </div>
+        <p className="px-4 text-xs text-muted-foreground md:px-0">{t('preferences.language.reloadNote')}</p>
+      </section>
 
-      {/*
+      <SwitchCardList>
+        {/*
         The streak and the awards switch (M235/06). The odd one out on this
         page: the theme and the language are DEVICE preferences, and this one
         rides the synced profile row, because "I do not want a streak" is a
@@ -105,14 +119,15 @@ export default function SettingsPreferences() {
         hand. It lives here and not on `/awards` because the switch hides the
         only door to that screen.
       */}
-      <AwardsVisibilityToggle />
+        <AwardsVisibilityToggle />
 
-      {/* The release note card and its row in About: off for a member, on for an
+        {/* The release note card and its row in About: off for a member, on for an
           administrator, and this switch writes an explicit answer either way. */}
-      <WhatsNewToggle />
+        <WhatsNewToggle />
 
-      {/* Visit counting (2026-09-28): the way to object to it, reachable signed out. */}
-      <AnalyticsOptOutToggle />
-    </div>
+        {/* Visit counting (2026-09-28): the way to object to it, reachable signed out. */}
+        <AnalyticsOptOutToggle />
+      </SwitchCardList>
+    </PageColumn>
   );
 }

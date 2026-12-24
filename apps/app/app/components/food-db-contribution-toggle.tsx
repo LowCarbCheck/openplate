@@ -53,14 +53,14 @@ export function FoodDbContributionToggle({ isInstanceOn }: { isInstanceOn: boole
   return (
     <SettingsSection label={t('settingsAi.foodDb.title')} contentClassName="space-y-3">
       {/* The ROW is the target, not the 32 px track. */}
-      <div className="flex min-h-11 items-center justify-between gap-4">
-        <Label htmlFor="food-db-contribute" className="flex items-center gap-2 text-sm font-medium">
-          <BrandIcon name="storage" className="h-5 w-5 text-primary" />
+      <div className="flex min-h-11 items-center justify-between gap-4 md:min-h-0">
+        <Label htmlFor="food-db-contribute" className="flex items-center gap-2 text-sm font-medium md:gap-3">
+          <BrandIcon name="storage" className="h-5 w-5" />
           {t('settingsAi.foodDb.label')}
         </Label>
         <Switch id="food-db-contribute" checked={isOn} onCheckedChange={handleToggle} />
       </div>
-      <p className="text-sm text-muted-foreground">{t('settingsAi.foodDb.description')}</p>
+      <p className="text-sm text-muted-foreground md:pl-8">{t('settingsAi.foodDb.description')}</p>
     </SettingsSection>
   );
 }

@@ -23,15 +23,12 @@
  */
 import { useEffect, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BrandIcon } from '#app/components/brand-icons';
 
-import { SETTINGS_INSET_CLASS } from '#app/components/settings/settings-section';
-import { Label } from '#app/components/ui/label';
+import { SwitchCard } from '#app/components/settings/switch-card';
 import { Switch } from '#app/components/ui/switch';
 import { isGamificationHidden } from '#app/lib/gamification/surfaces';
 import { getLocalProfileGoals, patchLocalProfileGoals } from '#app/lib/local-store';
 import { reportError } from '#app/lib/report-error';
-import { cn } from '#app/lib/utils';
 
 /**
  * The switch, with its own label and one line of explanation.
@@ -80,16 +77,13 @@ export function AwardsVisibilityToggle(): ReactElement {
   // `SettingsSection`: the switch's own `Label` names the setting, and a
   // heading would be the same words twice (DESIGN.md §10.7).
   return (
-    <div data-slot="settings-inset" className={cn(SETTINGS_INSET_CLASS, 'space-y-3 px-4 py-4')}>
-      {/* The ROW is the target, not the 32px track. */}
-      <div className="flex min-h-11 items-center justify-between gap-4">
-        <Label htmlFor="awards-hidden" className="flex items-center gap-2 text-sm font-medium">
-          <BrandIcon name="award" className="h-5 w-5 text-primary" />
-          {t('awards.hide')}
-        </Label>
-        <Switch id="awards-hidden" checked={isHidden} onCheckedChange={handleToggle} />
-      </div>
-      <p className="text-sm text-muted-foreground">{t('awards.hideDescription')}</p>
-    </div>
+    <SwitchCard
+      htmlFor="awards-hidden"
+      icon="award"
+      label={t('awards.hide')}
+      control={<Switch id="awards-hidden" checked={isHidden} onCheckedChange={handleToggle} />}
+    >
+      <p>{t('awards.hideDescription')}</p>
+    </SwitchCard>
   );
 }

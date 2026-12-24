@@ -50,7 +50,9 @@ export function PulseTile({ today }: { today: PulseToday | null }) {
 function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dd className="text-xl font-semibold leading-none tracking-tight font-mono tabular-nums">{value}</dd>
+      <dd className="text-xl font-semibold leading-none tracking-tight font-mono tabular-nums md:text-2xl md:leading-none">
+        {value}
+      </dd>
       <dt className="mt-1 truncate text-xs text-muted-foreground">{label}</dt>
     </div>
   );

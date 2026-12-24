@@ -59,7 +59,6 @@ export function PasteInviteLink({ onCancel }: { onCancel: () => void }) {
           type="text"
           inputMode="url"
           autoComplete="off"
-          className="h-11"
           value={value}
           onChange={(event) => {
             setValue(event.target.value);
@@ -67,7 +66,7 @@ export function PasteInviteLink({ onCancel }: { onCancel: () => void }) {
           }}
         />
         <p className="text-xs text-muted-foreground">{t('welcome.managed.pasteHint')}</p>
-        {isRejected && <p className="text-sm text-red-600 dark:text-red-400">{t('welcome.managed.pasteInvalid')}</p>}
+        {isRejected && <p className="text-sm text-destructive-ink">{t('welcome.managed.pasteInvalid')}</p>}
       </div>
       <Button type="submit" className="h-11 w-full justify-center" disabled={value.trim() === ''}>
         {t('welcome.managed.pasteContinue')}

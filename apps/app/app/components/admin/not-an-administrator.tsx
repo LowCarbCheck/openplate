@@ -25,7 +25,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/
 export function NotAnAdministratorCard() {
   const { t } = useTranslation();
   return (
-    <Card>
+    <Card className="md:max-w-reading">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <BrandIcon name="shield-off" className="h-5 w-5 text-muted-foreground" />

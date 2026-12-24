@@ -73,6 +73,7 @@ import { useLocation, type MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { BrandIcon } from '#app/components/brand-icons';
 
+import { DOOR_ACTION_CLASS, DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 import { Link } from '#app/components/link';
 import { PasteInviteLink } from '#app/components/paste-invite-link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
@@ -165,7 +166,7 @@ function WelcomeChoices({
             instance signing in leads regardless, and printing this line to a
             first-time visitor there would simply be untrue. */}
         {hint.isReturning && <p className="text-sm text-muted-foreground">{t('welcome.returning')}</p>}
-        <Button asChild className="h-11 w-full justify-center">
+        <Button asChild className={DOOR_ACTION_CLASS}>
           <Link to={SIGN_IN_PATH}>{signInLabel}</Link>
         </Button>
         {/* Beside the prefilled name, because that is the thing it disowns.
@@ -187,7 +188,7 @@ function WelcomeChoices({
 
   return (
     <div className="space-y-3">
-      <Button asChild className="h-11 w-full justify-center">
+      <Button asChild className={DOOR_ACTION_CLASS}>
         <Link to={START_PATH}>{t('welcome.start')}</Link>
       </Button>
       <SecondaryAction action={hint.secondary} onPasteInviteLink={onPasteInviteLink} />
@@ -212,20 +213,20 @@ function SecondaryAction({
 
   if (action === 'invite-link') {
     return (
-      <Button type="button" variant="outline" className="h-11 w-full justify-center" onClick={onPasteInviteLink}>
+      <Button type="button" variant="outline" className={DOOR_ACTION_CLASS} onClick={onPasteInviteLink}>
         {t('welcome.managed.haveInvite')}
       </Button>
     );
   }
   if (action === 'sign-in') {
     return (
-      <Button asChild variant="outline" className="h-11 w-full justify-center">
+      <Button asChild variant="outline" className={DOOR_ACTION_CLASS}>
         <Link to={SIGN_IN_PATH}>{t('welcome.haveAccount')}</Link>
       </Button>
     );
   }
   return (
-    <Button asChild variant="outline" className="h-11 w-full justify-center">
+    <Button asChild variant="outline" className={DOOR_ACTION_CLASS}>
       <Link to={START_PATH}>{t('welcome.startFresh')}</Link>
     </Button>
   );
@@ -247,10 +248,10 @@ function SignUpFirstChoices({
   const { t } = useTranslation();
   return (
     <div className="space-y-3">
-      <Button asChild className="h-11 w-full justify-center">
+      <Button asChild className={DOOR_ACTION_CLASS}>
         <Link to={signUpHref}>{t('welcome.managed.signUp')}</Link>
       </Button>
-      <Button asChild variant="outline" className="h-11 w-full justify-center">
+      <Button asChild variant="outline" className={DOOR_ACTION_CLASS}>
         <Link to={SIGN_IN_PATH}>{t('welcome.haveAccount')}</Link>
       </Button>
       {/* The resolver's second door, which on a managed instance is the
@@ -297,19 +298,20 @@ export default function Welcome() {
   const endedReason = failure === 'reauth-required' || failure === 'suspended' ? failure : null;
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-background px-4 py-10 text-foreground">
+    <DoorShell className="flex min-h-screen flex-col items-center justify-center gap-8 bg-background px-4 py-10 text-foreground">
       {/* The product's own mark and name, in the one lockup this app draws
           (`/onboarding`'s header, the sidebar, the public header): the icon
           asset and `Wordmark`, never a second recipe. `alt=""` because the
           word beside it already says the name out loud, so a reader with a
-          screen reader hears it once. */}
-      <span data-slot="welcome-brand" className="flex items-center gap-2.5">
+          screen reader hears it once. From `lg` the shell's own pane draws
+          it, larger, so this one steps aside. */}
+      <span data-slot="welcome-brand" className="flex items-center gap-2.5 lg:hidden">
         <img src="/icons/icon-192.png?v=2" alt="" className="h-8 w-8" />
         <Wordmark besideMark className="text-xl" />
       </span>
-      <Card className="w-full max-w-md">
+      <Card className={cn(DOOR_CARD_CLASS, 'max-w-md')}>
         <CardHeader>
-          <CardTitle className="text-balance">{t('welcome.title')}</CardTitle>
+          <CardTitle className={DOOR_TITLE_CLASS}>{t('welcome.title')}</CardTitle>
           {/* The open body offers starting a diary, which is not on offer
               here — so a managed instance says what its two doors are. */}
           <CardDescription className={cn(!isInstanceKnown && 'invisible')}>
@@ -344,7 +346,7 @@ export default function Welcome() {
             <div className="space-y-3">
               <WelcomeChoices hint={hint} onForgetName={forgetName} onPasteInviteLink={() => setIsPastingLink(true)} />
               {offersSignUp && (
-                <Button asChild variant="outline" className="h-11 w-full justify-center">
+                <Button asChild variant="outline" className={DOOR_ACTION_CLASS}>
                   <Link to={signUpHref}>{t('welcome.managed.signUp')}</Link>
                 </Button>
               )}
@@ -352,6 +354,6 @@ export default function Welcome() {
           )}
         </CardContent>
       </Card>
-    </main>
+    </DoorShell>
   );
 }

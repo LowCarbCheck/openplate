@@ -192,7 +192,7 @@ export function AddLauncher() {
           <Link
             to={searchTo}
             data-slot="add-sheet-search"
-            className="flex h-11 w-full min-w-0 items-center gap-2.5 border border-input bg-transparent px-3 text-sm text-muted-foreground shadow-xs transition-colors hover:bg-muted dark:bg-muted/40"
+            className="flex h-11 w-full min-w-0 items-center gap-2.5 border border-input bg-card px-3 text-sm text-muted-foreground transition-colors hover:bg-muted"
           >
             <BrandIcon name="search" className="size-4 shrink-0" />
             <span className="truncate">{t('launcher.searchFoods')}</span>

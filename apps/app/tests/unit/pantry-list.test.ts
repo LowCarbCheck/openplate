@@ -47,6 +47,8 @@ void i18next.use(initReactI18next).init({
           lead: 'What you have at home.',
           leadPhoto: 'Home, photo only.',
           leadWords: 'Home, words only.',
+          leadClosed: 'What you have at home, by hand.',
+          door: { title: 'Your pantry' },
           empty: 'Nothing here yet.',
           emptyPhoto: 'Empty, photo only.',
           emptyWords: 'Empty, words only.',
@@ -88,7 +90,7 @@ function renderList({
   intakeWays = 'both',
 }: {
   hasStoredItems: boolean;
-  intakeWays?: PantryIntakeWays;
+  intakeWays?: PantryIntakeWays | null;
 }): string {
   return render(
     createElement(PantryList, {
@@ -98,6 +100,7 @@ function renderList({
       isSaving: false,
       hasStoredItems,
       intakeWays,
+      intakeNote: createElement('p', null, 'An AI would read the shelf.'),
     }),
   );
 }
@@ -209,5 +212,27 @@ describe('the strip on a server that reads one way in', () => {
     assert.ok(html.includes('What do you have?'));
     assert.ok(html.includes('aria-label="Speak"'));
     assert.ok(html.includes('What you have at home.'));
+  });
+});
+
+describe('the pantry with no AI to read it', () => {
+  it('keeps the saved rows and their editor, and loses only the composer', () => {
+    const html = renderList({ hasStoredItems: true, intakeWays: null });
+    assert.ok(html.includes('Remove Eggs'), 'the saved list is gone');
+    assert.ok(html.includes('Add a line'), 'the way to add a line by hand is gone');
+    assert.ok(html.includes('An AI would read the shelf.'), 'nothing says why the composer is missing');
+    assert.ok(!html.includes('data-slot="intake-composer"'), 'a composer nothing can answer is still offered');
+  });
+
+  it('asks an empty shelf for its first line', () => {
+    const html = renderList({ hasStoredItems: false, intakeWays: null });
+    assert.ok(html.includes('Add a line'), 'an empty shelf offers no way to start');
+    assert.ok(!html.includes('data-slot="intake-composer"'));
+  });
+
+  it('CONTROL: with an AI the note is not drawn, and the composer is', () => {
+    const html = renderList({ hasStoredItems: true });
+    assert.ok(!html.includes('An AI would read the shelf.'));
+    assert.ok(html.includes('data-slot="intake-composer"'));
   });
 });

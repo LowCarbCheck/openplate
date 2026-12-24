@@ -41,10 +41,15 @@ import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { ServerNoticeBanner } from '#app/components/sync-notice-banner';
 import { OperatorVisibilityCard } from '#app/components/operator-visibility-card';
+import { PageColumn } from '#app/components/page-frame';
 import { PasswordFields } from '#app/components/password-fields';
 import { SyncStatus, useSyncSession } from '#app/components/sync-status';
 import { Button } from '#app/components/ui/button';
-import { SettingsSection } from '#app/components/settings/settings-section';
+import {
+  SETTINGS_ACTION_ROW_CLASS,
+  SETTINGS_PART_CLASS,
+  SettingsSection,
+} from '#app/components/settings/settings-section';
 import { TrialDaysLeftLine } from '#app/components/plans/trial-days-left-line';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
@@ -84,6 +89,7 @@ import {
   setSyncDisplayName,
   syncNow,
 } from '#app/lib/sync/sync-actions';
+import { cn } from '#app/lib/utils';
 import { formatNumericDate } from '#app/i18n/date-locale';
 
 export { RouteErrorBoundary as ErrorBoundary };
@@ -179,7 +185,7 @@ export default function SettingsAccount() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <PageColumn width="reading" className="space-y-5 md:space-y-8">
       {/* The operator's notice, above everything: it is the one message on
           this page that did not come from us, and it may be the only warning
           somebody gets that their instance is moving or closing. */}
@@ -232,7 +238,7 @@ export default function SettingsAccount() {
               )}
               <SettingsSection label={t('account.devices.title')} description={t('account.devices.body')}>
                 <SyncStatus onSyncNow={() => void syncNow().catch(() => undefined)} />
-                <p className="border bg-muted/30 p-3 text-xs text-muted-foreground">
+                <p className="border bg-muted/30 p-3 text-xs text-muted-foreground md:border-0 md:bg-transparent md:p-0 md:text-sm">
                   {t('account.devices.photosStayHere')}
                 </p>
               </SettingsSection>
@@ -249,7 +255,7 @@ export default function SettingsAccount() {
           )}
         </>
       }
-    </div>
+    </PageColumn>
   );
 }
 
@@ -299,7 +305,11 @@ function SignedOutCard() {
   const { t } = useTranslation();
   return (
     <SettingsSection label={t('account.signedOut.title')} description={t('account.signedOut.body')}>
-      <Link to="/sign-in" className="text-sm text-primary underline-offset-4 hover:underline">
+      <Link
+        to="/sign-in"
+        // The one thing to do here, so from `md` it is the page's button.
+        className="text-sm text-primary underline-offset-4 hover:underline md:inline-flex md:h-9 md:items-center md:bg-primary md:px-4 md:font-medium md:text-primary-foreground md:hover:bg-primary/90 md:hover:no-underline"
+      >
         {t('account.signedOut.signIn')}
       </Link>
     </SettingsSection>
@@ -353,7 +363,7 @@ function IdentityCard({
   }
 
   return (
-    <SettingsSection label={t('account.title')} description={email}>
+    <SettingsSection label={t('account.title')} description={email} repeatsPageTitle>
       {/* STILL UNDER THE ADDRESS, because it is the second fact about this
           account and the first one somebody comes looking for when a scan stops
           working. `AllowanceCard` below explains it; this line is the
@@ -382,12 +392,12 @@ function IdentityCard({
             maxLength={64}
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="h-11"
+            className="md:max-w-80"
           />
           <p className="text-xs text-muted-foreground">{t('account.name.hint')}</p>
         </div>
         {message !== null && <FormMessageLine message={message} />}
-        <Button type="submit" className="h-11 w-full sm:w-auto" disabled={isBusy}>
+        <Button type="submit" className="w-full sm:w-auto" disabled={isBusy}>
           {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
           {t('account.name.save')}
         </Button>
@@ -624,13 +634,13 @@ function InviteFormCard({ invitesLeft }: { invitesLeft: number }) {
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="h-11"
+            className="md:max-w-80"
           />
         </div>
         {message !== null && <FormMessageLine message={message} />}
         {/* DISABLED AT ZERO, and still refused by the service if a client
             believed otherwise: `invitesLeft` is drawn, never trusted. */}
-        <Button type="submit" className="h-11 w-full sm:w-auto" disabled={isBusy || invitesLeft === 0}>
+        <Button type="submit" className="w-full sm:w-auto" disabled={isBusy || invitesLeft === 0}>
           {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
           {t('account.invites.send')}
         </Button>
@@ -693,7 +703,7 @@ function ChangePasswordCard() {
     >
       {message !== null && <FormMessageLine message={message} />}
       {!isOpen ?
-        <Button type="button" variant="outline" className="h-11 w-full sm:w-auto" onClick={() => setIsOpen(true)}>
+        <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={() => setIsOpen(true)}>
           <BrandIcon name="key" className="h-4 w-4" /> {t('account.password.open')}
         </Button>
       : <form {...getFormProps(form)} className="space-y-4">
@@ -706,7 +716,7 @@ function ChangePasswordCard() {
               autoComplete="current-password"
               value={current}
               onChange={(event) => setCurrent(event.target.value)}
-              className="h-11"
+              className="md:max-w-80"
             />
           </div>
           <PasswordFields
@@ -715,11 +725,11 @@ function ChangePasswordCard() {
             passwordLabel={t('account.password.newLabel')}
           />
           <div className="flex flex-col gap-2 sm:flex-row">
-            <Button type="submit" className="h-11" disabled={isBusy}>
+            <Button type="submit" disabled={isBusy}>
               {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
               {t('account.password.submit')}
             </Button>
-            <Button type="button" variant="ghost" className="h-11" onClick={() => setIsOpen(false)}>
+            <Button type="button" variant="ghost" onClick={() => setIsOpen(false)}>
               {t('sync.cancel')}
             </Button>
           </div>
@@ -739,6 +749,9 @@ function ChangePasswordCard() {
  * destructive confirm), built inline rather than reused because that component
  * submits to a route action and this page has none.
  */
+/** The words of one row: under the button on a phone, left of it from `md`. */
+const DANGER_NOTE_CLASS = 'text-xs text-muted-foreground md:col-start-1 md:row-start-1 md:text-sm';
+
 function DangerZoneCard({ accountEmail, plansAvailable }: { accountEmail: string; plansAvailable: boolean }) {
   const { t } = useTranslation();
   const { signOutClosesTheDiary } = useInstancePolicy();
@@ -764,7 +777,7 @@ function DangerZoneCard({ accountEmail, plansAvailable }: { accountEmail: string
     <SettingsSection
       label={t('account.danger.title')}
       description={t('account.danger.body')}
-      contentClassName="space-y-3"
+      contentClassName="space-y-3 md:space-y-6"
     >
       {/* THE OLD DOOR, KEPT (M201 spec 02). The header menu is where sign-out
           belongs and now is, and this one stays: a person who has learned to
@@ -781,47 +794,57 @@ function DangerZoneCard({ accountEmail, plansAvailable }: { accountEmail: string
           until the next sign-in, so "stays on this device" would read as
           visible. `data-diary` names which of the two sentences is on screen,
           so a browser check can tell them apart without pinning wording. */}
-      <Button type="button" variant="outline" className="h-11 w-full sm:w-auto" onClick={() => openSignOutDialog()}>
-        <BrandIcon name="log-out" className="h-4 w-4" /> {t('account.signOut.cta')}
-      </Button>
-      <p className="text-xs text-muted-foreground" data-diary={signOutClosesTheDiary ? 'account' : 'device'}>
-        {signOutClosesTheDiary ? t('account.signOut.noteManaged') : t('account.signOut.note')}
-      </p>
+      <div className={cn(SETTINGS_ACTION_ROW_CLASS, 'space-y-3')}>
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full sm:w-auto md:col-start-2"
+          onClick={() => openSignOutDialog()}
+        >
+          <BrandIcon name="log-out" className="h-4 w-4" /> {t('account.signOut.cta')}
+        </Button>
+        <p className={DANGER_NOTE_CLASS} data-diary={signOutClosesTheDiary ? 'account' : 'device'}>
+          {signOutClosesTheDiary ? t('account.signOut.noteManaged') : t('account.signOut.note')}
+        </p>
+      </div>
 
-      <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <Button type="button" variant="destructive" className="h-11 w-full sm:w-auto">
-            <BrandIcon name="trash" className="h-4 w-4" /> {t('account.delete.cta')}
-          </Button>
-        </AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('account.delete.confirmTitle')}</AlertDialogTitle>
-            <AlertDialogDescription>{t('account.delete.confirmBody', { email: accountEmail })}</AlertDialogDescription>
-            <DeleteAccountNotes plansAvailable={plansAvailable} />
-          </AlertDialogHeader>
-          <div className="space-y-2">
-            <Label htmlFor="account-delete-password">{t('account.delete.passwordLabel')}</Label>
-            <Input
-              id="account-delete-password"
-              type="password"
-              autoComplete="current-password"
-              value={passphrase}
-              onChange={(event) => setPassphrase(event.target.value)}
-              className="h-11"
-            />
-            {error !== null && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
-          </div>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isBusy}>{t('sync.cancel')}</AlertDialogCancel>
-            <Button variant="destructive" disabled={isBusy || passphrase === ''} onClick={() => void handleDelete()}>
-              {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
-              {t('account.delete.confirmCta')}
+      <div className={cn(SETTINGS_PART_CLASS, SETTINGS_ACTION_ROW_CLASS, 'space-y-3 max-md:border-0 max-md:pt-0')}>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button type="button" variant="destructive-outline" className="w-full sm:w-auto md:col-start-2">
+              <BrandIcon name="trash" className="h-4 w-4" /> {t('account.delete.cta')}
             </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-      <p className="text-xs text-muted-foreground">{t('account.delete.note')}</p>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>{t('account.delete.confirmTitle')}</AlertDialogTitle>
+              <AlertDialogDescription>
+                {t('account.delete.confirmBody', { email: accountEmail })}
+              </AlertDialogDescription>
+              <DeleteAccountNotes plansAvailable={plansAvailable} />
+            </AlertDialogHeader>
+            <div className="space-y-2">
+              <Label htmlFor="account-delete-password">{t('account.delete.passwordLabel')}</Label>
+              <Input
+                id="account-delete-password"
+                type="password"
+                autoComplete="current-password"
+                value={passphrase}
+                onChange={(event) => setPassphrase(event.target.value)}
+              />
+              {error !== null && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+            </div>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={isBusy}>{t('sync.cancel')}</AlertDialogCancel>
+              <Button variant="destructive" disabled={isBusy || passphrase === ''} onClick={() => void handleDelete()}>
+                {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
+                {t('account.delete.confirmCta')}
+              </Button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+        <p className={DANGER_NOTE_CLASS}>{t('account.delete.note')}</p>
+      </div>
     </SettingsSection>
   );
 }

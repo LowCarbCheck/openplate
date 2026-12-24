@@ -23,34 +23,37 @@ import { I18nextProvider } from 'react-i18next';
 /** A nested i18next JSON catalog: leaves are copy strings, branches are namespaces. */
 type TranslationCatalog = { [key: string]: string | TranslationCatalog };
 
-/** The shipped English catalog, read from disk. */
-function loadEnglishCatalog(): TranslationCatalog {
-  const url = new URL('../../app/i18n/locales/en/common.json', import.meta.url);
+/** The languages a test here reads. */
+type TestLanguage = 'en' | 'de';
+
+/** The shipped catalog of one language, read from disk. */
+function loadCatalog(language: TestLanguage): TranslationCatalog {
+  const url = new URL(`../../app/i18n/locales/${language}/common.json`, import.meta.url);
   return JSON.parse(readFileSync(fileURLToPath(url), 'utf8'));
 }
 
 /**
- * A synchronously-initialised i18next instance holding the English catalog.
+ * A synchronously-initialised i18next instance holding one catalog.
  * `init` resolves immediately here because the resources are inline — there is
  * no backend plugin to await.
  */
-function createTestI18n(): I18n {
+function createTestI18n(language: TestLanguage): I18n {
   const instance = createInstance();
   void instance.init({
-    lng: 'en',
-    fallbackLng: 'en',
+    lng: language,
+    fallbackLng: language,
     defaultNS: 'common',
     ns: ['common'],
-    resources: { en: { common: loadEnglishCatalog() } },
+    resources: { [language]: { common: loadCatalog(language) } },
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
   });
   return instance;
 }
 
-const testI18n = createTestI18n();
+const TEST_I18N = { en: createTestI18n('en'), de: createTestI18n('de') } satisfies Record<TestLanguage, I18n>;
 
-/** Wraps an element so `useTranslation()` inside it resolves real English copy. */
-export function withI18n(children: ReactElement): ReactElement {
-  return createElement(I18nextProvider, { i18n: testI18n }, children);
+/** Wraps an element so `useTranslation()` inside it resolves real shipped copy, English unless told otherwise. */
+export function withI18n(children: ReactElement, language: TestLanguage = 'en'): ReactElement {
+  return createElement(I18nextProvider, { i18n: TEST_I18N[language] }, children);
 }

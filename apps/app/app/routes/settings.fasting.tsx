@@ -50,6 +50,7 @@ import { Figures } from '#app/components/figures';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SubmitButton } from '#app/components/submit-button';
 import { FieldError } from '#app/components/field-error';
+import { PageColumn } from '#app/components/page-frame';
 import { SettingsSection } from '#app/components/settings/settings-section';
 import { Button } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
@@ -331,7 +332,10 @@ export function HydrateFallback() {
   const { t } = useTranslation();
 
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:text-left"
+      aria-live="polite"
+    >
       {t('fasting.loading')}
     </output>
   );
@@ -402,7 +406,7 @@ export function FastingRoutineCard({ settings }: { settings: LocalFastingSetting
   });
 
   return (
-    <SettingsSection label={t('settings.fasting.title')} description={t('settings.fasting.lead')}>
+    <SettingsSection label={t('settings.fasting.title')} description={t('settings.fasting.lead')} repeatsPageTitle>
       <fetcher.Form method="post" {...getFormProps(form)} className="space-y-6">
         <input type="hidden" name={fields.routineProtocolId.name} value={choice} />
 
@@ -451,10 +455,12 @@ export function FastingRoutineCard({ settings }: { settings: LocalFastingSetting
               {...getInputProps(fields.routineCustomHours, { type: 'text' })}
               inputMode="numeric"
               placeholder={t('fasting.plan.customPlaceholder')}
-              className="h-11 sm:h-9"
+              className="md:max-w-40"
             />
             <p className="text-xs text-muted-foreground">
-              <Figures text={t('fasting.plan.customHint', { min: FAST_MIN_CUSTOM_HOURS, max: FAST_MAX_CUSTOM_HOURS })} />
+              <Figures
+                text={t('fasting.plan.customHint', { min: FAST_MIN_CUSTOM_HOURS, max: FAST_MAX_CUSTOM_HOURS })}
+              />
             </p>
             <FieldError id={fields.routineCustomHours.errorId} errors={fields.routineCustomHours.errors} />
           </div>
@@ -462,14 +468,14 @@ export function FastingRoutineCard({ settings }: { settings: LocalFastingSetting
 
         <div className="grid gap-2">
           <Label htmlFor={fields.routineStartMinute.id}>{t('settings.fasting.startTime.label')}</Label>
-          <Input {...getInputProps(fields.routineStartMinute, { type: 'time' })} className="h-11 w-40 sm:h-9" />
+          <Input {...getInputProps(fields.routineStartMinute, { type: 'time' })} className="w-40" />
           <p className="text-xs text-muted-foreground">{t('settings.fasting.startTime.help')}</p>
           <FieldError id={fields.routineStartMinute.errorId} errors={fields.routineStartMinute.errors} />
         </div>
 
         <FieldError id={form.errorId} errors={form.errors} />
 
-        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')} className="h-11 sm:h-9">
+        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')}>
           {t('settings.fasting.save')}
         </SubmitButton>
       </fetcher.Form>
@@ -495,12 +501,14 @@ export function FastingCareCard({ settings }: { settings: LocalFastingSettings }
   return (
     <SettingsSection label={t('settings.fasting.care.title')}>
       <p className="text-sm text-muted-foreground">
-        {hasAcknowledged ? <Figures text={t('settings.fasting.care.acknowledged')} /> : <Figures text={t('settings.fasting.care.pending')} />}
+        {hasAcknowledged ?
+          <Figures text={t('settings.fasting.care.acknowledged')} />
+        : <Figures text={t('settings.fasting.care.pending')} />}
       </p>
       {hasAcknowledged && (
         <fetcher.Form method="post">
           <input type="hidden" name="_intent" value={INTENT.RESET_CARE} />
-          <Button type="submit" variant="outline" disabled={isSaving} className="h-11 sm:h-9">
+          <Button type="submit" variant="outline" disabled={isSaving}>
             {t('settings.fasting.care.reset')}
           </Button>
         </fetcher.Form>
@@ -513,12 +521,12 @@ export default function SettingsFasting({ loaderData }: Route.ComponentProps) {
   const { settings } = loaderData;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <PageColumn width="reading" className="space-y-5 md:space-y-8">
       {/* KEYED off the stored record, for the same reason the life-phase card
           is: the chips are seeded once from the store, so only a remount can
           show what a save just wrote. */}
       <FastingRoutineCard key={settings.updatedAt} settings={settings} />
       <FastingCareCard settings={settings} />
-    </div>
+    </PageColumn>
   );
 }

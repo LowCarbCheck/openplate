@@ -35,6 +35,7 @@ import { getFormProps, getInputProps, useForm } from '@conform-to/react';
 import type { Submission } from '@conform-to/react';
 import { parseWithZod } from '@conform-to/zod/v4';
 import { useTranslation } from 'react-i18next';
+import { DOOR_ACTION_CLASS } from '#app/components/door-shell';
 import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountSwitchCard } from '#app/components/account-switch-card';
@@ -123,9 +124,12 @@ export function SignInPanel({
   // and a wrong passphrase, so naming a field would be a guess — and an
   // account-enumeration oracle if the guess were right.
   const [lastResult, setLastResult] = useState<ReturnType<SyncSignInSubmission['reply']> | undefined>(undefined);
-  const [repair, setRepair] = useState<Extract<SignInToSyncResult, { status: 'setup-incomplete' }> & {
-    passphrase: string;
-  } | null>(null);
+  const [repair, setRepair] = useState<
+    | (Extract<SignInToSyncResult, { status: 'setup-incomplete' }> & {
+        passphrase: string;
+      })
+    | null
+  >(null);
   // THE CONSENT THE REPAIR NEEDS FIRST, once ticked (M266). `null` until then.
   // The ceremony below writes the key records the moment it mounts, and the
   // core refuses them to an account that owes the instance a consent, so it is
@@ -274,7 +278,6 @@ export function SignInPanel({
           autoComplete="username"
           spellCheck={false}
           autoCapitalize="none"
-          className="h-11"
         />
         <p id={emailHintId} className="text-xs text-muted-foreground">
           {t('sync.signIn.emailHint')}
@@ -296,11 +299,7 @@ export function SignInPanel({
       </div>
       <div className="space-y-2">
         <Label htmlFor={fields.passphrase.id}>{t('sync.passphraseLabel')}</Label>
-        <Input
-          {...getInputProps(fields.passphrase, { type: 'password' })}
-          autoComplete="current-password"
-          className="h-11"
-        />
+        <Input {...getInputProps(fields.passphrase, { type: 'password' })} autoComplete="current-password" />
         <FieldError id={fields.passphrase.errorId} errors={fields.passphrase.errors} />
       </div>
       <FieldError id={form.errorId} errors={form.errors} />
@@ -309,14 +308,14 @@ export function SignInPanel({
             markup, so a submit that lands before hydration cannot turn this
             passphrase into a `?passphrase=…` in the address bar. See
             `credential-submit-button.tsx`. */}
-        <CredentialSubmitButton className="h-11 w-full" disabled={isBusy}>
+        <CredentialSubmitButton className={DOOR_ACTION_CLASS} disabled={isBusy}>
           {isBusy && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
           {isBusy ? t('sync.signIn.working') : t('sync.signIn.submit')}
         </CredentialSubmitButton>
         <button
           type="button"
           onClick={onForgot}
-          className="min-h-11 text-sm text-primary underline-offset-4 hover:underline"
+          className="min-h-11 text-sm md:min-h-8 text-primary underline-offset-4 hover:underline"
         >
           {t('sync.signIn.forgot')}
         </button>

@@ -176,7 +176,7 @@ export function DayRidge({
       </p>
       <p
         aria-hidden="true"
-        className="mb-1 text-right text-xs leading-4 text-muted-foreground font-mono tabular-nums"
+        className="mb-1 text-right text-xs leading-4 text-muted-foreground tabular-nums"
         style={{ height: 16 }}
       >
         {captionFor(ridge, t)}
@@ -230,7 +230,7 @@ export function DayRidge({
       <div
         aria-hidden="true"
         data-slot="day-ridge-weekdays"
-        className="mt-1 flex gap-[3px] font-label text-xs leading-4 text-muted-foreground"
+        className="mt-1 flex gap-[3px] text-xs leading-4 text-muted-foreground"
         style={{ height: 16 }}
       >
         {ridge.days.map((day) => (
@@ -239,6 +239,12 @@ export function DayRidge({
           </span>
         ))}
       </div>
+      {/* On a desktop seven hollow stubs get their sentence in sight. The `sr-only` line above already says it. */}
+      {ridge.loggedDayCount === 0 && (
+        <p aria-hidden="true" className="mt-3 hidden text-sm text-muted-foreground md:block">
+          {emptyLabel}
+        </p>
+      )}
     </div>
   );
 }

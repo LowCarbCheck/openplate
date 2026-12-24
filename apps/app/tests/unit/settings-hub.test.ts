@@ -42,7 +42,11 @@ import { RouterProvider, createMemoryRouter } from 'react-router';
 
 import i18next from '../../app/i18n/i18n';
 import { withI18n } from './trends-i18n-harness';
-import SettingsIndex, { buildSettingsHubGroups, type SettingsHubFacts } from '../../app/routes/settings._index';
+import SettingsIndex, {
+  buildSettingsHubGroups,
+  splitHubColumns,
+  type SettingsHubFacts,
+} from '../../app/routes/settings._index';
 import type { LocalProfileGoals } from '../../app/lib/local-store';
 import enCommon from '../../app/i18n/locales/en/common.json';
 import { PLAN_PAGE_HREF } from '../../app/lib/plans/plans-door';
@@ -135,6 +139,39 @@ const NOTHING_SET: LocalProfileGoals = {
 function goalsWith(stored: Partial<LocalProfileGoals>): LocalProfileGoals {
   return { ...NOTHING_SET, ...stored };
 }
+
+/** A column's height, counted in rows, with one row for each group's label. */
+function heightOf(column: ReturnType<typeof splitHubColumns>[number]): number {
+  return column.reduce((sum, group) => sum + group.rows.length + 1, 0);
+}
+
+describe('the two columns of the wide hub', () => {
+  it('keeps the reading order: the first column to its end, then the second', () => {
+    const groups = buildSettingsHubGroups(RICHEST);
+    const [first, second] = splitHubColumns(groups);
+    assert.deepEqual([...first, ...second], groups);
+    assert.ok(first.length > 0 && second.length > 0, 'both columns hold something');
+  });
+
+  it('cuts where the two columns come out closest in height', () => {
+    const groups = buildSettingsHubGroups(RICHEST);
+    const [first, second] = splitHubColumns(groups);
+    const gap = Math.abs(heightOf(first) - heightOf(second));
+    const everyGap = groups.map((_, index) =>
+      Math.abs(heightOf(groups.slice(0, index + 1)) - heightOf(groups.slice(index + 1))),
+    );
+    assert.equal(gap, Math.min(...everyGap));
+    // CONTROL: another cut really is worse, so the line above can fail.
+    assert.ok(Math.max(...everyGap) > gap);
+  });
+
+  it('still cuts a hub with no account group, the smallest instance there is', () => {
+    const groups = buildSettingsHubGroups({ ...RICHEST, hasSyncServer: false, isAdmin: false, hasPlanPage: false });
+    const [first, second] = splitHubColumns(groups);
+    assert.deepEqual([...first, ...second], groups);
+    assert.ok(second.length > 0);
+  });
+});
 
 describe('the AI agents row', () => {
   it('sits beside the AI provider, and needs neither a core server nor a provider row', () => {

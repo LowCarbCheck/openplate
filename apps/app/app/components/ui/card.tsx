@@ -11,20 +11,20 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
   // `data-slot` is the identity, not the corner. Three browser specs used to
   // find a card as `div.rounded-2xl.bg-card`, which is a test that fails the
   // day a taste call moves, and passes vacuously the day it moves and nobody
-  // notices. Cards rest at `shadow-sm`, never heavier; hover elevation is a
-  // per-instance opt-in for interactive rows, not a Card-wide default.
-  <div
-    ref={ref}
-    data-slot="card"
-    className={cn('border bg-card text-card-foreground shadow-sm', className)}
-    {...props}
-  />
+  // notices.
+  //
+  // ONE KIND OF CARD, WITH NO SHADOW (operator, 2026-12-24). Half the app drew
+  // its cards at `shadow-sm` and half drew flat ones, side by side on one
+  // screen. The hairline is the edge; a shadow means a thing floats over the
+  // page, a menu or a dialog. The padding is `--card-pad` (app.css), 24 px, and
+  // a side column sets it to 20 px once for every card in it.
+  <div ref={ref} data-slot="card" className={cn('border bg-card text-card-foreground', className)} {...props} />
 ));
 Card.displayName = 'Card';
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('flex flex-col space-y-1.5 p-6', className)} {...props} />
+    <div ref={ref} className={cn('flex flex-col space-y-1.5 p-(--card-pad)', className)} {...props} />
   ),
 );
 CardHeader.displayName = 'CardHeader';
@@ -42,9 +42,7 @@ const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivE
     // The brand face draws the word "openplate" and nothing else, through the
     // `Wordmark` component, so a title here must never ask for it. Callers with
     // a different size (auth screens' `text-xl`, onboarding's `text-2xl`)
-    // still override via `className`. This is also a label, never a live
-    // figure: every number that changes as you use the app lives in card
-    // CONTENT with `font-mono tabular-nums`.
+    // still override via `className`.
     <div
       ref={ref}
       data-slot="card-title"
@@ -63,13 +61,13 @@ const CardDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
 CardDescription.displayName = 'CardDescription';
 
 const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => <div ref={ref} className={cn('p-6 pt-0', className)} {...props} />,
+  ({ className, ...props }, ref) => <div ref={ref} className={cn('p-(--card-pad) pt-0', className)} {...props} />,
 );
 CardContent.displayName = 'CardContent';
 
 const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('flex items-center p-6 pt-0', className)} {...props} />
+    <div ref={ref} className={cn('flex items-center p-(--card-pad) pt-0', className)} {...props} />
   ),
 );
 CardFooter.displayName = 'CardFooter';

@@ -91,6 +91,7 @@ import {
   type PeopleFilter,
   type SortableColumn,
 } from '#app/lib/admin/people-filter';
+import { SettingsEmpty } from '#app/components/settings/settings-empty';
 
 /**
  * How many days the strip beside a row covers. A week is what "are they still
@@ -118,8 +119,10 @@ const NEARLY_USED_UP_FROM = 0.8;
  * are strips.
  */
 const WIDE_GRID = {
-  withStrips: '@2xl:grid-cols-[minmax(0,1fr)_5rem_6rem_6rem_7rem_1rem]',
-  withoutStrips: '@2xl:grid-cols-[minmax(0,1fr)_5rem_6rem_7rem_1rem]',
+  withStrips:
+    '@2xl:grid-cols-[minmax(0,1fr)_5rem_6rem_6.5rem_7rem_1rem] @4xl:grid-cols-[minmax(0,1fr)_7rem_7rem_8rem_8rem_1rem]',
+  withoutStrips:
+    '@2xl:grid-cols-[minmax(0,1fr)_5rem_6.5rem_7rem_1rem] @4xl:grid-cols-[minmax(0,1fr)_7rem_8rem_8rem_1rem]',
 };
 
 /** The copy key for each band heading. */
@@ -147,7 +150,7 @@ export function PeopleTable({ people, currentAccountId, activity, filter, onFilt
   const groups = bandPeople({ people: visible, sort: filter.sort, now });
 
   return (
-    <div className="space-y-3 @container">
+    <div className="space-y-3">
       <PeopleToolbar
         filter={filter}
         onFilterChange={onFilterChange}
@@ -157,25 +160,28 @@ export function PeopleTable({ people, currentAccountId, activity, filter, onFilt
         total={people.length}
       />
       {reason === 'not-empty' ?
-        <div className="divide-y border" data-people-list="">
-          <PeopleHeader hasStrips={activity !== null} filter={filter} onFilterChange={onFilterChange} />
-          {groups.map((group) => (
-            <div key={group.band ?? 'all'}>
-              {group.band !== null && <BandHeading band={group.band} />}
-              <ul className="divide-y">
-                {group.people.map((person) => (
-                  <PersonRow
-                    key={person.id}
-                    person={person}
-                    isSelf={person.id === currentAccountId}
-                    days={activity?.get(person.id) ?? null}
-                    hasStrips={activity !== null}
-                    now={now}
-                  />
-                ))}
-              </ul>
-            </div>
-          ))}
+        // The hairlines run to the card's edges from `md`: a bordered table in a card is a box in a box.
+        <div className="@container md:-mx-(--card-pad) md:-mb-(--card-pad)">
+          <div className="divide-y border md:border-x-0 md:border-b-0" data-people-list="">
+            <PeopleHeader hasStrips={activity !== null} filter={filter} onFilterChange={onFilterChange} />
+            {groups.map((group) => (
+              <div key={group.band ?? 'all'}>
+                {group.band !== null && <BandHeading band={group.band} />}
+                <ul className="divide-y">
+                  {group.people.map((person) => (
+                    <PersonRow
+                      key={person.id}
+                      person={person}
+                      isSelf={person.id === currentAccountId}
+                      days={activity?.get(person.id) ?? null}
+                      hasStrips={activity !== null}
+                      now={now}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       : <EmptyList filter={filter} reason={reason} />}
     </div>
@@ -186,7 +192,7 @@ export function PeopleTable({ people, currentAccountId, activity, filter, onFilt
 function BandHeading({ band }: { band: PeopleBand }) {
   const { t } = useTranslation();
   return (
-    <h3 className="border-b bg-muted/45 px-4 py-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+    <h3 className="border-b bg-muted/45 px-4 py-1.5 text-[11px] md:px-(--card-pad) md:text-xs font-medium uppercase tracking-wider text-muted-foreground">
       {t(BAND_LABEL_KEY[band])}
     </h3>
   );
@@ -212,16 +218,16 @@ function EmptyList({
   const view = t(VIEW_LABEL_KEY[filter.view]);
   const query = filter.query.trim();
 
-  if (reason === 'nobody-here') return <p className="text-sm text-muted-foreground">{t('admin.people.empty')}</p>;
+  if (reason === 'nobody-here') return <SettingsEmpty icon="users">{t('admin.people.empty')}</SettingsEmpty>;
 
   return (
-    <p className="text-sm text-muted-foreground">
+    <SettingsEmpty icon="search">
       {reason === 'query' && t('admin.filter.noneQuery', { query })}
       {reason === 'view' && t('admin.filter.noneGroup', { group: view })}
       {reason === 'query-and-view' && t('admin.filter.noneBoth', { query, group: view })}
       {reason === 'label' && <NoneLabel filter={filter} />}
       {reason === 'several' && <NoneSeveral filter={filter} />}
-    </p>
+    </SettingsEmpty>
   );
 }
 
@@ -273,7 +279,7 @@ function PeopleHeader({
 
   return (
     <div
-      className={`hidden items-center gap-x-3 px-4 py-2 text-xs font-medium text-muted-foreground @2xl:grid ${
+      className={`hidden items-center gap-x-3 px-4 py-2 md:px-(--card-pad) text-xs font-medium text-muted-foreground @2xl:grid ${
         hasStrips ? WIDE_GRID.withStrips : WIDE_GRID.withoutStrips
       }`}
     >
@@ -358,26 +364,30 @@ function PersonRow({
     <li>
       <Link
         to={`/admin/people/${person.id}`}
-        className={`grid grid-cols-2 gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 @2xl:items-center ${
+        className={`grid grid-cols-2 gap-x-3 gap-y-2 px-4 py-3 md:px-(--card-pad) transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 @2xl:items-center ${
           hasStrips ? WIDE_GRID.withStrips : WIDE_GRID.withoutStrips
         }`}
       >
         <div className="col-span-2 min-w-0 @2xl:col-span-1">
-          <p className="flex items-center gap-2 truncate font-medium">
+          <p className="flex items-center gap-2 truncate font-medium md:text-sm">
             <span className="truncate">{person.displayName ?? t('admin.noName')}</span>
             {isSelf && (
               <Badge variant="outline" className="shrink-0">
                 {t('admin.you')}
               </Badge>
             )}
-            {person.role === 'admin' && <Badge className="shrink-0">{t('admin.role.admin')}</Badge>}
+            {person.role === 'admin' && (
+              <Badge variant="secondary" className="shrink-0">
+                {t('admin.role.admin')}
+              </Badge>
+            )}
             {isSuspended && (
               <Badge variant="destructive" className="shrink-0">
                 {t('admin.standing.suspended')}
               </Badge>
             )}
             {isNew && (
-              <Badge variant="outline" className="shrink-0 border-primary/60 text-primary" data-new-badge="">
+              <Badge variant="outline" className="shrink-0" data-new-badge="">
                 {t('admin.badge.new')}
               </Badge>
             )}
@@ -399,7 +409,7 @@ function PersonRow({
           </p>
         </div>
 
-        <div className="min-w-0 text-sm font-mono tabular-nums" title={formatNumericDate(person.createdAt, i18n.language)}>
+        <div className="min-w-0 text-sm tabular-nums" title={formatNumericDate(person.createdAt, i18n.language)}>
           <InlineLabel>{t('admin.columns.joined')}</InlineLabel>
           <DayAge iso={person.createdAt} now={now} relativeUntilDays={NEW_WITHIN_DAYS} />
         </div>
@@ -411,13 +421,13 @@ function PersonRow({
           </div>
         )}
 
-        <div className="min-w-0 text-sm font-mono tabular-nums @2xl:text-right">
+        <div className="min-w-0 text-sm tabular-nums @2xl:text-right">
           <InlineLabel>{t('admin.columns.usedToday')}</InlineLabel>
           <span className="block">{adminUsage({ person, t, now })}</span>
           <UsageBar person={person} now={now} />
         </div>
 
-        <div className="min-w-0 text-sm font-mono tabular-nums @2xl:text-right">
+        <div className="min-w-0 text-sm tabular-nums @2xl:text-right">
           <InlineLabel>{t('admin.columns.lastSeen')}</InlineLabel>
           <LastSeen person={person} now={now} />
         </div>

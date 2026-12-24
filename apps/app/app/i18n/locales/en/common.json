@@ -38,14 +38,15 @@
       "carbBasis": {
         "automatic": "Automatic",
         "automaticHint": "Automatic works out the label style from the numbers you enter. Pick US or EU only when you know your label: US labels count fiber inside \"Total Carbohydrate\", EU labels list it on its own row.",
-        "available": "EU style (carbs already exclude fibre)",
+        "available": "EU style (carbs already exclude fiber)",
         "legend": "How this food's carbs are counted",
-        "total": "US style (carbs include fibre)"
+        "total": "US style (carbs include fiber)"
       },
       "carbsSummary": "{{value}} g carbs",
       "description": "Foods you've added yourself. Edit the numbers or remove one here.",
       "editAria": "Edit {{name}}",
-      "empty": "You haven't added any foods yet. Use \"Add manually\" to create one. It'll show up here.",
+      "emptyHowTo": "Use \"Add manually\" to create one. It'll show up here.",
+      "emptyLead": "You haven't added any foods yet.",
       "fallbackName": "Food",
       "name": "Name",
       "per100g": "per 100 g: {{summary}}",
@@ -330,7 +331,8 @@
       "broccoli": "broccoli",
       "flaxseed": "flaxseed",
       "almonds": "almonds"
-    }
+    },
+    "emptyTitle": "Log something for today"
   },
   "cautions": {
     "contains": {
@@ -970,9 +972,9 @@
       "startsIn": "in {{duration}}"
     },
     "duration": {
-      "hoursMinutes": "{{hours}}h {{minutes}}m",
-      "hoursOnly": "{{hours}}h",
-      "minutesOnly": "{{minutes}}m"
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "hoursOnly": "{{hours}} h",
+      "minutesOnly": "{{minutes}} min"
     },
     "end": {
       "confirm": "Save the fast",
@@ -1000,6 +1002,8 @@
       "deleteLabel": "Remove the fast from {{when}}",
       "deleteTitle": "Remove this fast?",
       "empty": "No fasts yet. Your first one shows up here.",
+      "goal": "Goal",
+      "length": "Length",
       "stillOpen": "Still open",
       "stillOpenHint": "Started {{when}}, never ended.",
       "title": "Your fasts"
@@ -1280,7 +1284,7 @@
       "body": "Choose a daily net-carb ceiling, a protein floor, a calorie target, or none at all. openplate never invents a target you didn't set.",
       "points": {
         "grid": "Insights keeps a 13-week record of the days you hit your goals, gaps included.",
-        "ring": "A ring on your diary shows what's left of today.",
+        "ring": "A bar on your diary shows what's left of today.",
         "tone": "Going over a goal is a number in amber. It is never a mark against you.",
         "weight": "Weigh in whenever you like; the chart smooths the day-to-day noise."
       },
@@ -1567,7 +1571,8 @@
       "notPublished": "No published reference amount for this one.",
       "segmentLactation": "Breastfeeding",
       "segmentPregnancy": "Pregnancy",
-      "segmentSexAge": "{{sex}}, {{band}}"
+      "segmentSexAge": "{{sex}}, {{band}}",
+      "shared": "Reference: {{segment}} · {{source}}"
     },
     "snapshot": {
       "coverageNone": "None of the food logged here carries vitamin or mineral figures. Plates estimated by AI and foods you typed in yourself have none.",
@@ -1889,7 +1894,7 @@
       "tier": "Receives: {{tier}}",
       "window": "Whole calendar days inside the window you send, one row per day, and never a time, a food name or a photo.",
       "sentWindow": "Sent {{from}} to {{to}}, whole calendar days, one row per day, and never a time, a food name or a photo.",
-      "fields": "Each day carries energy, protein, carbohydrate, fat, fibre, and how many entries that day held.",
+      "fields": "Each day carries energy, protein, carbohydrate, fat, fiber, and how many entries that day held.",
       "joined": "Joined {{at}}",
       "lastSent": "Last sent {{at}} · version {{version}}",
       "neverSent": "Nothing has been sent to this study yet.",
@@ -2101,7 +2106,8 @@
         "allowanceSpentPlans": "You have used today's AI scans. Try again tomorrow, or see the plans.",
         "allowanceSpentWeek": "You have used this week's AI scans. They come back on {{weekday}} at {{time}}.",
         "allowanceSpentWeekPlans": "You have used this week's AI scans. They come back on {{weekday}} at {{time}}, or see the plans.",
-        "allowanceSpentWeekUndated": "You have used this week's AI scans. They come back when the next week starts."
+        "allowanceSpentWeekUndated": "You have used this week's AI scans. They come back when the next week starts.",
+        "unreadable": "The AI sent an answer we could not read. Try again."
       },
       "readPhoto": "Failed to read that photo. Try another.",
       "titles": {
@@ -2266,7 +2272,7 @@
       "importHeading": "Import a backup",
       "importSuccess": "Backup imported. Your diary now includes the imported data.",
       "importing": "Importing…",
-      "photosNote": "Plate photos aren't included in this download: they're kept only on this device (see \"Photos on this device\" below), never bundled into a backup or export. Your download holds only the numbers you logged.",
+      "photosNote": "Plate photos aren't included in this download: they're kept only on this device (see \"Photos on this device\"), never bundled into a backup or export. Your download holds only the numbers you logged.",
       "keysNote": "Your JSON download contains the private key used when someone shares their diary with you, and the seed for your research pseudonym. Keep this file safe, just like your diary.",
       "preparing": "Preparing…",
       "share": {
@@ -2506,7 +2512,7 @@
     },
     "mainGoal": {
       "lead": "The number your diary shows first.",
-      "noTargetHint": "You have no calorie goal yet. Set one below to see a bar.",
+      "noTargetHint": "You have no calorie goal yet. Set one to see a bar.",
       "save": "Save main goal",
       "saved": "Main goal saved",
       "title": "Main goal"
@@ -2534,6 +2540,7 @@
     },
     "capabilities": {
       "lead": "This server has limits.",
+      "nothingNamed": "This server names no limits.",
       "tasks": "This server does not do {{tasks, list}}.",
       "task": {
         "plateImage": "plate photos",
@@ -2786,6 +2793,7 @@
       "noEntries": "No entries in this diary yet.",
       "dayNetCarbs": "{{grams}} g net carbs",
       "entryGrams": "{{grams}} g",
+      "disclaimer": "Descriptive counts from this diary only. Not medical advice or a diagnosis.",
       "gone": "This diary is not available. The share may have been stopped, or nothing has been synced yet."
     }
   },
@@ -3086,7 +3094,7 @@
       "noEntry": "No entry",
       "overGoal": "Over your goal",
       "average": "7-day average",
-      "totalCarbs": "Outline: total carbs, the gap is fiber and sugar alcohols"
+      "totalCarbs": "Outline: total carbs"
     },
     "loading": "Loading your progress…",
     "metric": {
@@ -3107,12 +3115,6 @@
       "averaged": "You averaged <strong>{{value}}</strong> net carbs a day",
       "eatingWindow": "Median eating window ~{{duration}} across {{days}} days",
       "estimateShare": "~{{percent}}% of this week’s calories are AI-estimated",
-      "macro": {
-        "carbs": "Carbs",
-        "fat": "Fat",
-        "fiber": "Fiber",
-        "protein": "Protein"
-      },
       "metProtein": "{{days}} of {{total}} logged days met your {{goal}} g protein goal",
       "noChange": "no change",
       "noEntries": "No entries logged this week yet.",
@@ -3179,7 +3181,6 @@
       "noteGrams": "Each share is that macro's weight in grams out of the three together.",
       "titleGrams": "Your macros by weight",
       "average": "Average",
-      "share": "{{macro}} {{percent}}%",
       "row": "{{date}}: {{ratio}}",
       "partial": "{{date}}: some macros are missing, so there is no split"
     },
@@ -3949,13 +3950,14 @@
     "leadPhoto": "What you have at home. Photograph a shelf.",
     "leadWords": "What you have at home. Write the list.",
     "leadClosed": "What you have at home. Keep the list by hand.",
+    "needsProvider": "Connect an AI to read your shelf from a photo.",
     "empty": "Nothing here yet. Photograph your fridge, or write what you have.",
     "emptyPhoto": "Nothing here yet. Photograph your fridge.",
     "emptyWords": "Nothing here yet. Write what you have.",
     "composerLabel": "What do you have?",
     "reading": "Reading your items...",
     "door": {
-      "title": "What is in the fridge?",
+      "title": "What is in your pantry?",
       "line": "Photograph a shelf and keep the list on this device."
     },
     "units": {
@@ -4010,15 +4012,30 @@
       "kcal": "Calories",
       "protein": "Protein",
       "netCarbs": "Net carbs",
-      "fiber": "Fibre",
+      "fiber": "Fiber",
       "fat": "Fat",
-      "ofLeft": "of {{left}} left"
+      "ofLeft": "of {{left}} left",
+      "reached": "goal reached"
     },
     "errors": {
       "title": "That did not work",
       "failed": "We could not build a meal. Try again in a moment.",
       "noModel": "This instance has no AI model right now, so no meal can be built. Try again later.",
       "logFailed": "We could not log that. Try again in a moment."
+    },
+    "needsAi": {
+      "title": "Meal ideas need an AI",
+      "body": "An AI writes the recipes from your pantry and what is left in your day. Your pantry works without one."
+    },
+    "units": {
+      "piece_one": "{{amount}} piece",
+      "piece_other": "{{amount}} pieces",
+      "g": "{{amount}} g",
+      "ml": "{{amount}} ml",
+      "tbsp_one": "{{amount}} tbsp",
+      "tbsp_other": "{{amount}} tbsp",
+      "tsp_one": "{{amount}} tsp",
+      "tsp_other": "{{amount}} tsp"
     }
   },
   "awards": {
@@ -4368,7 +4385,8 @@
     "tagsAndSymptomsHeading": "Digestion tags and symptoms",
     "timelineHeading": "Daily timeline",
     "empty": "No meals or check-ins logged in this 30-day window.",
-    "disclaimer": "Personal record only. Descriptive counts from your own diary, not medical advice or diagnosis."
+    "disclaimer": "Personal record only. Descriptive counts from your own diary, not medical advice or diagnosis.",
+    "symptomsColumn": "Symptoms"
   },
   "experiments": {
     "title": "Self-experiments",

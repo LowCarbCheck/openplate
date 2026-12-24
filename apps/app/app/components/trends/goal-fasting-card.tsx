@@ -10,6 +10,7 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
 import { Figures } from '#app/components/figures';
+import { RECORD_CARD_CLASS, RECORD_CARD_CONTENT_CLASS } from '#app/components/trends/insights-grid';
 import type { FastTargetShare } from '#app/models/fasting-stats';
 
 /** Whole percent for the bar width. */
@@ -26,18 +27,22 @@ export function GoalFastingCard({ share }: { share: FastTargetShare }): ReactEle
 
   return (
     <Card data-slot="goal-fasting-card">
-      <CardHeader>
-        <CardTitle>{t('trends.goals.fasting.title')}</CardTitle>
-        <CardDescription><Figures text={t('trends.goals.fasting.description')} /></CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-2">
-        <p className="text-sm font-medium text-foreground">
-          {t('trends.goals.fasting.reached', { reached: share.reachedCount, finished: share.finishedCount })}
-        </p>
-        <div className="h-2 w-full overflow-hidden bg-muted" aria-hidden="true">
-          <div className="h-full bg-primary" style={{ width: `${percent}%` }} />
-        </div>
-      </CardContent>
+      <div className={RECORD_CARD_CLASS}>
+        <CardHeader>
+          <CardTitle>{t('trends.goals.fasting.title')}</CardTitle>
+          <CardDescription>
+            <Figures text={t('trends.goals.fasting.description')} />
+          </CardDescription>
+        </CardHeader>
+        <CardContent className={RECORD_CARD_CONTENT_CLASS}>
+          <p className="text-sm font-medium text-foreground">
+            {t('trends.goals.fasting.reached', { reached: share.reachedCount, finished: share.finishedCount })}
+          </p>
+          <div className="h-2 w-full overflow-hidden bg-muted" aria-hidden="true">
+            <div className="h-full bg-primary" style={{ width: `${percent}%` }} />
+          </div>
+        </CardContent>
+      </div>
     </Card>
   );
 }

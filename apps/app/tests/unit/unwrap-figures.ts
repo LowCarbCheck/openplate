@@ -8,7 +8,7 @@ import { FIGURE_CLASS } from '../../app/components/figures';
  * reads a whole sentence, or the class of the element around it, unwraps those spans first. All
  * other markup stays, so a locator on a class or an attribute keeps its meaning.
  */
-const FIGURE_OPEN = `<span class="${FIGURE_CLASS.replace(/[[\]().]/g, '\\$&')}">`;
+const FIGURE_OPEN = `<span class="${FIGURE_CLASS.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')}">`;
 const FIGURE_SPAN = new RegExp(`${FIGURE_OPEN}([^<]*)</span>`, 'g');
 
 /** A span with no attribute around text and figures only: what `<Figures>` draws. */

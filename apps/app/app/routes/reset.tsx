@@ -53,6 +53,7 @@ import { parseWithZod } from '@conform-to/zod/v4';
 import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountSwitchCard } from '#app/components/account-switch-card';
+import { DOOR_ACTION_CLASS, DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 import { FieldError } from '#app/components/field-error';
 import { FirstPullStatus } from '#app/components/first-pull-status';
 import { HealthConsentStep } from '#app/components/health-consent-step';
@@ -74,6 +75,7 @@ import type { EraseNoticeLine } from '#app/lib/sync/erase-notice';
 import type { DeviceLockOwner } from '#app/lib/sync/sync-state';
 import { makeSyncRecoverySchema } from '#app/lib/sync/recovery-schema';
 import type { SignInDestination } from '#app/lib/sign-in-flow';
+import { cn } from '#app/lib/utils';
 import { resetSyncPassphrase, type ResetSyncPassphraseResult } from '#app/lib/sync/sync-actions';
 import { useAppNavigate } from '#app/hooks/use-app-navigate';
 
@@ -199,10 +201,10 @@ export default function Reset() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 text-foreground">
-      <Card className="w-full max-w-md">
+    <DoorShell className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 text-foreground">
+      <Card className={cn(DOOR_CARD_CLASS, 'max-w-md')}>
         <CardHeader>
-          <CardTitle>{t('reset.title')}</CardTitle>
+          <CardTitle className={DOOR_TITLE_CLASS}>{t('reset.title')}</CardTitle>
           <CardDescription>{t('reset.body')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -258,7 +260,7 @@ export default function Reset() {
           )}
         </CardContent>
       </Card>
-    </main>
+    </DoorShell>
   );
 }
 
@@ -273,7 +275,7 @@ export default function Reset() {
 function InvalidTokenCard({ reason }: { reason: 'no-token' | 'invalid-token' | 'foreign-server' }) {
   const { t } = useTranslation();
   return (
-    <div className="space-y-4 py-2 text-center">
+    <div className="space-y-4 py-2 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('reset.invalid.title')}</p>
       <p className="text-sm text-muted-foreground">
         {reason === 'foreign-server' ? t('reset.invalid.otherApp') : t('reset.invalid.body')}
@@ -304,14 +306,14 @@ function ResetForm({ message, onSubmit }: { message: string | null; onSubmit: (p
 
   return (
     <form {...getFormProps(form)} className="space-y-4">
-      {message !== null && <p className="text-sm text-red-600 dark:text-red-400">{message}</p>}
+      {message !== null && <p className="text-sm text-destructive-ink">{message}</p>}
       <PasswordFields
         passphrase={fields.passphrase}
         confirmPassphrase={fields.confirmPassphrase}
         passwordLabel={t('reset.newPasswordLabel')}
       />
       <FieldError id={form.errorId} errors={form.errors} />
-      <Button type="submit" className="h-11 w-full">
+      <Button type="submit" className={DOOR_ACTION_CLASS}>
         {t('reset.submit')}
       </Button>
     </form>

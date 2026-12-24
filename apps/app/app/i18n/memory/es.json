@@ -832,20 +832,6 @@
     "at": "2026-09-30",
     "es": "Una instancia cerrada puede remitir a sus usuarios a una nueva dirección."
   },
-  "082bf6d20d16741e": {
-    "en": "You have no calorie goal yet. Set one below to see a bar.",
-    "path": "common:settings.mainGoal.noTargetHint",
-    "model": "hand-written",
-    "at": "2026-12-23",
-    "es": "Aún no tienes un objetivo de calorías. Establece uno abajo para ver una barra."
-  },
-  "0843bb8c4a6a226f": {
-    "en": "Outline: total carbs, the gap is fiber and sugar alcohols",
-    "path": "common:trends.legend.totalCarbs",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-19",
-    "es": "Contorno: carbohidratos totales, el hueco corresponde a fibra y polialcoholes"
-  },
   "085c85217f6f446b": {
     "en": "ml",
     "path": "common:pantry.units.ml",
@@ -866,6 +852,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "{{date}}:{{atLeast}} {{value}} g de carbohidratos netos{{estimate}}{{overGoal}}"
+  },
+  "088b3d4f419c8a9d": {
+    "en": "This server names no limits.",
+    "path": "common:settingsAi.capabilities.nothingNamed",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Este servidor no especifica límites."
   },
   "089f0c809204a6ed": {
     "en": "Nutrients",
@@ -1034,6 +1027,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Eliminar el ayuno de {{when}}"
+  },
+  "09d08a855bc6770b": {
+    "en": "{{hours}} h",
+    "path": "common:fasting.duration.hoursOnly",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{hours}} h"
   },
   "09de7f2579914867": {
     "en": "The sign-up page now says what happens to your data.",
@@ -1868,13 +1868,6 @@
     "at": "2026-12-21",
     "es": "Ningún indicio alimentario fue suficientemente claro como para sugerir una prueba ahora mismo."
   },
-  "10f86cc545f38f7a": {
-    "en": "Fiber",
-    "path": "common:trends.recap.macro.fiber",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Fibra"
-  },
   "110379161b5c8a30": {
     "en": "Double",
     "path": "common:scan.review.portionScale.double",
@@ -2014,6 +2007,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-10",
     "es": "La consola de administración se abre en los nuevos registros y encuentra a cualquiera con rapidez."
+  },
+  "1215abcaaaca72e5": {
+    "en": "{{amount}} tbsp",
+    "path": "common:recipes.units.tbsp_other",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{amount}} cdas."
   },
   "121a84e79fd7267f": {
     "en": "End fast",
@@ -2420,6 +2420,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Su número de cuenta"
+  },
+  "1556dc0430be4c1d": {
+    "en": "{{hours}} h {{minutes}} min",
+    "path": "common:fasting.duration.hoursMinutes",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{hours}} h {{minutes}} min"
   },
   "156578961ce7e0e2": {
     "en": "{{count}} entry from {{day}}",
@@ -2988,6 +2995,13 @@
     "at": "2026-12-23",
     "es": "Tu lista de seguimiento"
   },
+  "1a70b65707a7393e": {
+    "en": "Each day carries energy, protein, carbohydrate, fat, fiber, and how many entries that day held.",
+    "path": "common:research.enrolments.fields",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Cada día incluye energía, proteínas, carbohidratos, grasas, fibra y el número de entradas que contenía ese día."
+  },
   "1a74aa38e5af5c68": {
     "en": "Build {{label}}",
     "path": "common:chrome.buildStamp",
@@ -3414,6 +3428,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "El diario en un teléfono: el anillo del día y, debajo, las comidas registradas."
+  },
+  "1d5f94210f55fb99": {
+    "en": "You haven't added any foods yet.",
+    "path": "common:add.custom.emptyLead",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Todavía no has añadido ningún alimento."
   },
   "1d73252258ccaa6f": {
     "en": "Your diary did not arrive",
@@ -4444,13 +4465,6 @@
     "at": "2026-09-22",
     "es": "Puedes indicar tus alergias alimentarias, desde el primer día o más tarde en los ajustes."
   },
-  "275341e249af68b3": {
-    "en": "{{hours}}h",
-    "path": "common:fasting.duration.hoursOnly",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "{{hours}} h"
-  },
   "27555a25b084a62c": {
     "en": "{{count}} of these days already have entries in your diary. After the import, they'll show both your entries and the imported entries. Nothing is merged or replaced.",
     "path": "common:settings.data.yazio.overlap_other",
@@ -4766,6 +4780,13 @@
     "at": "2026-12-23",
     "es": "Despensa compartida, recetas, lista de la compra y perfiles familiares"
   },
+  "2a6f1e08caff1b27": {
+    "en": "You have no calorie goal yet. Set one to see a bar.",
+    "path": "common:settings.mainGoal.noTargetHint",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Aún no tienes un objetivo de calorías. Establece uno para ver una barra."
+  },
   "2a7a923b19d23f41": {
     "en": "They are signed out on every device and cannot sign in again until you bring them back. Their diary is kept.",
     "path": "common:admin.suspend.confirmBody",
@@ -4990,6 +5011,13 @@
     "at": "2026-12-22",
     "es": "Publicar la vista de agente"
   },
+  "2c86b0aa2a31aef4": {
+    "en": "The AI sent an answer we could not read. Try again.",
+    "path": "common:scan.errors.provider.unreadable",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "La IA envió una respuesta que no pudimos leer. Inténtalo de nuevo."
+  },
   "2ca78ce196194271": {
     "en": "Your AI provider is out of credit",
     "path": "common:scan.errors.titles.credit",
@@ -5087,6 +5115,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-24",
     "es": "La tarjeta de patrones en Análisis ahora está traducida y muestra un solo dato cada vez."
+  },
+  "2de35c6468f24f62": {
+    "en": "What is in your pantry?",
+    "path": "common:pantry.door.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "¿Qué hay en tu despensa?"
   },
   "2e390b2b27b9b902": {
     "en": "Cancel",
@@ -6005,13 +6040,6 @@
     "at": "2026-09-14",
     "es": "Se guardó {{name}}, {{count}} alimento."
   },
-  "38b9305cdc304cea": {
-    "en": "Each day carries energy, protein, carbohydrate, fat, fibre, and how many entries that day held.",
-    "path": "common:research.enrolments.fields",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Cada día incluye energía, proteínas, carbohidratos, grasas, fibra y el número de entradas que contenía ese día."
-  },
   "38c433a31b1f67c8": {
     "en": "{{used}} of {{count}} free AI scan used",
     "path": "common:plan.meter.scans_one",
@@ -6543,6 +6571,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-11-06",
     "es": "Se envía una vez cada vez que alguien pasa un número fijo de días sin abrir la aplicación."
+  },
+  "3e1d491f9c03afc4": {
+    "en": "Log something for today",
+    "path": "common:catchUp.emptyTitle",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Registra algo para hoy"
   },
   "3e3cd176a267189c": {
     "en": "Nothing to show yet. A morning with nothing to report gets no notification.",
@@ -7622,6 +7657,20 @@
     "at": "2026-09-21",
     "es": "Pescado"
   },
+  "48d02ab8a81cde56": {
+    "en": "{{minutes}} min",
+    "path": "common:fasting.duration.minutesOnly",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{minutes}} min"
+  },
+  "48d1dd4996e1c273": {
+    "en": "Reference: {{segment}} · {{source}}",
+    "path": "common:nutrients.reference.shared",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Referencia: {{segment}} · {{source}}"
+  },
   "48d720a948412346": {
     "en": "All releases on GitHub",
     "path": "common:whatsNew.allReleases",
@@ -8350,6 +8399,13 @@
     "at": "2026-12-22",
     "es": "Copiado"
   },
+  "4f5b0d0631b348dd": {
+    "en": "Symptoms",
+    "path": "common:summary.symptomsColumn",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Síntomas"
+  },
   "4f5c602cd4d5a56e": {
     "en": "You are signed out",
     "path": "common:account.signedOut.title",
@@ -8832,6 +8888,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Algo salió mal"
+  },
+  "533e97ca84e13bae": {
+    "en": "{{amount}} piece",
+    "path": "common:recipes.units.piece_one",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{amount}} pieza"
   },
   "533f4c11f1fd8e5b": {
     "en": "Each share is the grams of that macro out of the grams of all three.",
@@ -9420,13 +9483,6 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "p. ej. 20"
-  },
-  "583bf9e819f785ed": {
-    "en": "US style (carbs include fibre)",
-    "path": "common:add.custom.carbBasis.total",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Estilo de EE. UU. (los carbohidratos incluyen la fibra)"
   },
   "58400761a28170ec": {
     "en": "Photo, typed and pantry scans name each food in the app language.",
@@ -10268,6 +10324,13 @@
     "at": "2026-09-14",
     "es": "Pésate cuando quieras; el gráfico suaviza las oscilaciones diarias."
   },
+  "601292403ec6afd4": {
+    "en": "Use \"Add manually\" to create one. It'll show up here.",
+    "path": "common:add.custom.emptyHowTo",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Usa «Añadir manualmente» para crear uno. Aparecerá aquí."
+  },
   "601700be4cea6ee7": {
     "en": "{{delta}} over the last 7 days",
     "path": "common:dashboard.weight.since",
@@ -11017,13 +11080,6 @@
     "at": "2026-12-23",
     "es": "Gestionar el acceso de los agentes"
   },
-  "66a1e02d91c1eea7": {
-    "en": "A ring on your diary shows what's left of today.",
-    "path": "common:landing.goals.points.ring",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Un anillo en tu diario muestra lo que queda de hoy."
-  },
   "66d991dd82e68b93": {
     "en": "{{count}} invitation, newest first",
     "path": "common:admin.invites.result_one",
@@ -11479,6 +11535,13 @@
     "at": "2026-09-14",
     "es": "Cuándo iniciaste sesión por última vez, o cuándo se leyó una foto para ti por última vez."
   },
+  "6ba93e244a6a584f": {
+    "en": "Outline: total carbs",
+    "path": "common:trends.legend.totalCarbs",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Contorno: carbohidratos totales"
+  },
   "6bbe600271185c97": {
     "en": "Mistral is a French company and runs its models on servers in the EU. Its free tier asks for a phone number, but no credit card.",
     "path": "common:settingsAi.providerBlurb.mistral",
@@ -11534,6 +11597,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-23",
     "es": "Lo que un agente puede y no puede hacer"
+  },
+  "6c1be1e16f4edb97": {
+    "en": "An AI writes the recipes from your pantry and what is left in your day. Your pantry works without one.",
+    "path": "common:recipes.needsAi.body",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Una IA redacta las recetas a partir de tu despensa y de lo que te queda en el día. Tu despensa funciona sin ella."
   },
   "6c1e38476e89a974": {
     "en": "Loading…",
@@ -12066,13 +12136,6 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-21",
     "es": "A algunas comidas de este periodo les faltaban detalles completos de fibra o polioles, por lo que la cobertura es parcial."
-  },
-  "71247c57afad5e6b": {
-    "en": "You haven't added any foods yet. Use \"Add manually\" to create one. It'll show up here.",
-    "path": "common:add.custom.empty",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Aún no has añadido ningún alimento. Usa «Añadir manualmente» para crear uno. Aparecerá aquí."
   },
   "7132e52586ec6d28": {
     "en": "The plan page now shows a booked downgrade and lets you keep your tier.",
@@ -13019,6 +13082,13 @@
     "at": "2026-09-14",
     "es": "Tu plato para {{name}}"
   },
+  "78ef065f83081abd": {
+    "en": "Meal ideas need an AI",
+    "path": "common:recipes.needsAi.title",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Las sugerencias de comidas necesitan una IA"
+  },
   "78f5ce6a5e0f815f": {
     "en": "Daily carb limit",
     "path": "common:goals.carbs.label",
@@ -13718,6 +13788,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-10-01",
     "es": "Tu servidor central no tiene activada la función de compartir. La clave que comprobaste se conserva en este dispositivo, por lo que, cuando se active, podrás compartir sin volver a comprobarla."
+  },
+  "7f0a8ad285e8de62": {
+    "en": "Plate photos aren't included in this download: they're kept only on this device (see \"Photos on this device\"), never bundled into a backup or export. Your download holds only the numbers you logged.",
+    "path": "common:settings.data.photosNote",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Las fotos del plato no se incluyen en esta descarga: se conservan solo en este dispositivo (mira \"Fotos en este dispositivo\"), nunca se empaquetan en una copia de seguridad ni en una exportación. Tu descarga contiene solo los números que registraste."
   },
   "7f0b191c1f0e9d66": {
     "en": "About you",
@@ -15734,13 +15811,6 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-12-24",
     "es": "Ajustes ahora muestra cómo conectar tu agente de IA, paso a paso."
-  },
-  "90a4537d6a549b61": {
-    "en": "Plate photos aren't included in this download: they're kept only on this device (see \"Photos on this device\" below), never bundled into a backup or export. Your download holds only the numbers you logged.",
-    "path": "common:settings.data.photosNote",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Las fotos del plato no se incluyen en esta descarga: se conservan solo en este dispositivo (mira \"Fotos en este dispositivo\" más abajo), nunca se empaquetan en una copia de seguridad ni en una exportación. Tu descarga contiene solo los números que registraste."
   },
   "90a90515c71ddf30": {
     "en": "Sent {{days}} days ago",
@@ -18276,6 +18346,13 @@
     "at": "2026-09-14",
     "es": "Ambas opciones dejan intacto el diario en este dispositivo."
   },
+  "a6b0e88569d7a4bf": {
+    "en": "Fiber",
+    "path": "common:recipes.macros.fiber",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Fibra"
+  },
   "a6cffde3def68c00": {
     "en": "An error occurred while loading this page.",
     "path": "common:errors.loadFailed",
@@ -18752,6 +18829,13 @@
     "at": "2026-12-21",
     "es": "Fatiga"
   },
+  "ab114b8bc3036b19": {
+    "en": "Descriptive counts from this diary only. Not medical advice or a diagnosis.",
+    "path": "common:sharing.clinician.disclaimer",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Conteos descriptivos procedentes únicamente de este diario. No constituyen asesoramiento médico ni un diagnóstico."
+  },
   "ab119827ad2169b1": {
     "en": "Today",
     "path": "common:diary.hero.eyebrow",
@@ -19088,6 +19172,13 @@
     "at": "2026-10-01",
     "es": "Lo que tienes en casa. Fotografía un estante."
   },
+  "ae7b67c3a97121ba": {
+    "en": "{{amount}} tsp",
+    "path": "common:recipes.units.tsp_one",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{amount}} cdta."
+  },
   "ae9e80963c0c4f57": {
     "en": "The food lookup receives only the words your agent sends. It cannot open your diary.",
     "path": "common:mcpSettings.facts.lookup",
@@ -19276,13 +19367,6 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Proteína {{value}} g"
-  },
-  "afdc2e23971fc243": {
-    "en": "{{hours}}h {{minutes}}m",
-    "path": "common:fasting.duration.hoursMinutes",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "{{hours}} h {{minutes}} min"
   },
   "afdf19797f5fe01a": {
     "en": "That did not work",
@@ -20418,6 +20502,13 @@
     "at": "2026-09-23",
     "es": "Plan"
   },
+  "ba67fcfefd377da6": {
+    "en": "Connect an AI to read your shelf from a photo.",
+    "path": "common:pantry.needsProvider",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "Conecta una IA para leer tu estantería a partir de una foto."
+  },
   "ba69b0d5bd39b8be": {
     "en": "Recipes",
     "path": "common:household.tabs.recipes",
@@ -20467,13 +20558,6 @@
     "at": "2026-12-21",
     "es": "Poca energía"
   },
-  "bb05dc9753885a15": {
-    "en": "Carbs",
-    "path": "common:trends.recap.macro.carbs",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Carbohidratos"
-  },
   "bb0d4785c4ca45c4": {
     "en": "Steps",
     "path": "common:recipes.steps",
@@ -20494,6 +20578,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Añade {{appName}} a tu pantalla de inicio para tener una aplicación a pantalla completa que se abre al instante y sigue funcionando sin conexión."
+  },
+  "bb5214a6036f1135": {
+    "en": "EU style (carbs already exclude fiber)",
+    "path": "common:add.custom.carbBasis.available",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Estilo de la UE (los carbohidratos ya excluyen la fibra)"
   },
   "bb59cb577922c968": {
     "en": "Your fingerprint",
@@ -20746,6 +20837,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-11-02",
     "es": "Has utilizado tu {{count}} escaneo con IA esta semana."
+  },
+  "bde5d74c8fa98be7": {
+    "en": "{{amount}} ml",
+    "path": "common:recipes.units.ml",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{amount}} ml"
   },
   "be00640e8fbf5b39": {
     "en": "Prices include German VAT.",
@@ -21125,13 +21223,6 @@
     "at": "2026-12-23",
     "es": "Desactivado de forma predeterminada. Añade tus registros diarios de los últimos 30 días."
   },
-  "c1bd1df95f201fa0": {
-    "en": "Fat",
-    "path": "common:trends.recap.macro.fat",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Grasa"
-  },
   "c1c11d6b7765f49d": {
     "en": "First trimester",
     "path": "common:bodyMetrics.reproductive.trimester.first",
@@ -21292,6 +21383,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Instalar {{appName}}"
+  },
+  "c31ad12bcdc8e36e": {
+    "en": "{{amount}} tsp",
+    "path": "common:recipes.units.tsp_other",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{amount}} cdtas."
   },
   "c31e15222ada98a1": {
     "en": "target {{value}}",
@@ -21565,13 +21663,6 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "hasta {{value}} g más"
-  },
-  "c62416bb3e49fc4f": {
-    "en": "{{minutes}}m",
-    "path": "common:fasting.duration.minutesOnly",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "{{minutes}} min"
   },
   "c647c5f3c87b0fbb": {
     "en": "{{used}} of {{limit}} used this week.",
@@ -22441,13 +22532,6 @@
     "at": "2026-12-23",
     "es": "Esta bóveda guarda artículos compartidos de la despensa, recetas, listas de la compra y perfiles familiares bajo una clave propia. Tus comidas personales, peso, ayunos y registros diarios nunca entran en esta bóveda. Cada adulto de la bóveda puede decidir incluir la despensa, las recetas y los perfiles en una copia para sus propios agentes de IA. El servidor puede leer esa copia."
   },
-  "cef99b34736b2c00": {
-    "en": "EU style (carbs already exclude fibre)",
-    "path": "common:add.custom.carbBasis.available",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Estilo de la UE (los carbohidratos ya excluyen la fibra)"
-  },
   "ceff79631dfe8fa7": {
     "en": "Standard",
     "path": "common:admin.role.standard",
@@ -23126,13 +23210,6 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-21",
     "es": "Elige los que correspondan. Cuando una foto o una descripción menciona un alimento que contiene alguno de estos, el diario muestra una pequeña nota junto a él."
-  },
-  "d452f458b2bb0a2a": {
-    "en": "What is in the fridge?",
-    "path": "common:pantry.door.title",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-17",
-    "es": "¿Qué hay en la nevera?"
   },
   "d4545b00ee93e96c": {
     "en": "Account",
@@ -24282,6 +24359,13 @@
     "at": "2026-10-10",
     "es": "Caduca en {{count}} días"
   },
+  "dea54559c131f685": {
+    "en": "Length",
+    "path": "common:fasting.history.length",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Duración"
+  },
   "deaa007865805277": {
     "en": "Source code",
     "path": "common:chrome.source",
@@ -24394,19 +24478,19 @@
     "at": "2026-09-14",
     "es": "Pueden configurar una contraseña y empezar de inmediato."
   },
+  "dfe67c249654c4ea": {
+    "en": "US style (carbs include fiber)",
+    "path": "common:add.custom.carbBasis.total",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Estilo de EE. UU. (los carbohidratos incluyen la fibra)"
+  },
   "dfe6c845c432fd2c": {
     "en": "The order page links to the online withdrawal page.",
     "path": "releases:v0_51_0.fixed.02",
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-29",
     "es": "La página de pedido enlaza a la página de desistimiento en línea."
-  },
-  "dfe9388c2a9465c4": {
-    "en": "You have no calorie target yet. Set one below to see a bar.",
-    "path": "common:settings.mainGoal.noTargetHint",
-    "model": "hand-written",
-    "at": "2026-09-22",
-    "es": "Aún no tienes un objetivo de calorías. Establece uno abajo para ver una barra."
   },
   "dff645f11e3915de": {
     "en": "Uncomfortable",
@@ -25696,6 +25780,13 @@
     "at": "2026-09-14",
     "es": "Alimentos ricos en fibra que consumen pocos de tus carbohidratos restantes."
   },
+  "eabed15cda90c600": {
+    "en": "{{amount}} pieces",
+    "path": "common:recipes.units.piece_other",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{amount}} piezas"
+  },
   "eac1351213a6c1fd": {
     "en": "Sign in to your account, or open the invite link you were sent.",
     "path": "common:welcome.managed.body",
@@ -25730,6 +25821,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Iniciado {{when}}, nunca terminado."
+  },
+  "eafa74091e5a7367": {
+    "en": "Goal",
+    "path": "common:fasting.history.goal",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Objetivo"
   },
   "eb0289fe72252643": {
     "en": "Overview · openplate",
@@ -25920,6 +26018,13 @@
     "at": "2026-10-10",
     "es": "Última conexión"
   },
+  "ec67f5874a865711": {
+    "en": "goal reached",
+    "path": "common:recipes.macros.reached",
+    "model": "google/gemini-3.8-flash",
+    "at": "2026-12-24",
+    "es": "objetivo alcanzado"
+  },
   "ec86f68c44caa728": {
     "en": "Safe to send by email or show as a code. On its own it can decrypt nothing.",
     "path": "common:sharing.identity.publicKeyHint",
@@ -25968,6 +26073,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Compartir"
+  },
+  "ecd92337c1e6ebff": {
+    "en": "{{amount}} g",
+    "path": "common:recipes.units.g",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{amount}} g"
   },
   "ed0146bba9bf2673": {
     "en": "Get a key from {{provider}}",
@@ -26116,13 +26228,6 @@
     "at": "2026-09-24",
     "es": "Primer día"
   },
-  "ee84881689cbd329": {
-    "en": "Protein",
-    "path": "common:trends.recap.macro.protein",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-14",
-    "es": "Proteína"
-  },
   "ee909173119b576f": {
     "en": "Empty plate so far.",
     "path": "common:nutrients.hero.empty",
@@ -26269,6 +26374,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Dejar de compartir"
+  },
+  "ef43ef2d78647616": {
+    "en": "{{amount}} tbsp",
+    "path": "common:recipes.units.tbsp_one",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "{{amount}} cda."
   },
   "ef51205a81e40d29": {
     "en": "Whoever runs this openplate must add {{origin}} to the CSP_CONNECT_EXTRA setting and restart it. Until then the browser blocks every request to that gateway. (If you run it yourself, it is one line in your .env.)",
@@ -27039,13 +27151,6 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-14",
     "es": "Las últimas 13 semanas. Un cuadrado relleno indica un día en el que registraste algo."
-  },
-  "f6b6de8182cd1cb2": {
-    "en": "Fibre",
-    "path": "common:recipes.macros.fiber",
-    "model": "google/gemini-3.8-flash",
-    "at": "2026-09-17",
-    "es": "Fibra"
   },
   "f6c28a8d71ec55c3": {
     "en": "Protein",
@@ -27928,6 +28033,13 @@
     "model": "google/gemini-3.8-flash",
     "at": "2026-09-30",
     "es": "Capacidad de hoy"
+  },
+  "fe334a2c30074acc": {
+    "en": "A bar on your diary shows what's left of today.",
+    "path": "common:landing.goals.points.ring",
+    "model": "hand-written",
+    "at": "2026-12-24",
+    "es": "Una barra en tu diario muestra lo que queda de hoy."
   },
   "fe3d8a960a3dc75c": {
     "en": "unknown",

@@ -19,11 +19,9 @@ export function StickySubheader({ children }: { children: React.ReactNode }) {
   // `z-30` sits below the header's `z-40` on purpose, so this bar slides UNDER
   // the header rather than over it, and below every Radix portal at `z-50`.
   //
-  // The negative margins cancel the page padding `p-4 md:p-6` that `InnerContent`
-  // gives every page, so this bar runs edge to edge like the header instead of
-  // stopping short of both screen edges. The matching `px` puts the padding back
-  // on the content inside. From `lg` the page column is narrower than the screen,
-  // so there is no edge to reach and the bar keeps the width of the cards under it.
+  // ON A PHONE IT IS A BAR. The negative margins cancel the page padding (`px-4`)
+  // so it runs edge to edge like the header instead of stopping short of both
+  // screen edges, and the matching `px` puts the padding back on the content.
   //
   // `first:-mt-4` cancels that page padding at the TOP as well. Without it the
   // page's own 16px of `bg-background` showed between the header's hairline and
@@ -33,12 +31,25 @@ export function StickySubheader({ children }: { children: React.ReactNode }) {
   // and there the 24px the page asked for is the right gap; pulling the bar up
   // would leave the banner 8px from the header instead.
   //
-  // The margin goes HERE and not on a wrapper in the page: a `position: sticky`
+  // FROM `md` IT IS NO BOX, only the page's ground behind a row of controls.
+  // The 12px over and under that row are part of this element, so what is in it
+  // is the same at rest and pinned: the row stands 32px under the header, goes up
+  // with the page and stops 12px under the header. The negative margin takes the
+  // 12px back from the 32px above it, and `mb-5` is the 20px that make 32 to the
+  // next section. That margin replaces the one a `space-y-*` page would give, so
+  // the page around this bar uses `space-y-*` and not `gap-*`.
+  //
+  // The ground reaches over the frame's gutters, so nothing shows beside the row
+  // as it goes under. The fade below it (`after:`) is the ground's own colour:
+  // it is invisible at rest, and while the page scrolls the rows run out under
+  // the bar instead of being cut on a line nobody drew.
+  //
+  // The margins go HERE and not on a wrapper in the page: a `position: sticky`
   // element only travels inside its own parent's box, so wrapping this bar to
   // move it would pin it to the top of a 61px box and it would scroll away.
   return (
     <div
-      className="sticky top-16 z-30 -mx-4 border-b border-primary/20 bg-card px-4 py-2 first:-mt-4 md:-mx-6 md:px-6 md:first:-mt-6 lg:mx-0 lg:border-x lg:px-4"
+      className="sticky top-16 z-30 -mx-4 border-b border-primary/20 bg-card px-4 py-2 first:-mt-4 md:-mx-6 md:-mt-3 md:mb-5 md:border-b-0 md:bg-background md:px-6 md:py-3 md:first:-mt-3 md:after:pointer-events-none md:after:absolute md:after:inset-x-0 md:after:top-full md:after:h-3 md:after:bg-linear-to-b md:after:from-background md:after:to-transparent lg:-mx-8 lg:px-8"
       data-slot="sticky-subheader"
     >
       {children}

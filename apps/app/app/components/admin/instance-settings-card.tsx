@@ -107,7 +107,7 @@ export function InstanceSettingsCard({ basis, state, failure, onSubmit }: Instan
             {state === 'saved' && <p className="text-sm font-medium">{t('admin.settings.saved')}</p>}
             {failure !== null && <p className="text-sm text-red-600 dark:text-red-400">{failure}</p>}
 
-            <Button type="submit" className="h-11" disabled={state === 'working'}>
+            <Button type="submit" disabled={state === 'working'}>
               {state === 'working' && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
               {state === 'working' ? t('admin.settings.saving') : t('admin.settings.submit')}
             </Button>

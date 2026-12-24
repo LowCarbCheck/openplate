@@ -28,6 +28,7 @@ import { ActivityOverview, type ActivityOverviewState } from '#app/components/ad
 import { NotAnAdministratorCard } from '#app/components/admin/not-an-administrator';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { ADMIN_HANDLE } from '#app/lib/admin/admin-handle';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import type { AdminAccountView, AdminActivityDay } from '#app/lib/admin/admin-wire';
 
@@ -37,6 +38,8 @@ const DEFAULT_WINDOW_DAYS = 7;
 /** Where the accounts read is. The strips have a state of their own, because they may fail on their own. */
 type PeopleReadState =
   { kind: 'loading' } | { kind: 'forbidden' } | { kind: 'failed' } | { kind: 'ready'; people: AdminAccountView[] };
+
+export const handle = ADMIN_HANDLE;
 
 export default function AdminActivity() {
   const { t } = useTranslation();
@@ -113,7 +116,7 @@ export default function AdminActivity() {
           <CardDescription>{t('admin.people.failed')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button type="button" variant="outline" className="h-11" onClick={() => void loadPeople()}>
+          <Button type="button" variant="outline" onClick={() => void loadPeople()}>
             {t('admin.people.retry')}
           </Button>
         </CardContent>

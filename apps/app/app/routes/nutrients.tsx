@@ -44,6 +44,7 @@
  */
 import type { ReactElement } from 'react';
 import type { Route } from './+types/nutrients';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
 import { Figures } from '#app/components/figures';
@@ -69,8 +70,14 @@ import {
   isAboveReferenceLimit,
   NUTRIENT_SLUGS,
   pickLightestNutrients,
+  selectSharedReference,
 } from '#app/lib/nutrient-reference';
-import type { NutrientRow, NutrientSourceFood, ReferenceAmount } from '#app/lib/nutrient-reference';
+import type {
+  NutrientRow,
+  NutrientSourceFood,
+  ReferenceAmount,
+  ReferenceSegment,
+} from '#app/lib/nutrient-reference';
 import { fetchNutrientSources } from '#app/lib/nutrient-reference-client';
 import { loadInstanceNutrientReferences } from '#app/lib/instance-nutrient-references';
 import { CONFIG } from '#app/config';
@@ -78,6 +85,9 @@ import type { NutrientKey } from '#app/lib/micronutrients';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SectionEyebrow } from '#app/components/typography';
 import { CHIP_NEUTRAL } from '#app/components/list-row';
+import { EmptyPanel } from '#app/components/empty-panel';
+import { PageColumn, PageSplit } from '#app/components/page-frame';
+import { ADD_SEARCH_PATH } from '#app/lib/intake-hrefs';
 import { cn } from '#app/lib/utils';
 import { Badge } from '#app/components/ui/badge';
 import { Button } from '#app/components/ui/button';
@@ -236,7 +246,10 @@ export function HydrateFallback(): ReactElement {
   const { t } = useTranslation();
 
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('nutrients.loading')}
     </output>
   );
@@ -249,7 +262,8 @@ export function HydrateFallback(): ReactElement {
 /**
  * The window picker, a search param like `/trends`, so the choice survives a
  * reload and is shareable. Each link carries `range` alone, so picking one
- * leaves a single-day view.
+ * leaves a single-day view. Three buttons for a thumb, and from `md` one switch
+ * as wide as its words.
  *
  * @param active - the range on screen, or null while one day is shown.
  */
@@ -262,13 +276,19 @@ function RangeControls({ active }: { active: NutrientRange | null }): ReactEleme
   } satisfies Record<NutrientRange, string>;
 
   return (
-    <fieldset className="grid grid-cols-3 gap-2" aria-label={t('nutrients.range.group')}>
+    <fieldset
+      className="grid grid-cols-3 gap-2 md:inline-grid md:gap-0 md:border md:bg-card md:p-px"
+      aria-label={t('nutrients.range.group')}
+    >
       {NUTRIENT_RANGES.map((option) => (
         <Button
           key={option}
           asChild
           size="sm"
-          className="min-h-11 whitespace-normal px-1 text-xs leading-tight"
+          className={cn(
+            'min-h-11 whitespace-normal px-1 text-xs leading-tight md:border-0 md:px-4 md:text-sm',
+            active !== option && 'md:bg-transparent md:text-muted-foreground dark:md:bg-transparent',
+          )}
           variant={active === option ? 'picked' : 'outline'}
         >
           <Link to={`?range=${option}`} preventScrollReset aria-current={active === option ? 'true' : undefined}>
@@ -280,15 +300,32 @@ function RangeControls({ active }: { active: NutrientRange | null }): ReactEleme
   );
 }
 
+/** The group of people a reference amount is published for: "Male, 31-50". */
+function segmentLabel(segment: ReferenceSegment, t: TFunction): string {
+  if (segment.kind === 'pregnancy') return t('nutrients.reference.segmentPregnancy');
+  if (segment.kind === 'lactation') return t('nutrients.reference.segmentLactation');
+  return t('nutrients.reference.segmentSexAge', {
+    sex: t(`bodyMetrics.sex.${segment.sex}`),
+    band: t(`nutrients.band.${segment.band}`),
+  });
+}
+
 /**
  * The one-line footnote under a row: which segment the reference amount came
  * from and who published it — or the specific reason there is none.
  *
  * The source is always rendered alongside the number. An unsourced reference
  * intake reads as invented, and this screen's whole claim to be honest rests on
- * the reader being able to see where its numbers come from.
+ * the reader being able to see where its numbers come from. From `md` the head
+ * of the list states the reference most rows share, so only the others repeat it.
  */
-function ReferenceFootnote({ reference }: { reference: ReferenceAmount }): ReactElement | null {
+function ReferenceFootnote({
+  reference,
+  isStatedAbove,
+}: {
+  reference: ReferenceAmount;
+  isStatedAbove: boolean;
+}): ReactElement | null {
   const { t } = useTranslation();
 
   // Said ONCE, in the hero, not sixteen times down the list (DESIGN.md §10.7,
@@ -299,26 +336,22 @@ function ReferenceFootnote({ reference }: { reference: ReferenceAmount }): React
   if (reference.kind === 'no-body-metrics') return null;
 
   if (reference.kind === 'age-out-of-bands') {
-    return <p className="text-xs text-muted-foreground"><Figures text={t('nutrients.reference.ageOutOfBands')} /></p>;
+    return (
+      <p className="text-xs text-muted-foreground">
+        <Figures text={t('nutrients.reference.ageOutOfBands')} />
+      </p>
+    );
   }
   if (reference.kind === 'not-published') {
     return <p className="text-xs text-muted-foreground">{t('nutrients.reference.notPublished')}</p>;
   }
 
-  const segment =
-    reference.segment.kind === 'pregnancy' ? t('nutrients.reference.segmentPregnancy')
-    : reference.segment.kind === 'lactation' ? t('nutrients.reference.segmentLactation')
-    : t('nutrients.reference.segmentSexAge', {
-        sex: t(`bodyMetrics.sex.${reference.segment.sex}`),
-        band: t(`nutrients.band.${reference.segment.band}`),
-      });
-
   // `data-slot` because the browser tier reads these lines back to check that
   // the screen followed the instance's reference basis, and the only stable
   // handle on a line of prose is the one the markup states.
   return (
-    <p data-slot="reference-footnote" className="text-xs text-muted-foreground">
-      {t('nutrients.reference.footnote', { segment, source: reference.source })}
+    <p data-slot="reference-footnote" className={cn('text-xs text-muted-foreground', isStatedAbove && 'md:hidden')}>
+      {t('nutrients.reference.footnote', { segment: segmentLabel(reference.segment, t), source: reference.source })}
     </p>
   );
 }
@@ -408,7 +441,13 @@ function LimitReading({ isAbove }: { isAbove: boolean }): ReactElement {
  * One nutrient the log carries enough figures for. The ones it does not are
  * named together in `UncoveredNutrients`.
  */
-function NutrientListRow({ row }: { row: NutrientRow & { perDayAmount: number } }): ReactElement {
+function NutrientListRow({
+  row,
+  isReferenceStatedAbove,
+}: {
+  row: NutrientRow & { perDayAmount: number };
+  isReferenceStatedAbove: boolean;
+}): ReactElement {
   const { t, i18n: i18next } = useTranslation();
   const language = i18next.language;
   const name = t(`nutrients.name.${row.key}`);
@@ -433,7 +472,7 @@ function NutrientListRow({ row }: { row: NutrientRow & { perDayAmount: number } 
     : null;
 
   return (
-    <div className="space-y-1.5 border-b border-border/60 py-3 last:border-0">
+    <div className="space-y-1.5 border-b border-border/60 py-3 last:border-0 md:py-4 md:last:pb-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <span className="flex flex-wrap items-center gap-1.5 text-sm font-medium">
           {name}
@@ -443,12 +482,12 @@ function NutrientListRow({ row }: { row: NutrientRow & { perDayAmount: number } 
             </Badge>
           )}
         </span>
-        <span className="text-sm font-mono tabular-nums">
+        <span className="text-sm tabular-nums">
           <span className="font-semibold">{figure}</span>
           {target !== null && <span className="text-muted-foreground"> {target}</span>}
           {/* Percentage on targets only, see `LimitReading`. */}
           {!isCeiling && row.share !== null && (
-            <span className={cn(CHIP_NEUTRAL, 'ml-2 text-xs font-medium font-mono tabular-nums')}>
+            <span className={cn(CHIP_NEUTRAL, 'ml-2 text-xs font-medium tabular-nums')}>
               {formatSharePercent(row.share, { language })}
             </span>
           )}
@@ -458,7 +497,7 @@ function NutrientListRow({ row }: { row: NutrientRow & { perDayAmount: number } 
       {!isCeiling && row.share !== null && <ShareBar share={row.share} />}
       {hasLimitReading && <LimitReading isAbove={isAboveReferenceLimit(row)} />}
 
-      <ReferenceFootnote reference={row.reference} />
+      <ReferenceFootnote reference={row.reference} isStatedAbove={isReferenceStatedAbove} />
 
       {/* Beta-carotene under vitamin A: context, never a second target. See
           `NUTRIENT_CONTEXT_OF` for the RAE arithmetic behind that decision. */}
@@ -490,7 +529,7 @@ function hasFigure(row: NutrientRow): row is NutrientRow & { perDayAmount: numbe
 function UncoveredNutrients({ rows }: { rows: readonly NutrientRow[] }): ReactElement {
   const { t } = useTranslation();
   return (
-    <div data-slot="nutrients-uncovered" className="space-y-2 py-3">
+    <div data-slot="nutrients-uncovered" className="space-y-2 py-3 md:first:pt-0 md:last:pb-0">
       <p className="text-sm font-medium">{t('nutrients.coverage.notEnoughData')}</p>
       <p className="text-sm leading-relaxed text-muted-foreground">{t('nutrients.coverage.groupedDetail')}</p>
       <ul className="flex flex-wrap gap-1.5 pt-1">
@@ -516,8 +555,8 @@ function SuggestionFoodRow({ food, unit }: { food: NutrientSourceFood; unit: str
   });
 
   return (
-    <div className="flex items-center justify-between gap-3 py-1.5">
-      <span className="min-w-0 flex-1 truncate text-sm">
+    <div className="flex items-center justify-between gap-3 py-1.5 md:items-baseline">
+      <span className="min-w-0 flex-1 truncate text-sm md:break-words md:whitespace-normal">
         {food.url === null ?
           food.title
         : <a
@@ -530,7 +569,7 @@ function SuggestionFoodRow({ food, unit }: { food: NutrientSourceFood; unit: str
           </a>
         }
       </span>
-      <span className="shrink-0 text-xs font-mono tabular-nums text-muted-foreground">{amount}</span>
+      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{amount}</span>
     </div>
   );
 }
@@ -552,7 +591,9 @@ function SuggestionsCard({
         <CardTitle>{t('nutrients.suggestions.title')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
-        <p className="text-sm text-muted-foreground"><Figures text={t('nutrients.suggestions.lead')} /></p>
+        <p className="text-sm text-muted-foreground">
+          <Figures text={t('nutrients.suggestions.lead')} />
+        </p>
         {withFoods.map((suggestion) => {
           const row = rows.find((candidate) => candidate.key === suggestion.key);
           return (
@@ -583,64 +624,115 @@ export default function Nutrients({ loaderData }: Route.ComponentProps) {
   const { rows, suggestions, window: nutrientWindow, loggedDays, totalEntries, hasReferenceMetrics } = loaderData;
 
   const withData = rows.filter((row) => row.intake.hasEnoughData).length;
-  const uncovered = rows.filter((row) => !hasFigure(row));
+  const isEmpty = totalEntries === 0;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      {/* The screen's single hero panel (DESIGN.md §2, one per screen). */}
-      <Card className="surface-brand overflow-hidden shadow-sm">
-        <CardContent className="space-y-5 p-5 sm:p-6">
-          <div className="space-y-1.5">
-            <SectionEyebrow>{t('nutrients.hero.eyebrow')}</SectionEyebrow>
-            {totalEntries === 0 ?
-              <p className="text-lg font-semibold">{t('nutrients.hero.empty')}</p>
-            : <p className="text-3xl font-semibold font-mono tabular-nums tracking-tight">
-                {t('nutrients.hero.covered', { covered: withData, total: rows.length })}
-              </p>
-            }
-            {/* Under the count, or under "Empty plate so far." for a single
-                day, which still has to say which day it is. */}
-            {(totalEntries > 0 || nutrientWindow.kind === 'day') && (
-              <WindowLine nutrientWindow={nutrientWindow} loggedDays={loggedDays} language={i18next.language} />
-            )}
-          </div>
+    <PageColumn width="full">
+      <PageSplit
+        aside={
+          <>
+            {/* The screen's single hero panel (DESIGN.md §2, one per screen). */}
+            {/* The paper is moved so its lines run between the lines of text, not through them. Beside the list
+                the card is also 338 px inside, which put the last line 2 px from the border. */}
+            <Card className="surface-brand overflow-hidden md:[background-position:0_0,-1px_-1px,-1px_17px] min-[75rem]:[background-position:0_0,-13px_-1px,-1px_14px]">
+              <CardContent className="space-y-5 p-5 sm:p-(--card-pad)">
+                <div className="space-y-1.5">
+                  <SectionEyebrow>{t('nutrients.hero.eyebrow')}</SectionEyebrow>
+                  {isEmpty ?
+                    // From `md` the empty panel beside this card says it.
+                    <p className="text-lg font-semibold md:hidden">{t('nutrients.hero.empty')}</p>
+                  : <p className="text-3xl font-semibold tabular-nums tracking-tight md:text-xl md:text-balance">
+                      {t('nutrients.hero.covered', { covered: withData, total: rows.length })}
+                    </p>
+                  }
+                  {/* Under the count, or under "Empty plate so far." for a single
+                      day, which still has to say which day it is. */}
+                  {(!isEmpty || nutrientWindow.kind === 'day') && (
+                    <WindowLine nutrientWindow={nutrientWindow} loggedDays={loggedDays} language={i18next.language} />
+                  )}
+                </div>
 
-          <RangeControls active={nutrientWindow.kind === 'range' ? nutrientWindow.range : null} />
+                <RangeControls active={nutrientWindow.kind === 'range' ? nutrientWindow.range : null} />
 
-          <p className="text-xs text-muted-foreground">{t('nutrients.coverage.why')}</p>
+                <p className="text-xs text-muted-foreground">{t('nutrients.coverage.why')}</p>
 
-          {!hasReferenceMetrics && (
-            <p className="text-xs text-muted-foreground">
-              {t('nutrients.hero.addDetails')}{' '}
-              <Link
-                to="/settings/profile"
-                className="-my-3 inline-flex min-h-11 items-center py-3 font-medium text-primary underline-offset-4 hover:underline"
-              >
-                {t('nutrients.reference.noBodyMetricsAction')}
-              </Link>
-            </p>
-          )}
-        </CardContent>
-      </Card>
+                {!hasReferenceMetrics && (
+                  <p className="text-xs text-muted-foreground">
+                    {t('nutrients.hero.addDetails')}{' '}
+                    <Link
+                      to="/settings/profile"
+                      className="-my-3 inline-flex min-h-11 items-center py-3 font-medium text-primary underline-offset-4 hover:underline"
+                    >
+                      {t('nutrients.reference.noBodyMetricsAction')}
+                    </Link>
+                  </p>
+                )}
+              </CardContent>
+            </Card>
 
-      <SuggestionsCard suggestions={suggestions} rows={rows} />
+            <SuggestionsCard suggestions={suggestions} rows={rows} />
+          </>
+        }
+        main={isEmpty ? <EmptyNutrientList /> : <NutrientList rows={rows} />}
+      />
+    </PageColumn>
+  );
+}
 
-      <Card>
+/** Every nutrient the window's log can say something about, and the rest named once under them. */
+function NutrientList({ rows }: { rows: readonly NutrientRow[] }): ReactElement {
+  const { t } = useTranslation();
+  const covered = rows.filter(hasFigure);
+  const uncovered = rows.filter((row) => !hasFigure(row));
+  const shared = selectSharedReference(covered);
+
+  return (
+    <Card>
+      <CardHeader className="md:pb-3">
+        <CardTitle>{t('nutrients.list.title')}</CardTitle>
+        {shared !== null && (
+          <p data-slot="reference-shared" className="text-xs text-muted-foreground max-md:hidden">
+            {t('nutrients.reference.shared', { segment: segmentLabel(shared.segment, t), source: shared.source })}
+          </p>
+        )}
+      </CardHeader>
+      <CardContent>
+        {covered.map((row) => (
+          <NutrientListRow key={row.key} row={row} isReferenceStatedAbove={shared?.keys.has(row.key) ?? false} />
+        ))}
+        {uncovered.length > 0 && <UncoveredNutrients rows={uncovered} />}
+      </CardContent>
+    </Card>
+  );
+}
+
+/** The list before the window holds any food: one line in the phone's card, and from `md` the page's own panel. */
+function EmptyNutrientList(): ReactElement {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <Card className="md:hidden">
         <CardHeader>
           <CardTitle>{t('nutrients.list.title')}</CardTitle>
         </CardHeader>
         <CardContent>
-          {totalEntries === 0 ?
-            <p className="text-sm text-muted-foreground">{t('nutrients.list.empty')}</p>
-          : <div>
-              {rows.filter(hasFigure).map((row) => (
-                <NutrientListRow key={row.key} row={row} />
-              ))}
-              {uncovered.length > 0 && <UncoveredNutrients rows={uncovered} />}
-            </div>
-          }
+          <p className="text-sm text-muted-foreground">{t('nutrients.list.empty')}</p>
         </CardContent>
       </Card>
-    </div>
+      <EmptyPanel
+        variant="page"
+        icon="nutrients"
+        title={t('nutrients.list.title')}
+        className="max-md:hidden"
+        action={
+          <Button asChild size="lg">
+            <Link to={ADD_SEARCH_PATH}>{t('add.title')}</Link>
+          </Button>
+        }
+      >
+        {t('nutrients.list.empty')}
+      </EmptyPanel>
+    </>
   );
 }

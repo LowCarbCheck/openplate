@@ -17,7 +17,8 @@ import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 import { Figures, FIGURE_CLASS } from '#app/components/figures';
 import { CopyButton } from '#app/components/copy-button';
 import { Link } from '#app/components/link';
-import { SETTINGS_INSET_CLASS } from '#app/components/settings/settings-section';
+import { OPTION_LIST_CLASS, optionRowClass, RadioMark } from '#app/components/settings/option-list';
+import { SETTINGS_INSET_CLASS, SETTINGS_STACK_CLASS } from '#app/components/settings/settings-section';
 import { SectionEyebrow } from '#app/components/typography';
 import { Label } from '#app/components/ui/label';
 import { Switch } from '#app/components/ui/switch';
@@ -38,6 +39,7 @@ import {
   TOKEN_PLACEHOLDER,
 } from '#app/lib/mcp/agent-setup';
 import { CHOICE_IDLE_CLASS, CHOICE_PICKED_CLASS } from '#app/lib/choice-class';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 
 /** Where the person stands with the vault: what is still missing before an agent can read it. */
@@ -101,20 +103,13 @@ const BLOCK_LABEL_KEYS = {
   anyAgent: 'mcpSettings.guide.blocks.anyAgent',
 } as const satisfies Record<SetupBlock['id'], string>;
 
-/** A two-digit card number, the way the brand numbers things. The steps count 1, 2, 3, so the two never read as one list. */
-function cardNumber(index: number): string {
-  return String(index + 1).padStart(2, '0');
-}
-
 /** One way in, as a card that is also a radio button. */
 function SourceCard({
   source,
-  index,
   isSelected,
   onSelect,
 }: {
   source: AgentSource;
-  index: number;
   isSelected: boolean;
   onSelect: () => void;
 }): ReactElement {
@@ -123,10 +118,7 @@ function SourceCard({
   return (
     <label
       data-slot={`agent-source-${source}`}
-      className={cn(
-        'flex cursor-pointer items-start gap-3 border p-3.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
-        isSelected ? 'border-primary bg-primary/5' : 'border-border bg-background hover:bg-muted/50',
-      )}
+      className={cn(optionRowClass(isSelected), 'p-3.5 md:py-4', !isSelected && 'max-md:bg-background')}
     >
       <input
         type="radio"
@@ -136,13 +128,12 @@ function SourceCard({
         onChange={onSelect}
         className="sr-only"
       />
-      <BrandIcon name={SOURCE_ICONS[source]} className="size-6 shrink-0" />
-      <span className="min-w-0 flex-1 space-y-1">
+      <RadioMark isPicked={isSelected} className="hidden md:flex" />
+      <BrandIcon name={SOURCE_ICONS[source]} className="size-6 shrink-0 md:size-5" />
+      <span className="min-w-0 flex-1 space-y-1 md:space-y-0.5">
         <span className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-          <span className="text-[15px] font-semibold leading-snug text-foreground">{t(keys.title)}</span>
-          <span className="font-label text-xs font-medium text-muted-foreground">
-            [{cardNumber(index)}] {t(keys.tag)}
-          </span>
+          <span className="text-[15px] font-semibold leading-snug text-foreground md:text-sm">{t(keys.title)}</span>
+          <span className="text-xs font-medium text-muted-foreground">{t(keys.tag)}</span>
         </span>
         <span className="block text-sm leading-relaxed text-muted-foreground">{t(keys.body)}</span>
       </span>
@@ -150,7 +141,8 @@ function SourceCard({
         aria-hidden="true"
         className={cn(
           'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border',
-          isSelected ? 'border-primary bg-primary text-primary-foreground' : 'border-muted-foreground',
+          isSelected ? 'border-foreground bg-foreground text-background' : 'border-muted-foreground',
+          'md:hidden',
         )}
       >
         {isSelected && <BrandIcon name="check" className="size-3.5" />}
@@ -221,7 +213,7 @@ function CopyBlock({ block, hiddenToken }: { block: SetupBlock; hiddenToken: str
   const lines = placePieces({ pieces: shownText.split('\n'), gap: 1 });
   const lastStart = lines.at(-1)?.start;
   return (
-    <div data-slot="agent-copy-block" data-block={block.id} className="border border-border">
+    <div data-slot="agent-copy-block" data-block={block.id} className="border border-border md:border-0">
       <div className="flex items-center justify-between gap-3 bg-muted/50 py-1.5 pl-3.5 pr-1.5">
         <span className="min-w-0 truncate font-mono text-xs font-medium text-foreground">{label}</span>
         <CopyButton value={block.text} label={label} />
@@ -354,14 +346,14 @@ function VaultChecklist({ vault }: { vault: VaultReadiness }): ReactElement {
           <a
             href={item.href}
             data-done={item.isDone}
-            className="flex min-h-14 items-center gap-2.5 border border-border bg-background px-3 py-2 transition-colors hover:bg-muted/50"
+            className="flex min-h-14 items-center gap-2.5 border border-border bg-background px-3 py-2 transition-colors hover:bg-muted/50 md:border-0 md:bg-muted/50 md:hover:bg-muted"
           >
             <BrandIcon name={item.icon} className="size-5 text-foreground" />
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium leading-snug text-primary underline underline-offset-4">
                 {item.text}
               </span>
-              <span className="mt-1 flex items-center gap-1 font-label text-xs text-muted-foreground">
+              <span className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                 {item.isDone && <BrandIcon name="check" className="size-3.5 text-primary" />}
                 {item.isDone ? t('mcpSettings.guide.vault.done') : t('mcpSettings.guide.vault.todo')}
               </span>
@@ -396,8 +388,11 @@ function SetupSteps({
       )}
       <ol className="space-y-3">
         {setup.steps.map((step, index) => (
-          <li key={step.key} className="flex items-start gap-3 text-[15px] leading-relaxed text-foreground/90">
-            <span aria-hidden="true" className="pt-px font-mono text-[13px] font-semibold tabular-nums text-primary">
+          <li
+            key={step.key}
+            className="flex items-start gap-3 text-[15px] leading-relaxed text-foreground/90 md:text-sm md:leading-relaxed"
+          >
+            <span aria-hidden="true" className="font-medium tabular-nums text-muted-foreground">
               {index + 1}.
             </span>
             <span className="min-w-0 flex-1">
@@ -446,7 +441,10 @@ function SetupPanel({
   const { t } = useTranslation();
   if (setup.status === 'unsupported') {
     return (
-      <div className="surface-brand-soft space-y-3 border border-dashed border-border p-4" data-slot="agent-unsupported">
+      <div
+        className="surface-brand-soft space-y-3 border border-dashed border-border p-4 md:border-0"
+        data-slot="agent-unsupported"
+      >
         <p className="text-sm leading-relaxed text-muted-foreground">
           {source === 'vault' ?
             t('mcpSettings.guide.unsupported.chatgptVault')
@@ -472,8 +470,11 @@ function SetupPanel({
         {hasOfflineWay &&
           ` ${t('mcpSettings.guide.offlineInstead', { app: appName, choice: t(SOURCE_TEXT_KEYS.local.title) })}`}
       </Note>
-      <details data-slot="agent-folded-steps" className="group border border-border px-3.5">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
+      <details
+        data-slot="agent-folded-steps"
+        className="group border border-border px-3.5 md:border-x-0 md:border-b-0 md:px-0 md:pt-2"
+      >
+        <summary className="flex min-h-11 cursor-pointer list-none md:min-h-9 items-center justify-between gap-3 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
           {t('mcpSettings.guide.showStepsAnyway')}
           <BrandIcon name="chevron-down" className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
@@ -534,21 +535,18 @@ export function AgentSetupGuide({
   }
 
   return (
-    <section id="agent-setup" data-slot="agent-setup-guide" className="scroll-mt-24 space-y-2">
-      <SectionEyebrow as="h2">
-        {t('mcpSettings.guide.title')}
-      </SectionEyebrow>
+    <section id="agent-setup" data-slot="agent-setup-guide" className={cn(SETTINGS_STACK_CLASS, 'scroll-mt-24')}>
+      <SectionEyebrow as="h2">{t('mcpSettings.guide.title')}</SectionEyebrow>
       <div className={cn(SETTINGS_INSET_CLASS, 'divide-y divide-border')}>
-        <fieldset className="space-y-3 p-4">
-          <legend className="float-left mb-3 w-full text-[15px] font-semibold text-foreground">
+        <fieldset className="space-y-3 p-4 md:space-y-4 md:p-(--card-pad)">
+          <legend className="float-left mb-3 w-full text-[15px] font-semibold text-foreground md:mb-4">
             {t('mcpSettings.guide.sourceQuestion')}
           </legend>
-          <div className="clear-both space-y-2.5">
-            {sources.map((candidate, index) => (
+          <div className={cn(OPTION_LIST_CLASS, 'clear-both gap-2.5 md:last:-mb-(--card-pad) md:last:border-b-0')}>
+            {sources.map((candidate) => (
               <SourceCard
                 key={candidate}
                 source={candidate}
-                index={index}
                 isSelected={candidate === source}
                 onSelect={() => onSourceChange(candidate)}
               />
@@ -559,7 +557,7 @@ export function AgentSetupGuide({
           {source !== 'public' && <Note icon="eye">{t('mcpSettings.guide.providerReads')}</Note>}
         </fieldset>
 
-        <div className="space-y-4 p-4">
+        <div className="space-y-4 p-4 md:space-y-5 md:p-(--card-pad)">
           <p id={`${id}-client`} className="text-[15px] font-semibold text-foreground">
             {t('mcpSettings.guide.clientQuestion')}
           </p>
@@ -579,7 +577,8 @@ export function AgentSetupGuide({
                   onClick={() => setPickedClient(candidate)}
                   onKeyDown={(event) => handleTabKey(event, index)}
                   className={cn(
-                    'min-h-11 border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    'min-h-11 border px-3 py-2 text-sm font-medium transition-colors md:min-h-8 md:py-1',
+                    FOCUS_RING_CLASS,
                     isSelected ? CHOICE_PICKED_CLASS : CHOICE_IDLE_CLASS,
                   )}
                 >
@@ -589,7 +588,7 @@ export function AgentSetupGuide({
             })}
           </div>
           {source === 'vault' && freshToken !== null && (
-            <div className="flex items-center justify-between gap-4 border border-primary/40 bg-primary/5 px-3.5 py-3">
+            <div className="flex items-center justify-between gap-4 border border-primary/40 bg-primary/5 px-3.5 py-3 md:border-0 md:bg-muted/50">
               <Label htmlFor={`${id}-fill`} className="text-sm font-medium leading-snug">
                 {t('mcpSettings.guide.fillToken')}
               </Label>

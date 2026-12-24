@@ -29,9 +29,9 @@
  *
  * ── WHAT IS READ ─────────────────────────────────────────────────────────
  *
- * `getBoundingClientRect().left` of the console's centred column and of the header's avatar
- * button (which is anchored to the right edge, so it moves by the whole bar and not by half of
- * it), and the browser's own `layout-shift` entries. The two pages are made to differ in the
+ * `getBoundingClientRect().left` of the console's column and of the header's avatar button (the
+ * left and the right end of the frame, see `CONTROL_WINDOWS` for how far each one moves), and the
+ * browser's own `layout-shift` entries. The two pages are made to differ in the
  * only way that matters, whether the document scrolls: the viewport height is set between the
  * height of Invitations and the height of People, measured, not assumed.
  *
@@ -60,7 +60,7 @@ import {
 
 test.use({
   serviceWorkers: 'block',
-  viewport: { width: 1280, height: 800 },
+  viewport: { width: 1600, height: 800 },
   isMobile: false,
   hasTouch: false,
   deviceScaleFactor: 1,
@@ -69,8 +69,22 @@ test.use({
   launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] },
 });
 
-/** The widest viewport width of the desktop this spec stands in for. */
-const DESKTOP_WIDTH = 1280;
+/**
+ * Wide enough that the frame has free room on both sides and is centred in it (DESIGN.md section 6, "The frame").
+ * Under about 1470 px the frame fills the room beside the sidebar and starts at its left, so a lost scrollbar moves
+ * only the avatar and the column's reader would have nothing to see.
+ */
+const DESKTOP_WIDTH = 1600;
+
+/**
+ * How far a lost scrollbar moves the two ends of the frame, in bars. The header's avatar stands at the right end of
+ * the same frame as the column: a centred frame moves both by half the bar, and a frame that fills the room moves
+ * its right end by the whole bar and its left end not at all.
+ */
+const CONTROL_WINDOWS = [
+  { frame: 'centred', width: DESKTOP_WIDTH, avatarBars: 0.5, columnBars: 0.5 },
+  { frame: 'filled', width: 1280, avatarBars: 1, columnBars: 0 },
+] as const;
 
 /** A viewport short enough that both console pages overflow it, so their full heights can be read. */
 const MEASURING_HEIGHT = 300;
@@ -83,9 +97,9 @@ const LEAST_OVERFLOW_PX = 20;
 
 /** What the page showed at one moment, in CSS px. */
 interface PageReading {
-  /** The left edge of the console's centred column. */
+  /** The left edge of the console's column, which stands at the left of the centred frame. */
   columnLeft: number;
-  /** The left edge of the header's avatar button, anchored to the right edge of the page. */
+  /** The left edge of the header's avatar button, anchored to the right end of the frame. */
   avatarLeft: number;
   /** Whether the document is taller than the window, that is whether it scrolls. */
   isScrolling: boolean;
@@ -130,10 +144,10 @@ function tenth(value: number): number {
  */
 async function readPage(page: Page): Promise<PageReading> {
   const reading = await page.evaluate(() => {
-    // The shell's own page title is the first `h1` in `main`; the console's column is the one
-    // that holds an `h1` AND is capped at `max-w-3xl`.
+    // The shell's own page title is an `h1` outside every column; the console's column is the page
+    // column that holds an `h1` (`PageColumn` in `page-frame.tsx`).
     const column = [...document.querySelectorAll('main h1')]
-      .map((heading) => heading.closest('[class*="max-w-3xl"]'))
+      .map((heading) => heading.closest('[data-slot="page-column"]'))
       .find((candidate) => candidate !== null);
     const avatar = document.querySelector('header [data-slot="avatar-menu-trigger"]');
     if (column === null || column === undefined) throw new Error('the page has no console column');
@@ -195,16 +209,17 @@ async function switchToPeople(page: Page): Promise<void> {
  * one. A fixed height would be a guess about how many rows the stub draws and what a row costs.
  *
  * @param page - a fresh page.
+ * @param width - the window's width; both pages have another height at another width.
  * @returns nothing; the page is on People, signed in, at the chosen height.
  */
-async function openConsoleBetweenTheTwoHeights(page: Page): Promise<void> {
+async function openConsoleBetweenTheTwoHeights(page: Page, width: number = DESKTOP_WIDTH): Promise<void> {
   await installShiftObserver(page);
   await turnOffScrollAnchoring(page);
   await routeAdminConsole(page, adminConsoleStub());
   await completeOnboarding(page);
   await signInFixtureAccount(page);
 
-  await page.setViewportSize({ width: DESKTOP_WIDTH, height: MEASURING_HEIGHT });
+  await page.setViewportSize({ width, height: MEASURING_HEIGHT });
   await showPeople(page);
   const peopleHeight = await page.evaluate(() => document.documentElement.scrollHeight);
   await switchToInvitations(page);
@@ -216,7 +231,7 @@ async function openConsoleBetweenTheTwoHeights(page: Page): Promise<void> {
     `People (${peopleHeight} px) must be taller than Invitations (${invitationsHeight} px) plus ${ROOM_OVER_SHORT_PAGE_PX} px, or no height makes one scroll and not the other`,
   ).toBeGreaterThanOrEqual(LEAST_OVERFLOW_PX);
 
-  await page.setViewportSize({ width: DESKTOP_WIDTH, height });
+  await page.setViewportSize({ width, height });
   await showPeople(page);
 }
 
@@ -317,36 +332,38 @@ test('opening the header menu and the sign-out dialog moves nothing, on a page t
   }
 });
 
-test('CONTROL: with the gutter switched off in the live page, the same tab switch moves the column', async ({
-  page,
-}) => {
-  await openConsoleBetweenTheTwoHeights(page);
-  await page.addStyleTag({ content: 'html { scrollbar-gutter: auto !important; }' });
-  await settleFrames(page);
+for (const { frame, width, avatarBars, columnBars } of CONTROL_WINDOWS) {
+  test(`CONTROL: with the gutter switched off in the live page, the same tab switch moves a ${frame} frame (${width} px)`, async ({
+    page,
+  }) => {
+    await openConsoleBetweenTheTwoHeights(page, width);
+    await page.addStyleTag({ content: 'html { scrollbar-gutter: auto !important; }' });
+    await settleFrames(page);
 
-  const onPeople = await readPage(page);
-  const barWidth = await probeScrollbarWidth(page);
-  expect(onPeople.isScrolling).toBe(true);
-  const since = (await readShiftEntries(page)).length;
+    const onPeople = await readPage(page);
+    const barWidth = await probeScrollbarWidth(page);
+    expect(onPeople.isScrolling).toBe(true);
+    const since = (await readShiftEntries(page)).length;
 
-  await switchToInvitations(page);
-  await settleFrames(page);
-  const onInvitations = await readPage(page);
-  expect(onInvitations.isScrolling).toBe(false);
+    await switchToInvitations(page);
+    await settleFrames(page);
+    const onInvitations = await readPage(page);
+    expect(onInvitations.isScrolling).toBe(false);
 
-  expect(
-    Math.abs(onInvitations.avatarLeft - onPeople.avatarLeft),
-    'CONTROL: the avatar button moves by the whole bar when the bar goes',
-  ).toBeCloseTo(barWidth, 0);
-  expect(
-    Math.abs(onInvitations.columnLeft - onPeople.columnLeft),
-    'CONTROL: the centred column moves by half the bar',
-  ).toBeCloseTo(barWidth / 2, 0);
-  expect(
-    shiftScoreAfter(await readShiftEntries(page), since),
-    'CONTROL: the browser records the sideways move as a layout shift',
-  ).toBeGreaterThan(0);
-});
+    expect(
+      Math.abs(onInvitations.avatarLeft - onPeople.avatarLeft),
+      `CONTROL: the avatar button moves by ${avatarBars} of the bar when the bar goes`,
+    ).toBeCloseTo(barWidth * avatarBars, 0);
+    expect(
+      Math.abs(onInvitations.columnLeft - onPeople.columnLeft),
+      `CONTROL: the console column moves by ${columnBars} of the bar when the bar goes`,
+    ).toBeCloseTo(barWidth * columnBars, 0);
+    expect(
+      shiftScoreAfter(await readShiftEntries(page), since),
+      'CONTROL: the browser records the sideways move as a layout shift',
+    ).toBeGreaterThan(0);
+  });
+}
 
 test("CONTROL: with the scroll lock's right margin put back, the dialog moves the page", async ({ page }) => {
   await openConsoleBetweenTheTwoHeights(page);

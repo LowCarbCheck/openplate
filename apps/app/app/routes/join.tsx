@@ -63,6 +63,7 @@ import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountSwitchCard } from '#app/components/account-switch-card';
 import { AccountsNeedHttps } from '#app/components/accounts-need-https';
+import { DOOR_ACTION_CLASS, DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 import { Link } from '#app/components/link';
 import { CreateAccountPanel } from '#app/components/create-account-panel';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
@@ -88,7 +89,12 @@ import type { InstanceHealthConsent } from '#app/lib/sync/engine/protocol';
 import { withTimeout } from '#app/lib/with-timeout';
 import { captureIntendedPlan, readIntendedPlan, readIntendedTier } from '#app/lib/plans/intended-plan';
 import { hasPlansDoor } from '#app/lib/plans/plans-door';
-import { addressWithoutLanguage, applyLanguageLink, decideLanguageLink, languageParamOf } from '#app/i18n/language-link';
+import {
+  addressWithoutLanguage,
+  applyLanguageLink,
+  decideLanguageLink,
+  languageParamOf,
+} from '#app/i18n/language-link';
 import { browserLanguageLinkEffects } from '#app/hooks/use-language-from-link';
 
 export { RouteErrorBoundary as ErrorBoundary };
@@ -300,10 +306,10 @@ export default function Join() {
     // "reading" body and becomes the form when the lookup answers; a centred
     // card grew both ways and its top jumped up by half the growth, a layout
     // shift of 0.107 on a phone. Anchored at the top, only its bottom edge moves.
-    <main className="mx-auto flex min-h-dvh max-w-md items-start px-4 py-10 sm:py-16">
-      <Card className="w-full">
+    <DoorShell className="mx-auto flex min-h-dvh max-w-md items-start px-4 py-10 sm:py-16">
+      <Card className={DOOR_CARD_CLASS}>
         <CardHeader>
-          <CardTitle>{t('join.title')}</CardTitle>
+          <CardTitle className={DOOR_TITLE_CLASS}>{t('join.title')}</CardTitle>
           <CardDescription>{t('join.description')}</CardDescription>
           {/* WHAT THE ESCROW MEANS, before the password is chosen (2026-09-28). Every
               openplate-core server keeps a sealed copy of the recovery code so a
@@ -370,7 +376,7 @@ export default function Join() {
           </CardContent>
         )}
       </Card>
-    </main>
+    </DoorShell>
   );
 }
 
@@ -434,7 +440,13 @@ async function landAfterJoin({
  * sign-out forgets it. The reloaded page then finds the lock and, for an
  * invitation to another account, offers the account-switch step.
  */
-async function signOutAndContinue({ serverUrl, locksDevice }: { serverUrl: string; locksDevice: boolean }): Promise<void> {
+async function signOutAndContinue({
+  serverUrl,
+  locksDevice,
+}: {
+  serverUrl: string;
+  locksDevice: boolean;
+}): Promise<void> {
   const cached = await readSessionCache();
   const owner = cached === null ? null : { accountId: cached.accountId, email: cached.email };
   await runSignOut(
@@ -513,7 +525,7 @@ function LoadingCard() {
 function ForeignServerCard({ linkOrigin, appServerOrigin }: { linkOrigin: string; appServerOrigin: string }) {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6 text-center">
+    <CardContent className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('join.foreignServer.title')}</p>
       <p className="text-sm text-muted-foreground">
         {linkOrigin === '' && t('join.foreignServer.bodyUnknown')}
@@ -540,7 +552,7 @@ function BackToWelcomeLink() {
 function InvalidLinkCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6 text-center">
+    <CardContent className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('join.invalidLink.title')}</p>
       <p className="text-sm text-muted-foreground">{t('join.invalidLink.body')}</p>
       <BackToWelcomeLink />
@@ -561,13 +573,13 @@ function InvalidLinkCard() {
 function InviteInvalidCard({ onContinue }: { onContinue: () => void }) {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6 text-center">
+    <CardContent className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('join.inviteInvalid.title')}</p>
       {/* Generic by design — the service never tells us which of invalid /
           expired / revoked / already-used it was, and this page would not
           repeat it if it did. */}
       <p className="text-sm text-muted-foreground">{t('join.inviteInvalid.body')}</p>
-      <Button type="button" className="h-11 w-full" onClick={onContinue}>
+      <Button type="button" className={DOOR_ACTION_CLASS} onClick={onContinue}>
         {t('join.inviteInvalid.continue')}
       </Button>
       <BackToWelcomeLink />
@@ -585,7 +597,7 @@ function InviteInvalidCard({ onContinue }: { onContinue: () => void }) {
 function UnreachableCard() {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6 text-center">
+    <CardContent className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('join.unreachable.title')}</p>
       {/* THE SERVICE'S OWN WORDS ARE NOT SHOWN. A transport failure's message
           is a browser string, and "Failed to fetch" tells nobody anything. The
@@ -621,12 +633,12 @@ function SignedInElsewhereCard({
   const { t } = useTranslation();
   const [isSigningOut, setIsSigningOut] = useState(false);
   return (
-    <CardContent data-slot="join-signed-in-elsewhere" className="space-y-4 py-6 text-center">
+    <CardContent data-slot="join-signed-in-elsewhere" className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('join.signedInElsewhere.title')}</p>
       <p className="text-sm text-muted-foreground">{t('join.signedInElsewhere.body', { signedInAs, invitedEmail })}</p>
       <Button
         type="button"
-        className="h-11 w-full"
+        className={DOOR_ACTION_CLASS}
         disabled={isSigningOut}
         onClick={() => {
           setIsSigningOut(true);
@@ -652,10 +664,10 @@ function SignedInElsewhereCard({
 function AlreadyRegisteredCard({ email, onSignIn }: { email: string; onSignIn: () => void }) {
   const { t } = useTranslation();
   return (
-    <CardContent className="space-y-4 py-6 text-center">
+    <CardContent className="space-y-4 py-6 text-center lg:py-0 lg:text-left">
       <p className="text-sm font-medium">{t('join.alreadyRegistered.title')}</p>
       <p className="text-sm text-muted-foreground">{t('join.alreadyRegistered.body', { email })}</p>
-      <Button type="button" className="h-11 w-full" onClick={onSignIn}>
+      <Button type="button" className={DOOR_ACTION_CLASS} onClick={onSignIn}>
         {t('join.alreadyRegistered.signIn')}
       </Button>
     </CardContent>

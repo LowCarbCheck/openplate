@@ -51,6 +51,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/
 import { Input } from '#app/components/ui/input';
 import { NativeSelect } from '#app/components/ui/native-select';
 import { Label } from '#app/components/ui/label';
+import { ADMIN_HANDLE } from '#app/lib/admin/admin-handle';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import {
   DEFAULT_INVITE_ALLOWANCE,
@@ -71,6 +72,8 @@ import { offeredTrialScans } from '#app/lib/plans/signup-door';
 /** What the page is doing. `sent` carries the answer the result card needs and nothing else. */
 type InviteState =
   { kind: 'form' } | { kind: 'working' } | { kind: 'forbidden' } | { kind: 'sent'; email: string; delivery: Delivery };
+
+export const handle = ADMIN_HANDLE;
 
 export default function AdminInvite() {
   const { t } = useTranslation();
@@ -193,10 +196,10 @@ function AdminInviteForm({ trialScans, mail }: AdminInviteFormProps) {
         <CardDescription>{t(inviteBodyKey({ mail }))}</CardDescription>
       </CardHeader>
       <CardContent>
-        <form {...getFormProps(form)} className="space-y-4">
+        <form {...getFormProps(form)} className="space-y-4 md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-5 md:space-y-0">
           <div className="space-y-2">
             <Label htmlFor={fields.email.id}>{t('admin.invite.emailLabel')}</Label>
-            <Input {...getInputProps(fields.email, { type: 'email' })} autoComplete="off" className="h-11" />
+            <Input {...getInputProps(fields.email, { type: 'email' })} autoComplete="off" />
             {fields.email.errors !== undefined && (
               <p className="text-sm text-red-600 dark:text-red-400">{fields.email.errors}</p>
             )}
@@ -208,32 +211,30 @@ function AdminInviteForm({ trialScans, mail }: AdminInviteFormProps) {
               {...getInputProps(fields.displayName, { type: 'text' })}
               autoComplete="off"
               maxLength={MAX_DISPLAY_NAME_LENGTH}
-              className="h-11"
             />
             <p className="text-xs text-muted-foreground">{t('admin.invite.nameHint')}</p>
           </div>
 
           {trialScans !== null && (
-            <fieldset data-slot="invite-grant" className="space-y-2">
+            <fieldset data-slot="invite-grant" className="space-y-2 md:col-span-full">
               <legend className="text-sm font-medium">{t('admin.invite.grantLabel')}</legend>
-              {getCollectionProps(fields.grant, { type: 'radio', options: ['trial', 'standing'] }).map(({ key, ...props }) => (
-                <label key={key} htmlFor={props.id} className="flex min-h-11 items-center gap-2 text-sm">
-                  <input {...props} className="h-4 w-4 accent-primary" />
-                  {props.value === 'trial' ?
-                    t('admin.invite.grantTrial', { count: trialScans })
-                  : t('admin.invite.grantStanding')}
-                </label>
-              ))}
+              {getCollectionProps(fields.grant, { type: 'radio', options: ['trial', 'standing'] }).map(
+                ({ key, ...props }) => (
+                  <label key={key} htmlFor={props.id} className="flex min-h-11 items-center gap-2 text-sm md:min-h-8">
+                    <input {...props} className="h-4 w-4 accent-primary" />
+                    {props.value === 'trial' ?
+                      t('admin.invite.grantTrial', { count: trialScans })
+                    : t('admin.invite.grantStanding')}
+                  </label>
+                ),
+              )}
             </fieldset>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 md:col-span-full">
             <div className="space-y-2">
               <Label htmlFor={fields.role.id}>{t('admin.role.label')}</Label>
-              <NativeSelect
-                {...getSelectProps(fields.role)}
-                className="md:h-11"
-              >
+              <NativeSelect {...getSelectProps(fields.role)}>
                 <option value="member">{t('admin.role.standard')}</option>
                 <option value="admin">{t('admin.role.admin')}</option>
               </NativeSelect>
@@ -244,8 +245,10 @@ function AdminInviteForm({ trialScans, mail }: AdminInviteFormProps) {
             {!isTrialPicked && (
               <div className="space-y-2">
                 <Label htmlFor={fields.dailyAiLimit.id}>{t('admin.invite.allowanceLabel')}</Label>
-                <Input {...getInputProps(fields.dailyAiLimit, { type: 'number' })} min={0} step={1} className="h-11" />
-                <p className="text-xs text-muted-foreground"><Figures text={t('admin.invite.allowanceHint')} /></p>
+                <Input {...getInputProps(fields.dailyAiLimit, { type: 'number' })} min={0} step={1} />
+                <p className="text-xs text-muted-foreground">
+                  <Figures text={t('admin.invite.allowanceHint')} />
+                </p>
               </div>
             )}
           </div>
@@ -257,7 +260,7 @@ function AdminInviteForm({ trialScans, mail }: AdminInviteFormProps) {
               min={1}
               max={MAX_INVITE_EXPIRY_DAYS}
               step={1}
-              className="h-11 sm:max-w-[10rem]"
+              className="sm:max-w-[10rem]"
             />
             <p className="text-xs text-muted-foreground"><Figures text={t('admin.invite.expiryHint')} /></p>
             {fields.expiresInDays.errors !== undefined && (
@@ -265,14 +268,14 @@ function AdminInviteForm({ trialScans, mail }: AdminInviteFormProps) {
             )}
           </div>
 
-          {failure !== null && <p className="text-sm text-red-600 dark:text-red-400">{failure}</p>}
+          {failure !== null && <p className="text-sm text-red-600 md:col-span-full dark:text-red-400">{failure}</p>}
 
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <Button type="submit" className="h-11" disabled={state.kind === 'working'}>
+          <div className="flex flex-col gap-2 sm:flex-row md:col-span-full">
+            <Button type="submit" disabled={state.kind === 'working'}>
               {state.kind === 'working' && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
               {state.kind === 'working' ? t('admin.invite.sending') : t('admin.invite.submit')}
             </Button>
-            <Button type="button" variant="ghost" className="h-11" onClick={() => void navigate('/admin')}>
+            <Button type="button" variant="ghost" onClick={() => void navigate('/admin')}>
               {t('admin.invite.back')}
             </Button>
           </div>

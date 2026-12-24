@@ -55,9 +55,12 @@ const EMPTY_LINE = ' ';
  * sees those. One tier keeps the one-plan column, so a lone card is not stretched.
  */
 function gridClass(soldCount: number): string {
-  if (soldCount >= 3) return 'grid grid-cols-1 gap-4 @3xl:grid-cols-3';
+  // Three stand side by side as soon as the page is a reading column wide, because comparing them is the point.
+  // Under 768px of it the cards give up some padding and a step of the price for that.
+  if (soldCount >= 3)
+    return 'grid grid-cols-1 gap-4 @2xl:grid-cols-3 @2xl:@max-3xl:gap-3 @2xl:@max-3xl:[--card-pad:1rem]';
   if (soldCount === 2) return 'grid grid-cols-1 gap-4 @2xl:grid-cols-2';
-  return 'mx-auto grid max-w-2xl grid-cols-1 gap-4';
+  return 'mx-auto grid max-w-2xl grid-cols-1 gap-4 md:mx-0';
 }
 
 export interface TierListProps {
@@ -88,22 +91,22 @@ function cardClass({
   return cn(
     'flex h-full flex-col gap-3 bg-card transition-colors',
     // THE SAME BOX EITHER WAY: one pixel of border less is one pixel of padding more.
-    isRecommended ? 'border-2 p-5 shadow-md shadow-primary/20' : 'border p-[21px] shadow-sm',
+    // The wider border takes its pixel off the padding, so the words of all cards line up.
+    isRecommended ?
+      'border-2 p-5 shadow-md shadow-primary/20 md:p-[calc(var(--card-pad)-1px)]'
+    : 'border p-[21px] md:p-(--card-pad)',
     isClickable &&
       'cursor-pointer has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring',
-    isPicked && 'border-primary bg-primary/5',
+    isPicked && 'border-foreground bg-muted/50',
     !isPicked && isRecommended && 'border-primary',
     !isPicked && !isRecommended && 'border-border',
-    isClickable && !isPicked && !isRecommended && 'hover:border-primary/40',
+    isClickable && !isPicked && !isRecommended && 'hover:border-foreground/40',
   );
 }
 
-/** A chosen card's press: tinted, not filled, so the order button below is the next thing to press. */
-const CHOSEN_PRESS_CLASS = 'border-primary bg-transparent text-primary hover:bg-primary/10 dark:bg-transparent dark:border-primary';
-
-/** The press inside a card: filled on the recommended card, secondary on the rest, tinted once chosen. */
+/** The press inside a card: filled on the recommended card, secondary on the rest, ink once chosen. */
 function pressVariant({ isPicked, isRecommended }: { isPicked: boolean; isRecommended: boolean }) {
-  if (isPicked) return 'outline' as const;
+  if (isPicked) return 'picked' as const;
   return isRecommended ? ('default' as const) : ('secondary' as const);
 }
 
@@ -129,7 +132,10 @@ function ScanFigure({ row, isAccented }: { row: TierRowView; isAccented: boolean
         : <>
             <span
               data-slot="tier-figure"
-              className={cn('block text-5xl font-semibold leading-none font-mono tabular-nums', isAccented && 'text-primary')}
+              className={cn(
+                'block text-5xl font-semibold leading-none font-mono tabular-nums md:text-[2.5rem]',
+                isAccented && 'text-primary',
+              )}
             >
               {row.aiLimit}
             </span>
@@ -171,7 +177,7 @@ function PriceLine({ plan, isLead }: { plan: OfferPlan; isLead: boolean }) {
     <span
       data-slot="tier-price"
       data-plan-key={plan.key}
-      className={cn('block font-mono tabular-nums', isLead ? 'text-2xl font-semibold' : 'text-sm')}
+      className={cn('block tabular-nums', isLead ? 'text-2xl font-semibold @2xl:@max-3xl:text-xl' : 'text-sm')}
     >
       {t(plan.interval === 'year' ? 'plan.tiers.pricePerYear' : 'plan.tiers.pricePerMonth', {
         price: formatCents({ cents: plan.grossCents, currency: plan.currency, locale }),
@@ -181,13 +187,13 @@ function PriceLine({ plan, isLead }: { plan: OfferPlan; isLead: boolean }) {
 }
 
 /** The card above its press: the same lines for every sold tier. */
-function CardBody({ row, nameId, isPicked }: { row: TierRowView; nameId: string; isPicked: boolean }) {
+function CardBody({ row, nameId }: { row: TierRowView; nameId: string }) {
   const { t } = useTranslation();
   const [leadPlan, ...otherPlans] = row.prices;
   return (
     <>
       <span className="flex min-h-7 flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <span id={nameId} data-slot="tier-name" className="text-lg font-semibold">
+        <span id={nameId} data-slot="tier-name" className="font-title text-lg font-semibold tracking-tight">
           {row.name}
         </span>
         {row.isRecommended && (
@@ -199,9 +205,9 @@ function CardBody({ row, nameId, isPicked }: { row: TierRowView; nameId: string;
           {row.isCurrent ? t('plan.tiers.current') : EMPTY_LINE}
         </span>
       </span>
-      {/* THE TEAL FIGURE IS WHERE THE EYE SHOULD LAND: the recommended card, or the
-          one the person chose. Three teal figures would highlight nothing. */}
-      <ScanFigure row={row} isAccented={row.isRecommended || isPicked} />
+      {/* THE TEAL FIGURE IS WHERE THE EYE SHOULD LAND: the recommended card only.
+          Three teal figures would highlight nothing. */}
+      <ScanFigure row={row} isAccented={row.isRecommended} />
       <span data-slot="tier-description" className="block text-sm text-muted-foreground">
         {row.description}
       </span>
@@ -266,7 +272,9 @@ export function TierList({ rows, pickedTierId, canPick, onPick, onReveal }: Tier
 
   return (
     <fieldset data-slot="plan-tiers" className="@container space-y-3">
-      <legend className="text-base font-semibold">{t('plan.tiers.legend')}</legend>
+      <legend className="text-base font-semibold md:font-title md:text-lg md:leading-tight md:tracking-tight">
+        {t('plan.tiers.legend')}
+      </legend>
       <div className="space-y-4 pt-2">
         {freeRows.map((row) => (
           <FreeStrip key={row.id} row={row} />
@@ -287,7 +295,7 @@ export function TierList({ rows, pickedTierId, canPick, onPick, onReveal }: Tier
             if (!isPickable) {
               return (
                 <div key={row.id} {...rowProps} className={cardClass({ ...look, isClickable: false })}>
-                  <CardBody row={row} nameId={nameId} isPicked={isPicked} />
+                  <CardBody row={row} nameId={nameId} />
                 </div>
               );
             }
@@ -295,13 +303,13 @@ export function TierList({ rows, pickedTierId, canPick, onPick, onReveal }: Tier
             if (row.effect !== null) {
               return (
                 <div key={row.id} {...rowProps} className={cardClass({ ...look, isClickable: false })}>
-                  <CardBody row={row} nameId={nameId} isPicked={isPicked} />
+                  <CardBody row={row} nameId={nameId} />
                   <Button
                     type="button"
                     data-slot="tier-switch"
                     aria-pressed={isPicked}
                     variant={pressVariant(look)}
-                    className={cn('h-11 w-full whitespace-normal md:h-11', isPicked && CHOSEN_PRESS_CLASS)}
+                    className="w-full whitespace-normal"
                     onClick={() => {
                       onPick(row.id);
                       onReveal?.();
@@ -333,13 +341,13 @@ export function TierList({ rows, pickedTierId, canPick, onPick, onReveal }: Tier
                   aria-labelledby={nameId}
                   className="sr-only"
                 />
-                <CardBody row={row} nameId={nameId} isPicked={isPicked} />
+                <CardBody row={row} nameId={nameId} />
                 <span
                   data-slot="tier-cta"
                   aria-hidden="true"
                   className={buttonVariants({
                     variant: pressVariant(look),
-                    className: cn('h-11 w-full whitespace-normal md:h-11', isPicked && CHOSEN_PRESS_CLASS),
+                    className: 'w-full whitespace-normal',
                   })}
                 >
                   {isPicked && <BrandIcon name="check" className="size-4" />}

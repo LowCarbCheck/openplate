@@ -144,7 +144,9 @@ describe('/add/photo runs the text task on what it was handed', () => {
     assert.match(SCAN_ROUTE, /\{isTextIntake && \(\s*\n\s*<figure/);
     assert.match(SCAN_ROUTE, /<blockquote className="[^"]*">\{typedText\}<\/blockquote>/);
     // And the photo preview is suppressed, rather than both being rendered.
-    assert.match(SCAN_ROUTE, /\{!isTextIntake && file && previewUrl && \(/);
+    // The picture, the empty box and the buttons under them are one drop zone, so the zone is what a sentence hides.
+    assert.match(SCAN_ROUTE, /\{!isTextIntake && \(\s*\n\s*<div\s*\n\s*data-slot="photo-drop"/);
+    assert.match(SCAN_ROUTE, /\{file && previewUrl && \(/);
   });
 
   it('files the confirmed batch under the way in that produced it', () => {

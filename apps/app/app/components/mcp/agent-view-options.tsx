@@ -35,8 +35,8 @@ export function AgentViewOptions({
   const { t } = useTranslation();
   const titleId = useId();
   return (
-    <fieldset aria-labelledby={titleId} data-slot="mcp-agent-view-options" className="min-w-0 space-y-2">
-      <p id={titleId} className="text-sm font-medium text-foreground">
+    <fieldset aria-labelledby={titleId} data-slot="mcp-agent-view-options" className="min-w-0 space-y-2 md:space-y-0">
+      <p id={titleId} className="text-sm font-medium text-foreground md:pb-2">
         {t('mcpSettings.agentView.optionsTitle')}
       </p>
       <OptionRow
@@ -65,10 +65,11 @@ export function AgentViewOptions({
         </>
       )}
       {households.length > 1 && (
-        <div className="space-y-1.5 pt-1">
+        <div className="space-y-1.5 pt-1 md:border-t md:py-4">
           <Label htmlFor="mcp-agent-view-household">{t('mcpSettings.agentView.householdField')}</Label>
           <NativeSelect
             id="mcp-agent-view-household"
+            className="md:max-w-80"
             aria-describedby="mcp-agent-view-household-hint"
             value={String(choice.householdId ?? '')}
             disabled={!takesFromHousehold(choice)}
@@ -110,7 +111,7 @@ function OptionRow({
   onToggle: (isOn: boolean) => void;
 }): ReactElement {
   return (
-    <div className="flex items-center justify-between gap-4 border border-border bg-background px-3.5 py-3">
+    <div className="flex items-center justify-between gap-4 border border-border bg-background px-3.5 py-3 md:border-x-0 md:border-b-0 md:bg-transparent md:px-0">
       <div className="min-w-0 space-y-0.5">
         <Label htmlFor={id} className="text-sm font-medium">
           {label}

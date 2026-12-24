@@ -253,9 +253,10 @@ test('a YAZIO export previews, imports into the right day and meal, and imports 
   await expect(section).toBeVisible();
   const backupTop = await documentTop(page, '#import-backup');
   const sectionTop = await documentTop(page, SECTION);
-  // CONTROL: the card below the section. It must move, or the measurement
-  // below could not see a move at all.
-  const belowSelector = '#your-data + *';
+  // CONTROL: the column below the section, the page's second one, which a phone
+  // draws under the first. It must move, or the measurement below could not see
+  // a move at all.
+  const belowSelector = 'main [data-slot="page-split-aside"]';
   const belowTop = await documentTop(page, belowSelector);
 
   await input.setInputFiles([PRODUCTS_FILE, DAYS_FILE]);

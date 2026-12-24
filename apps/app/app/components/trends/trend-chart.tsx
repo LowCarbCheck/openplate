@@ -54,8 +54,8 @@ type Translate = (key: string, params?: Readonly<Record<string, string | number 
  * grid uses the same figure, so two charts on one screen do not feel different.
  */
 const TOOLTIP_DELAY_MS = 80;
-/** The plot's height: 176 px, and 240 px once the page has room for two columns, where a 1000 px wide plot at 176 px reads as a strip. */
-const PLOT_HEIGHT_CLASS = 'h-44 @3xl:h-60';
+/** The plot's height: 176 px, and 288 px once the page has room for two columns, where a 1000 px wide plot at 176 px reads as a strip. */
+const PLOT_HEIGHT_CLASS = 'h-44 @3xl:h-72';
 /** Width of the y-axis label gutter: four digits ("2400") at the 12 px body size, and no more. */
 const AXIS_GUTTER_CLASS = 'w-9';
 /** Above this many bars the day axis prints every second label, so two-digit days never crowd. */
@@ -458,7 +458,7 @@ function GoalTag({ goalFraction, label }: { goalFraction: number; label: string 
 
   return (
     <span
-      className="pointer-events-none absolute right-0 -translate-y-full whitespace-nowrap bg-muted px-1 py-px text-xs font-medium font-mono tabular-nums text-muted-foreground"
+      className="pointer-events-none absolute right-0 -translate-y-full whitespace-nowrap bg-muted px-1 py-px text-xs font-medium tabular-nums text-muted-foreground"
       style={{ top: `${(1 - goalFraction) * 100}%` }}
     >
       <span className="sr-only">{t('trends.chart.goalTagPrefix')}</span>

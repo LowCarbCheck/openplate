@@ -181,7 +181,7 @@ describe('activeNavigationHref', () => {
   it('gives a page without a row to the page it is reached from', () => {
     assert.equal(activeNavigationHref('/check-in'), '/dashboard');
     assert.equal(activeNavigationHref('/label-check'), '/dashboard');
-    assert.equal(activeNavigationHref('/experiments'), '/dashboard');
+    assert.equal(activeNavigationHref('/experiments'), '/trends');
     assert.equal(activeNavigationHref('/household'), '/settings');
     assert.equal(activeNavigationHref('/shared/42'), '/settings');
     assert.equal(activeNavigationHref('/awards'), '/trends');

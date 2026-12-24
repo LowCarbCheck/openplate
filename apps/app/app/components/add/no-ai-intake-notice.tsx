@@ -107,15 +107,18 @@ export function NoAiIntakeNotice({ door, byokMessage, byokLinkLabel, byokHref }:
   // price above it once the offer is read. The card holds its height before
   // the price arrives, so the price fills a box already drawn.
   if (door.kind === 'plans') {
+    // The card's button fills the card, so from `md` the card is no wider than a side column.
     return (
-      <PlanOfferCompact
-        placement="ai-limit"
-        lead={
-          door.endedAt === null ?
-            t('aiIntake.plansNotSwitchedOn')
-          : t('aiIntake.plansEnded', { date: formatNumericDate(door.endedAt, i18n.language) })
-        }
-      />
+      <div className="md:max-w-85">
+        <PlanOfferCompact
+          placement="ai-limit"
+          lead={
+            door.endedAt === null ?
+              t('aiIntake.plansNotSwitchedOn')
+            : t('aiIntake.plansEnded', { date: formatNumericDate(door.endedAt, i18n.language) })
+          }
+        />
+      </div>
     );
   }
 

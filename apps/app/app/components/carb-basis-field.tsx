@@ -18,17 +18,11 @@
  * meant a US label and took the fibre out of an EU pack's carbs a second time.
  */
 import type { CarbBasis } from '#app/lib/net-carbs';
-import { CHOICE_PICKED_CLASS } from '#app/lib/choice-class';
+import { choiceChipClass } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
 
 /** "Automatic" submits as this value; `parseCarbBasis` treats it (and any other unrecognised text) as unstated. */
 export const CARB_BASIS_AUTOMATIC_VALUE = '';
-
-/** Border/fill for a chip by selection state — the same convention `onboarding.tsx`'s `chipClass` uses. */
-function chipClass(isSelected: boolean): string {
-  if (isSelected) return CHOICE_PICKED_CLASS;
-  return 'border-border hover:border-primary/40';
-}
 
 /**
  * @param options.name - the form field name the radios submit under.
@@ -80,8 +74,8 @@ export function CarbBasisField({
               // pattern. Without it, a keyboard user tabbing through these
               // three options gets no visible indicator of which one is
               // focused (M123/13 second-review finding 3).
-              'flex min-h-11 cursor-pointer items-center border px-4 py-2 text-sm transition-colors focus-within:ring-2 focus-within:ring-primary',
-              chipClass(selected === option.value),
+              choiceChipClass(selected === option.value),
+              'cursor-pointer focus-within:ring-2 focus-within:ring-primary max-md:text-sm max-md:font-normal',
             )}
           >
             <input

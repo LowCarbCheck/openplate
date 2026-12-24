@@ -19,20 +19,23 @@
  *   part before the `@`.
  * - Signed in with no name, and signed out, the button says "This device"
  *   exactly as it did, with the same accessible name.
- * - A 60-character name ends in an ellipsis inside the name's fixed box, the
+ * - The box is as wide as its words, so no hole stands beside the fast chip.
+ *   A 60-character name ends in an ellipsis at the box's most, 160 px, the
  *   header does not overflow at 640 px (the narrowest width that shows the
  *   words) or at 320 px (where only the circle shows), and the menu label
- *   cuts it too.
+ *   cuts it too. At 768 px, beside the open sidebar, the circle stands alone
+ *   and the page title has the room.
  * - The name arrives after the header is drawn, when the reload's session
- *   resume reads the account. Until then the box is empty, never "This
- *   device" to a person who is signed in. When it arrives nothing moves: the
- *   circle, the name's box and a witness planted where the fast chip sits
- *   keep their rects, and the `layout-shift` total is 0.
+ *   resume reads the account. Until then the box is empty and as wide as a
+ *   name may get, never "This device" to a person who is signed in. When it
+ *   arrives nothing on screen moves: the circle keeps its rect, the page
+ *   title its place, the box its right edge, and the `layout-shift` total is
+ *   0.
  *
- * THE CONTROLS. Each reading is shown able to fail: a name box sized by its
- * words (the fixed width taken away) moves the box and the witness and
- * records a shift when the name arrives, and the same box set free at 320 px
- * pushes the header past its edge. RED ON THE OLD BUTTON: against the button
+ * THE CONTROLS. Each reading is shown able to fail: a box in the fast chip's
+ * place, which the chip itself keeps empty until the name is there
+ * (`fast-chip.tsx`), moves and records a shift when the name arrives, and the
+ * name's box set free at 320 px pushes the header past its edge. RED ON THE OLD BUTTON: against the button
  * that always said "This device", every signed-in name check, the ellipsis
  * check and the arrival check fail.
  *
@@ -80,19 +83,17 @@ const NAME = 'Ada Lovelace';
 /** Sixty characters, far past the name box's 160 px of 14 px Inter. */
 const LONG_NAME = 'Maximiliane Konstantina Alexandropoulos-Weatherby Schoenberg';
 
-/** The name box's fixed width, `w-40`. */
+/** The most a name may take, and what its empty box holds until it is there: `max-w-40` and `w-40`. */
 const NAME_BOX_PX = 160;
 
-/** The narrowest width that shows the words (`sm`), and the narrowest phone a person owns. */
+/** The narrowest width that shows the words (`sm`), a tablet beside the open sidebar, and the narrowest phone a person owns. */
 const SM_WIDTH = 640;
+const TABLET_WIDTH = 768;
 const NARROW_PHONE = { width: 320, height: 800 } as const;
 
-/** Frees the name box from its fixed width, the way a box sized by its words would be. */
-const FREE_WIDTH_STYLE = '[data-slot="avatar-menu-name"] { width: auto !important; }';
-
-/** Shows the name box at every width, freed of its fixed width and its cut. */
+/** Shows the name box at every width, freed of its most and its cut. */
 const FREE_AT_ANY_WIDTH_STYLE =
-  '[data-slot="avatar-menu-name"] { display: block !important; width: auto !important; overflow: visible !important; }';
+  '[data-slot="avatar-menu-name"] { display: block !important; max-width: none !important; overflow: visible !important; }';
 
 let server: ManagedAppServer;
 
@@ -241,9 +242,16 @@ test('control: signed out, the button still says This device', async ({ page }) 
   await expect(trigger).toBeVisible();
   const words = trigger.getByText(EN.chrome.thisDevice, { exact: true });
   await expect(words).toBeVisible();
-  // "This device" fits its box whole: the fixed width cuts only a name.
+  // "This device" fits its box whole, and the box ends where the words do: a
+  // box of 160 px left a hole of 85 px beside the fast chip.
   const fit = await readOverflow(words);
   expect(fit.scrollWidth, JSON.stringify(fit)).toBeLessThanOrEqual(fit.clientWidth);
+  const wordsWidth = await words.evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return range.getBoundingClientRect().width;
+  });
+  expect(Math.abs((await readBox(words)).width - wordsWidth)).toBeLessThanOrEqual(1);
 });
 
 test('a 60-character name ends in an ellipsis, and the header never overflows', async ({ page }) => {
@@ -259,8 +267,8 @@ test('a 60-character name ends in an ellipsis, and the header never overflows', 
   await expect(trigger).toContainText(LONG_NAME, { timeout: 10_000 });
   await expect(words).toHaveText(LONG_NAME);
 
-  // CUT, AND INSIDE ITS BOX: the name runs past the box, the box keeps its
-  // width, and the browser draws the cut as an ellipsis on one line.
+  // CUT, AND INSIDE ITS BOX: the name runs past the box, the box stops at
+  // its most, and the browser draws the cut as an ellipsis on one line.
   const cut = await readOverflow(words);
   expect(cut.scrollWidth, JSON.stringify(cut)).toBeGreaterThan(cut.clientWidth);
   expect((await readBox(words)).width).toBe(NAME_BOX_PX);
@@ -283,6 +291,11 @@ test('a 60-character name ends in an ellipsis, and the header never overflows', 
   await expect(words).toBeVisible();
   const atSm = await readOverflow(header);
   expect(atSm.scrollWidth, JSON.stringify(atSm)).toBeLessThanOrEqual(atSm.clientWidth);
+
+  // A TABLET BESIDE THE SIDEBAR: the circle alone, so the title keeps the room.
+  await page.setViewportSize({ width: TABLET_WIDTH, height: 800 });
+  await expect(words).toBeHidden();
+  await expect(trigger.locator('[data-slot="avatar-menu-circle"]')).toBeVisible();
 
   // 320 PX: the circle alone, inside the header and inside the page.
   await page.setViewportSize(NARROW_PHONE);
@@ -324,7 +337,6 @@ async function drawTheHeaderBeforeTheName(page: Page, stub: ManagedCoreStub): Pr
   await expect(trigger).not.toContainText(EN.chrome.thisDevice);
   await expect(words).toBeVisible();
   await expect(words).toHaveText('');
-  await plantWitness(trigger);
   return { trigger, words, release };
 }
 
@@ -337,17 +349,15 @@ interface ArrivalBaseline {
 }
 
 /**
- * Plants a small box at the start of the button, where the fast chip sits
- * when a fast is running: the thing a box sized by its words would push.
- * Nothing in this header is left of the name otherwise, so without a witness
- * a moving box would have nothing to move.
+ * Plants a small box in the fast chip's place, before the group that holds
+ * the avatar button: what a chip that did not wait for the name would be.
  */
 async function plantWitness(trigger: Locator): Promise<void> {
   await trigger.evaluate((button) => {
     const witness = document.createElement('span');
     witness.dataset.e2eWitness = '';
     witness.style.cssText = 'display:inline-block;flex:none;width:12px;height:12px;background:currentColor';
-    button.prepend(witness);
+    button.parentElement?.before(witness);
   });
 }
 
@@ -371,12 +381,14 @@ test('the name arrives after the header is drawn, and nothing moves', async ({ p
   test.setTimeout(TEST_BUDGET_MS);
   const { trigger, words, release } = await drawTheHeaderBeforeTheName(page, accountStub(NAME));
   const circle = trigger.locator('[data-slot="avatar-menu-circle"]');
-  const witness = trigger.locator('[data-e2e-witness]');
+  const title = page.locator('header h1');
   await settleForBaseline(page);
   const since = (await readShiftEntries(page)).length;
   const circleBefore = await readBox(circle);
   const wordsBefore = await readBox(words);
-  const witnessBefore = await readBox(witness);
+  const titleBefore = await readBox(title);
+  // THE MOST A NAME MAY TAKE is held for it, so the title can only gain room.
+  expect(wordsBefore.width).toBe(NAME_BOX_PX);
 
   release();
   await expect(words).toHaveText(NAME, { timeout: 10_000 });
@@ -384,27 +396,31 @@ test('the name arrives after the header is drawn, and nothing moves', async ({ p
   await settleFrames(page);
 
   expect(await readBox(circle)).toEqual(circleBefore);
-  expect(await readBox(words)).toEqual(wordsBefore);
-  expect(await readBox(witness)).toEqual(witnessBefore);
+  const wordsAfter = await readBox(words);
+  expect(tenth(wordsAfter.left + wordsAfter.width)).toBe(tenth(wordsBefore.left + wordsBefore.width));
+  expect(wordsAfter.width).toBeLessThan(NAME_BOX_PX);
+  const titleAfter = await readBox(title);
+  expect({ left: titleAfter.left, top: titleAfter.top }).toEqual({ left: titleBefore.left, top: titleBefore.top });
+  expect(titleAfter.width).toBeGreaterThanOrEqual(titleBefore.width);
   const entries = await readShiftEntries(page);
   expect(shiftScoreAfter(entries, since), describeShifts(entries, since)).toBe(0);
 });
 
-test('control: a name box sized by its words moves what is beside it when the name arrives', async ({ page }) => {
+test('control: a box in the place of the fast chip moves when the name arrives, so the chip has to wait', async ({
+  page,
+}) => {
   test.setTimeout(TEST_BUDGET_MS);
   const { trigger, words, release } = await drawTheHeaderBeforeTheName(page, accountStub(NAME));
-  const witness = trigger.locator('[data-e2e-witness]');
-  await addStyle(page, FREE_WIDTH_STYLE);
+  await plantWitness(trigger);
+  const witness = page.locator('header [data-e2e-witness]');
   await settleForBaseline(page);
   const since = (await readShiftEntries(page)).length;
-  const wordsBefore = await readBox(words);
   const witnessBefore = await readBox(witness);
 
   release();
   await expect(words).toHaveText(NAME, { timeout: 10_000 });
   await settleFrames(page);
 
-  expect((await readBox(words)).left).not.toBe(wordsBefore.left);
   expect((await readBox(witness)).left).not.toBe(witnessBefore.left);
   expect(shiftScoreAfter(await readShiftEntries(page), since)).toBeGreaterThan(0);
 });

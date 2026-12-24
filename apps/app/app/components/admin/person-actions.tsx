@@ -87,13 +87,12 @@ export function PersonEditor({ person, isBusy, onCancel, onSave }: PersonEditorP
   }
 
   return (
-    <div className="space-y-3 bg-muted/30 p-3">
+    <div className="space-y-3 bg-muted/30 p-3 md:space-y-4 md:bg-muted/50 md:p-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <Label htmlFor={`role-${person.id}`}>{t('admin.role.label')}</Label>
           <NativeSelect
             id={`role-${person.id}`}
-            className="md:h-11"
             value={role}
             onChange={(event) => setRole(event.target.value === 'admin' ? 'admin' : 'member')}
           >
@@ -110,7 +109,6 @@ export function PersonEditor({ person, isBusy, onCancel, onSave }: PersonEditorP
             type="number"
             min={0}
             step={1}
-            className="h-11"
             value={limit}
             onChange={(event) => setLimit(event.target.value)}
           />
@@ -127,7 +125,6 @@ export function PersonEditor({ person, isBusy, onCancel, onSave }: PersonEditorP
             min={0}
             max={MAX_DAILY_AI_LIMIT}
             step={1}
-            className="h-11"
             value={freeLimit}
             onChange={(event) => setFreeLimit(event.target.value)}
           />
@@ -142,7 +139,6 @@ export function PersonEditor({ person, isBusy, onCancel, onSave }: PersonEditorP
               min={0}
               max={MAX_TRIAL_SCANS}
               step={1}
-              className="h-11"
               value={scans}
               onChange={(event) => setScans(event.target.value)}
             />
@@ -156,7 +152,6 @@ export function PersonEditor({ person, isBusy, onCancel, onSave }: PersonEditorP
             type="text"
             autoComplete="off"
             maxLength={MAX_ACCOUNT_LABEL_LENGTH}
-            className="h-11"
             value={label}
             onChange={(event) => setLabel(event.target.value)}
           />
@@ -261,7 +256,7 @@ export function DeletePersonButton({ email, isBusy, onConfirm }: DeletePersonBut
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button type="button" size="sm" variant="destructive" disabled={isBusy}>
+        <Button type="button" size="sm" variant="destructive-outline" className="md:ml-auto" disabled={isBusy}>
           {t('admin.delete.cta')}
         </Button>
       </AlertDialogTrigger>
@@ -276,7 +271,6 @@ export function DeletePersonButton({ email, isBusy, onConfirm }: DeletePersonBut
             id={`confirm-${email}`}
             type="email"
             autoComplete="off"
-            className="h-11"
             value={typed}
             onChange={(event) => setTyped(event.target.value)}
           />

@@ -39,7 +39,9 @@ import { Link } from '#app/components/link';
 import { AdherenceGrid } from '#app/components/trends/adherence-grid';
 import { AdherenceLegend } from '#app/components/trends/adherence-legend';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { describeStreak } from '#app/lib/streak-message';
+import { cn } from '#app/lib/utils';
 import type { AdherenceGoals, AdherenceGrid as AdherenceGridModel } from '#app/models/adherence-grid';
 
 /**
@@ -48,15 +50,18 @@ import type { AdherenceGoals, AdherenceGrid as AdherenceGridModel } from '#app/m
  * @param grid - the resolved grid model, built by the route's client loader.
  * @param goals - the daily goals the grid graded each day against.
  * @param streak - the current activity streak, or null when these surfaces are hidden.
+ * @param className - its place on the page, passed to the link around the card.
  */
 export function StreakGridCard({
   grid,
   goals,
   streak,
+  className,
 }: {
   grid: AdherenceGridModel;
   goals: AdherenceGoals;
   streak: number | null;
+  className?: string;
 }): ReactElement {
   const { t } = useTranslation();
   const isActivityMode = grid.mode === 'activity';
@@ -64,11 +69,10 @@ export function StreakGridCard({
   return (
     <Link
       to="/trends?tab=goals"
-      // The ring is drawn on this wrapper, around the card inside it. Both
-      // draw a square corner (DESIGN.md section 5).
-      className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      // The mark of focus is drawn on this wrapper, around the card inside it.
+      className={cn('block', FOCUS_RING_CLASS, className)}
     >
-      <Card className="transition-colors hover:border-primary/40">
+      <Card className="h-full transition-colors hover:border-primary/40">
         <CardHeader>
           {streak === null ?
             <>

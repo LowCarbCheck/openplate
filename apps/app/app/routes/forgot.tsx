@@ -41,9 +41,11 @@ import { BrandIcon } from '#app/components/brand-icons';
 
 import { AccountsNeedHttps } from '#app/components/accounts-need-https';
 import { CredentialSubmitButton } from '#app/components/credential-submit-button';
+import { DOOR_ACTION_CLASS, DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 import { FieldError } from '#app/components/field-error';
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
+import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
@@ -72,19 +74,24 @@ export default function Forgot() {
   const canRunAccounts = useCanRunAccounts();
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 text-foreground">
-      <Card className="w-full max-w-md">
+    <DoorShell className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 text-foreground">
+      <Card className={cn(DOOR_CARD_CLASS, 'max-w-md')}>
         <CardHeader>
-          <CardTitle>{t('forgot.title')}</CardTitle>
-          <CardDescription>{t('forgot.body')}</CardDescription>
+          <CardTitle className={DOOR_TITLE_CLASS}>{t('forgot.title')}</CardTitle>
+          <CardDescription>{t(serverUrl === null ? 'signIn.unavailable' : 'forgot.body')}</CardDescription>
         </CardHeader>
         <CardContent>
-          {serverUrl === null && <p className="text-sm text-muted-foreground">{t('signIn.unavailable')}</p>}
+          {/* NO ACCOUNTS HERE, so no link is promised: the same card as `/sign-in` in this state, with the way back. */}
+          {serverUrl === null && (
+            <Button asChild variant="outline" className="h-11 md:h-10 md:px-6">
+              <Link to="/welcome">{t('chrome.back')}</Link>
+            </Button>
+          )}
           {serverUrl !== null && !canRunAccounts && <AccountsNeedHttps />}
           {serverUrl !== null && canRunAccounts && <ForgotForm serverUrl={serverUrl} />}
         </CardContent>
       </Card>
-    </main>
+    </DoorShell>
   );
 }
 
@@ -162,7 +169,6 @@ function ForgotForm({ serverUrl }: { serverUrl: string }) {
               autoComplete="username"
               spellCheck={false}
               autoCapitalize="none"
-              className="h-11"
             />
             {/* One reserved line, so a message that appears while typing
                 moves nothing under it. */}
@@ -172,7 +178,7 @@ function ForgotForm({ serverUrl }: { serverUrl: string }) {
           </div>
           {/* THE PROBLEM LINE, two lines reserved: the service could not be
               reached, or it refused. */}
-          <output data-slot="forgot-problem" className="block min-h-10 text-sm text-red-600 dark:text-red-400">
+          <output data-slot="forgot-problem" className="block min-h-10 text-sm text-destructive-ink">
             {state.kind === 'problem' && t(state.problem === 'unreachable' ? 'forgot.unreachable' : 'forgot.failed')}
           </output>
           {/* Disabled in the server-rendered markup, like every other credential
@@ -183,7 +189,7 @@ function ForgotForm({ serverUrl }: { serverUrl: string }) {
               be a silent failure, because the request that mails the link is
               fired from this browser and a native submit abandons it. See
               `credential-submit-button.tsx`. */}
-          <CredentialSubmitButton className="h-11 w-full" disabled={state.kind === 'sending'}>
+          <CredentialSubmitButton className={DOOR_ACTION_CLASS} disabled={state.kind === 'sending'}>
             {state.kind === 'sending' && <BrandIcon name="loader" className="h-4 w-4 animate-spin" />}
             {t('forgot.submit')}
           </CredentialSubmitButton>

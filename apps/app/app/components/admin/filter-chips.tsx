@@ -52,14 +52,14 @@ export function FilterChips<Id extends string>({ groupLabel, chips, value, onCha
               aria-pressed={isPressed}
               data-chip={chip.id}
               onClick={() => onChange(chip.id)}
-              className={`inline-flex h-9 shrink-0 items-center gap-1.5 border px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring ${
-                isPressed ?
-                  CHOICE_PICKED_CLASS
-                : `border-muted-foreground/45 text-muted-foreground hover:text-foreground ${chip.count === 0 ? 'opacity-50' : ''}`
+              className={`inline-flex h-9 shrink-0 items-center gap-1.5 border px-3 text-xs transition-colors md:h-8 md:text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring ${
+                isPressed ? CHOICE_PICKED_CLASS : (
+                  `border-muted-foreground/45 text-muted-foreground hover:text-foreground ${chip.count === 0 ? 'opacity-50' : ''}`
+                )
               }`}
             >
               {chip.label}
-              <span className={`font-mono tabular-nums ${isPressed ? 'text-background' : 'text-foreground'}`}>{chip.count}</span>
+              <span className={`tabular-nums ${isPressed ? 'text-background' : 'text-foreground'}`}>{chip.count}</span>
             </button>
           );
         })}

@@ -65,14 +65,16 @@ export function StatsRow({ stats }: StatsRowProps) {
   return (
     // `invisible` rather than `hidden`: it keeps the box, and it also takes the
     // stand-in numbers out of the accessibility tree.
-    <dl className={`grid grid-cols-2 gap-3 sm:grid-cols-4 ${stats === null ? 'invisible' : ''}`}>
+    <dl
+      className={`grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-0 md:border md:bg-card ${stats === null ? 'invisible' : ''}`}
+    >
       {cells.map((cell) => (
         <div
           key={cell.label}
-          className={`relative border p-3 ${
+          className={`relative border bg-card p-3 md:border-0 md:border-l md:border-border md:px-(--card-pad) md:max-lg:px-2.5 md:py-4 md:first:border-l-0 md:flex md:flex-col md:justify-between ${
             cell.to === null ?
               ''
-            : 'transition-colors hover:border-primary/60 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring'
+            : 'transition-colors max-md:hover:border-primary/60 md:hover:bg-primary/5 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-ring'
           }`}
         >
           <dt className="text-xs text-muted-foreground">{cell.label}</dt>

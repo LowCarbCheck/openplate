@@ -34,10 +34,8 @@ import {
   type ActivityMailTestStatus,
 } from '#app/components/admin/activity-mail-card';
 import { NotAnAdministratorCard } from '#app/components/admin/not-an-administrator';
-import {
-  InstanceSettingsCard,
-  type InstanceSettingsState,
-} from '#app/components/admin/instance-settings-card';
+import { InstanceSettingsCard, type InstanceSettingsState } from '#app/components/admin/instance-settings-card';
+import { ADMIN_HANDLE } from '#app/lib/admin/admin-handle';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import { useServerInstance } from '#app/hooks/use-server-instance';
 import type { InstanceSettingsFormValues } from '#app/lib/admin/settings-schema';
@@ -47,6 +45,8 @@ import type {
   AdminActivityMailStats,
   NutrientReferenceBasis,
 } from '#app/lib/admin/admin-wire';
+
+export const handle = ADMIN_HANDLE;
 
 export default function AdminSettings() {
   const { t } = useTranslation();
@@ -175,13 +175,9 @@ export default function AdminSettings() {
   const basis = saved ?? instance?.nutrientReferenceBasis ?? null;
 
   return (
-    <div className="space-y-6">
-      <InstanceSettingsCard
-        basis={basis}
-        state={state}
-        failure={failure}
-        onSubmit={(values) => void save(values)}
-      />
+    // Side by side from 1200px. The second card arrives with its own read, so the first keeps its place.
+    <div className="space-y-6 min-[75rem]:grid min-[75rem]:grid-cols-2 min-[75rem]:items-start min-[75rem]:gap-8 min-[75rem]:space-y-0">
+      <InstanceSettingsCard basis={basis} state={state} failure={failure} onSubmit={(values) => void save(values)} />
       {activityMail !== null && (
         <ActivityMailCard
           settings={activityMail}

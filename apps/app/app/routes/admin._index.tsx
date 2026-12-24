@@ -60,6 +60,7 @@ import { PeopleTable, ROW_STRIP_DAYS } from '#app/components/admin/people-table'
 import { useSyncSession } from '#app/components/sync-status';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader } from '#app/components/ui/card';
+import { ADMIN_HANDLE } from '#app/lib/admin/admin-handle';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import type { ActivityByAccount } from '#app/lib/admin/activity-strip';
 import type { AiBudgetLoad } from '#app/lib/admin/ai-budget-view';
@@ -74,6 +75,8 @@ type PeopleState =
   | { kind: 'forbidden' }
   | { kind: 'failed' }
   | { kind: 'ready'; people: AdminAccountView[]; activity: ActivityByAccount | null };
+
+export const handle = ADMIN_HANDLE;
 
 export default function AdminPeople() {
   const session = useSyncSession();
@@ -178,7 +181,7 @@ function PeopleContent({
           <CardDescription>{t('admin.people.failed')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button type="button" variant="outline" className="h-11" onClick={onRetry}>
+          <Button type="button" variant="outline" onClick={onRetry}>
             {t('admin.people.retry')}
           </Button>
         </CardContent>

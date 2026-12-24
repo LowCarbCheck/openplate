@@ -32,6 +32,11 @@
  * The glance row is one column on a phone and two from `sm`, which costs the
  * page another tile's height below 640 px. See that row's own comment for what
  * half a 360 px screen did to the week tile's weekday labels.
+ *
+ * ON A DESKTOP IT IS ONE BOARD (2026-12-24). From 1200 px of window the page
+ * has the two columns of the diary (`PageSplit`), in the same place, 32 px
+ * apart: today and the doors at the left, the record at the right. Both rows
+ * of the board end on one line. See `BOARD_CLASS`.
  */
 import type { ReactElement } from 'react';
 import type { Route } from './+types/dashboard';
@@ -71,6 +76,7 @@ import { formatDayLabel } from '#app/lib/format-day-label';
 import { fromKg, roundWeightForDisplay, formatKgForDisplay } from '#app/lib/weight-units';
 import type { WeightUnit } from '#app/lib/weight-units';
 import { readStoredWeightUnit } from '#app/lib/weight-unit-preference';
+import { FOCUS_RING_CLASS, FOCUS_RING_INSET_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 import { EMPTY_DAY_SUMMARY } from '#app/models/food-log-summary';
 import type { DaySummary } from '#app/models/food-log-summary';
@@ -88,6 +94,8 @@ import { IntakeComposer } from '#app/components/intake/intake-composer';
 import { ADD_DESCRIBE_PATH } from '#app/lib/intake-hrefs';
 import { RepeatYesterdayRow } from '#app/components/repeat-yesterday-door';
 import { FastStrip } from '#app/components/fast-strip';
+import { PageColumn } from '#app/components/page-frame';
+import { PlateGlyph } from '#app/components/plate-glyph';
 import { PulseTileSlot } from '#app/components/pulse-tile';
 import { StreakGridCard } from '#app/components/dashboard/streak-grid-card';
 import { AwardNote } from '#app/components/gamification/award-note';
@@ -130,30 +138,64 @@ const HANDOFF_LINK_CLASS =
   'inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline md:min-h-0';
 
 /**
- * A door to another screen: the pantry under the composer (M233/02), and the
- * check-in and the label check under the glance row.
+ * The board. Below `sm` every part is a line of its own, in document order.
+ * From `sm` it is two equal columns, and from 1200 px it is the diary's two
+ * columns, so the seam between them is on the same x on both screens. Between
+ * `md` and `lg` the week is the wider of its row: half the frame there gave its
+ * seven weekday names 159 px, and they stood 3 px apart and beside their bars.
  *
- * A quiet bordered row, NOT a second `surface-brand` card and not a filled
- * button: this page already has exactly one hero (DESIGN.md §2), and the
- * composer above the pantry's door is the loud thing in that block. The door is
- * the screen's own icon on a neutral tile, a headline and one line, which is
- * enough to say what it is for without competing with the control it sits under.
+ * There the rows are the streak, the week, the award note, the running fast,
+ * and the doors with the weight. Today stands beside the first two, and the
+ * week's row takes the height they lack. The rows below 1200 px have a gap; here
+ * each part carries its own distance, so a row with no note in it is nothing.
+ */
+const BOARD_CLASS =
+  'grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8 md:max-lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] min-[75rem]:grid-cols-[minmax(0,1fr)_21.25rem] min-[75rem]:grid-rows-[auto_1fr] min-[75rem]:gap-y-0';
+
+/**
+ * The award note and the running fast: a whole line under today, never above
+ * it. Both are read after the first paint, so what they push is the doors and
+ * not the day's figures.
+ */
+const BOARD_NOTE_CLASS = 'sm:col-span-2 lg:max-[75rem]:-order-1 min-[75rem]:mt-8';
+
+/** A card of the record column, with the padding every side column has. */
+const BOARD_SIDE_CLASS = 'min-[75rem]:col-start-2 min-[75rem]:[--card-pad:1.25rem]';
+
+/**
+ * A door to another screen: the pantry (M233/02), the check-in and the label
+ * check.
+ *
+ * A quiet row, NOT a second `surface-brand` card and not a filled button: this
+ * page already has exactly one hero (DESIGN.md §2). The door is the screen's
+ * own icon on a neutral tile, a headline and one line, which is enough to say
+ * what it is for without competing with the control it sits under.
+ *
+ * On a phone each door has an edge of its own. From `md` they are rows of one
+ * card with a hairline between them, and the card draws the edge.
  */
 function ScreenDoor({
   to,
   icon,
   title,
   line,
+  className,
 }: {
   to: string;
   icon: BrandIconName;
   title: string;
   line: string;
+  className?: string;
 }): ReactElement {
   return (
     <Link
       to={to}
-      className="flex w-full items-start gap-3 border border-border bg-card p-3 text-left transition-colors hover:border-primary/40 hover:bg-primary/5"
+      className={cn(
+        'flex w-full items-start gap-3 border border-border bg-card p-3 text-left transition-colors hover:border-primary/40 hover:bg-primary/5',
+        'md:flex-1 md:items-center md:border-0 md:px-(--card-pad) md:[&:not(:first-child)]:border-t',
+        FOCUS_RING_INSET_CLASS,
+        className,
+      )}
     >
       <IconTile name={icon} />
       <span className="min-w-0 flex-1">
@@ -165,17 +207,9 @@ function ScreenDoor({
   );
 }
 
-/**
- * Card padding for the two glance tiles.
- *
- * They sit two-up from the narrowest phone up (see the page component), so on a
- * 375 px screen each tile is ~164 px wide and `Card`'s stock `p-6` would spend
- * 48 px of that on gutters, leaving ~116 px, which is less than the seven-dot
- * strip's own width. `p-4` below `sm` gives the content ~132 px and hands back
- * 16 px of height per tile; the desktop geometry is untouched at `sm` and up.
- */
-const GLANCE_HEADER_CLASS = 'p-4 pb-2 sm:p-6 sm:pb-3';
-const GLANCE_CONTENT_CLASS = 'p-4 pt-0 sm:p-6 sm:pt-0';
+/** Card padding for the two glance tiles: 16 px on a phone, and the card's own from `sm`. */
+const GLANCE_HEADER_CLASS = 'p-4 pb-2 sm:p-(--card-pad) sm:pb-3';
+const GLANCE_CONTENT_CLASS = 'p-4 pt-0 sm:p-(--card-pad) sm:pt-0';
 
 ////////////////////////////////////////////////////////////////////////////////
 // Server loader, none needed (this route's data is entirely on-device)
@@ -201,6 +235,8 @@ export interface DashboardData {
   hasLoggedToday: boolean;
   /** How many entries today holds, for the lead's scale line. Zero exactly when `hasLoggedToday` is false. */
   entryCount: number;
+  /** Whether this device holds no food entry on any day, which is when a desktop opens with an invitation. */
+  isDiaryEmpty: boolean;
   summary: DaySummary;
   goals: {
     netCarbsCeiling: number | null;
@@ -402,6 +438,7 @@ export async function clientLoader({ serverLoader }: Route.ClientLoaderArgs): Pr
     lactationStartDate: bodyMetrics.lactationStartDate ?? null,
     hasLoggedToday: totalsForToday.hasLogs,
     entryCount: todayWindowEntry.entryCount,
+    isDiaryEmpty: allLogs.length === 0,
     // Off the `allLogs` read above, so the "Wie gestern" door costs no second
     // store pass. The day keys are the timezone-derived ones this loader
     // already works in.
@@ -432,7 +469,10 @@ export function HydrateFallback(): ReactElement {
   const { t } = useTranslation();
 
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('dashboard.loading')}
     </output>
   );
@@ -441,6 +481,27 @@ export function HydrateFallback(): ReactElement {
 ////////////////////////////////////////////////////////////////////////////////
 // Today, the page's one brand hero
 ////////////////////////////////////////////////////////////////////////////////
+
+/**
+ * The hero of a desktop that has no food on any day yet. The day's figures
+ * would all read zero, so the card says how to start instead and leaves the
+ * figures out until there is one. The phone keeps the figures: there the board
+ * under them is not in view, and its hero is one size on every day.
+ */
+function FirstFoodInvitation(): ReactElement {
+  const { t } = useTranslation();
+  return (
+    <div data-slot="first-food" className="hidden flex-1 items-center gap-8 py-4 md:flex">
+      <PlateGlyph className="size-36 shrink-0 text-primary" />
+      <div className="min-w-0">
+        <h2 className="text-xl font-semibold tracking-tight text-balance">{t('diary.empty.firstEver.title')}</h2>
+        <p className="mt-2 max-w-[42ch] text-base leading-relaxed text-pretty text-muted-foreground">
+          {t('diary.empty.firstEver.subtitle')}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 /**
  * Today at a glance, plus the buttons that start a log.
@@ -456,19 +517,22 @@ export function HydrateFallback(): ReactElement {
  * THE HERO IS ONE SIZE ON EVERY DAY (DESIGN.md section 7). The lead block, the
  * ledger and the verdict slot are the same height on an empty day, a logged
  * day, an over day, a reached floor and a day with no target, so the photo
- * button below them is at the same height on every one of those days.
+ * button below them is at the same height on every one of those days. The one
+ * exception is a desktop with no food on any day (`FirstFoodInvitation`).
  */
 function TodayHeroCard({
   summary,
   goals,
   hasLoggedToday,
   entryCount,
+  isDiaryEmpty,
   repeatYesterday,
 }: {
   summary: DaySummary;
   goals: DashboardData['goals'];
   hasLoggedToday: boolean;
   entryCount: number;
+  isDiaryEmpty: boolean;
   repeatYesterday: RepeatYesterdayOffer | null;
 }): ReactElement {
   const { t, i18n } = useTranslation();
@@ -525,10 +589,8 @@ function TodayHeroCard({
   });
 
   const actions = (
-    // `xl:contents`: from `xl` each part below is a part of the hero card itself, so the card can
-    // spread them evenly when the record beside it is taller.
-    <div className="space-y-3 xl:contents">
-      <IntakeComposer describeTo={ADD_DESCRIBE_PATH} />
+    <div className="space-y-3 md:space-y-4">
+      <IntakeComposer describeTo={ADD_DESCRIBE_PATH} layout="row" />
       {/*
         CONDITIONAL, and UNDER the composer (2026-10-11). It sat above it as a
         dashed card until the photo button, which is the thing people reach for
@@ -540,7 +602,8 @@ function TodayHeroCard({
         with nothing to repeat. It posts `/diary`'s existing copy intent and
         owns no write.
       */}
-      <RepeatYesterdayRow offer={repeatYesterday} />
+      {/* From `md` a quiet fill, not a second bordered box inside the card. */}
+      <RepeatYesterdayRow offer={repeatYesterday} className="md:[&>div]:border-0 md:[&>div]:bg-muted/50" />
       {/*
         THE SECOND THING THE COMPOSER ABOVE IS FOR (M233/02), and it is a
         separate door rather than a fourth key inside the strip. The strip
@@ -549,8 +612,16 @@ function TodayHeroCard({
         different question from one who has just eaten. Two sentences under
         the composer say which is which; a toggle inside it would make every
         photograph a guess about which list it lands in.
+
+        From `md` it stands with the other doors, under this card.
       */}
-      <ScreenDoor to="/pantry" icon="pantry" title={t('pantry.door.title')} line={t('pantry.door.line')} />
+      <ScreenDoor
+        to="/pantry"
+        icon="pantry"
+        title={t('pantry.door.title')}
+        line={t('pantry.door.line')}
+        className="md:hidden"
+      />
       <Link to="/diary" className={HANDOFF_LINK_CLASS}>
         {t('dashboard.today.openDiary')}
         <BrandIcon name="arrow-right" className="h-4 w-4" />
@@ -564,12 +635,21 @@ function TodayHeroCard({
   // not a fill or a border of its own: those are an ordinary card's since
   // M243/04.
   return (
-    <Card className="surface-brand overflow-hidden shadow-sm xl:flex xl:flex-1 xl:flex-col">
+    <Card
+      className={cn(
+        'surface-brand overflow-hidden md:flex md:flex-1 md:flex-col min-[75rem]:[background-position:0_0,-1px_-1px,-1px_18px]',
+        // The lines of the paper run between the lines of text (DESIGN.md section 5b), which the invitation of an
+        // empty diary has 2 px higher.
+        isDiaryEmpty ?
+          'md:[background-position:0_0,-1px_-1px,-1px_20px]'
+        : 'md:[background-position:0_0,-1px_-1px,-1px_22px]',
+      )}
+    >
       {/* `p-4 space-y-4` rather than `p-5 space-y-5` (M243 spec 05a): the hero
           filled about four fifths of the phone, and the graph paper it now
           draws is only worth drawing if some of the page shows beside it. */}
-      <CardContent className="space-y-4 p-4 sm:p-5 xl:flex xl:flex-1 xl:flex-col xl:justify-between">
-        <div className="space-y-3">
+      <CardContent className="space-y-4 p-4 sm:p-5 md:flex md:flex-1 md:flex-col md:justify-between md:gap-6 md:space-y-0 md:p-(--card-pad) min-[75rem]:pt-5">
+        <div className="space-y-3 md:space-y-4">
           {/*
             The eyebrow, and the verdict chip beside it. The chip is graded on a
             day nobody has eaten yet as "Low carb impact", which is true and
@@ -581,8 +661,11 @@ function TodayHeroCard({
             any day. The empty-plate line that used to sit here is the lead's
             scale line now.
           */}
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-            <SectionEyebrow>{t('diary.hero.eyebrow')}</SectionEyebrow>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 md:h-[1.40625rem] md:flex-nowrap">
+            {/* From `md` it is a card title like the ones beside it, so the titles of a row are one line. */}
+            <SectionEyebrow className="md:font-title md:text-lg md:leading-tight md:tracking-tight md:text-foreground md:normal-case">
+              {t('diary.hero.eyebrow')}
+            </SectionEyebrow>
             <div
               data-slot="verdict-slot"
               className={cn(!hasLoggedToday && 'invisible')}
@@ -592,9 +675,21 @@ function TodayHeroCard({
               <DayVerdictChip verdict={verdict} />
             </div>
           </div>
-          <DayBudgetLead lead={lead} />
-          <DayBudgetRows rows={ledgerRows} density="ledger" />
+          {/* The 12 px under the meter put its scale line between two lines of the paper (DESIGN.md section 5b). */}
+          <div
+            className={cn(
+              'space-y-3 md:space-y-4 md:[&_[data-slot=budget-lead]>[data-slot^=budget-track]]:mb-3',
+              isDiaryEmpty && 'md:hidden',
+            )}
+          >
+            <DayBudgetLead lead={lead} />
+            {/* From `md` hairlines from edge to edge of the text, and no second frame inside the card. */}
+            <div className="md:[&>ul]:border-x-0 md:[&>ul]:bg-transparent md:[&_li]:min-h-12 md:[&_li]:px-0">
+              <DayBudgetRows rows={ledgerRows} density="ledger" />
+            </div>
+          </div>
         </div>
+        {isDiaryEmpty && <FirstFoodInvitation />}
         {actions}
       </CardContent>
     </Card>
@@ -628,20 +723,25 @@ function InsightsHintCard({ onDismiss }: { onDismiss: () => void }): ReactElemen
           sentence was squeezed into 76 px of a 326 px card and ran to five
           lines beside them. Stacked, it gets the whole card and the keys get
           their own line under it. */}
-      <CardContent className="flex flex-col items-start gap-3 p-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
+      <CardContent className="flex flex-col items-start gap-3 p-4 md:flex-row md:flex-wrap md:items-center md:justify-between md:px-(--card-pad)">
         <p className="min-w-0 text-sm text-muted-foreground md:flex-1">{t('dashboard.insightsHint.title')}</p>
         {/* WRAPS, NEVER OVERFLOWS. This row used to be `shrink-0`, so its width was the
             sum of its two `whitespace-nowrap` keys. In Victor Mono the Turkish pair is 344 px
             inside a 328 px card and pushed the document to 377 px at a 360 px phone. A
             wrapping row can drop the second key under the first instead. */}
         <div className="flex flex-wrap items-center gap-2">
-          <Button asChild size="sm" className="h-11 md:h-8">
+          {/* One filled button under the text on a phone. On a wide window the composer's button is the page's one. */}
+          <Button
+            asChild
+            size="sm"
+            className="md:border md:border-muted-foreground/45 md:bg-background md:text-foreground md:hover:bg-accent md:hover:text-accent-foreground md:dark:bg-muted/40 md:dark:hover:bg-muted/70"
+          >
             {/* `Insights` itself stays untranslated everywhere (the tab strip's
                 own title does the same, M239/02), so the button reads the same
                 feature name as the screen it opens in every language. */}
             <Link to="/trends?tab=overview">{t('trends.overview.openInsights', { name: t('trends.title') })}</Link>
           </Button>
-          <Button type="button" size="sm" variant="ghost" className="h-11 md:h-8" onClick={onDismiss}>
+          <Button type="button" size="sm" variant="ghost" onClick={onDismiss}>
             {t('diary.saveMeal.hint.dismiss')}
           </Button>
         </div>
@@ -674,16 +774,15 @@ function InsightsHintCard({ onDismiss }: { onDismiss: () => void }): ReactElemen
  * silently swallowed both taps. Read-only, each bar keeps its screen-reader
  * sentence on an `sr-only` span instead (2026-09-11).
  */
-function WeekGlanceCard({ ridge }: { ridge: DayRidgeModel }): ReactElement {
+function WeekGlanceCard({ ridge, className }: { ridge: DayRidgeModel; className?: string }): ReactElement {
   const { t } = useTranslation();
 
   return (
     <Link
       to="/trends?tab=overview"
       data-slot="week-glance-card"
-      // The ring is drawn on this wrapper, around the card inside it. Both
-      // draw a square corner (DESIGN.md section 5).
-      className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      // The mark of focus is drawn on this wrapper, around the card inside it.
+      className={cn('block', FOCUS_RING_CLASS, className)}
     >
       <Card className="h-full transition-colors hover:border-primary/40">
         <CardHeader className={cn(GLANCE_HEADER_CLASS, 'flex-row items-start justify-between gap-2 space-y-0')}>
@@ -727,21 +826,21 @@ function WeightGlanceCard({ weight }: { weight: WeightGlance }): ReactElement {
   return (
     <Link
       to="/trends"
-      // The ring is drawn on this wrapper, around the card inside it. Both
-      // draw a square corner (DESIGN.md section 5).
-      className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      data-slot="weight-glance-card"
+      // The mark of focus is drawn on this wrapper, around the card inside it.
+      className={cn('block', FOCUS_RING_CLASS, 'min-[75rem]:row-start-5 min-[75rem]:mt-8', BOARD_SIDE_CLASS)}
     >
-      <Card className="h-full transition-colors hover:border-primary/40">
+      <Card className="h-full transition-colors hover:border-primary/40 md:flex md:flex-col">
         <CardHeader className={GLANCE_HEADER_CLASS}>
           <CardTitle>{t('trends.weight.title')}</CardTitle>
         </CardHeader>
-        <CardContent className={cn(GLANCE_CONTENT_CLASS, 'space-y-2')}>
+        <CardContent className={cn(GLANCE_CONTENT_CLASS, 'space-y-2 md:flex-1')}>
           {weight.latestKg === null || weight.latestDate === null ?
             <p className="text-sm text-muted-foreground">{t('trends.weight.empty')}</p>
           : <>
-              <p className="text-2xl font-semibold font-mono tabular-nums">
+              <p className="text-2xl font-semibold font-mono tabular-nums md:[word-spacing:-0.35em]">
                 {formatKgForDisplay(weight.latestKg, weightUnit)}{' '}
-                <span className="text-base font-normal text-muted-foreground">{weightUnit}</span>
+                <span className="text-base font-normal text-muted-foreground md:text-sm">{weightUnit}</span>
               </p>
               {/*
                 The weigh-in DATE is the first thing to go on a phone: it is the
@@ -750,11 +849,15 @@ function WeightGlanceCard({ weight }: { weight: WeightGlance }): ReactElement {
                 tile, is where the dated history actually lives.
               */}
               <p className="hidden text-xs text-muted-foreground sm:block">
-                <Figures text={t('trends.weight.stat.latestOn', { date: formatDayLabel(weight.latestDate, i18n.language) })} />
+                <Figures
+                  text={t('trends.weight.stat.latestOn', { date: formatDayLabel(weight.latestDate, i18n.language) })}
+                />
               </p>
               {weight.deltaKg !== null && (
                 <p className="text-xs text-muted-foreground">
-                  <Figures text={t('dashboard.weight.since', { delta: formatWeightDelta(weight.deltaKg, weightUnit) })} />
+                  <Figures
+                    text={t('dashboard.weight.since', { delta: formatWeightDelta(weight.deltaKg, weightUnit) })}
+                  />
                 </p>
               )}
             </>
@@ -778,6 +881,7 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
   const {
     hasLoggedToday,
     entryCount,
+    isDiaryEmpty,
     summary,
     goals,
     ridge,
@@ -797,94 +901,99 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
   const [isInsightsHintDismissedThisSession, setIsInsightsHintDismissedThisSession] = useState(false);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 xl:max-w-6xl">
+    <PageColumn width="full" className="space-y-4 md:space-y-8">
       {/*
-        TWO COLUMNS FROM `xl`, one below it, in the same order (operator,
-        2026-12-23). One 672 px column on a 1440 px screen left half the window
-        empty and the glance row under the fold. The left column is today, the
-        right one is the record. A phone and a tablet read exactly what they
-        read before: the wrappers stack, with the page's own gap between them.
-
-        The two columns end on one line. Their heights differ by 16 to 120 px,
-        by the goals, a new award and a fast. The hero spreads its share between
-        its parts (`xl:justify-between`), so no part of it is a hole.
+        ONE BOARD, in the phone's own order (operator, 2026-12-24). The left
+        column is today and the doors, the right one is the record. The cards
+        of a row end on one line: the grid stretches both sides, the hero gives
+        its extra height to the distance between its two halves, and the week
+        tile takes what the record column has left. `BOARD_CLASS` has the rows.
       */}
-      <div className="space-y-4 xl:grid xl:grid-cols-2 xl:gap-4 xl:space-y-0">
-      <div className="flex min-w-0 flex-col gap-4">
-      <TodayHeroCard
-        summary={summary}
-        goals={goals}
-        hasLoggedToday={hasLoggedToday}
-        entryCount={entryCount}
-        repeatYesterday={repeatYesterday}
-      />
-      {/*
-        A question, never a correction: a due date that has passed, or lactation
-        older than two years, gets one dismissable line asking whether to update
-        the setting. The banner decides for itself and renders nothing the rest
-        of the time, and the clock is passed in here rather than read inside it.
-        The app never flips the stored status (M206/04).
-      */}
-      <ReproductiveStatusPromptBanner
-        reproductiveStatus={reproductiveStatus}
-        dueDate={pregnancyDueDate}
-        lactationStartDate={lactationStartDate}
-        today={new Date()}
-      />
-      </div>
-      <div className="flex min-w-0 flex-col gap-4">
-      {/*
-        The 13-week record, directly under the hero and its banner and ABOVE
-        the fast strip and the glance row (owner's call, 2026-09-10). It is the
-        second thing the page says, after "where does today stand": how long
-        the showing up has been going on. The whole card is one door to
-        `/trends`, where the same grid is interactive.
-      */}
-      {/*
-        A newly earned award, named once and never again (M235/06). It reads
-        the store for itself because an award can arrive between two renders of
-        this page, and it renders nothing at all when these surfaces are off.
-        Here rather than in the diary because this is the screen a person opens,
-        and a note that fired in the middle of logging food would interrupt the
-        one thing the app exists to make quick.
-      */}
-      <AwardNote hidden={gamificationHidden} />
-      <StreakGridCard grid={grid} goals={adherenceGoals} streak={streak} />
-      {/*
-        Conditional and ABOVE the glance row (M132), see this file's header for
-        the height arithmetic and why the fast outranks last week's weight for
-        the space above the fold. Absent entirely with no fast, so the shipped
-        no-scroll page is untouched in the common case. The STRIP decides that
-        for itself now, off the same hook the header chip reads, so a fast that
-        starts or ends on `/fasting` reaches this row without a navigation.
-      */}
-      <FastStrip />
-      {/*
-        STACKED ON A PHONE, two-up from `sm`, which reverses the "two-up at
-        every width" call this comment used to make. That call was paid for by
-        a no-scroll page on a 375x667 phone, and there is no such page any
-        more: the hero, the grid, this row and the doors under it measure well
-        past a screen at 360 px however these two tiles sit. What two-up does
-        still cost is real: half a 360 px screen leaves the week tile 122 px to
-        draw a seven-column weekday row in, which needs 141 px at the 10 px
-        type it used and more at the 12 px floor this app now holds itself to,
-        so the row spilled past the card edge in English and in Turkish. Full
-        width, it fits at every width down to 320 with room to spare.
-
-        `h-full` on each tile's own card is what keeps the `sm` row even: the
-        grid stretches the LINK around each card, never the card inside it, so
-        the weight tile drew 118 px of card inside a 180 px cell.
-      */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:flex-1 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <WeekGlanceCard ridge={ridge} />
+      <div className={BOARD_CLASS}>
+        <div className="flex min-w-0 flex-col gap-4 sm:col-span-2 md:gap-8 lg:max-[75rem]:-order-1 min-[75rem]:col-span-1 min-[75rem]:row-span-2 min-[75rem]:row-start-1">
+          <TodayHeroCard
+            summary={summary}
+            goals={goals}
+            hasLoggedToday={hasLoggedToday}
+            entryCount={entryCount}
+            isDiaryEmpty={isDiaryEmpty}
+            repeatYesterday={repeatYesterday}
+          />
+          {/*
+            A question, never a correction: a due date that has passed, or lactation
+            older than two years, gets one dismissable line asking whether to update
+            the setting. The banner decides for itself and renders nothing the rest
+            of the time, and the clock is passed in here rather than read inside it.
+            The app never flips the stored status (M206/04).
+          */}
+          <ReproductiveStatusPromptBanner
+            reproductiveStatus={reproductiveStatus}
+            dueDate={pregnancyDueDate}
+            lactationStartDate={lactationStartDate}
+            today={new Date()}
+          />
+        </div>
+        {/*
+          A newly earned award, named once and never again (M235/06). It reads
+          the store for itself because an award can arrive between two renders of
+          this page, and it renders nothing at all when these surfaces are off.
+          Here rather than in the diary because this is the screen a person opens,
+          and a note that fired in the middle of logging food would interrupt the
+          one thing the app exists to make quick.
+        */}
+        <AwardNote hidden={gamificationHidden} className={cn(BOARD_NOTE_CLASS, 'min-[75rem]:row-start-3')} />
+        {/*
+          The 13-week record, directly under the hero and its banner and ABOVE
+          the fast strip and the glance row (owner's call, 2026-09-10). It is the
+          second thing the page says, after "where does today stand": how long
+          the showing up has been going on. The whole card is one door to
+          `/trends`, where the same grid is interactive.
+        */}
+        <StreakGridCard
+          grid={grid}
+          goals={adherenceGoals}
+          streak={streak}
+          // Beside the week and the weight it is the shorter one, so it keeps its own height.
+          className={cn(
+            'sm:max-lg:col-span-2 lg:max-[75rem]:row-span-2 lg:max-[75rem]:self-start min-[75rem]:row-start-1 min-[75rem]:mb-8',
+            BOARD_SIDE_CLASS,
+          )}
+        />
+        {/*
+          Conditional and ABOVE the glance row (M132), see this file's header for
+          the height arithmetic and why the fast outranks last week's weight for
+          the space above the fold. The STRIP decides that for itself, off the
+          same hook the header chip reads, so a fast that starts or ends on
+          `/fasting` reaches this row without a navigation.
+        */}
+        <FastStrip className={cn(BOARD_NOTE_CLASS, 'min-[75rem]:row-start-4')} />
+        {/*
+          STACKED ON A PHONE, two-up from `sm`: half a 360 px screen leaves the
+          week tile 122 px to draw a seven-column weekday row in, which needs
+          141 px, so the row spilled past the card edge in English and in Turkish.
+        */}
+        <WeekGlanceCard ridge={ridge} className={cn('min-[75rem]:row-start-2', BOARD_SIDE_CLASS)} />
         <WeightGlanceCard weight={weight} />
-      </div>
-      </div>
-      </div>
-      {/* The same two columns and the same gap as the grid above, so the edges line up. */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ScreenDoor to="/check-in" icon="check-in" title={t('checkIn.title')} line={t('checkIn.subtitle')} />
-        <ScreenDoor to="/label-check" icon="label-check" title={t('labelCheck.title')} line={t('labelCheck.subtitle')} />
+        {/* On a phone a card per door. From `md` one card with hairlines, beside the weight and as tall. */}
+        <div
+          data-slot="screen-doors"
+          className="grid grid-cols-1 gap-4 sm:max-[75rem]:col-span-2 sm:max-md:grid-cols-2 md:flex md:flex-col md:gap-0 md:border md:bg-card min-[75rem]:col-start-1 min-[75rem]:row-start-5 min-[75rem]:mt-8"
+        >
+          <ScreenDoor
+            to="/pantry"
+            icon="pantry"
+            title={t('pantry.door.title')}
+            line={t('pantry.door.line')}
+            className="max-md:hidden"
+          />
+          <ScreenDoor to="/check-in" icon="check-in" title={t('checkIn.title')} line={t('checkIn.subtitle')} />
+          <ScreenDoor
+            to="/label-check"
+            icon="label-check"
+            title={t('labelCheck.title')}
+            line={t('labelCheck.subtitle')}
+          />
+        </div>
       </div>
       {/*
         The one-time door to Insights (M239/06), UNDER the glance row: by this
@@ -922,6 +1031,6 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
         `tests/e2e/dashboard-pulse-then-card.spec.ts` walks every arrival order.
       */}
       <PulseTileSlot after={<WhatsNewCard />} />
-    </div>
+    </PageColumn>
   );
 }

@@ -58,6 +58,47 @@ export function formatDayLabel(date: string, language: string = DEFAULT_LANGUAGE
   return dayLabelFormatter(dateLabelLocale(language)).format(instant);
 }
 
+/** One "24 Dec 2026" formatter per locale, for the same reason `FORMATTER_CACHE` exists. */
+const DATED_FORMATTER_CACHE = new Map<string, Intl.DateTimeFormat>();
+
+/** Day, abbreviated month and year, in the locale's own field order. */
+function datedDayFormatter(locale: string): Intl.DateTimeFormat {
+  const cached = DATED_FORMATTER_CACHE.get(locale);
+  if (cached) return cached;
+
+  const formatter = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', dateStyle: 'medium' });
+  DATED_FORMATTER_CACHE.set(locale, formatter);
+  return formatter;
+}
+
+/**
+ * A `YYYY-MM-DD` calendar date with its year: "24 Dec 2026". For a day that is
+ * not one of this year's, and for a date that says which build or release this is.
+ *
+ * @param date - the calendar date as `YYYY-MM-DD`.
+ * @param language - the active UI language; defaults to English.
+ * @returns the date with its year.
+ * @throws if `date` is not a `YYYY-MM-DD` string.
+ */
+export function formatDatedDay(date: string, language: string = DEFAULT_LANGUAGE): string {
+  const match = DATE_PATTERN.exec(date);
+  if (!match) throw new Error(`Invalid date (expected YYYY-MM-DD): ${date}`);
+  const instant = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return datedDayFormatter(dateLabelLocale(language)).format(instant);
+}
+
+/**
+ * A day of the person's own record: "Thu 24 Dec" in this year, "24 Dec 2025"
+ * before it, because a weekday says nothing about a day a year ago.
+ *
+ * @param date - the calendar date as `YYYY-MM-DD`.
+ * @param options - `today`, the person's own calendar day, and the active `language`.
+ */
+export function formatRecordDay(date: string, { today, language }: { today: string; language: string }): string {
+  const isThisYear = date.slice(0, 4) === today.slice(0, 4);
+  return isThisYear ? formatDayLabel(date, language) : formatDatedDay(date, language);
+}
+
 /** One weekday-name formatter per locale, for the same reason `FORMATTER_CACHE` exists. */
 const WEEKDAY_FORMATTER_CACHE = new Map<string, Intl.DateTimeFormat>();
 

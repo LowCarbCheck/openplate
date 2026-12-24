@@ -79,6 +79,11 @@ function styleRadios(markup: string): string[] {
   return markup.match(/<input[^>]*name="eatingStyle"[^>]*>/g) ?? [];
 }
 
+/** The `checked` ATTRIBUTE. The word alone also stands in the class list, which draws a ticked mark in ink. */
+function isTicked(tag: string): boolean {
+  return /\schecked=""/.test(tag);
+}
+
 describe('the style list', () => {
   it('renders the five styles as one single-select group, in the table order', () => {
     const markup = renderStyleStep(fixture());
@@ -108,13 +113,13 @@ describe('the style list', () => {
   // below proves this assertion can fail: the same count, taken from a
   // returning person's fixture, is 1.
   it('ticks nothing on a first run', () => {
-    const checked = styleRadios(renderStyleStep(fixture())).filter((tag) => tag.includes('checked'));
+    const checked = styleRadios(renderStyleStep(fixture())).filter((tag) => isTicked(tag));
     assert.deepEqual(checked, []);
   });
 
   it('ticks exactly the stored style for a returning person', () => {
     const checked = styleRadios(renderStyleStep(fixture({ eatingStyle: 'high-protein' }))).filter((tag) =>
-      tag.includes('checked'),
+      isTicked(tag),
     );
     assert.equal(checked.length, 1);
     assert.ok(checked[0]?.includes('value="high-protein"'));
@@ -122,7 +127,7 @@ describe('the style list', () => {
 
   it('ticks the style derived from the numbers when the profile predates the stored pick', () => {
     const checked = styleRadios(renderStyleStep(fixture({ goalNetCarbsCeilingG: 50 }))).filter((tag) =>
-      tag.includes('checked'),
+      isTicked(tag),
     );
     assert.equal(checked.length, 1);
     assert.ok(checked[0]?.includes('value="low-carb"'));
@@ -182,11 +187,11 @@ describe('the two follow-up questions', () => {
   it('ticks no ceiling for a fresh carb pick, and the stored one for a returning person', () => {
     const fresh = (renderStyleStep(fixture({ eatingStyle: 'low-carb' })).match(
       /<input[^>]*name="carbPreset"[^>]*>/g,
-    ) ?? []).filter((tag) => tag.includes('checked'));
+    ) ?? []).filter((tag) => isTicked(tag));
     assert.deepEqual(fresh, []);
     const returning = (renderStyleStep(fixture({ eatingStyle: 'low-carb', goalNetCarbsCeilingG: 20 })).match(
       /<input[^>]*name="carbPreset"[^>]*>/g,
-    ) ?? []).filter((tag) => tag.includes('checked'));
+    ) ?? []).filter((tag) => isTicked(tag));
     assert.equal(returning.length, 1);
     assert.ok(returning[0]?.includes('value="keto"'));
   });
@@ -320,7 +325,7 @@ function mainGoalRadios(markup: string): string[] {
 
 /** The value of the one ticked main goal radio, or `null`. */
 function checkedMainGoal(markup: string): string | null {
-  const checked = mainGoalRadios(markup).filter((tag) => tag.includes('checked'));
+  const checked = mainGoalRadios(markup).filter((tag) => isTicked(tag));
   if (checked.length > 1) throw new Error('more than one main goal is ticked');
   return /value="([^"]+)"/.exec(checked[0] ?? '')?.[1] ?? null;
 }

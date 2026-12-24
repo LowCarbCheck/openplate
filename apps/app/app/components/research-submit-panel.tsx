@@ -61,7 +61,10 @@ export function ResearchSubmitPanel({
   };
 
   return (
-    <form className="space-y-3 border border-primary/30 bg-primary/5 p-4" onSubmit={handleSubmit}>
+    <form
+      className="space-y-3 border border-primary/30 bg-primary/5 p-4 md:border-0 md:bg-muted/50"
+      onSubmit={handleSubmit}
+    >
       <p className="text-sm font-medium">{t('research.submit.title')}</p>
       <p className="text-xs text-muted-foreground">{t('research.submit.description')}</p>
 
@@ -92,10 +95,10 @@ export function ResearchSubmitPanel({
         <p>{t('research.enrolments.fields')}</p>
       </div>
 
-      <Button type="submit" className="h-11 w-full" disabled={!isSendableWindow(draft) || isSubmitting}>
+      <Button type="submit" className="w-full md:w-auto" disabled={!isSendableWindow(draft) || isSubmitting}>
         {isSubmitting ?
-          <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />
-        : <BrandIcon name="send" className="mr-2 h-4 w-4" />}
+          <BrandIcon name="loader" className="mr-2 h-4 w-4 md:mr-0 animate-spin" />
+        : <BrandIcon name="send" className="mr-2 h-4 w-4 md:mr-0" />}
         {t('research.submit.cta')}
       </Button>
 

@@ -20,6 +20,7 @@ import { BrandIcon } from '#app/components/brand-icons';
 import { ChoiceChip } from '#app/components/choice-chip';
 import { IconTile } from '#app/components/icon-tile';
 import { Link } from '#app/components/link';
+import { PageColumn, PageSplit } from '#app/components/page-frame';
 import { PageIntro } from '#app/components/page-intro';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Button } from '#app/components/ui/button';
@@ -27,10 +28,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Switch } from '#app/components/ui/switch';
-import {
-  evaluateLabelText,
-  SUGGESTED_LABEL_WATCH_TERMS,
-} from '#app/lib/label-check';
+import { Textarea } from '#app/components/ui/textarea';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
+import { evaluateLabelText, SUGGESTED_LABEL_WATCH_TERMS } from '#app/lib/label-check';
 import { readCachedHouseholdAllergies } from '#app/lib/sync/household-vault';
 import {
   getLocalAllergens,
@@ -38,6 +38,7 @@ import {
   getLocalLabelWatchList,
   putLocalLabelWatchList,
 } from '#app/lib/local-store';
+import { CHIP_NEUTRAL } from '#app/components/list-row';
 import { cn } from '#app/lib/utils';
 import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
 
@@ -77,7 +78,11 @@ clientLoader.hydrate = true as const;
 export function HydrateFallback(): ReactElement {
   const { t } = useTranslation();
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    // From `md` it stands where the page's first line will stand, not in a centre of its own.
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('labelCheck.loading')}
     </output>
   );
@@ -93,8 +98,9 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
   const [includeHousehold, setIncludeHousehold] = useState(true);
 
   const hasText = ingredientsText.trim().length > 0;
-  const verdict = hasText
-    ? evaluateLabelText({
+  const verdict =
+    hasText ?
+      evaluateLabelText({
         ingredientsText,
         allergens,
         reproductiveStatus,
@@ -127,184 +133,198 @@ export default function LabelCheckRoute({ loaderData }: Route.ComponentProps): R
   }
 
   return (
-    <div data-slot="label-check-page" className="mx-auto max-w-2xl space-y-6">
+    <PageColumn data-slot="label-check-page" width="full" className="space-y-6 md:space-y-8">
       <PageIntro icon="label-check">
         <p>{t('labelCheck.subtitle')}</p>
       </PageIntro>
 
-      <Card>
-        <CardContent className="space-y-4 pt-6">
-          <div className="space-y-1.5">
-            {/* The clear control shares the label's row and only hides, so typing
+      {/* The check, and beside it what the check looks for. Below 1200 px the list stands under the check. */}
+      <PageSplit
+        phoneOrder="main-first"
+        className="md:max-[75rem]:[&>[data-slot=page-split-aside]]:order-none"
+        main={
+          <Card>
+            <CardContent className="space-y-4 pt-6 md:pt-4">
+              <div className="space-y-1.5">
+                {/* The clear control shares the label's row and only hides, so typing
                 the first letter moves nothing. */}
-            <div className="flex min-h-9 items-center justify-between gap-3">
-              <Label htmlFor="label-ingredients">{t('labelCheck.inputLabel')}</Label>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className={cn('-mr-3 text-muted-foreground', !hasText && 'invisible')}
-                onClick={() => setIngredientsText('')}
+                <div className="flex min-h-9 items-center justify-between gap-3">
+                  <Label htmlFor="label-ingredients">{t('labelCheck.inputLabel')}</Label>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className={cn('-mr-3 text-muted-foreground md:-mr-2.5', !hasText && 'invisible')}
+                    onClick={() => setIngredientsText('')}
+                  >
+                    <BrandIcon name="close" className="size-4" />
+                    {t('labelCheck.clear')}
+                  </Button>
+                </div>
+                <Textarea
+                  id="label-ingredients"
+                  data-slot="label-ingredients-input"
+                  rows={5}
+                  value={ingredientsText}
+                  placeholder={t('labelCheck.inputPlaceholder')}
+                  onChange={(event) => setIngredientsText(event.target.value)}
+                  className="py-2.5 md:min-h-44"
+                />
+              </div>
+
+              {/* Reserved min-height box prevents layout shift when switching between idle, found, and none-found states. */}
+              <div
+                data-slot="label-check-verdict"
+                aria-live="polite"
+                className={cn(
+                  'flex min-h-[96px] flex-col justify-center p-4',
+                  verdict?.kind === 'found' ? 'bg-destructive/10' : 'bg-muted/50',
+                )}
               >
-                <BrandIcon name="close" className="size-4" />
-                {t('labelCheck.clear')}
-              </Button>
-            </div>
-            <textarea
-              id="label-ingredients"
-              data-slot="label-ingredients-input"
-              rows={5}
-              value={ingredientsText}
-              placeholder={t('labelCheck.inputPlaceholder')}
-              onChange={(event) => setIngredientsText(event.target.value)}
-              className="flex w-full border border-input bg-transparent px-3 py-2.5 text-base leading-relaxed dark:bg-muted/40 text-foreground md:text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            />
-          </div>
+                {verdict === null && (
+                  <div className="flex items-center gap-3.5">
+                    <IconTile name="label-check" size="md" className="bg-background" />
+                    <p className="text-sm leading-relaxed text-muted-foreground">{t('labelCheck.idleNotice')}</p>
+                  </div>
+                )}
 
-          {/* Reserved min-height box prevents layout shift when switching between idle, found, and none-found states. */}
-          <div
-            data-slot="label-check-verdict"
-            aria-live="polite"
-            className={cn(
-              'flex min-h-[96px] flex-col justify-center border p-4',
-              verdict === null && 'border-border bg-muted/30',
-              verdict?.kind === 'found' && 'border-destructive/50 bg-destructive/5',
-              verdict?.kind === 'none_found_unchecked' && 'border-border bg-muted/40',
-            )}
-          >
-            {verdict === null && (
-              <div className="flex items-center gap-3.5">
-                <IconTile name="label-check" size="md" className="bg-background" />
-                <p className="text-sm leading-relaxed text-muted-foreground">{t('labelCheck.idleNotice')}</p>
+                {verdict?.kind === 'found' && (
+                  <div className="space-y-2">
+                    <p className="flex items-center gap-2 text-sm font-semibold text-destructive-ink">
+                      <BrandIcon name="alert" className="h-4 w-4 shrink-0" />
+                      {t('labelCheck.foundHeading')}
+                    </p>
+                    <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-foreground">
+                      {verdict.matches.map((match) => (
+                        <li key={`${match.source}-${match.memberLabel ?? 'self'}-${match.rule}-${match.matchedTerm}`}>
+                          {match.memberLabel !== null ? `${match.memberLabel}: ` : ''}
+                          {t('labelCheck.matchedRule', { rule: match.rule, term: match.matchedTerm })}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {verdict?.kind === 'none_found_unchecked' && (
+                  <p className="flex items-start gap-2 text-sm font-medium leading-relaxed text-foreground">
+                    <BrandIcon name="info" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                    {t('labelCheck.noneFoundNotice')}
+                  </p>
+                )}
               </div>
-            )}
 
-            {verdict?.kind === 'found' && (
-              <div className="space-y-2">
-                <p className="flex items-center gap-2 text-sm font-semibold text-destructive-ink">
-                  <BrandIcon name="alert" className="h-4 w-4 shrink-0" />
-                  {t('labelCheck.foundHeading')}
-                </p>
-                <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-foreground">
-                  {verdict.matches.map((match) => (
-                    <li key={`${match.source}-${match.memberLabel ?? 'self'}-${match.rule}-${match.matchedTerm}`}>
-                      {match.memberLabel !== null ? `${match.memberLabel}: ` : ''}
-                      {t('labelCheck.matchedRule', { rule: match.rule, term: match.matchedTerm })}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {verdict?.kind === 'none_found_unchecked' && (
-              <p className="flex items-start gap-2 text-sm font-medium leading-relaxed text-foreground">
-                <BrandIcon name="info" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                {t('labelCheck.noneFoundNotice')}
-              </p>
-            )}
-          </div>
-
-          <p className="text-xs leading-relaxed text-muted-foreground">{t('labelCheck.disclaimer')}</p>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('labelCheck.watchListHeading')}</CardTitle>
-          <CardDescription>{t('labelCheck.watchListDescription')}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-5">
-          <div className="flex items-center justify-between gap-4 border-b border-border pb-4 text-sm">
-            <div className="min-w-0 space-y-0.5">
-              <p className="font-medium">{t('labelCheck.profileAllergensLabel')}</p>
-              <p className="text-muted-foreground">
-                {allergens.length > 0 ?
-                  allergens.map((allergen) => t(`allergens.name.${allergen}`, { defaultValue: allergen })).join(', ')
-                : t('labelCheck.profileAllergensNone')}
-              </p>
-            </div>
-            <Link to="/settings/profile" className="shrink-0 text-sm font-medium text-primary underline-offset-4 hover:underline">
-              {t('labelCheck.editAllergensLink')}
-            </Link>
-          </div>
-
-          {householdProfiles.length > 0 && (
-            <div
-              data-slot="label-check-household-box"
-              className="flex items-center gap-3 border border-border bg-muted/30 p-3 text-sm"
-            >
-              <IconTile name="household" className="bg-background" />
-              <div className="min-w-0 flex-1 space-y-0.5">
-                <Label htmlFor="label-check-include-household" className="text-sm font-medium">
-                  {t('labelCheck.householdToggleLabel', { name: householdName ?? t('household.title') })}
-                </Label>
-                <p className="text-xs text-muted-foreground">
-                  {householdProfiles.map((profile) => profile.label).join(', ')}
-                </p>
+              <p className="text-xs leading-relaxed text-muted-foreground">{t('labelCheck.disclaimer')}</p>
+            </CardContent>
+          </Card>
+        }
+        aside={
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('labelCheck.watchListHeading')}</CardTitle>
+              <CardDescription>{t('labelCheck.watchListDescription')}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-5">
+              <div className="flex items-center justify-between gap-4 border-b border-border pb-4 text-sm min-[75rem]:flex-col min-[75rem]:items-start min-[75rem]:gap-2">
+                <div className="min-w-0 space-y-0.5">
+                  <p className="font-medium">{t('labelCheck.profileAllergensLabel')}</p>
+                  <p className="text-muted-foreground">
+                    {allergens.length > 0 ?
+                      allergens
+                        .map((allergen) => t(`allergens.name.${allergen}`, { defaultValue: allergen }))
+                        .join(', ')
+                    : t('labelCheck.profileAllergensNone')}
+                  </p>
+                </div>
                 <Link
-                  to="/household"
-                  className="inline-block text-xs font-medium text-primary underline-offset-4 hover:underline"
+                  to="/settings/profile"
+                  className="shrink-0 text-sm font-medium text-primary underline-offset-4 hover:underline"
                 >
-                  {t('labelCheck.manageHouseholdLink')}
+                  {t('labelCheck.editAllergensLink')}
                 </Link>
               </div>
-              <Switch
-                id="label-check-include-household"
-                data-slot="label-check-household-switch"
-                checked={includeHousehold}
-                onCheckedChange={setIncludeHousehold}
-              />
-            </div>
-          )}
 
-          <form onSubmit={(event) => void handleAddCustomTerm(event)} className="flex gap-2">
-            <Input
-              value={newTerm}
-              placeholder={t('labelCheck.watchListPlaceholder')}
-              onChange={(event) => setNewTerm(event.target.value)}
-            />
-            <Button type="submit" variant="outline" className="shrink-0">
-              <BrandIcon name="add" className="h-4 w-4" />
-              {t('labelCheck.addTerm')}
-            </Button>
-          </form>
+              {householdProfiles.length > 0 && (
+                <div data-slot="label-check-household-box" className="flex items-center gap-3 bg-muted/50 p-3 text-sm">
+                  <IconTile name="household" className="bg-background" />
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <Label htmlFor="label-check-include-household" className="text-sm font-medium">
+                      {t('labelCheck.householdToggleLabel', { name: householdName ?? t('household.title') })}
+                    </Label>
+                    <p className="text-xs text-muted-foreground">
+                      {householdProfiles.map((profile) => profile.label).join(', ')}
+                    </p>
+                    <Link
+                      to="/household"
+                      className="inline-block text-xs font-medium text-primary underline-offset-4 hover:underline"
+                    >
+                      {t('labelCheck.manageHouseholdLink')}
+                    </Link>
+                  </div>
+                  <Switch
+                    id="label-check-include-household"
+                    data-slot="label-check-household-switch"
+                    checked={includeHousehold}
+                    onCheckedChange={setIncludeHousehold}
+                  />
+                </div>
+              )}
 
-          {watchList.length > 0 && (
-            <div data-slot="active-watch-list" className="flex flex-wrap gap-2">
-              {watchList.map((term) => (
-                <button
-                  key={term}
-                  type="button"
-                  onClick={() => void handleRemoveTerm(term)}
-                  className="inline-flex min-h-10 items-center gap-1.5 border border-primary bg-primary/10 px-3 py-1.5 text-[13px] font-medium text-primary"
-                >
-                  <span>{term}</span>
-                  <BrandIcon name="close" className="h-3.5 w-3.5" />
-                </button>
-              ))}
-            </div>
-          )}
+              <form onSubmit={(event) => void handleAddCustomTerm(event)} className="flex gap-2">
+                <Input
+                  // Where the hint is longer than the field it ends in an ellipsis, not in half a word.
+                  className="text-ellipsis"
+                  value={newTerm}
+                  placeholder={t('labelCheck.watchListPlaceholder')}
+                  onChange={(event) => setNewTerm(event.target.value)}
+                />
+                <Button type="submit" variant="outline" className="shrink-0">
+                  <BrandIcon name="add" className="h-4 w-4" />
+                  {t('labelCheck.addTerm')}
+                </Button>
+              </form>
 
-          <div className="space-y-2">
-            <p className="text-xs font-medium text-muted-foreground">{t('labelCheck.suggestedHeading')}</p>
-            <div className="flex flex-wrap gap-2">
-              {SUGGESTED_LABEL_WATCH_TERMS.map((term) => {
-                const active = watchList.includes(term);
-                return (
-                  <ChoiceChip
-                    key={term}
-                    size="sm"
-                    isPressed={active}
-                    onClick={() => void handleToggleSuggested(term)}
-                  >
-                    {term}
-                  </ChoiceChip>
-                );
-              })}
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+              {watchList.length > 0 && (
+                <div data-slot="active-watch-list" className="flex flex-wrap gap-2">
+                  {watchList.map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      onClick={() => void handleRemoveTerm(term)}
+                      className={cn(
+                        CHIP_NEUTRAL,
+                        FOCUS_RING_CLASS,
+                        'inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium transition-colors hover:bg-accent md:min-h-8 md:py-1 md:text-sm',
+                      )}
+                    >
+                      <span>{term}</span>
+                      <BrandIcon name="close" className="h-3.5 w-3.5" />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-muted-foreground">{t('labelCheck.suggestedHeading')}</p>
+                <div className="flex flex-wrap gap-2">
+                  {SUGGESTED_LABEL_WATCH_TERMS.map((term) => {
+                    const active = watchList.includes(term);
+                    return (
+                      <ChoiceChip
+                        key={term}
+                        size="sm"
+                        isPressed={active}
+                        onClick={() => void handleToggleSuggested(term)}
+                      >
+                        {term}
+                      </ChoiceChip>
+                    );
+                  })}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        }
+      />
+    </PageColumn>
   );
 }

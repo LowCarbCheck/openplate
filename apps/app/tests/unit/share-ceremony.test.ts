@@ -367,6 +367,6 @@ test('clinician view renders the diary it decrypted, marked read-only', async ()
 
   const html = renderToStaticMarkup(withI18n(createElement(SharedDiaryView, { diary: opened.diary })));
   assert.match(html, /Greek yoghurt/);
-  assert.match(html, /2026-08-26/);
+  assert.match(html, /Wed,? 26 Aug/);
   assert.match(html, /Read only/);
 });

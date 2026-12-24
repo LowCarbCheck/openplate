@@ -45,6 +45,7 @@ import { NotAnAdministratorCard } from '#app/components/admin/not-an-administrat
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
 import { readCachedServerInstance } from '#app/hooks/use-server-instance';
+import { ADMIN_HANDLE } from '#app/lib/admin/admin-handle';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import type { AdminFeedbackReport } from '#app/lib/admin/admin-wire';
 import { requireFeedbackWindow } from '#app/lib/admin/feedback-console';
@@ -75,6 +76,8 @@ export function HydrateFallback() {
 /** Where the queue read is. `forbidden` is a value this page renders, never an exception that unmounts it. */
 type QueueState =
   { kind: 'loading' } | { kind: 'forbidden' } | { kind: 'failed' } | { kind: 'ready'; reports: AdminFeedbackReport[] };
+
+export const handle = ADMIN_HANDLE;
 
 export default function AdminFeedback() {
   const { t } = useTranslation();
@@ -151,7 +154,7 @@ export default function AdminFeedback() {
           <CardDescription>{t('admin.feedback.failed')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button type="button" variant="outline" className="h-11" onClick={() => void loadQueue()}>
+          <Button type="button" variant="outline" onClick={() => void loadQueue()}>
             {t('admin.feedback.retry')}
           </Button>
         </CardContent>

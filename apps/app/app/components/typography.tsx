@@ -156,6 +156,14 @@ export function SectionEyebrow({
   );
 }
 
+// --- Page lead ---
+/**
+ * The opening sentence of a page that has no `PageIntro` band: 14 px on a phone,
+ * 16 px from `md`. One string, because eight pages wrote it by hand and half of
+ * them stayed at 14 px beside a 24 px title.
+ */
+export const PAGE_LEAD_CLASS = 'text-sm text-muted-foreground md:text-base md:leading-relaxed';
+
 // --- P ---
 // Three-tier scale (DESIGN.md §4): `default`/`lead` read as primary body copy,
 // `subtle`/`small`/`muted` are secondary supporting text, `meta` is tertiary

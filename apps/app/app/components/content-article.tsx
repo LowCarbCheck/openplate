@@ -28,6 +28,11 @@
  * A German page draws nothing there, because its heading already says it.
  * The line is drawn on the server from the loader's page, so it is in the
  * first paint and moves nothing when the app hydrates.
+ *
+ * ── THE LIST OF SECTIONS ──
+ * A privacy policy is read by looking for one section of it. From `lg` a page
+ * with enough sections (`content-outline.ts`) has them as links beside the
+ * text, where a short page and a phone have nothing.
  */
 import { Fragment, createElement, type ReactNode } from 'react';
 import { Figures } from '#app/components/figures';
@@ -37,7 +42,10 @@ import { useTranslation } from 'react-i18next';
 import PublicWrapper from '#app/components/public-wrapper';
 import { H1, H2, H3, P } from '#app/components/typography';
 import { isAllowedContentHref, isAppPath, type ContentBlock, type ContentInline } from '#app/lib/content/markdown';
+import { outlineOf } from '#app/lib/content/content-outline';
 import { formatContentDate } from '#app/lib/content/format-content-date';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
+import { cn } from '#app/lib/utils';
 
 const LINK_CLASS = 'underline underline-offset-4';
 
@@ -103,18 +111,30 @@ export function ContentInlines({ runs }: { runs: readonly ContentInline[] }) {
 }
 
 /** One block. */
-function renderBlock(block: ContentBlock, isLead: boolean): ReactNode {
+function renderBlock({
+  block,
+  isLead,
+  outline,
+}: {
+  block: ContentBlock;
+  isLead: boolean;
+  outline: ReturnType<typeof outlineOf>;
+}): ReactNode {
   switch (block.kind) {
     case 'heading':
       return block.level === 2 ?
-          <H2 variant="default" className="mt-10">
+          <H2 id={outline.get(block)?.id} variant="default" className="mt-10 md:mt-12 md:border-b-0 md:pb-0 md:text-xl">
             {renderRuns(block.children)}
           </H2>
-        : <H3 variant="default" className="mt-8 text-xl sm:text-2xl">
+        : <H3 variant="default" className="mt-8 text-xl sm:text-2xl md:text-base">
             {renderRuns(block.children)}
           </H3>;
     case 'paragraph':
-      return <P variant={isLead ? 'lead' : 'default'}>{renderRuns(block.children)}</P>;
+      return (
+        <P variant={isLead ? 'lead' : 'default'} className={isLead ? 'md:text-lg' : undefined}>
+          {renderRuns(block.children)}
+        </P>
+      );
     case 'list':
       return inOrder(
         block.isOrdered ? 'ol' : 'ul',
@@ -142,9 +162,10 @@ function renderBlock(block: ContentBlock, isLead: boolean): ReactNode {
 export function ContentBlocks({ blocks, hasLead = false }: { blocks: readonly ContentBlock[]; hasLead?: boolean }) {
   const firstHeading = blocks.findIndex((block) => block.kind === 'heading');
   const leadEnd = firstHeading === -1 ? blocks.length : firstHeading;
+  const outline = outlineOf(blocks);
   return inOrder(
     Fragment,
-    blocks.map((block, position) => renderBlock(block, hasLead && position < leadEnd)),
+    blocks.map((block, position) => renderBlock({ block, isLead: hasLead && position < leadEnd, outline })),
   );
 }
 
@@ -191,24 +212,58 @@ export function ContentArticle({
   const { t, i18n } = useTranslation();
   const subtitle =
     subtitleKey === undefined || language === STATUTORY_LANGUAGE ? null : t(subtitleKey, { lng: language });
-  return (
-    <article className="font-prose prose prose-zinc dark:prose-invert max-w-none" lang={language}>
-      <H1 variant="default" className={subtitle === null ? 'mb-8' : 'mb-3'}>
+  const sections = [...outlineOf(blocks).values()];
+  const article = (
+    <article className="font-prose prose prose-zinc dark:prose-invert max-w-none md:max-w-2xl" lang={language}>
+      <H1
+        variant="default"
+        className={cn('md:text-3xl md:font-semibold lg:text-3xl', subtitle === null ? 'mb-8 md:mb-3' : 'mb-3')}
+      >
         {title}
       </H1>
       {subtitle !== null && (
-        <P variant="lead" data-slot="content-subtitle" className="mt-0 mb-8 font-medium text-foreground">
+        <P
+          variant="lead"
+          data-slot="content-subtitle"
+          className="mt-0 mb-8 font-medium text-foreground md:mb-3 md:text-lg"
+        >
           {subtitle}
         </P>
       )}
       {hasUpdatedLine && (
         <P variant="subtle" className="mb-8">
-          <Figures text={t('content.lastUpdated', { date: formatContentDate({ isoDate: updated, language: i18n.language }) })} />
+          <Figures
+            text={t('content.lastUpdated', { date: formatContentDate({ isoDate: updated, language: i18n.language }) })}
+          />
         </P>
       )}
       <ContentBlocks blocks={blocks} hasLead />
       {children}
     </article>
+  );
+  if (sections.length === 0) return article;
+  return (
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+      {article}
+      <nav
+        aria-label={title}
+        lang={language}
+        className="sticky top-28 hidden max-h-[calc(100dvh-9rem)] self-start overflow-y-auto border-l lg:block"
+      >
+        <ul className="space-y-1 text-sm text-muted-foreground">
+          {sections.map(({ id, text }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className={cn('block py-1 pl-4 transition-colors hover:text-foreground', FOCUS_RING_CLASS)}
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   );
 }
 

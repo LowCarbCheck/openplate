@@ -16,8 +16,9 @@
  *   off the sheet, never typed here), and it is the strip's one camera control.
  * - A tap on it opens the file chooser and leaves the page where it was: the camera opens inside the
  *   tap, not after a navigation.
- * - At 1280 px the diary's side-by-side placement (`sm:w-72`) holds the stacked strip without a
- *   horizontal overflow and without cutting the label.
+ * - At 1280 px the strip is ONE ROW of 40 px: the button is as wide as its words and stands before the
+ *   field, nothing overflows and the label is not cut. A day with entries draws that row in the toolbar,
+ *   and under 1024 px in the page. Both copies are in the document, so exactly one may be drawn.
  * - At 360 px the label fits in all six languages, on the diary and on the pantry.
  * - The reader can say no: a control shrinks, narrows, moves and unfills the button and adds a
  *   second camera key, and each fault must be reported.
@@ -56,8 +57,14 @@ const NARROW_PHONE_WIDTH = 360;
 /** A generous phone height, so width is the only thing that changes. */
 const PHONE_HEIGHT = 844;
 
-/** The desktop the side-by-side placements are read at. */
+/** The desktop the row is read at. */
 const DESKTOP = { width: 1280, height: 800 } as const;
+
+/** A window with the sidebar and without room for the composer in the toolbar. */
+const NARROW_DESKTOP = { width: 900, height: 800 } as const;
+
+/** The one main action of a page from `md` (DESIGN.md section 6). */
+const DESKTOP_CONTROL_PX = 40;
 
 /** One food, so the diary draws a day and the strip under it. */
 const SEEDED_FOOD = { name: 'Strip photo cheddar', grams: '40', carbs: '1.2' } as const;
@@ -73,13 +80,15 @@ const CAMERA_CONTROL = ':is(a, button):has(svg[data-icon="camera"])';
 
 /** What one read of a strip found. */
 interface StripReading {
-  /** How many type links `main` holds. One, or the strip was not found for certain. */
+  /** How many type links `main` DRAWS. One, or the strip was not found for certain. */
   typeLinks: number;
   strip: { width: number; left: number; right: number; scrollWidth: number; clientWidth: number };
   typeTop: number;
+  typeLeft: number;
   /** Every button in the strip whose own words are the expected label. */
   photos: {
     top: number;
+    right: number;
     width: number;
     height: number;
     fill: string;
@@ -91,7 +100,7 @@ interface StripReading {
 }
 
 /**
- * Reads the one strip in `main`, found by its type link.
+ * Reads the one strip `main` draws, found by its type link. A copy the page hides at this width is not a strip.
  *
  * The strip is the type link's grandparent: the link sits in the type and speak row, and the row
  * sits in the strip. That holds on 0.48.0 too, so the old build is read, not just missed.
@@ -101,13 +110,16 @@ interface StripReading {
  * @returns the reading.
  */
 async function readStrip(page: Page, label: string): Promise<StripReading> {
-  await expect(page.locator(TYPE_LINK).first(), 'the strip must be drawn before it is read').toBeVisible();
+  await expect(
+    page.locator(TYPE_LINK).filter({ visible: true }).first(),
+    'the strip must be drawn before it is read',
+  ).toBeVisible();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   // THE CALLBACK BELOW IS SERIALISED INTO THE PAGE, so its helpers cannot move out of it.
   // oxlint-disable unicorn/consistent-function-scoping
   return page.evaluate(
     ({ typeSelector, cameraSelector, name }) => {
-      const links = document.querySelectorAll(typeSelector);
+      const links = [...document.querySelectorAll(typeSelector)].filter((link) => link.checkVisibility());
       const typeLink = links[0];
       const strip = typeLink?.parentElement?.parentElement;
       if (typeLink === undefined || strip === null || strip === undefined) {
@@ -118,11 +130,10 @@ async function readStrip(page: Page, label: string): Promise<StripReading> {
         .filter((button) => (button.textContent ?? '').trim() === name)
         .map((button) => {
           const rect = button.getBoundingClientRect();
-          const words = [...button.querySelectorAll('span')].find(
-            (span) => (span.textContent ?? '').trim() === name,
-          );
+          const words = [...button.querySelectorAll('span')].find((span) => (span.textContent ?? '').trim() === name);
           return {
             top: rect.top,
+            right: rect.right,
             width: rect.width,
             height: rect.height,
             fill: getComputedStyle(button).backgroundColor,
@@ -140,6 +151,7 @@ async function readStrip(page: Page, label: string): Promise<StripReading> {
           clientWidth: strip.clientWidth,
         },
         typeTop: typeLink.getBoundingClientRect().top,
+        typeLeft: typeLink.getBoundingClientRect().left,
         photos,
         cameras: strip.querySelectorAll(cameraSelector).length,
       };
@@ -280,30 +292,73 @@ test('CONTROL: the reader reports a small, narrow, low, unfilled button and a se
 
   const faults = stripFaults(await readStrip(page, label), { label, sheetFill });
   for (const fault of ['px tall', 'px wide in a', 'not above the type link', 'is filled', 'camera controls']) {
-    expect(faults.some((line) => line.includes(fault)), `the reader missed "${fault}": ${faults.join('; ')}`).toBe(true);
+    expect(
+      faults.some((line) => line.includes(fault)),
+      `the reader missed "${fault}": ${faults.join('; ')}`,
+    ).toBe(true);
   }
 });
 
-test('at 1280 px the diary side-by-side placement holds the stacked strip', async ({ page }) => {
+/**
+ * Every way a desktop row breaks the design, one sentence each.
+ *
+ * @param reading - what {@link readStrip} found.
+ * @returns the faults, empty when the button stands before the field in one row of 40 px.
+ */
+function rowFaults(reading: StripReading): string[] {
+  if (reading.typeLinks !== 1) return [`main draws ${reading.typeLinks} type links, not one strip`];
+  const [photo] = reading.photos;
+  if (reading.photos.length !== 1 || photo === undefined)
+    return [`the strip holds ${reading.photos.length} photo buttons`];
+  const faults: string[] = [];
+  if (Math.abs(photo.height - DESKTOP_CONTROL_PX) > WIDTH_TOLERANCE_PX) {
+    faults.push(`the photo button is ${photo.height} px tall`);
+  }
+  if (Math.abs(photo.top - reading.typeTop) > WIDTH_TOLERANCE_PX)
+    faults.push('the button and the field are not one row');
+  if (photo.right > reading.typeLeft) faults.push('the photo button is not before the field');
+  if (photo.width * 2 > reading.strip.width)
+    faults.push(`the photo button takes ${photo.width} px, more than its words`);
+  if (photo.labelScrollWidth > photo.labelClientWidth) faults.push('the label is cut');
+  if (reading.cameras !== 1) faults.push(`the strip holds ${reading.cameras} camera controls`);
+  if (reading.strip.scrollWidth > reading.strip.clientWidth) {
+    faults.push(`the strip overflows: ${reading.strip.scrollWidth} px of content in ${reading.strip.clientWidth} px`);
+  }
+  return faults;
+}
+
+test('at 1280 px the empty diary draws the strip as one row inside its panel', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   await page.goto('/diary');
   const label = EN.launcher.platePhoto;
   const reading = await readStrip(page, label);
 
-  expect(reading.photos.length, 'the strip holds one photo button at 1280 px').toBe(1);
-  expect(reading.strip.width, 'the empty state strip is the `sm:w-72` placement, 288 px').toBe(288);
-  expect(
-    reading.strip.scrollWidth,
-    `the strip overflows: ${reading.strip.scrollWidth} px of content in ${reading.strip.clientWidth} px`,
-  ).toBeLessThanOrEqual(reading.strip.clientWidth);
-  const [photo] = reading.photos;
-  expect(photo?.labelScrollWidth, 'the label is cut').toBeLessThanOrEqual(photo?.labelClientWidth ?? 0);
-  expect(Math.abs((photo?.width ?? 0) - reading.strip.width), 'the button fills the strip').toBeLessThanOrEqual(
-    WIDTH_TOLERANCE_PX,
-  );
+  expect(rowFaults(reading), 'the empty state row').toEqual([]);
   const card = await page.locator('[data-slot="diary-empty-first-ever"]').boundingBox();
   if (card === null) throw new Error('the first-ever card has no box');
+  expect(reading.strip.left, 'the strip starts before its card').toBeGreaterThanOrEqual(card.x);
   expect(reading.strip.right, 'the strip runs past its card').toBeLessThanOrEqual(card.x + card.width);
+
+  // THE CONTROL: the phone's strip, button over field, is not a row.
+  await page.setViewportSize({ width: NARROW_PHONE_WIDTH, height: PHONE_HEIGHT });
+  expect(rowFaults(await readStrip(page, label)), 'CONTROL: the phone strip must not read as a row').not.toEqual([]);
+});
+
+test('a day with a logged food draws one strip, in the toolbar at 1280 px and in the page under 1024 px', async ({
+  page,
+}) => {
+  await logFoodManually(page, SEEDED_FOOD);
+  const label = EN.launcher.platePhoto;
+  const inToolbar = page.locator('[data-slot="sticky-subheader"]').getByRole('button', { name: label, exact: true });
+
+  await page.setViewportSize(DESKTOP);
+  await page.goto('/diary');
+  expect(rowFaults(await readStrip(page, label)), 'the toolbar row').toEqual([]);
+  await expect(inToolbar, 'at 1280 px the strip stands in the toolbar').toBeVisible();
+
+  await page.setViewportSize(NARROW_DESKTOP);
+  expect(rowFaults(await readStrip(page, label)), 'the row under the day').toEqual([]);
+  await expect(inToolbar, 'at 900 px the toolbar holds only the day').toHaveCount(0);
 });
 
 test('the photo button label fits at 360 px in all six languages, on the diary and the pantry', async ({ page }) => {

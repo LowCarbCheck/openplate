@@ -26,6 +26,9 @@
  *
  * EVERY READING IS SHOWN ABLE TO FAIL. The control forces the cards back to the 36 px the
  * report named, with an inline style, and the same reader must report all three failures.
+ * Since 2026-12-24 the three cards stand beside each other from 1280 px, where a card runs into
+ * its neighbour at the side and not below. So on that screen the control also takes the wrap
+ * away, which is the `whitespace-nowrap` every `Button` starts with.
  *
  * @area onboarding
  */
@@ -35,14 +38,34 @@ import { SUPPORTED_LANGUAGES, type LanguageCode } from '../../app/i18n/language-
 import { EN } from './copy';
 import { useLanguage } from './helpers';
 
-/** The phone the tier is written for, and the desktop window the owner saw the report in. */
-const SCREENS = [
-  { name: 'phone 390x844', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, scale: 2 },
-  { name: 'desktop 1280x800', viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false, scale: 1 },
-] as const;
-
 /** What the desktop card measured in the report. Anything taller than this holds its two lines. */
 const REPORTED_CARD_HEIGHT_PX = 36;
+
+/** The styles that break a card where the cards stand one under the other, and where they stand in one row. */
+const BROKEN_CARD = {
+  column: { height: `${REPORTED_CARD_HEIGHT_PX}px` },
+  row: { height: `${REPORTED_CARD_HEIGHT_PX}px`, 'white-space': 'nowrap' },
+} satisfies Record<string, Record<string, string>>;
+
+/** The phone the tier is written for, and the desktop window the owner saw the report in. */
+const SCREENS = [
+  {
+    name: 'phone 390x844',
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    scale: 2,
+    brokenCard: BROKEN_CARD.column,
+  },
+  {
+    name: 'desktop 1280x800',
+    viewport: { width: 1280, height: 800 },
+    isMobile: false,
+    hasTouch: false,
+    scale: 1,
+    brokenCard: BROKEN_CARD.row,
+  },
+] as const;
 
 /** Sub-pixel rounding, not a spill. */
 const EPSILON_PX = 0.5;
@@ -180,10 +203,10 @@ async function forceStyle(page: Page, selector: string, declarations: Record<str
 }
 
 /**
- * The three way-to-log cards: submit buttons that are direct children of the step's form. The
- * "later" link-button sits inside a wrapper `div`, so it is not one.
+ * The three way-to-log cards: submit buttons in the one box that is a direct child of the step's
+ * form. The "later" link-button sits one wrapper deeper, so it is not one.
  */
-const CARD_SELECTOR = 'main form > button[name="destination"]';
+const CARD_SELECTOR = 'main form > div > button[name="destination"]';
 
 for (const screen of SCREENS) {
   test.describe(screen.name, () => {
@@ -217,7 +240,7 @@ for (const screen of SCREENS) {
       await page.evaluate(async () => {
         await document.fonts.ready;
       });
-      await forceStyle(page, CARD_SELECTOR, { height: `${REPORTED_CARD_HEIGHT_PX}px` });
+      await forceStyle(page, CARD_SELECTOR, screen.brokenCard);
 
       const readings = await readButtons(page, CARD_SELECTOR);
       const failures = failuresOf(readings);

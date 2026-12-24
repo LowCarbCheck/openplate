@@ -24,6 +24,7 @@ import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
 import { loadCatchUpInput } from '#app/lib/catch-up-input';
 import { buildDayBudgetRows } from '#app/lib/day-budget-rows';
 import type { DayBudgetTotals } from '#app/lib/day-budget-rows';
+import { ADD_SEARCH_PATH } from '#app/lib/intake-hrefs';
 import { computeDayGaps } from '#app/lib/macro-gaps';
 import { buildCatchUp } from '#app/models/catch-up';
 import type { CatchUp, CatchUpDay, CatchUpGoals } from '#app/models/catch-up';
@@ -31,13 +32,16 @@ import type { Translate } from '#app/models/fasting';
 import { DayBudgetRows } from '#app/components/day-budget-rows';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
+import { EmptyPanel } from '#app/components/empty-panel';
+import { Link } from '#app/components/link';
+import { PageColumn } from '#app/components/page-frame';
+import { Button } from '#app/components/ui/button';
 import { SectionEyebrow } from '#app/components/typography';
+import { cn } from '#app/lib/utils';
 
 export { RouteErrorBoundary as ErrorBoundary };
 
-export const meta: Route.MetaFunction = ({ matches }) => [
-  { title: metaTitle(metaLanguage(matches), 'meta.catchUp') },
-];
+export const meta: Route.MetaFunction = ({ matches }) => [{ title: metaTitle(metaLanguage(matches), 'meta.catchUp') }];
 
 export const handle = {
   title: 'Your daily catch-up',
@@ -78,9 +82,11 @@ export function HydrateFallback(): ReactElement {
   const { t } = useTranslation();
 
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
-      {t('catchUp.loading')}
-    </output>
+    <PageColumn width="reading">
+      <output className="block py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+        {t('catchUp.loading')}
+      </output>
+    </PageColumn>
   );
 }
 
@@ -139,25 +145,62 @@ function YesterdayRows({ yesterday, goals }: { yesterday: CatchUpDay; goals: Cat
 }
 
 export default function CatchUpRoute({ loaderData }: Route.ComponentProps): ReactElement {
+  const { t } = useTranslation();
   const { catchUp, yesterday, goals } = loaderData;
+  const rowsDay = yesterday !== null && yesterday.meals > 0 ? yesterday : null;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-xl">{catchUp.title}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <ul className="space-y-2">
-            {catchUp.lines.map((line) => (
-              <li key={line} className="text-sm leading-relaxed text-foreground">
-                {line}
-              </li>
-            ))}
-          </ul>
-          {yesterday !== null && yesterday.meals > 0 && <YesterdayRows yesterday={yesterday} goals={goals} />}
-        </CardContent>
+    // The words are the page. Beside them, where the window has the room, stand
+    // the figures they talk about, as wide as in the diary's side column. A day
+    // without figures is the page's own empty panel, with the way to start today.
+    <PageColumn width="full">
+      {rowsDay === null && (
+        <EmptyPanel
+          variant="page"
+          icon="history"
+          title={t('catchUp.emptyTitle')}
+          className="max-md:hidden"
+          action={
+            <Button asChild size="lg">
+              <Link to={ADD_SEARCH_PATH}>{t('add.title')}</Link>
+            </Button>
+          }
+          secondary={
+            <Button asChild size="lg" variant="outline">
+              <Link to="/diary">{t('dashboard.today.openDiary')}</Link>
+            </Button>
+          }
+        >
+          {catchUp.lines.join(' ')}
+        </EmptyPanel>
+      )}
+      <Card
+        className={cn(
+          rowsDay === null && 'md:hidden',
+          rowsDay !== null && 'min-[75rem]:grid min-[75rem]:grid-cols-[minmax(0,1fr)_21.25rem]',
+        )}
+      >
+        <div>
+          {/* The same words as the page's own title. On a wide window the two stand one above the other. */}
+          <CardHeader className="md:hidden">
+            <CardTitle className="text-xl">{catchUp.title}</CardTitle>
+          </CardHeader>
+          <CardContent className={cn('md:pt-(--card-pad)', rowsDay !== null && 'max-[75rem]:pb-0')}>
+            <ul className="space-y-2 md:space-y-3">
+              {catchUp.lines.map((line) => (
+                <li key={line} className="max-w-[60ch] text-sm leading-relaxed text-foreground md:text-base">
+                  {line}
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </div>
+        {rowsDay !== null && (
+          <div className="px-(--card-pad) pt-3 pb-(--card-pad) md:max-[75rem]:pt-6 min-[75rem]:border-l min-[75rem]:pt-(--card-pad)">
+            <YesterdayRows yesterday={rowsDay} goals={goals} />
+          </div>
+        )}
       </Card>
-    </div>
+    </PageColumn>
   );
 }

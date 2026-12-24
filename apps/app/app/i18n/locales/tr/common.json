@@ -45,7 +45,8 @@
       "carbsSummary": "{{value}} g karbonhidrat",
       "description": "Kendi eklediğin yiyecekler. Değerleri buradan düzenle veya birini kaldır.",
       "editAria": "{{name}} ögesini düzenle",
-      "empty": "Henüz hiç yiyecek eklemedin. Bir tane oluşturmak için \"Elle ekle\" seçeneğini kullan. Burada görünecektir.",
+      "emptyHowTo": "Bir tane oluşturmak için \"Elle ekle\" seçeneğini kullan. Burada görünecektir.",
+      "emptyLead": "Henüz hiç yiyecek eklemedin.",
       "fallbackName": "Yiyecek",
       "name": "Ad",
       "per100g": "100 g başına: {{summary}}",
@@ -330,7 +331,8 @@
       "broccoli": "brokoli",
       "flaxseed": "keten tohumu",
       "almonds": "badem"
-    }
+    },
+    "emptyTitle": "Bugün için bir şeyler kaydet"
   },
   "cautions": {
     "contains": {
@@ -1000,6 +1002,8 @@
       "deleteLabel": "{{when}} tarihindeki orucu sil",
       "deleteTitle": "Bu oruç silinsin mi?",
       "empty": "Henüz oruç yok. İlk orucun burada görünür.",
+      "goal": "Hedef",
+      "length": "Süre",
       "stillOpen": "Hâlâ açık",
       "stillOpenHint": "{{when}} başladı, hiç bitmedi.",
       "title": "Oruçların"
@@ -1280,7 +1284,7 @@
       "body": "Günlük net karbonhidrat tavanı, protein tabanı, kalori hedefi belirle veya hiçbirini seçme. openplate senin ayarlamadığın hiçbir hedefi kendiliğinden üretmez.",
       "points": {
         "grid": "İçgörüler, hedeflerine ulaştığın günlerin 13 haftalık kaydını tutar, boşluklar da dahil.",
-        "ring": "Günlüğündeki bir halka, bugünden geriye ne kaldığını gösterir.",
+        "ring": "Günlüğündeki bir çubuk, bugünden geriye ne kaldığını gösterir.",
         "tone": "Hedefi aşmak kehribar renginde bir sayıyla gösterilir. Asla aleyhine bir ceza puanı değildir.",
         "weight": "İstediğin zaman tartıl; grafik, günden güne oluşan dalgalanmaları düzeltir."
       },
@@ -1567,7 +1571,8 @@
       "notPublished": "Bunun için yayımlanmış bir referans miktarı yok.",
       "segmentLactation": "Emzirme",
       "segmentPregnancy": "Hamilelik",
-      "segmentSexAge": "{{sex}}, {{band}}"
+      "segmentSexAge": "{{sex}}, {{band}}",
+      "shared": "Referans: {{segment}} · {{source}}"
     },
     "snapshot": {
       "coverageNone": "Buraya kaydedilen yiyeceklerin hiçbirinde vitamin veya mineral değeri yok. Yapay zekanın tahmin ettiği tabaklar ve senin elle girdiğin yiyecekler bunları içermez.",
@@ -2101,7 +2106,8 @@
         "allowanceSpentPlans": "Bugünkü yapay zeka taramalarını kullandın. Yarın tekrar dene veya planlara göz at.",
         "allowanceSpentWeek": "Bu haftaki yapay zeka taramalarını kullandın. {{weekday}} günü saat {{time}} olduğunda yenilenecek.",
         "allowanceSpentWeekPlans": "Bu haftaki yapay zeka taramalarını kullandın. {{weekday}} günü saat {{time}} olduğunda yenilenecek. Ya da planlara göz at.",
-        "allowanceSpentWeekUndated": "Bu haftaki yapay zeka taramalarını kullandın. Bir sonraki hafta başladığında yenilenecek."
+        "allowanceSpentWeekUndated": "Bu haftaki yapay zeka taramalarını kullandın. Bir sonraki hafta başladığında yenilenecek.",
+        "unreadable": "Yapay zeka okuyamadığımız bir yanıt gönderdi. Tekrar dene."
       },
       "readPhoto": "Fotoğraf okunamadı. Başka bir tane dene.",
       "titles": {
@@ -2266,7 +2272,7 @@
       "importHeading": "Yedek içe aktar",
       "importSuccess": "Yedek içe aktarıldı. Günlüğün artık içe aktarılan verileri içeriyor.",
       "importing": "İçe aktarılıyor…",
-      "photosNote": "Tabak fotoğrafları bu indirmeye dahil edilmez: yalnızca bu cihazda tutulurlar (aşağıdaki \"Bu cihazdaki fotoğraflar\" bölümüne bak), hiçbir zaman bir yedeğe veya dışa aktarıma eklenmezler. İndirdiğin dosya yalnızca kaydettiğin sayıları içerir.",
+      "photosNote": "Tabak fotoğrafları bu indirmeye dahil edilmez: yalnızca bu cihazda tutulurlar (\"Bu cihazdaki fotoğraflar\" bölümüne bak), hiçbir zaman bir yedeğe veya dışa aktarıma eklenmezler. İndirdiğin dosya yalnızca kaydettiğin sayıları içerir.",
       "keysNote": "JSON indirmen, birisi günlüğünü seninle paylaştığında kullanılan özel anahtarı ve araştırma takma adının tohumunu içerir. Bu dosyayı tıpkı günlüğün gibi güvende tut.",
       "preparing": "Hazırlanıyor…",
       "share": {
@@ -2506,7 +2512,7 @@
     },
     "mainGoal": {
       "lead": "Günlüğünün ilk gösterdiği sayı.",
-      "noTargetHint": "Henüz bir kalori hedefin yok. Çubuğu görmek için aşağıdan bir tane belirle.",
+      "noTargetHint": "Henüz bir kalori hedefin yok. Çubuğu görmek için bir tane belirle.",
       "save": "Ana hedefi kaydet",
       "saved": "Ana hedef kaydedildi",
       "title": "Ana hedef"
@@ -2534,6 +2540,7 @@
     },
     "capabilities": {
       "lead": "Bu sunucunun sınırları var.",
+      "nothingNamed": "Bu sunucu herhangi bir sınır belirtmiyor.",
       "tasks": "Bu sunucu {{tasks, list}} işlemlerini yapmaz.",
       "task": {
         "plateImage": "tabak fotoğrafları",
@@ -2786,6 +2793,7 @@
       "noEntries": "Bu günlükte henüz girdi yok.",
       "dayNetCarbs": "{{grams}} g net karbonhidrat",
       "entryGrams": "{{grams}} g",
+      "disclaimer": "Yalnızca bu günlükteki tanımlayıcı sayımlar. Tıbbi tavsiye veya tanı değildir.",
       "gone": "Bu günlük kullanılamıyor. Paylaşım durdurulmuş olabilir veya henüz hiçbir şey eşitlenmemiştir."
     }
   },
@@ -3086,7 +3094,7 @@
       "noEntry": "Girdi yok",
       "overGoal": "Hedefinin üzerinde",
       "average": "7 günlük ortalama",
-      "totalCarbs": "Dış hat: toplam karbonhidrat, aradaki fark lif ve şeker alkolleridir"
+      "totalCarbs": "Dış hat: toplam karbonhidrat"
     },
     "loading": "İlerlemen yükleniyor…",
     "metric": {
@@ -3107,12 +3115,6 @@
       "averaged": "Günde ortalama <strong>{{value}}</strong> net karbonhidrat aldın",
       "eatingWindow": "{{days}} gün boyunca medyan yeme aralığı ~{{duration}}",
       "estimateShare": "Bu haftaki kalorilerin ~%{{percent}} kadarı yapay zeka tarafından tahmin edildi",
-      "macro": {
-        "carbs": "Karbonhidrat",
-        "fat": "Yağ",
-        "fiber": "Lif",
-        "protein": "Protein"
-      },
       "metProtein": "Kayıtlı {{total}} günün {{days}} gününde {{goal}} g protein hedefine ulaştın",
       "noChange": "değişiklik yok",
       "noEntries": "Bu hafta henüz bir girdi kaydedilmedi.",
@@ -3179,7 +3181,6 @@
       "noteGrams": "Her bir pay, ilgili makronun üçü arasındaki gram cinsinden ağırlığıdır.",
       "titleGrams": "Gram cinsinden makroların",
       "average": "Ortalama",
-      "share": "{{macro}} {{percent}}%",
       "row": "{{date}}: {{ratio}}",
       "partial": "{{date}}: bazı makrolar eksik, bu yüzden dağılım yok"
     },
@@ -3949,13 +3950,14 @@
     "leadPhoto": "Evde neyin var. Bir rafın fotoğrafını çek.",
     "leadWords": "Evde neyin var. Listeyi yaz.",
     "leadClosed": "Evinde olanlar. Listeyi elle tut.",
+    "needsProvider": "Rafını fotoğraftan okumak için bir yapay zeka bağla.",
     "empty": "Burada henüz bir şey yok. Buzdolabının fotoğrafını çek veya elindekileri yaz.",
     "emptyPhoto": "Henüz burada bir şey yok. Buzdolabının fotoğrafını çek.",
     "emptyWords": "Henüz burada bir şey yok. Elindekileri yaz.",
     "composerLabel": "Neyin var?",
     "reading": "Öğelerin okunuyor...",
     "door": {
-      "title": "Buzdolabında ne var?",
+      "title": "Kilerinde neler var?",
       "line": "Bir rafın fotoğrafını çek ve listeyi bu cihazda tut."
     },
     "units": {
@@ -4012,13 +4014,28 @@
       "netCarbs": "Net karbonhidrat",
       "fiber": "Lif",
       "fat": "Yağ",
-      "ofLeft": "/ {{left}} kaldı"
+      "ofLeft": "/ {{left}} kaldı",
+      "reached": "hedefe ulaşıldı"
     },
     "errors": {
       "title": "Bu işe yaramadı",
       "failed": "Bir yemek oluşturamadık. Birazdan tekrar dene.",
       "noModel": "Bu sunucuda şu anda bir yapay zekâ modeli yok, bu yüzden öğün oluşturulamıyor. Daha sonra tekrar dene.",
       "logFailed": "Bu günlüğe kaydedilemedi. Birazdan yeniden dene."
+    },
+    "needsAi": {
+      "title": "Öğün fikirleri bir yapay zeka gerektirir",
+      "body": "Bir yapay zeka, kilerindekilere ve gününden kalanlara göre tarifleri yazar. Kilerin yapay zeka olmadan da çalışır."
+    },
+    "units": {
+      "piece_one": "{{amount}} adet",
+      "piece_other": "{{amount}} adet",
+      "g": "{{amount}} g",
+      "ml": "{{amount}} ml",
+      "tbsp_one": "{{amount}} yemek kaşığı",
+      "tbsp_other": "{{amount}} yemek kaşığı",
+      "tsp_one": "{{amount}} çay kaşığı",
+      "tsp_other": "{{amount}} çay kaşığı"
     }
   },
   "awards": {
@@ -4368,7 +4385,8 @@
     "tagsAndSymptomsHeading": "Sindirim etiketleri ve belirtileri",
     "timelineHeading": "Günlük zaman çizelgesi",
     "empty": "Bu 30 günlük aralıkta kaydedilmiş bir öğün veya giriş yok.",
-    "disclaimer": "Yalnızca kişisel kayıttır. Tıbbi tavsiye veya tanı değil, kendi günlüğündeki açıklayıcı sayımlardır."
+    "disclaimer": "Yalnızca kişisel kayıttır. Tıbbi tavsiye veya tanı değil, kendi günlüğündeki açıklayıcı sayımlardır.",
+    "symptomsColumn": "Belirtiler"
   },
   "experiments": {
     "title": "Bireysel deneyler",

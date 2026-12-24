@@ -41,6 +41,7 @@ import { InviteResult } from '#app/components/admin/invite-result';
 import { InviteTable } from '#app/components/admin/invite-table';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader } from '#app/components/ui/card';
+import { ADMIN_HANDLE } from '#app/lib/admin/admin-handle';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import type { AdminClient } from '#app/lib/admin/admin-client';
 import type { Delivery, InviteView } from '#app/lib/admin/admin-wire';
@@ -53,6 +54,8 @@ type InvitationsState =
   | { kind: 'failed' }
   | { kind: 'ready'; invites: InviteView[] }
   | { kind: 'resent'; email: string; delivery: Delivery };
+
+export const handle = ADMIN_HANDLE;
 
 export default function AdminInvitations() {
   const { t } = useTranslation();
@@ -165,7 +168,7 @@ export default function AdminInvitations() {
           <CardDescription>{t('admin.invites.loadFailed')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button type="button" variant="outline" className="h-11" onClick={() => void load()}>
+          <Button type="button" variant="outline" onClick={() => void load()}>
             {t('admin.people.retry')}
           </Button>
         </CardContent>

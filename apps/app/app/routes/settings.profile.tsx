@@ -65,7 +65,7 @@ import type { Translate } from '#app/lib/body-metrics-schema';
 import { reproductiveStatusLine } from '#app/lib/reproductive-status-line';
 import { makeLogWeightSchema } from '#app/lib/weight-log-schema';
 import { readStoredWeightUnit, writeStoredWeightUnit } from '#app/lib/weight-unit-preference';
-import { choiceChipClass } from '#app/lib/choice-class';
+import { SEGMENTED_CLASS, choiceChipClass, segmentClass } from '#app/lib/choice-class';
 import { AllergenFields } from '#app/components/allergen-fields';
 import { useDiaryHasServerCopy } from '#app/hooks/use-diary-has-server-copy';
 import { hasDeviceSyncSession } from '#app/lib/sync/session-cache';
@@ -73,7 +73,15 @@ import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SubmitButton } from '#app/components/submit-button';
 import { FieldError } from '#app/components/field-error';
 import { WeightEntryList, type WeightEntryRow } from '#app/components/weight/weight-entry-list';
-import { SETTINGS_INSET_CLASS, SettingsRow, SettingsSection } from '#app/components/settings/settings-section';
+import {
+  SETTINGS_ACTION_ROW_CLASS,
+  SETTINGS_INSET_CLASS,
+  SETTINGS_PART_CLASS,
+  SettingsRow,
+  SettingsSection,
+} from '#app/components/settings/settings-section';
+import { SettingsSplit } from '#app/components/settings/settings-split';
+import { SectionEyebrow } from '#app/components/typography';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import i18nSingleton from '#app/i18n/i18n';
@@ -173,7 +181,10 @@ export function HydrateFallback() {
   const { t } = useTranslation();
 
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('profile.loading')}
     </output>
   );
@@ -272,25 +283,19 @@ export async function clientAction({ request }: Route.ClientActionArgs) {
 // Component
 //////////////////////////////////////////////////////////////////////////////
 
-/** Small pill toggle for the weigh-in log and the list under it. */
+/** The unit of the weigh-in log and the list under it, as the app's one segmented control. */
 function WeightUnitToggle({ unit, onChange }: { unit: WeightUnit; onChange: (unit: WeightUnit) => void }) {
   const { t } = useTranslation();
 
   return (
-    <fieldset
-      className="inline-flex shrink-0 border p-0.5 text-xs font-medium"
-      aria-label={t('goals.weight.unitToggleLabel')}
-    >
+    <fieldset className={cn(SEGMENTED_CLASS, 'shrink-0')} aria-label={t('goals.weight.unitToggleLabel')}>
       {WEIGHT_UNITS.map((option) => (
         <button
           key={option}
           type="button"
           aria-pressed={unit === option}
           onClick={() => onChange(option)}
-          className={cn(
-            'min-h-11 min-w-11 px-4 py-1 transition-colors',
-            unit === option ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
-          )}
+          className={cn(segmentClass(unit === option), 'px-4 md:px-3')}
         >
           {option}
         </button>
@@ -387,17 +392,18 @@ function WeightCard({
     <SettingsSection
       label={t('goals.weight.title')}
       description={t('goals.weight.description')}
-      contentClassName="space-y-6"
+      contentClassName="relative space-y-6"
     >
       {/* THE UNIT TOGGLE MOVED INSIDE THE BOX. It used to sit beside the title
           in the card header, and a settings heading has no slot for a control
           (see `settings-section.tsx`): the eyebrow is a heading, not a row. It
           still governs the field under it and the list below, so it opens the
-          box rather than moving to another one. */}
-      <div className="flex justify-end">
+          box rather than moving to another one. From `md` it shares the line of
+          the field's label, whose box is as high as the toggle. */}
+      <div className="flex justify-end md:absolute md:top-(--card-pad) md:right-(--card-pad)">
         <WeightUnitToggle unit={weightUnit} onChange={onWeightUnitChange} />
       </div>
-      <fetcher.Form method="post" {...getFormProps(form)} className="flex flex-wrap items-end gap-3">
+      <fetcher.Form method="post" {...getFormProps(form)} className="flex flex-wrap items-end gap-3 md:gap-2">
         <input type="hidden" name="_intent" value={INTENT.LOG_WEIGHT} />
         {/* THE HIDDEN FIELD LIVES OUT HERE. Inside the `space-y-2` block it was
             the last child, so the visible input stopped being one and kept an
@@ -405,7 +411,9 @@ function WeightCard({
             bottom of that margin and it sat 8px below its own field. */}
         <input type="hidden" name={fields.weightKg.name} value={weightKgForSubmit} />
         <div className="grid min-w-40 flex-1 gap-2">
-          <Label htmlFor={fields.weightKg.id}>{t('goals.weight.todayLabel', { unit: weightUnit })}</Label>
+          <Label htmlFor={fields.weightKg.id} className="md:flex md:min-h-9 md:items-center">
+            {t('goals.weight.todayLabel', { unit: weightUnit })}
+          </Label>
           <Input
             id={fields.weightKg.id}
             inputMode="decimal"
@@ -414,17 +422,16 @@ function WeightCard({
             onChange={(event) => setWeightLogText(event.target.value)}
             aria-describedby={fields.weightKg.errorId}
             aria-invalid={fields.weightKg.errors?.length ? true : undefined}
-            className="h-11 sm:h-9"
           />
           <FieldError id={fields.weightKg.errorId} errors={fields.weightKg.errors} />
         </div>
-        <SubmitButton pending={isLogging} pendingLabel={t('goals.saving')} className="h-11 sm:h-9">
+        <SubmitButton pending={isLogging} pendingLabel={t('goals.saving')}>
           {todayWeightKg !== null ? t('goals.weight.update') : t('goals.weight.log')}
         </SubmitButton>
       </fetcher.Form>
 
       {todayWeightKg !== null && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground md:-mt-3">
           {t('goals.weight.loggedToday', {
             weight: formatMacroNumberIn(i18n.language, fromKg(todayWeightKg, weightUnit)),
             unit: weightUnit,
@@ -432,17 +439,29 @@ function WeightCard({
         </p>
       )}
 
-      <div className="space-y-2">
-        <h3 className="text-sm font-semibold">{t('goals.weight.recentHeading')}</h3>
-        <WeightEntryList
-          entries={weighIns.slice(0, RECENT_ENTRY_DISPLAY_LIMIT)}
-          deleteIntent={INTENT.DELETE_WEIGHT}
-          weightUnit={weightUnit}
-        />
+      <div className="space-y-2 md:-mx-(--card-pad) md:border-t md:px-(--card-pad) md:pt-(--card-pad)">
+        <SectionEyebrow
+          as="h3"
+          className="max-md:font-title max-md:text-sm max-md:normal-case max-md:tracking-normal max-md:text-foreground"
+        >
+          {t('goals.weight.recentHeading')}
+        </SectionEyebrow>
+        {/* Thirty weigh-ins are longer than the page beside them, so from `md`
+            the list scrolls in its own box, with its bar at the card's edge. */}
+        <div className="md:-mr-(--card-pad) md:max-h-80 md:overflow-y-auto md:pr-(--card-pad)">
+          <WeightEntryList
+            entries={weighIns.slice(0, RECENT_ENTRY_DISPLAY_LIMIT)}
+            deleteIntent={INTENT.DELETE_WEIGHT}
+            weightUnit={weightUnit}
+          />
+        </div>
       </div>
     </SettingsSection>
   );
 }
+
+/** One field of the pair at the top: label, hint, field, error, on the pair's own rows. */
+const FIELD_CELL_CLASS = 'grid gap-2 md:row-span-4 md:grid-rows-subgrid';
 
 /**
  * The optional body metrics (M135): height, birth year and biological sex.
@@ -513,43 +532,46 @@ function BodyMetricsCard({
     <SettingsSection
       label={t('bodyMetrics.card.title')}
       description={t(diaryHasServerCopy ? 'bodyMetrics.card.descriptionSynced' : 'bodyMetrics.card.description')}
+      repeatsPageTitle
       contentClassName="space-y-6"
     >
       <fetcher.Form method="post" {...getFormProps(form)} className="space-y-6">
         <input type="hidden" name="_intent" value={INTENT.SAVE_BODY_METRICS} />
 
-        <div className="grid gap-2">
-          <Label htmlFor={fields.heightCm.id}>{t('bodyMetrics.height.label')}</Label>
-          <p className="text-xs text-muted-foreground">{t('bodyMetrics.height.hint')}</p>
-          {/*
-            Conform owns this field end to end: `getInputProps` supplies the
-            id, the name, the seeded `defaultValue` and the
-            `aria-invalid`/`aria-describedby` pair from the SAME metadata
-            `FieldError` reads. Bound to local React state with hand-rolled
-            `aria-invalid` instead (the shape this had), the input kept its own
-            value while the error lived elsewhere, so a corrected height still
-            read as invalid until the next submit. Presentation-only props go
-            AFTER the spread so they are not clobbered by it.
-          */}
-          <Input
-            {...getInputProps(fields.heightCm, { type: 'text' })}
-            inputMode="numeric"
-            placeholder={t('bodyMetrics.height.placeholder')}
-            className="h-11 sm:h-9"
-          />
-          <FieldError id={fields.heightCm.errorId} errors={fields.heightCm.errors} />
-        </div>
+        {/* Two short numbers, so from `md` they share a line. The subgrid keeps
+            the two fields level when one hint is a line longer. */}
+        <div className="grid gap-6 md:grid-cols-2 md:gap-y-0">
+          <div className={FIELD_CELL_CLASS}>
+            <Label htmlFor={fields.heightCm.id}>{t('bodyMetrics.height.label')}</Label>
+            <p className="text-xs text-muted-foreground">{t('bodyMetrics.height.hint')}</p>
+            {/*
+              Conform owns this field end to end: `getInputProps` supplies the
+              id, the name, the seeded `defaultValue` and the
+              `aria-invalid`/`aria-describedby` pair from the SAME metadata
+              `FieldError` reads. Bound to local React state with hand-rolled
+              `aria-invalid` instead (the shape this had), the input kept its own
+              value while the error lived elsewhere, so a corrected height still
+              read as invalid until the next submit. Presentation-only props go
+              AFTER the spread so they are not clobbered by it.
+            */}
+            <Input
+              {...getInputProps(fields.heightCm, { type: 'text' })}
+              inputMode="numeric"
+              placeholder={t('bodyMetrics.height.placeholder')}
+            />
+            <FieldError id={fields.heightCm.errorId} errors={fields.heightCm.errors} />
+          </div>
 
-        <div className="grid gap-2">
-          <Label htmlFor={fields.birthYear.id}>{t('bodyMetrics.birthYear.label')}</Label>
-          <p className="text-xs text-muted-foreground">{t('bodyMetrics.birthYear.hint')}</p>
-          <Input
-            {...getInputProps(fields.birthYear, { type: 'text' })}
-            inputMode="numeric"
-            placeholder={t('bodyMetrics.birthYear.placeholder')}
-            className="h-11 sm:h-9"
-          />
-          <FieldError id={fields.birthYear.errorId} errors={fields.birthYear.errors} />
+          <div className={FIELD_CELL_CLASS}>
+            <Label htmlFor={fields.birthYear.id}>{t('bodyMetrics.birthYear.label')}</Label>
+            <p className="text-xs text-muted-foreground">{t('bodyMetrics.birthYear.hint')}</p>
+            <Input
+              {...getInputProps(fields.birthYear, { type: 'text' })}
+              inputMode="numeric"
+              placeholder={t('bodyMetrics.birthYear.placeholder')}
+            />
+            <FieldError id={fields.birthYear.errorId} errors={fields.birthYear.errors} />
+          </div>
         </div>
 
         <fieldset className="space-y-2">
@@ -597,19 +619,19 @@ function BodyMetricsCard({
 
         <FieldError id={form.errorId} errors={form.errors} />
 
-        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')} className="h-11 sm:h-9">
+        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')}>
           {t('bodyMetrics.save')}
         </SubmitButton>
       </fetcher.Form>
 
       {hasAnyBodyMetric(metrics) && (
-        <fetcher.Form method="post" className="border-t pt-4">
+        <fetcher.Form method="post" className={cn(SETTINGS_PART_CLASS, SETTINGS_ACTION_ROW_CLASS)}>
           <input type="hidden" name="_intent" value={INTENT.CLEAR_BODY_METRICS} />
-          <p className="text-xs text-muted-foreground">{t('bodyMetrics.clear.hint')}</p>
+          <p className="text-xs text-muted-foreground md:text-sm">{t('bodyMetrics.clear.hint')}</p>
           <button
             type="submit"
             disabled={isSaving}
-            className="mt-2 min-h-11 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground disabled:opacity-60"
+            className="min-h-11 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground disabled:opacity-60 md:min-h-9"
           >
             {t('bodyMetrics.clear.action')}
           </button>
@@ -633,29 +655,35 @@ export default function SettingsProfile({ loaderData }: Route.ComponentProps) {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      {/* KEYED off the stored metrics: the card's fields are uncontrolled
-          (Conform seeds them once from `defaultValue`), so when "Remove these
-          details" wipes the store and the client loader revalidates, only a
-          remount can clear what is on screen, otherwise the inputs keep
-          showing the values that no longer exist. React's own reset-on-prop-
-          change answer, and no `useEffect` (.claude/react-rules.md). */}
-      <BodyMetricsCard
-        key={`${bodyMetricsFormKey(bodyMetrics)}|${allergens.join(',')}`}
-        metrics={bodyMetrics}
-        allergens={allergens}
-        diaryHasServerCopy={diaryHasServerCopy}
-      />
-      {/* The life phase is one row, not a fieldset: the question has its own
-          page, and this page is where somebody editing their body facts looks
-          for it. */}
-      <LifePhaseRow metrics={bodyMetrics} today={today} />
-      <WeightCard
-        weighIns={weighIns}
-        todayWeightKg={todayWeightKg}
-        weightUnit={weightUnit}
-        onWeightUnitChange={setWeightUnit}
-      />
-    </div>
+    <SettingsSplit
+      main={
+        // KEYED off the stored metrics: the card's fields are uncontrolled
+        // (Conform seeds them once from `defaultValue`), so when "Remove these
+        // details" wipes the store and the client loader revalidates, only a
+        // remount can clear what is on screen, otherwise the inputs keep
+        // showing the values that no longer exist. React's own reset-on-prop-
+        // change answer, and no `useEffect` (.claude/react-rules.md).
+        <BodyMetricsCard
+          key={`${bodyMetricsFormKey(bodyMetrics)}|${allergens.join(',')}`}
+          metrics={bodyMetrics}
+          allergens={allergens}
+          diaryHasServerCopy={diaryHasServerCopy}
+        />
+      }
+      aside={
+        <>
+          {/* The life phase is one row, not a fieldset: the question has its own
+              page, and this page is where somebody editing their body facts looks
+              for it. */}
+          <LifePhaseRow metrics={bodyMetrics} today={today} />
+          <WeightCard
+            weighIns={weighIns}
+            todayWeightKg={todayWeightKg}
+            weightUnit={weightUnit}
+            onWeightUnitChange={setWeightUnit}
+          />
+        </>
+      }
+    />
   );
 }

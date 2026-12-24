@@ -418,20 +418,22 @@ test('the two Overview tiles draw the same height once they sit side by side', a
   ////////////////////////////////////////////////////////////////////////////
   // THE CARDS, not the links around them: the grid stretches the link and
   // stops there, so a check on the outer element would pass against the very
-  // mismatch this is about.
+  // mismatch this is about. Read by name: the board places both tiles, so they
+  // have no parent of their own that holds only the two.
   ////////////////////////////////////////////////////////////////////////////
-  const heights = await page.evaluate(() => {
-    const week = document.querySelector('[data-slot="week-glance-card"]');
-    const row = week?.parentElement ?? null;
-    if (row === null) return null;
-    return [...row.children].map((cell) => ({
-      link: Math.round(cell.getBoundingClientRect().height),
-      card: Math.round((cell.firstElementChild ?? cell).getBoundingClientRect().height),
-    }));
-  });
-  expect(heights, 'the glance row must hold two tiles').toHaveLength(2);
-  expect(heights?.[0]?.link, 'the two tiles must share one row').toBe(heights?.[1]?.link);
-  expect(heights?.[0]?.card, `the two cards measured ${JSON.stringify(heights)}`).toBe(heights?.[1]?.card);
+  const tiles = await page
+    .locator('[data-slot="week-glance-card"], [data-slot="weight-glance-card"]')
+    .evaluateAll((cells) =>
+      cells.map((cell) => ({
+        top: Math.round(cell.getBoundingClientRect().top),
+        link: Math.round(cell.getBoundingClientRect().height),
+        card: Math.round((cell.firstElementChild ?? cell).getBoundingClientRect().height),
+      })),
+    );
+  expect(tiles, 'the glance row must hold two tiles').toHaveLength(2);
+  expect(tiles[0]?.top, `the two tiles must share one row: ${JSON.stringify(tiles)}`).toBe(tiles[1]?.top);
+  expect(tiles[0]?.link, 'and the row gives both one height').toBe(tiles[1]?.link);
+  expect(tiles[0]?.card, `the two cards measured ${JSON.stringify(tiles)}`).toBe(tiles[1]?.card);
 });
 
 ////////////////////////////////////////////////////////////////////////////////

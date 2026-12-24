@@ -12,7 +12,8 @@
  *
  * The rest is a render: the outer element carries the pin classes and the
  * negative margins that cancel the page padding, and the child it was given is
- * actually inside it.
+ * actually inside it. From `md` the bar is no box, and its distances are read as
+ * numbers off its own classes and the page's padding in `app-wrapper.tsx`.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
+import { PAGE_FRAME_CLASS } from '../../app/components/page-frame';
 import { StickySubheader } from '../../app/components/sticky-subheader';
 
 const APP_WRAPPER_PATH = fileURLToPath(new URL('../../app/components/app-wrapper.tsx', import.meta.url));
@@ -54,13 +56,27 @@ describe('StickySubheader pins under the app header', () => {
     assert.ok(classes.includes('z-30'), `Expected \`z-30\` on the outer element. Got: ${classes.join(' ')}`);
   });
 
-  it('cancels the page padding at both breakpoints', () => {
-    for (const cls of ['-mx-4', 'px-4', 'md:-mx-6', 'md:px-6']) {
+  it('cancels the page padding at every breakpoint', () => {
+    // The gutters are `PAGE_FRAME_CLASS`'s, so they are read from it and not typed again.
+    const gutters = PAGE_FRAME_CLASS.split(/\s+/).filter((cls) => /(?:^|:)px-\d+$/.test(cls));
+    assert.deepEqual(gutters, ['px-4', 'md:px-6', 'lg:px-8']);
+    for (const cls of gutters.flatMap((gutter) => [gutter, gutter.replace(/px-(\d+)$/, '-mx-$1')])) {
       assert.ok(
         classes.includes(cls),
-        `Expected \`${cls}\` so the bar runs edge to edge like the header, undoing InnerContent's \`p-4 md:p-6\`. Got: ${classes.join(' ')}`,
+        `Expected \`${cls}\` so the ground of the bar reaches over the frame's gutters. Got: ${classes.join(' ')}`,
       );
     }
+  });
+
+  it('is no box from md: no rule, no card, the page ground', () => {
+    for (const cls of ['md:border-b-0', 'md:bg-background']) {
+      assert.ok(classes.includes(cls), `Expected \`${cls}\`. Got: ${classes.join(' ')}`);
+    }
+    assert.deepEqual(
+      classes.filter((cls) => /border-(?:x|l|r)/.test(cls)),
+      [],
+      'the bar has no side borders at any width',
+    );
   });
 
   it('renders its child inside the bar', () => {
@@ -68,18 +84,38 @@ describe('StickySubheader pins under the app header', () => {
   });
 
   it('pulls the page padding off its top only when it is the first thing under the header', () => {
-    for (const cls of ['first:-mt-4', 'md:first:-mt-6']) {
-      assert.ok(
-        classes.includes(cls),
-        `Expected \`${cls}\` so no band of page shows between the header and this bar, and so a banner ` +
-          `above the bar keeps the gap the page asked for. Got: ${classes.join(' ')}`,
-      );
-    }
     assert.ok(
-      !classes.includes('-mt-4') && !classes.includes('md:-mt-6'),
+      classes.includes('first:-mt-4'),
+      `Expected \`first:-mt-4\` so no band of page shows between the header and this bar on a phone, and so a banner ` +
+        `above the bar keeps the gap the page asked for. Got: ${classes.join(' ')}`,
+    );
+    assert.ok(
+      !classes.includes('-mt-4'),
       `The pull-up must stay scoped to \`first:\`. Unscoped, a banner above this bar would sit 8px from the ` +
         `header instead of 24. Got: ${classes.join(' ')}`,
     );
+  });
+});
+
+describe('from md the row in the bar stands 32 px under the header and 32 px over the next section', () => {
+  const classes = readOuterClasses(markup);
+
+  /** A spacing class as pixels: `md:-mt-3` is -12. */
+  const pixels = (pattern: RegExp): number => {
+    const values = classes.flatMap((cls) => pattern.exec(cls)?.slice(1) ?? []);
+    assert.equal(values.length, 1, `Expected one class matching ${pattern}. Got: ${classes.join(' ')}`);
+    return Number(values[0]) * 4;
+  };
+
+  it('takes back exactly the padding it adds over the row, first on the page or under a banner', () => {
+    assert.equal(pixels(/^md:-mt-(\d+)$/), pixels(/^md:py-(\d+)$/));
+    assert.equal(pixels(/^md:first:-mt-(\d+)$/), pixels(/^md:py-(\d+)$/));
+    const pagePadding = /backTo \? 'md:pt-4' : 'md:pt-(\d+)'/.exec(readFileSync(APP_WRAPPER_PATH, 'utf8'));
+    assert.equal(Number(pagePadding?.[1]) * 4, 32, 'the page pads 32 px under the header, so the row starts there');
+  });
+
+  it('leaves 32 px to the next section, its own padding counted', () => {
+    assert.equal(pixels(/^md:py-(\d+)$/) + pixels(/^md:mb-(\d+)$/), 32);
   });
 });
 

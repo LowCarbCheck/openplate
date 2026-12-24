@@ -9,6 +9,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import type { WeeklyRecap } from '#app/lib/trend-recap';
 import type { WeeklyWeightChange } from '#app/lib/trend-weight';
 import type { EatingWindow } from '#app/lib/trend-eating-window';
+import { formatFastDuration } from '#app/models/fasting';
 import { computeMacroShares, percentOfShare } from '#app/lib/macro-ratio';
 import type { MacroRatioGrams, MacroShareKey } from '#app/lib/macro-ratio';
 import { useMacroShareBasis } from '#app/lib/macro-share-basis';
@@ -16,13 +17,14 @@ import type { MacroShareBasis } from '#app/lib/macro-share-basis';
 import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { MacroBasisToggle } from '#app/components/macro-basis-toggle';
 import { FIGURE_CLASS, Figures } from '#app/components/figures';
-import { MacroRatioBar, MACRO_SWATCH_CLASS } from '#app/components/macro-ratio-bar';
+import { MacroLegend } from '#app/components/macro-legend';
+import { MacroRatioBar } from '#app/components/macro-ratio-bar';
 import { SectionEyebrow } from '#app/components/typography';
 import { Card, CardContent, CardHeader, CardTitle } from '#app/components/ui/card';
 import { cn } from '#app/lib/utils';
 
-/** Minutes in an hour, for the eating-window duration split. */
-const MINUTES_PER_HOUR = 60;
+/** One minute, for the eating window's length. */
+const MS_PER_MINUTE = 60_000;
 
 /**
  * The narrow slice of i18next's `t` the module-scope formatters need — they are
@@ -55,16 +57,6 @@ function formatKgDelta(value: number, t: Translate, language: string): string {
   return `${rounded > 0 ? '+' : '−'}${formatMacroNumberIn(language, Math.abs(rounded))} kg`;
 }
 
-/** Minutes → a compact `Hh Mm` (or `Mm` / `Hh`) duration. */
-function formatDuration(minutes: number): string {
-  const total = Math.round(minutes);
-  const hours = Math.floor(total / MINUTES_PER_HOUR);
-  const mins = total % MINUTES_PER_HOUR;
-  if (hours === 0) return `${mins}m`;
-  if (mins === 0) return `${hours}h`;
-  return `${hours}h ${mins}m`;
-}
-
 /**
  * The headline average-net-carbs line, with a neutral vs.-last-week comparison.
  *
@@ -76,11 +68,11 @@ function AverageLine({ current, previous }: { current: WeeklyRecap; previous: We
   const { t } = useTranslation();
 
   if (current.avgNetCarbs === null) {
-    return <p className="text-sm text-muted-foreground">{t('trends.recap.noEntries')}</p>;
+    return <p className="text-sm text-muted-foreground md:text-base md:leading-7">{t('trends.recap.noEntries')}</p>;
   }
   const hasComparison = previous.avgNetCarbs !== null;
   return (
-    <p className="text-sm">
+    <p className="text-sm md:text-base md:leading-7">
       <Trans
         i18nKey="trends.recap.averaged"
         values={{ value: formatGrams(current.avgNetCarbs) }}
@@ -89,9 +81,11 @@ function AverageLine({ current, previous }: { current: WeeklyRecap; previous: We
       {hasComparison && (
         <span className="text-muted-foreground">
           {' '}
-          <Figures text={t('trends.recap.vsLastWeek', {
-            delta: formatGramsDelta(current.avgNetCarbs - (previous.avgNetCarbs ?? 0), t),
-          })} />
+          <Figures
+            text={t('trends.recap.vsLastWeek', {
+              delta: formatGramsDelta(current.avgNetCarbs - (previous.avgNetCarbs ?? 0), t),
+            })}
+          />
         </span>
       )}
       .
@@ -99,13 +93,8 @@ function AverageLine({ current, previous }: { current: WeeklyRecap; previous: We
   );
 }
 
-/** Render order + label keys for the average-day figures — the same order `MacroRatioBar` draws its segments in. */
-const AVERAGE_DAY_MACROS: { key: MacroShareKey; labelKey: string }[] = [
-  { key: 'carbs', labelKey: 'trends.recap.macro.carbs' },
-  { key: 'fiber', labelKey: 'trends.recap.macro.fiber' },
-  { key: 'protein', labelKey: 'trends.recap.macro.protein' },
-  { key: 'fat', labelKey: 'trends.recap.macro.fat' },
-];
+/** The macros of the average day, in the order `MacroRatioBar` draws its segments. */
+const AVERAGE_DAY_MACROS = ['carbs', 'fiber', 'protein', 'fat'] as const satisfies readonly MacroShareKey[];
 
 /**
  * "An average day" — the week's composition as the spec-01 `MacroRatioBar`
@@ -116,10 +105,8 @@ const AVERAGE_DAY_MACROS: { key: MacroShareKey; labelKey: string }[] = [
  *
  * The figures follow the bar's basis: a percent of the day's calories by
  * default ("Carbs 42%"), the honest grams the bar's widths can only imply when
- * the person switched to grams ("Carbs ~30 g"). There are FOUR slots in both
- * modes, laid out on a grid so a slot's width never depends on its text: in
- * calorie mode the fibre slot is `invisible` (box kept, out of the
- * accessibility tree) and holds its gram text, so the switch moves nothing.
+ * the person switched to grams ("Carbs ~30 g"). The key is `MacroLegend`, which
+ * holds four slots in both modes, so the switch moves nothing.
  *
  * Presentational: the basis and its setter come from the caller.
  */
@@ -133,39 +120,37 @@ export function AverageDayComposition({
   onBasisChange: (basis: MacroShareBasis) => void;
 }) {
   const { t } = useTranslation();
-  const shares = computeMacroShares(grams, basis);
+  const kcalShares = computeMacroShares(grams, 'kcal');
+
+  /** A percent, and the grams on a week with no calories to share. Fibre has no segment by calories. */
+  function kcalFigureOf(macro: MacroShareKey): string | null {
+    if (macro === 'fiber') return null;
+    const percent = kcalShares === null ? null : percentOfShare({ shares: kcalShares, key: macro });
+    return percent === null ? formatGrams(grams[macro]) : t('diary.macroRatio.share', { percent: Math.round(percent) });
+  }
 
   return (
-    <div data-slot="average-day" data-basis={basis} className="space-y-2 pt-1">
+    <div data-slot="average-day" data-basis={basis} className="space-y-2 pt-1 md:space-y-3 md:pt-0">
       <div className="flex items-center justify-between gap-2">
         <SectionEyebrow>{t('trends.recap.averageDay')}</SectionEyebrow>
         <MacroBasisToggle basis={basis} onChange={onBasisChange} idPrefix="average-day-basis" />
       </div>
       <MacroRatioBar grams={grams} basis={basis} className="h-2.5" />
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted-foreground sm:grid-cols-4">
-        {AVERAGE_DAY_MACROS.map((macro) => {
-          const percent = shares === null ? null : percentOfShare({ shares, key: macro.key });
-          const isReserved = basis === 'kcal' && macro.key === 'fiber';
-          const figure =
-            basis === 'kcal' && !isReserved && percent !== null ?
-              t('trends.split.share', { macro: t(macro.labelKey), percent: Math.round(percent) })
-            : `${t(macro.labelKey)} ${formatGrams(grams[macro.key])}`;
-          return (
-            <span
-              key={macro.key}
-              data-slot="average-day-figure"
-              data-macro={macro.key}
-              className={cn('inline-flex items-center gap-1.5', isReserved && 'order-last invisible')}
-            >
-              <span className={`h-2 w-2 rounded-full ${MACRO_SWATCH_CLASS[macro.key]}`} aria-hidden="true" />
-              <Figures text={figure} />
-            </span>
-          );
-        })}
-      </div>
+      <MacroLegend
+        phone="columns"
+        basis={basis}
+        entries={AVERAGE_DAY_MACROS.map((macro) => ({
+          macro,
+          figures: { kcal: kcalFigureOf(macro), grams: formatGrams(grams[macro]) },
+        }))}
+      />
     </div>
   );
 }
+
+/** One line of the recap's list. */
+const RECAP_FACT_CLASS =
+  'text-sm text-muted-foreground md:flex md:min-h-11 md:max-h-20 md:flex-1 md:flex-wrap md:items-center md:justify-between md:gap-x-4 md:border-t md:py-2.5 md:text-foreground';
 
 /** The recap's average-day block with the person's chosen basis. */
 function AverageDay({ grams }: { grams: MacroRatioGrams }) {
@@ -206,72 +191,90 @@ export function WeeklyRecapCard({
     // one consistent thing across the app rather than a different tint per
     // page. The graph paper inside the panel is what marks it; the fill and
     // the border are an ordinary card's.
-    <Card className="surface-brand overflow-hidden shadow-sm">
-      <CardHeader>
+    //
+    // From `md` the sentence has the 28 px lines of the paper and stands 26 px
+    // under the title, so one shift clears the title and every line of it.
+    <Card className="surface-brand h-full overflow-hidden md:flex md:flex-col md:[background-position:0_0,-1px_-1px,-1px_20px]">
+      <CardHeader className="md:pb-6.5">
         <CardTitle>{t('trends.recap.title')}</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-2">
+      <CardContent className="space-y-2 md:flex md:flex-1 md:flex-col md:space-y-6">
         <AverageLine current={current} previous={previous} />
 
         {current.avgMacroGrams !== null && <AverageDay grams={current.avgMacroGrams} />}
 
-        {ceiling !== null && current.daysUnderCeiling !== null && current.loggedDays > 0 && (
-          <p className="text-sm text-muted-foreground">
-            <Figures text={t('trends.recap.underGoal', {
-              days: current.daysUnderCeiling,
-              total: current.loggedDays,
-              goal: formatMacroNumberIn(i18n.language, ceiling),
-            })} />
-          </p>
-        )}
+        {/* From `md` a list with one rhythm: a hairline over every line, and every line as tall as the next. They
+            share what the card beside this one leaves over, up to 80 px a line. */}
+        <ul data-slot="recap-facts" className="space-y-2 empty:hidden md:flex md:flex-1 md:flex-col md:space-y-0">
+          {ceiling !== null && current.daysUnderCeiling !== null && current.loggedDays > 0 && (
+            <li className={RECAP_FACT_CLASS}>
+              <Figures
+                text={t('trends.recap.underGoal', {
+                  days: current.daysUnderCeiling,
+                  total: current.loggedDays,
+                  goal: formatMacroNumberIn(i18n.language, ceiling),
+                })}
+              />
+            </li>
+          )}
 
-        {proteinFloor !== null && current.daysHitProteinFloor !== null && current.loggedDays > 0 && (
-          <p className="text-sm text-muted-foreground">
-            <Figures text={t('trends.recap.metProtein', {
-              days: current.daysHitProteinFloor,
-              total: current.loggedDays,
-              goal: formatMacroNumberIn(i18n.language, proteinFloor),
-            })} />
-          </p>
-        )}
+          {proteinFloor !== null && current.daysHitProteinFloor !== null && current.loggedDays > 0 && (
+            <li className={RECAP_FACT_CLASS}>
+              <Figures
+                text={t('trends.recap.metProtein', {
+                  days: current.daysHitProteinFloor,
+                  total: current.loggedDays,
+                  goal: formatMacroNumberIn(i18n.language, proteinFloor),
+                })}
+              />
+            </li>
+          )}
 
-        {weight !== null && (
-          <p className="text-sm text-muted-foreground">
-            <Figures text={t('trends.recap.weight', {
-              first: formatMacroNumberIn(i18n.language, weight.firstKg),
-              last: formatMacroNumberIn(i18n.language, weight.lastKg),
-              delta: formatKgDelta(weight.deltaKg, t, i18n.language),
-            })} />
-            {/* Its own line. Inline, the 12px caveat changed size mid-sentence,
-                and the space this component inserted before it landed in front
-                of the comma the catalog value used to start with. */}
-            <span className="block text-xs">{t('trends.recap.weightNoisy')}</span>
-          </p>
-        )}
+          {weight !== null && (
+            <li className={RECAP_FACT_CLASS}>
+              <span>
+                <Figures
+                  text={t('trends.recap.weight', {
+                    first: formatMacroNumberIn(i18n.language, weight.firstKg),
+                    last: formatMacroNumberIn(i18n.language, weight.lastKg),
+                    delta: formatKgDelta(weight.deltaKg, t, i18n.language),
+                  })}
+                />
+              </span>
+              {/* Apart from the sentence. Inline, the 12px caveat changed size
+                  mid-sentence, and the space this component inserted before it
+                  landed in front of the comma the catalog value used to start
+                  with. */}
+              <span className="block text-xs text-muted-foreground">{t('trends.recap.weightNoisy')}</span>
+            </li>
+          )}
 
-        {/*
-          M123/07: `estimateShare` is mathematically honest — 0 is a real,
-          computed "you didn't use AI estimation this week" answer, not a
-          missing value (see trend-recap.ts's doc comment). But surfacing
-          "~0% of this week's calories are AI-estimated" to someone who has
-          never touched the scan feature (i.e. everyone, by default) reads as
-          a broken/empty stat, not information. Only worth a line when there
-          is something to actually report: some AI-estimated share this week.
-        */}
-        {current.estimateShare !== null && current.estimateShare > 0 && (
-          <p className="text-sm text-muted-foreground">
-            <Figures text={t('trends.recap.estimateShare', { percent: Math.round(current.estimateShare * 100) })} />
-          </p>
-        )}
+          {/*
+            M123/07: `estimateShare` is mathematically honest, 0 is a real,
+            computed "you didn't use AI estimation this week" answer, not a
+            missing value (see trend-recap.ts's doc comment). But surfacing
+            "~0% of this week's calories are AI-estimated" to someone who has
+            never touched the scan feature (i.e. everyone, by default) reads as
+            a broken/empty stat, not information. Only worth a line when there
+            is something to actually report: some AI-estimated share this week.
+          */}
+          {current.estimateShare !== null && current.estimateShare > 0 && (
+            <li className={RECAP_FACT_CLASS}>
+              <Figures text={t('trends.recap.estimateShare', { percent: Math.round(current.estimateShare * 100) })} />
+            </li>
+          )}
 
-        {eatingWindow !== null && (
-          <p className="text-sm text-muted-foreground">
-            <Figures text={t('trends.recap.eatingWindow', {
-              duration: formatDuration(eatingWindow.medianSpanMinutes),
-              days: eatingWindow.loggedDayCount,
-            })} />
-          </p>
-        )}
+          {eatingWindow !== null && (
+            <li className={RECAP_FACT_CLASS}>
+              <Figures
+                text={t('trends.recap.eatingWindow', {
+                  duration: formatFastDuration(Math.round(eatingWindow.medianSpanMinutes) * MS_PER_MINUTE, t),
+                  days: eatingWindow.loggedDayCount,
+                })}
+              />
+            </li>
+          )}
+        </ul>
       </CardContent>
     </Card>
   );

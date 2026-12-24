@@ -17,8 +17,12 @@
  * It never shrinks in a flex row (`shrink-0` is built in). `data-icon` carries its name, which is
  * how a test finds it. A loader turns only when the caller adds `animate-spin`.
  *
- * The drawing contract (24 grid, 2 unit round stroke, the mark's portions solid) is the brand's, in
- * `openplate-brand` README, "Line icons".
+ * A product icon carries one soft shape, `currentColor` at 0.18, so it follows the text colour like
+ * the outline does. `fill-current` on the icon makes that shape solid, which is how a switched-on
+ * star or bookmark looks.
+ *
+ * The drawing contract (24 grid, 2 unit round stroke, one soft shape, the mark's portions solid) is
+ * the brand's, in `openplate-brand` README, "Line icons".
  */
 import type { JSX } from 'react';
 
@@ -70,8 +74,6 @@ export const BRAND_ICON_NAMES = [
   'refresh',
   'sync',
   'repeat',
-  'export',
-  'import',
   'share',
   'print',
   'download',
@@ -163,75 +165,73 @@ export interface BrandIconProps {
 const DRAWINGS = {
   scan: (
     <>
-      <path d="M3 8V5a2 2 0 0 1 2-2h3" />
-      <path d="M16 3h3a2 2 0 0 1 2 2v3" />
-      <path d="M21 16v3a2 2 0 0 1-2 2h-3" />
-      <path d="M8 21H5a2 2 0 0 1-2-2v-3" />
-      <path d="M8.5 14.5a3.5 3.5 0 0 1 7 0z" fill="currentColor" />
-      <path d="M6.5 14.5h11" />
+      <path d="M3 8V4a1 1 0 0 1 1-1h4" />
+      <path d="M16 3a5 5 0 0 1 5 5" />
+      <path d="M21 16v4a1 1 0 0 1-1 1h-4" />
+      <path d="M8 21a5 5 0 0 1-5-5" />
+      <path d="M7 15a5 5 0 0 1 10 0z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   diary: (
     <>
-      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <path d="M5 3H15a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H9a5 5 0 0 1-5-5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
       <path d="M8 3v18" />
-      <path d="M11.5 15a5 5 0 0 1 5-5a5 5 0 0 1-5 5z" fill="currentColor" />
+      <path d="M11 15a6 6 0 0 1 6-6a6 6 0 0 1-6 6z" fill="currentColor" />
     </>
   ),
   trends: (
     <>
-      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-      <path d="M7 15l3.5-4 3 2.5L19 7" />
+      <path d="M3 17l5.5-6 4 3.5L21 5v16H3z" fill="currentColor" fillOpacity="0.18" stroke="none" />
+      <path d="M3 17l5.5-6 4 3.5L21 5" />
+      <path d="M3 21h18" />
     </>
   ),
   'manual-entry': (
     <>
-      <rect x="2" y="6" width="20" height="12" rx="2" />
-      <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01" />
+      <path d="M4.5 6H19.5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2H4.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M6.3 10h.01M10.1 10h.01M13.9 10h.01M17.7 10h.01" />
       <path d="M8 14h8" />
     </>
   ),
   fasting: (
     <>
+      <path d="M12 13V5a8 8 0 1 1-6.93 12z" fill="currentColor" fillOpacity="0.18" stroke="none" />
       <circle cx="12" cy="13" r="8" />
-      <path d="M10 2h4" />
-      <path d="M12 13V8.5a4.5 4.5 0 0 1 4.5 4.5z" fill="currentColor" />
+      <path d="M9.5 3h5" />
+      <path d="M12 8.5V13l-3.5 2" />
     </>
   ),
   pantry: (
     <>
-      <rect x="5" y="2" width="14" height="20" rx="2" />
-      <path d="M5 9h14" />
-      <path d="M9 4.5v2" />
-      <path d="M10 18a4 4 0 0 1 4-4a4 4 0 0 1-4 4z" fill="currentColor" />
+      <path d="M7 3H17a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
+      <path d="M8 7H16a3 3 0 0 1 3 3V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V10a3 3 0 0 1 3-3z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9 17a6 6 0 0 1 6-6a6 6 0 0 1-6 6z" fill="currentColor" />
     </>
   ),
   'self-host': (
     <>
-      <rect x="3" y="3" width="18" height="7" rx="2" />
-      <rect x="3" y="14" width="18" height="7" rx="2" />
+      <path d="M5 3H19a2 2 0 0 1 2 2V8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M5 14H19a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z" />
       <path d="M7 6.5h.01M7 17.5h.01" />
     </>
   ),
   'open-source': (
     <>
-      <path d="M7 8l-4 4 4 4" />
-      <path d="M17 8l4 4-4 4" />
-      <path d="M8.5 12a4 4 0 0 1 7 0a4 4 0 0 1-7 0z" />
-      <path d="M12 12h.01" />
+      <path d="M6.5 8l-4 4 4 4M17.5 8l4 4-4 4" />
+      <path d="M9.5 18a10 10 0 0 1 5-12a10 10 0 0 1-5 12z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   privacy: (
     <>
-      <path d="M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z" />
-      <path d="M12 8.5a4 4 0 0 1 0 7a4 4 0 0 1 0-7z" fill="currentColor" />
+      <path d="M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 7.5a5 5 0 0 1 0 8a5 5 0 0 1 0-8z" fill="currentColor" />
     </>
   ),
   device: (
     <>
-      <rect x="5.5" y="2" width="13" height="20" rx="2" />
-      <rect x="8.5" y="11" width="7" height="5" rx="1" />
-      <path d="M10 11V9a2 2 0 0 1 4 0v2" />
+      <path d="M7.5 3H16.5a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H7.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M10 12v-1.5a2 2 0 0 1 4 0V12" />
+      <path d="M9.5 12h5v3.5h-5z" fill="currentColor" />
     </>
   ),
   check: (
@@ -252,97 +252,95 @@ const DRAWINGS = {
   ),
   overview: (
     <>
-      <rect x="3" y="3" width="18" height="8" rx="2" />
-      <rect x="3" y="15" width="7" height="6" rx="1.5" />
-      <path d="M14 20.5a3.5 3.5 0 0 1 7 0z" fill="currentColor" />
+      <path d="M4 3H7a4 4 0 0 1 4 4V20a1 1 0 0 1-1 1H7a4 4 0 0 1-4-4V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M16 3H18a3 3 0 0 1 3 3V10a1 1 0 0 1-1 1H18a3 3 0 0 1-3-3V4a1 1 0 0 1 1-1z" />
+      <path d="M15 21v-2a3 3 0 0 1 6 0v2z" fill="currentColor" />
     </>
   ),
   recipes: (
     <>
-      <path d="M4 10h16" />
-      <path d="M6 10a6 5.5 0 0 1 12 0" />
-      <path d="M5 10v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-8" />
-      <path d="M2 14h3M19 14h3" />
-      <circle cx="12" cy="3" r="1" fill="currentColor" />
+      <path d="M6 11v6a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-6z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M3 11h18" />
+      <path d="M6.5 11a5.5 5.5 0 0 1 11 0" />
+      <circle cx="12" cy="4" r="1" fill="currentColor" />
     </>
   ),
   'shopping-list': (
     <>
-      <path d="M3 10h18l-1.8 9.3a2 2 0 0 1-2 1.7H6.8a2 2 0 0 1-2-1.7z" />
-      <path d="M8 10l3-6.5M16 10l-3-6.5" />
-      <path d="M10 18a4 4 0 0 1 4-4a4 4 0 0 1-4 4z" fill="currentColor" />
+      <path d="M3 10h18l-1.7 8.9a2 2 0 0 1-2 1.6H6.7a2 2 0 0 1-2-1.6z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M6.5 10a5.5 5.5 0 0 1 11 0" />
+      <path d="M9.5 14v2.5M14.5 14v2.5" />
     </>
   ),
   nutrients: (
     <>
       <path d="M12 21v-9" />
-      <path d="M12 12a7 7 0 0 1 7-7a7 7 0 0 1-7 7z" fill="currentColor" />
-      <path d="M12 17a7 7 0 0 0-7-7a7 7 0 0 0 7 7z" />
-      <path d="M8 21h8" />
+      <path d="M12 12a9 9 0 0 1 9-9a9 9 0 0 1-9 9z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 18a7 7 0 0 0-7-7a7 7 0 0 0 7 7z" fill="currentColor" />
+      <path d="M8.5 21h7" />
     </>
   ),
   goals: (
     <>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="5" />
-      <path d="M12 12h.01" />
+      <path d="M13.5 5.2A8 8 0 1 0 18.8 10.5" />
+      <path d="M11 13L15 9" />
+      <path d="M15 9a6 6 0 0 1 6-6a6 6 0 0 1-6 6z" fill="currentColor" />
+      <circle cx="11" cy="13" r="4.5" fill="currentColor" fillOpacity="0.18" stroke="none" />
     </>
   ),
   'check-in': (
     <>
-      <path d="M12 2.5c3.8 4 6.8 7.4 6.8 11.7a6.8 6.8 0 0 1-13.6 0C5.2 9.9 8.2 6.5 12 2.5z" />
-      <path d="M9.5 17a5 5 0 0 1 5-5a5 5 0 0 1-5 5z" fill="currentColor" />
+      <path d="M12 3c3.7 3.9 6.8 7 6.8 11.2a6.8 6.8 0 0 1-13.6 0C5.2 10 8.3 6.9 12 3z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9 14.5a3.5 3.5 0 0 0 6 0" />
     </>
   ),
   'label-check': (
     <>
-      <path d="M20 11V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4" />
-      <path d="M8 8h8M8 12.5h4" />
+      <path d="M20 11V8a5 5 0 0 0-5-5H5a1 1 0 0 0-1 1v12a5 5 0 0 0 5 5h1a7.8 7.8 0 0 1 10-10z" fill="currentColor" fillOpacity="0.18" stroke="none" />
+      <path d="M20 11V8a5 5 0 0 0-5-5H5a1 1 0 0 0-1 1v12a5 5 0 0 0 5 5h1" />
+      <path d="M8 8h6M8 12h3" />
       <path d="M13.5 18l2.8 2.8L21 16" />
     </>
   ),
   experiments: (
     <>
-      <path d="M8.5 3h7" />
-      <path d="M10 3v6.5L4.7 18.2A1.9 1.9 0 0 0 6.3 21h11.4a1.9 1.9 0 0 0 1.6-2.8L14 9.5V3" />
-      <path d="M7.5 14.5h9" />
+      <path d="M7 14h10l2.4 4a2 2 0 0 1-1.7 3H6.3a2 2 0 0 1-1.7-3z" fill="currentColor" fillOpacity="0.18" stroke="none" />
+      <path d="M9 3h6" />
+      <path d="M10 3v6L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9V3" />
+      <path d="M7 14h10" />
     </>
   ),
   household: (
     <>
-      <path d="M2.5 11L12 3l9.5 8" />
-      <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5" />
-      <path d="M9.5 17a5 5 0 0 1 5-5a5 5 0 0 1-5 5z" fill="currentColor" />
+      <path d="M4 10.5L12 3.5l8 7V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9 17a6 6 0 0 1 6-6a6 6 0 0 1-6 6z" fill="currentColor" />
     </>
   ),
   mcp: (
     <>
-      <circle cx="4.7" cy="19.3" r="2.2" />
-      <circle cx="19.3" cy="4.7" r="2.2" />
-      <path d="M6.3 17.7L8.5 15.5M15.5 8.5l2.2-2.2" />
-      <path d="M8.5 15.5a7 7 0 0 1 7-7a7 7 0 0 1-7 7z" fill="currentColor" />
-      <path d="M3 9.5V5a2 2 0 0 1 2-2h4.5" />
-      <path d="M21 14.5V19a2 2 0 0 1-2 2h-4.5" />
+      <path d="M12 8V5" />
+      <circle cx="12" cy="4" r="1" fill="currentColor" />
+      <path d="M5 9H15a5 5 0 0 1 5 5V19a1 1 0 0 1-1 1H9a5 5 0 0 1-5-5V10a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9 13.5v2M15 13.5v2" />
     </>
   ),
   'clinician-brief': (
     <>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5" />
-      <path d="M8 14.5h1.8l1.4-2.8 1.9 4.8 1.2-2H16" />
+      <path d="M6 3H14a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H10a5 5 0 0 1-5-5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M5 13h3.5l1.5-3 2.5 6 1.5-3h5" />
     </>
   ),
   clinician: (
     <>
-      <path d="M5 3v5.5a4.5 4.5 0 0 0 9 0V3" />
-      <path d="M9.5 13v2.5a5 5 0 0 0 10 0v-2" />
-      <circle cx="19.5" cy="11.5" r="2" />
+      <path d="M6 3H4v5a4 4 0 0 0 8 0V3h-2" />
+      <path d="M8 12v3.5a5 5 0 0 0 10 0" />
+      <circle cx="18" cy="12.5" r="3" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   settings: (
     <>
-      <path d="M10.1 5.1L10.4 2.4L13.6 2.4L13.9 5.1L15.5 5.7L17.6 4.1L19.9 6.4L18.3 8.5L18.9 10.1L21.6 10.4L21.6 13.6L18.9 13.9L18.3 15.5L19.9 17.6L17.6 19.9L15.5 18.3L13.9 18.9L13.6 21.6L10.4 21.6L10.1 18.9L8.5 18.3L6.4 19.9L4.1 17.6L5.7 15.5L5.1 13.9L2.4 13.6L2.4 10.4L5.1 10.1L5.7 8.5L4.1 6.4L6.4 4.1L8.5 5.7z" />
-      <circle cx="12" cy="12" r="3" />
+      <path d="M9.55 5.87L10.21 3.18L13.79 3.18L14.45 5.87L16.08 6.82L18.74 6.04L20.53 9.14L18.53 11.06L18.53 12.94L20.53 14.86L18.74 17.96L16.08 17.18L14.45 18.13L13.79 20.82L10.21 20.82L9.55 18.13L7.92 17.18L5.26 17.96L3.47 14.86L5.47 12.94L5.47 11.06L3.47 9.14L5.26 6.04L7.92 6.82z" fill="currentColor" fillOpacity="0.18" />
+      <circle cx="12" cy="12" r="2.8" />
     </>
   ),
   more: (
@@ -354,48 +352,48 @@ const DRAWINGS = {
   ),
   account: (
     <>
-      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.18" />
       <circle cx="12" cy="10" r="3" />
-      <path d="M6.3 19a6.5 6.5 0 0 1 11.4 0" />
+      <path d="M6 18.5a7 7 0 0 1 12 0" />
     </>
   ),
   plan: (
     <>
-      <rect x="2.5" y="5" width="19" height="14" rx="2" />
-      <path d="M2.5 10h19" />
-      <path d="M6.5 15h3" />
+      <path d="M4 5H16a5 5 0 0 1 5 5V18a1 1 0 0 1-1 1H8a5 5 0 0 1-5-5V6a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M3 10h18" />
+      <path d="M13.5 15h3.5" />
     </>
   ),
   meal: (
     <>
-      <path d="M4 16a8 8 0 0 1 16 0z" />
-      <path d="M2 20h20" />
-      <path d="M12 8V5" />
-      <circle cx="12" cy="4" r="1" fill="currentColor" />
+      <path d="M4 16a8 8 0 0 1 16 0z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M3 20h18" />
+      <circle cx="12" cy="5" r="1" fill="currentColor" />
     </>
   ),
   food: (
     <>
-      <path d="M12 9.5c-1.5-1.2-3-1.5-4.3-1.1C5.4 9 4 11.2 4 13.8c0 3.9 2.7 7.7 5.2 7.7 1 0 1.8-.5 2.8-.5s1.8.5 2.8.5c2.5 0 5.2-3.8 5.2-7.7 0-2.6-1.4-4.8-3.7-5.4-1.3-.4-2.8-.1-4.3 1.1z" />
-      <path d="M12 6a4 4 0 0 1 4-4a4 4 0 0 1-4 4z" fill="currentColor" />
+      <path d="M12 9.5c-1.5-1.2-3-1.5-4.3-1.1C5.4 9 4 11.2 4 13.8c0 3.9 2.7 7.2 5.2 7.2 1 0 1.8-.5 2.8-.5s1.8.5 2.8.5c2.5 0 5.2-3.3 5.2-7.2 0-2.6-1.4-4.8-3.7-5.4-1.3-.4-2.8-.1-4.3 1.1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 7a4 4 0 0 1 4-4a4 4 0 0 1-4 4z" fill="currentColor" />
     </>
   ),
   saved: (
     <>
-      <path d="M7 3h10a1.5 1.5 0 0 1 1.5 1.5V21L12 16.5 5.5 21V4.5A1.5 1.5 0 0 1 7 3z" />
+      <path d="M6 4a1 1 0 0 1 1-1h6a5 5 0 0 1 5 5v13l-6-4.5L6 21z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   health: (
     <>
-      <path d="M12 20.5C6 16.5 3 13 3 9a4.7 4.7 0 0 1 9-2.2A4.7 4.7 0 0 1 21 9c0 4-3 7.5-9 11.5z" />
-      <path d="M7.5 12h2l1.5-2.5 2 4 1.2-1.5h2.3" />
+      <path d="M12 20.5c-5.5-3.6-9-7-9-11.2A4.8 4.8 0 0 1 7.8 4.5c1.8 0 3.3 1 4.2 2.5.9-1.5 2.4-2.5 4.2-2.5A4.8 4.8 0 0 1 21 9.3c0 4.2-3.5 7.6-9 11.2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M3.6 12H9l2-3.5 2.5 5.5 1.5-2h5.4" />
     </>
   ),
   award: (
     <>
-      <circle cx="12" cy="9" r="6.5" />
-      <path d="M8.5 15l-1.5 6.5 5-3 5 3L15.5 15" />
-      <path d="M10 11a4 4 0 0 1 4-4a4 4 0 0 1-4 4z" fill="currentColor" />
+      <path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M7 5H3v1.5a4 4 0 0 0 4 4M17 5h4v1.5a4 4 0 0 1-4 4" />
+      <path d="M12 14v7" />
+      <path d="M8 21h8" />
     </>
   ),
   add: (
@@ -420,7 +418,7 @@ const DRAWINGS = {
     <>
       <path d="M4 6.5h16" />
       <path d="M9 6.5V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5v2" />
-      <path d="M6 6.5l.8 12.6a2 2 0 0 0 2 1.9h6.4a2 2 0 0 0 2-1.9L18 6.5" />
+      <path d="M5 6.5l1 12.7a2 2 0 0 0 2 1.8h8a2 2 0 0 0 2-1.8l1-12.7" />
       <path d="M10 11v5.5M14 11v5.5" />
     </>
   ),
@@ -432,9 +430,9 @@ const DRAWINGS = {
   ),
   'copy-day': (
     <>
-      <rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2" />
-      <path d="M5 15.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8.5a2 2 0 0 1 2 2" />
-      <path d="M14.75 12v5.5M12 14.75h5.5" />
+      <path d="M9 8H17a4 4 0 0 1 4 4V20a1 1 0 0 1-1 1H12a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M5 16H4a1 1 0 0 1-1-1V7a4 4 0 0 1 4-4h8a1 1 0 0 1 1 1" />
+      <path d="M14.5 11.5v6M11.5 14.5h6" />
     </>
   ),
   undo: (
@@ -465,22 +463,6 @@ const DRAWINGS = {
       <path d="M20.5 13v2a3 3 0 0 1-3 3h-14" />
     </>
   ),
-  export: (
-    <>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5" />
-      <path d="M12 18v-6" />
-      <path d="M9.5 14.2L12 11.7l2.5 2.5" />
-    </>
-  ),
-  import: (
-    <>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5" />
-      <path d="M12 11.7v6" />
-      <path d="M9.5 15.5L12 18l2.5-2.5" />
-    </>
-  ),
   share: (
     <>
       <path d="M12 15V3" />
@@ -492,7 +474,7 @@ const DRAWINGS = {
     <>
       <path d="M7 8V3h10v5" />
       <path d="M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-      <path d="M7 14h10v7H7z" />
+      <path d="M7 14h10v7H7z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   download: (
@@ -511,28 +493,28 @@ const DRAWINGS = {
   ),
   send: (
     <>
-      <path d="M21 3L3 10l7 4 4 7z" />
+      <path d="M21 3L3 10l7 4 4 7z" fill="currentColor" fillOpacity="0.18" />
       <path d="M21 3L10 14" />
     </>
   ),
   connect: (
     <>
-      <path d="M9 2.5V8M15 2.5V8" />
-      <path d="M6 8h12v3.5a6 6 0 0 1-12 0z" />
-      <path d="M12 17.5v4" />
+      <path d="M9 3v5M15 3v5" />
+      <path d="M5.5 8h13v2.5a6.5 6.5 0 0 1-13 0z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 17v4" />
     </>
   ),
   camera: (
     <>
-      <path d="M3 9a2 2 0 0 1 2-2h2.5L9 4.5h6L16.5 7H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="M3 10a2 2 0 0 1 2-2h2.5a4.5 4.5 0 0 1 9 0H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" fillOpacity="0.18" />
       <circle cx="12" cy="13" r="3.5" />
     </>
   ),
   mic: (
     <>
-      <rect x="9" y="2.5" width="6" height="11" rx="3" />
-      <path d="M5.5 11a6.5 6.5 0 0 0 13 0" />
-      <path d="M12 17.5v4" />
+      <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" fillOpacity="0.18" />
+      <path d="M5 11a7 7 0 0 0 14 0" />
+      <path d="M12 18v3" />
     </>
   ),
   text: (
@@ -617,7 +599,7 @@ const DRAWINGS = {
   ),
   'check-circle': (
     <>
-      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.18" />
       <path d="M8 12.5l2.8 2.8L16 9.5" />
     </>
   ),
@@ -629,22 +611,22 @@ const DRAWINGS = {
   ),
   alert: (
     <>
-      <path d="M10.3 4.2L2.7 17.5a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z" />
+      <path d="M10.3 4.2L2.7 17.5a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z" fill="currentColor" fillOpacity="0.18" />
       <path d="M12 9.5v4" />
       <path d="M12 17h.01" />
     </>
   ),
   'alert-circle': (
     <>
-      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.18" />
       <path d="M12 7.5V13" />
       <path d="M12 16.5h.01" />
     </>
   ),
   info: (
     <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 11v5.5" />
+      <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 11.5v5" />
       <path d="M12 7.5h.01" />
     </>
   ),
@@ -655,25 +637,25 @@ const DRAWINGS = {
   ),
   update: (
     <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 16.5v-9" />
-      <path d="M8.5 11L12 7.5l3.5 3.5" />
+      <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 16.5v-9M8.5 11L12 7.5l3.5 3.5" />
     </>
   ),
   bell: (
     <>
-      <path d="M6 10a6 6 0 0 1 12 0c0 4 1 5.5 2.5 7h-17C5 15.5 6 14 6 10z" />
-      <path d="M10 20.5a2.3 2.3 0 0 0 4 0" />
+      <path d="M12 3a6.5 6.5 0 0 0-6.5 6.5c0 4-1 5.5-2.5 7.5h18c-1.5-2-2.5-3.5-2.5-7.5A6.5 6.5 0 0 0 12 3z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M10 21h4" />
     </>
   ),
   clock: (
     <>
-      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.18" />
       <path d="M12 7v5l3 2" />
     </>
   ),
   history: (
     <>
+      <circle cx="12" cy="12" r="8" fill="currentColor" fillOpacity="0.18" stroke="none" />
       <path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5" />
       <path d="M4 3.5v5h5" />
       <path d="M12 8v4.5l3 1.5" />
@@ -681,31 +663,31 @@ const DRAWINGS = {
   ),
   calendar: (
     <>
-      <rect x="3" y="4" width="18" height="17.5" rx="2" />
-      <path d="M8 2v4M16 2v4" />
-      <path d="M3 10h18" />
-      <path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" />
+      <path d="M5 5H15a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H9a5 5 0 0 1-5-5V6a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M4 10h16" />
+      <path d="M8 3v4M16 3v4" />
+      <path d="M13 14.5h2.5v2H13z" fill="currentColor" />
     </>
   ),
   flame: (
     <>
-      <path d="M12.5 2.5c.3 3.8 6 6.2 6 12a6.5 6.5 0 0 1-13 0c0-2.6 1.2-4.3 2.6-5.7.3 1.7.9 2.7 1.9 3.2-.4-3.7.3-6.8 2.5-9.5z" />
+      <path d="M12.5 3c.4 3.6 6.5 6 6.5 11a7 7 0 0 1-14 0c0-2.7 1.3-4.6 2.8-6 .3 1.7.9 2.8 2 3.3-.4-3.5.4-5.7 2.7-8.3z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   tag: (
     <>
-      <path d="M3 5a2 2 0 0 1 2-2h6.5a2 2 0 0 1 1.4.6l7.5 7.5a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1-2.8 0l-7.5-7.5A2 2 0 0 1 3 11.5z" />
+      <path d="M3 5a2 2 0 0 1 2-2h6.5a2 2 0 0 1 1.4.6l7.5 7.5a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1-2.8 0l-7.5-7.5A2 2 0 0 1 3 11.5z" fill="currentColor" fillOpacity="0.18" />
       <path d="M8 8h.01" />
     </>
   ),
   star: (
     <>
-      <path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1L6.4 20l1.2-6.2L3 9.5l6.3-.8z" />
+      <path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1L6.4 20l1.2-6.2L3 9.5l6.3-.8z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   sparkles: (
     <>
-      <path d="M10.5 4.5c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.5 7.5-7.5z" />
+      <path d="M10.5 5.5a7.5 7.5 0 0 0 7.5 7.5a7.5 7.5 0 0 0-7.5 7.5a7.5 7.5 0 0 0-7.5-7.5a7.5 7.5 0 0 0 7.5-7.5z" fill="currentColor" fillOpacity="0.18" />
       <path d="M19 3v4M17 5h4" />
     </>
   ),
@@ -716,204 +698,198 @@ const DRAWINGS = {
   ),
   chart: (
     <>
-      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-      <path d="M8 17v-4M13 17V7M18 17v-7" />
+      <path d="M9 13H4a1 1 0 0 0-1 1v7h18v-9a3 3 0 0 0-3-3h-3" />
+      <path d="M9 21V4a1 1 0 0 1 1-1h2a3 3 0 0 1 3 3v15z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   gauge: (
     <>
-      <path d="M5 18.5a9 9 0 1 1 14 0" />
-      <path d="M12 13.5l3.5-4" />
-      <path d="M12 13.5h.01" />
+      <path d="M3 17a9 9 0 0 1 18 0z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 17l4-4.5" />
     </>
   ),
   lock: (
     <>
-      <rect x="4" y="10.5" width="16" height="11" rx="2" />
-      <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
-      <path d="M12 15v2.5" />
+      <path d="M6 11H18a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      <path d="M12 15v2" />
     </>
   ),
   key: (
     <>
-      <circle cx="7.5" cy="16.5" r="4.5" />
-      <path d="M10.7 13.3L20.5 3.5" />
-      <path d="M16.5 7.5l3 3" />
+      <circle cx="8" cy="16" r="5" fill="currentColor" fillOpacity="0.18" />
+      <path d="M11.5 12.5L21 3" />
+      <path d="M17 7l3 3" />
     </>
   ),
   fingerprint: (
     <>
-      <path d="M4.5 15.5c.3-1.3.3-2.8.3-4.3a7.2 7.2 0 0 1 14.4 0c0 2.8 0 4.8-.5 7" />
-      <path d="M8.3 20c.6-2.5.5-5.5.5-8.8a3.2 3.2 0 0 1 6.4 0c0 4 0 6.7-.8 10" />
-      <path d="M12 11.5c0 4 0 6.5-.5 9.5" />
+      <path d="M4 16v-5a8 8 0 0 1 16 0v4" />
+      <path d="M8 20v-9a4 4 0 0 1 8 0v8" />
+      <path d="M12 11v10" />
     </>
   ),
   shield: (
     <>
-      <path d="M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z" />
+      <path d="M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   'shield-check': (
     <>
-      <path d="M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z" />
-      <path d="M8.5 12l2.5 2.5 4.5-4.5" />
+      <path d="M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M8.5 11.5l2.5 2.5 4.5-4.5" />
     </>
   ),
   'shield-alert': (
     <>
-      <path d="M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z" />
-      <path d="M12 7.5V12" />
+      <path d="M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 7.5v4" />
       <path d="M12 15.5h.01" />
     </>
   ),
   'shield-question': (
     <>
-      <path d="M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z" />
-      <path d="M9.8 9.5a2.2 2.2 0 1 1 3.3 1.9c-.7.4-1.1.9-1.1 1.6" />
-      <path d="M12 16h.01" />
+      <path d="M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9.8 8.7a2.2 2.2 0 1 1 3.3 1.9c-.7.4-1.1.9-1.1 1.6" />
+      <path d="M12 15.7h.01" />
     </>
   ),
   'shield-off': (
     <>
-      <path d="M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z" />
-      <path d="M9.5 9l5 5M14.5 9l-5 5" />
+      <path d="M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9.5 8.5l5 5M14.5 8.5l-5 5" />
     </>
   ),
   eye: (
     <>
-      <path d="M2.5 12a11 11 0 0 1 19 0a11 11 0 0 1-19 0z" />
-      <circle cx="12" cy="12" r="3" />
+      <path d="M2.5 12a10 10 0 0 1 19 0a10 10 0 0 1-19 0z" fill="currentColor" fillOpacity="0.18" />
+      <circle cx="12" cy="12" r="2.5" />
     </>
   ),
   'eye-off': (
     <>
-      <path d="M9.8 6.8A11 11 0 0 1 21.5 12a12 12 0 0 1-2.5 3" />
-      <path d="M6 8.2A12 12 0 0 0 2.5 12a11 11 0 0 0 12.5 5" />
+      <path d="M11 5.2A10 10 0 0 1 21.5 12a10 10 0 0 1-1.5 2.9" />
+      <path d="M13 18.8A10 10 0 0 1 2.5 12A10 10 0 0 1 4 9.1" />
       <path d="M4 4l16 16" />
     </>
   ),
   'wifi-off': (
     <>
-      <path d="M4 4l16 16" />
-      <path d="M2.5 9.3A14 14 0 0 1 6 7" />
-      <path d="M10.5 5.6a14 14 0 0 1 11 3.7" />
-      <path d="M5.5 13A9.5 9.5 0 0 1 9 10.7" />
-      <path d="M8.7 16.5a5 5 0 0 1 6.3-.3" />
-      <path d="M12 20h.01" />
+      <path d="M2.5 10.1a13 13 0 0 1 19 0" />
+      <path d="M6.3 13.3a8 8 0 0 1 11.4 0" />
+      <path d="M9.5 16.5l5 5M14.5 16.5l-5 5" />
     </>
   ),
   'server-off': (
     <>
-      <rect x="3" y="3" width="18" height="8" rx="2" />
+      <path d="M5 3H19a2 2 0 0 1 2 2V9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="currentColor" fillOpacity="0.18" />
       <path d="M7 7h.01" />
       <path d="M9 15l6 6M15 15l-6 6" />
     </>
   ),
   storage: (
     <>
-      <ellipse cx="12" cy="5.5" rx="8" ry="3" />
-      <path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13" />
-      <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+      <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6c0-1.7-3.6-3-8-3S4 4.3 4 6z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M4 6c0 1.7 3.6 3 8 3s8-1.3 8-3M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
     </>
   ),
   sun: (
     <>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2.5v1.5M12 20v1.5M2.5 12H4M20 12h1.5M5.3 5.3l1.1 1.1M17.6 17.6l1.1 1.1M5.3 18.7l1.1-1.1M17.6 6.4l1.1-1.1" />
+      <circle cx="12" cy="12" r="4" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 3v1M12 20v1M3 12h1M20 12h1M5.6 5.6l.7.7M17.7 17.7l.7.7M5.6 18.4l.7-.7M17.7 6.3l.7-.7" />
     </>
   ),
   moon: (
     <>
-      <path d="M20.5 14.5a9 9 0 1 1-11-11a7 7 0 0 0 11 11z" />
+      <path d="M21 14.2a9 9 0 1 1-11-11a7 7 0 0 0 11 11z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   monitor: (
     <>
-      <rect x="2.5" y="4" width="19" height="13" rx="2" />
-      <path d="M8.5 21h7" />
-      <path d="M12 17v4" />
+      <path d="M5 4H19a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M8 21h8M12 17v4" />
     </>
   ),
   sidebar: (
     <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M9 4v16" />
+      <path d="M5 4h4v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9" />
     </>
   ),
   user: (
     <>
-      <circle cx="12" cy="8" r="4.5" />
-      <path d="M4 21a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="7" r="4" />
+      <path d="M4 21a8 6.5 0 0 1 16 0z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   'user-plus': (
     <>
-      <circle cx="9.5" cy="8" r="4" />
-      <path d="M2.5 20.5a7 7 0 0 1 14 0" />
-      <path d="M19 7.5v6M16 10.5h6" />
+      <circle cx="9" cy="7.5" r="3.5" />
+      <path d="M2.5 21a6.5 6.5 0 0 1 13 0z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M18.5 7.5v5M16 10h5" />
     </>
   ),
   users: (
     <>
-      <circle cx="9" cy="8" r="4" />
-      <path d="M2 20.5a7 7 0 0 1 14 0" />
-      <path d="M16 4.3a4 4 0 0 1 0 7.4" />
-      <path d="M18.7 14.5A7 7 0 0 1 22 20.5" />
+      <circle cx="9" cy="7.5" r="3.5" />
+      <path d="M2.5 21a6.5 6.5 0 0 1 13 0z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M15.5 4a3.6 3.6 0 0 1 0 7" />
+      <path d="M18 14.7c2.2 1 3.5 3.3 3.5 6.3H19" />
     </>
   ),
   child: (
     <>
-      <circle cx="12" cy="12.5" r="8.5" />
+      <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.18" />
       <path d="M9 11.5h.01M15 11.5h.01" />
       <path d="M9 15.5a4.2 4.2 0 0 0 6 0" />
-      <path d="M12 4c-1.3 1-1.2 2.7.4 3" />
+      <path d="M12 3c-1.5 1.2-1.2 3.6.8 3.8" />
     </>
   ),
   organization: (
     <>
-      <rect x="5" y="3" width="14" height="18" rx="2" />
-      <path d="M9 7.5h.01M15 7.5h.01M9 11.5h.01M15 11.5h.01" />
-      <path d="M10 21v-4.5h4V21" />
+      <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M3 21h18" />
+      <path d="M9.5 7h.01M14.5 7h.01M9.5 11h.01M14.5 11h.01" />
+      <path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3z" fill="currentColor" />
     </>
   ),
   mail: (
     <>
-      <rect x="2.5" y="5" width="19" height="14" rx="2" />
-      <path d="M3.5 7.5l7.3 5.3a2 2 0 0 0 2.4 0l7.3-5.3" />
+      <path d="M5 5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M3.6 6.5L12 13l8.4-6.5" />
     </>
   ),
   'mail-check': (
     <>
-      <path d="M21.5 11V7a2 2 0 0 0-2-2h-15a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2H11" />
-      <path d="M3.5 7.5l7.3 5.3a2 2 0 0 0 2.4 0l7.3-5.3" />
-      <path d="M14.5 18l2.5 2.5 4.5-4.5" />
+      <path d="M21 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5a8 8 0 0 1 11-8z" fill="currentColor" fillOpacity="0.18" stroke="none" />
+      <path d="M21 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5" />
+      <path d="M3.6 6.5L12 13l8.4-6.5" />
+      <path d="M14 18.2l2.5 2.5 4.5-4.5" />
     </>
   ),
   document: (
     <>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5" />
-      <path d="M9 13h6M9 17h4" />
+      <path d="M6 3H14a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H10a5 5 0 0 1-5-5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9 11h6M9 15h4" />
     </>
   ),
   'document-off': (
     <>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5" />
-      <path d="M9.8 12.5l4.4 4.4M14.2 12.5l-4.4 4.4" />
+      <path d="M6 3H14a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H10a5 5 0 0 1-5-5V4a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9.5 10l5 5M14.5 10l-5 5" />
     </>
   ),
   image: (
     <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <circle cx="8.5" cy="9.5" r="1.5" />
-      <path d="M20.5 16l-4.1-4.1a1.5 1.5 0 0 0-2.1 0L6.5 20" />
+      <path d="M4 4H16a5 5 0 0 1 5 5V19a1 1 0 0 1-1 1H8a5 5 0 0 1-5-5V5a1 1 0 0 1 1-1z" />
+      <path d="M8 20a6.5 6.5 0 0 1 13-.5v0a.5.5 0 0 1-.5.5z" fill="currentColor" fillOpacity="0.18" />
+      <circle cx="8" cy="9" r="1" fill="currentColor" />
     </>
   ),
   'image-off': (
     <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M9 9l6 6M15 9l-6 6" />
+      <path d="M4 4H16a5 5 0 0 1 5 5V19a1 1 0 0 1-1 1H8a5 5 0 0 1-5-5V5a1 1 0 0 1 1-1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9.5 9.5l5 5M14.5 9.5l-5 5" />
     </>
   ),
   'qr-code': (
@@ -926,23 +902,22 @@ const DRAWINGS = {
   ),
   feedback: (
     <>
-      <path d="M5 3.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.5l-5 4v-4H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" />
-      <path d="M12 7v3" />
-      <path d="M12 13h.01" />
+      <path d="M3 21V11a7 7 0 0 1 7-7h4a7 7 0 0 1 0 14H6z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M9 9.5h6M9 13h3" />
     </>
   ),
   announcement: (
     <>
-      <path d="M3 10.5v3A1.5 1.5 0 0 0 4.5 15H7l10 4.5v-15L7 9H4.5A1.5 1.5 0 0 0 3 10.5z" />
-      <path d="M7 15v4.5h3v-3" />
-      <path d="M21 10v4" />
+      <path d="M4 10v4a1 1 0 0 0 1 1h3l9 4.5v-15L8 9H5a1 1 0 0 0-1 1z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M7 15v3.5a2 2 0 0 0 4 0v-2" />
+      <path d="M20.5 10v4" />
     </>
   ),
   globe: (
     <>
       <circle cx="12" cy="12" r="9" />
       <path d="M3 12h18" />
-      <path d="M12 3a12 12 0 0 1 0 18a12 12 0 0 1 0-18z" />
+      <path d="M12 3a12 12 0 0 1 0 18a12 12 0 0 1 0-18z" fill="currentColor" fillOpacity="0.18" />
     </>
   ),
   github: (
@@ -953,15 +928,14 @@ const DRAWINGS = {
   ),
   terminal: (
     <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M7 9.5l3 2.5-3 2.5" />
-      <path d="M12.5 15h4" />
+      <path d="M5 4H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M7 9l3 3-3 3M13 15h4" />
     </>
   ),
   inbox: (
     <>
-      <path d="M5.5 4.5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z" />
-      <path d="M3 13h5l1.5 3h5l1.5-3h5" />
+      <path d="M3 13h5a4 4 0 0 0 8 0h5v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" fillOpacity="0.18" />
+      <path d="M3 13l3-9h12l3 9" />
     </>
   ),
 } satisfies Record<BrandIconName, JSX.Element>;
@@ -980,7 +954,7 @@ export function BrandIcon({ name, size = 24, className, label }: BrandIconProps)
       strokeLinecap="round"
       strokeLinejoin="round"
       focusable={false}
-      className={cn('shrink-0', className)}
+      className={cn('shrink-0 [&.fill-current>*]:[fill-opacity:1]', className)}
       data-icon={name}
       {...naming}
     >

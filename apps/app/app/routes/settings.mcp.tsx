@@ -44,6 +44,7 @@ import { WriteInboxList } from '#app/components/mcp/write-inbox-list';
 import { PageIntro } from '#app/components/page-intro';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SettingsSection, SETTINGS_INSET_CLASS } from '#app/components/settings/settings-section';
+import { SettingsSplitPage, SettingsSplitRow } from '#app/components/settings/settings-split';
 import { useSyncSession } from '#app/components/sync-status';
 import { Badge } from '#app/components/ui/badge';
 import { Button } from '#app/components/ui/button';
@@ -347,22 +348,26 @@ export default function SettingsMcpRoute(): ReactElement {
   const availableScopes = scopeFamily === 'personal' ? OFFERED_PERSONAL_SCOPES : HOUSEHOLD_MCP_SCOPES;
 
   return (
-    <div data-slot="mcp-settings-page" className="mx-auto max-w-2xl space-y-6">
+    <SettingsSplitPage data-slot="mcp-settings-page" className="space-y-6 md:space-y-8">
       <PageIntro icon="mcp">
         <p>{t('mcpSettings.intro')}</p>
       </PageIntro>
 
-      <AgentSetupGuide
-        origin={pageOrigin ?? appUrl}
-        syncServerUrl={syncServerUrl}
-        vault={readVaultReadiness(state)}
-        source={agentSource}
-        onSourceChange={setPickedSource}
-        freshToken={createdToken?.token ?? null}
-        isTokenVisible={isTokenVisible}
+      <SettingsSplitRow
+        className="gap-6 md:gap-8"
+        aside={<AgentPrivacyFacts source={agentSource} />}
+        main={
+          <AgentSetupGuide
+            origin={pageOrigin ?? appUrl}
+            syncServerUrl={syncServerUrl}
+            vault={readVaultReadiness(state)}
+            source={agentSource}
+            onSourceChange={setPickedSource}
+            freshToken={createdToken?.token ?? null}
+            isTokenVisible={isTokenVisible}
+          />
+        }
       />
-
-      <AgentPrivacyFacts source={agentSource} />
 
       {feedback !== null && (
         <output
@@ -420,14 +425,16 @@ export default function SettingsMcpRoute(): ReactElement {
       )}
 
       {syncServerUrl !== null && state.status === 'unavailable' && (
-        <EmptyPanel icon="server-off">{t('mcpSettings.unavailable')}</EmptyPanel>
+        <EmptyPanel icon="server-off" className="md:border md:bg-card">
+          {t('mcpSettings.unavailable')}
+        </EmptyPanel>
       )}
 
       {state.status === 'error' && (
-        <SettingsSection label={t('mcpSettings.title')}>
+        <SettingsSection label={t('mcpSettings.title')} repeatsPageTitle>
           <div className="space-y-3">
             <p className="text-sm text-destructive-ink">{state.message}</p>
-            <Button type="button" variant="outline" className="h-11" onClick={() => void refresh()}>
+            <Button type="button" variant="outline" onClick={() => void refresh()}>
               {t('mcpSettings.retry')}
             </Button>
           </div>
@@ -439,236 +446,249 @@ export default function SettingsMcpRoute(): ReactElement {
           {/* Everything from here on belongs to one of the three ways in, so it
               carries that way's name. It stays on the page whatever is picked
               above: a person who comes back to revoke a token must find it. */}
-          <h2 className="pt-4 text-lg font-semibold leading-tight tracking-tight">
+          <h2 className="pt-4 text-lg font-semibold leading-tight tracking-tight md:mb-5">
             {t('mcpSettings.vaultAccess')}
           </h2>
 
-          <SettingsSection
-            label={t('mcpSettings.agentView.title')}
-            description={t('mcpSettings.agentView.description')}
-          >
-            <div id="agent-view" data-slot="mcp-agent-view-card" className="scroll-mt-24 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="font-medium">{t('mcpSettings.agentView.statusLabel')}</span>
-                {state.data.agentView === null ? (
-                  <Badge variant="outline">{t('mcpSettings.agentView.notPublished')}</Badge>
-                ) : (
-                  <Badge variant="secondary">
-                    {t('mcpSettings.agentView.publishedAt', {
-                      date: formatInstant(state.data.agentView.updatedAt, { timezone, language }),
-                    })}
-                  </Badge>
-                )}
-              </div>
-
-              <AgentViewContents isPantryShared={choice.includesSharedPantry} />
-
-              <AgentViewOptions
-                choice={choice}
-                households={households}
-                isCopyDifferent={published !== null && !hasSameContents(published, choice)}
-                onChange={setDraftChoice}
-              />
-
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  type="button"
-                  data-slot="mcp-publish-view"
-                  className="h-auto min-h-11 max-w-full whitespace-normal py-2.5"
-                  disabled={busy}
-                  onClick={() => void handlePublishAgentView()}
+          <SettingsSplitRow
+            className="gap-6 md:gap-8"
+            main={
+              <div className="space-y-6 md:space-y-8">
+                <SettingsSection
+                  label={t('mcpSettings.agentView.title')}
+                  description={t('mcpSettings.agentView.description')}
                 >
-                  <BrandIcon name="refresh" className="size-4 shrink-0" />
-                  {state.data.agentView === null
-                    ? t('mcpSettings.agentView.publish')
-                    : t('mcpSettings.agentView.refresh')}
-                </Button>
-                {state.data.agentView !== null && (
-                  <Button
-                    type="button"
-                    variant="destructive-outline"
-                    data-slot="mcp-delete-view"
-                    className="h-auto min-h-11 max-w-full whitespace-normal py-2.5"
-                    disabled={busy}
-                    onClick={() => void handleDeleteAgentView()}
-                  >
-                    <BrandIcon name="trash" className="size-4 shrink-0" />
-                    {t('mcpSettings.agentView.delete')}
-                  </Button>
-                )}
-              </div>
-            </div>
-          </SettingsSection>
+                  <div id="agent-view" data-slot="mcp-agent-view-card" className="scroll-mt-24 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                      <span className="font-medium">{t('mcpSettings.agentView.statusLabel')}</span>
+                      {state.data.agentView === null ?
+                        <Badge variant="outline">{t('mcpSettings.agentView.notPublished')}</Badge>
+                      : <Badge variant="secondary">
+                          {t('mcpSettings.agentView.publishedAt', {
+                            date: formatInstant(state.data.agentView.updatedAt, { timezone, language }),
+                          })}
+                        </Badge>
+                      }
+                    </div>
 
-          <SettingsSection label={t('mcpSettings.tokens.title')} description={t('mcpSettings.tokens.description')}>
-            <div id="agent-tokens" data-slot="mcp-tokens-card" className="scroll-mt-24 space-y-5">
-              <form onSubmit={(event) => void handleMintToken(event)} className="space-y-4">
-                <div className="space-y-1.5">
-                  <Label htmlFor="mcp-token-label">{t('mcpSettings.tokens.labelField')}</Label>
-                  <Input
-                    id="mcp-token-label"
-                    data-slot="mcp-token-label-input"
-                    value={tokenLabel}
-                    maxLength={80}
-                    placeholder={t('mcpSettings.tokens.labelPlaceholder')}
-                    onChange={(event) => setTokenLabel(event.target.value)}
-                  />
-                </div>
+                    <AgentViewContents isPantryShared={choice.includesSharedPantry} />
 
-                <div className="space-y-2">
-                  <p className="text-sm font-medium">{t('mcpSettings.tokens.familyLabel')}</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    <ChoiceChip
-                      data-slot="mcp-family-personal"
-                      isPressed={scopeFamily === 'personal'}
-                      className="gap-2"
-                      onClick={() => handleFamilyChange('personal')}
-                    >
-                      <BrandIcon name="diary" className="size-[18px]" />
-                      {t('mcpSettings.tokens.familyPersonal')}
-                    </ChoiceChip>
-                    <ChoiceChip
-                      data-slot="mcp-family-household"
-                      isPressed={scopeFamily === 'household'}
-                      className="gap-2"
-                      onClick={() => handleFamilyChange('household')}
-                    >
-                      <BrandIcon name="household" className="size-[18px]" />
-                      {t('mcpSettings.tokens.familyHousehold')}
-                    </ChoiceChip>
-                  </div>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {t('mcpSettings.tokens.familyBoundaryHint')}
-                  </p>
-                </div>
+                    <AgentViewOptions
+                      choice={choice}
+                      households={households}
+                      isCopyDifferent={published !== null && !hasSameContents(published, choice)}
+                      onChange={setDraftChoice}
+                    />
 
-                <div className="space-y-2">
-                  <p className="text-sm font-medium">{t('mcpSettings.tokens.scopesLabel')}</p>
-                  <ScopeOptions scopes={availableScopes} selected={selectedScopes} onToggle={toggleScope} />
-                </div>
-
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <Button type="submit" data-slot="mcp-create-token-submit" className="h-11" disabled={busy || !canCreate}>
-                    <BrandIcon name="key" className="size-4" />
-                    {t('mcpSettings.tokens.createButton')}
-                  </Button>
-                  {/* Always in the layout, so typing a name moves nothing. */}
-                  <p className={cn('min-w-0 text-[13px] text-muted-foreground', canCreate && 'invisible')}>
-                    {t('mcpSettings.tokens.createNeeds')}
-                  </p>
-                </div>
-              </form>
-
-              {createdToken !== null && (
-                <CreatedToken
-                  token={createdToken.token}
-                  isVisible={isTokenVisible}
-                  onVisibleChange={setIsTokenVisible}
-                />
-              )}
-
-              {state.data.tokens.length === 0 ? (
-                <EmptyPanel icon="key">{t('mcpSettings.tokens.empty')}</EmptyPanel>
-              ) : (
-                <ul data-slot="mcp-tokens-list" className="divide-y divide-border border border-border">
-                  {state.data.tokens.map((token) => (
-                    <li
-                      key={token.id}
-                      className={cn(
-                        'grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 p-3.5 text-sm sm:grid-cols-[auto_minmax(0,1fr)_auto]',
-                        token.revokedAt !== null && 'opacity-60',
-                      )}
-                    >
-                      <IconTile name={token.scopeFamily === 'household' ? 'household' : 'key'} />
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium text-foreground">{token.label}</span>
-                          <Badge variant={token.scopeFamily === 'household' ? 'secondary' : 'outline'}>
-                            {token.scopeFamily === 'household'
-                              ? t('mcpSettings.tokens.familyHousehold')
-                              : t('mcpSettings.tokens.familyPersonal')}
-                          </Badge>
-                          {token.revokedAt !== null && (
-                            <Badge variant="destructive">{t('mcpSettings.tokens.revoked')}</Badge>
-                          )}
-                        </div>
-                        <p className="font-mono text-xs leading-relaxed text-muted-foreground">{token.scopes.join(', ')}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {token.lastUsedAt === null ?
-                            t('mcpSettings.tokens.neverUsed')
-                          : <Figures
-                              text={t('mcpSettings.tokens.lastUsed', {
-                                date: formatInstant(token.lastUsedAt, { timezone, language }),
-                              })}
-                            />
-                          }
-                        </p>
-                      </div>
-                      {token.revokedAt === null && (
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        data-slot="mcp-publish-view"
+                        className="h-auto min-h-11 max-w-full whitespace-normal py-2.5"
+                        disabled={busy}
+                        onClick={() => void handlePublishAgentView()}
+                      >
+                        <BrandIcon name="refresh" className="size-4 shrink-0" />
+                        {state.data.agentView === null ?
+                          t('mcpSettings.agentView.publish')
+                        : t('mcpSettings.agentView.refresh')}
+                      </Button>
+                      {state.data.agentView !== null && (
                         <Button
                           type="button"
                           variant="destructive-outline"
-                          size="sm"
-                          // Under the details on a phone: beside them it took a third of the row,
-                          // and the date and the list of rights broke into short lines.
-                          className="col-start-2 h-11 justify-self-start sm:col-start-3 sm:h-10"
+                          data-slot="mcp-delete-view"
+                          className="h-auto min-h-11 max-w-full whitespace-normal py-2.5"
                           disabled={busy}
-                          onClick={() => void handleRevokeToken(token.id)}
+                          onClick={() => void handleDeleteAgentView()}
                         >
-                          {t('mcpSettings.tokens.revoke')}
+                          <BrandIcon name="trash" className="size-4 shrink-0" />
+                          {t('mcpSettings.agentView.delete')}
                         </Button>
                       )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </SettingsSection>
+                    </div>
+                  </div>
+                </SettingsSection>
 
-          <SettingsSection label={t('mcpSettings.inbox.title')} description={t('mcpSettings.inbox.description')}>
-            <div data-slot="mcp-write-inbox-card" className="space-y-4">
-              {state.data.inbox.length === 0 ? (
-                <EmptyPanel icon="inbox">{t('mcpSettings.inbox.empty')}</EmptyPanel>
-              ) : (
-                <>
-                  <WriteInboxList
-                    items={state.data.inbox}
-                    isBusy={busy}
-                    onDismiss={(itemId) => void handleDismissInboxItem(itemId)}
-                  />
-                  <Button
-                    type="button"
-                    data-slot="mcp-merge-inbox"
-                    className="h-11"
-                    disabled={busy}
-                    onClick={() => void handleMergeAllInbox()}
-                  >
-                    <BrandIcon name="check" className="size-4" />
-                    <Figures text={t('mcpSettings.inbox.mergeAll', { count: state.data.inbox.length })} />
+                <SettingsSection
+                  label={t('mcpSettings.tokens.title')}
+                  description={t('mcpSettings.tokens.description')}
+                >
+                  <div id="agent-tokens" data-slot="mcp-tokens-card" className="scroll-mt-24 space-y-5">
+                    <form onSubmit={(event) => void handleMintToken(event)} className="space-y-4">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="mcp-token-label">{t('mcpSettings.tokens.labelField')}</Label>
+                        <Input
+                          id="mcp-token-label"
+                          data-slot="mcp-token-label-input"
+                          value={tokenLabel}
+                          maxLength={80}
+                          placeholder={t('mcpSettings.tokens.labelPlaceholder')}
+                          className="md:max-w-80"
+                          onChange={(event) => setTokenLabel(event.target.value)}
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium">{t('mcpSettings.tokens.familyLabel')}</p>
+                        <div className="grid grid-cols-2 gap-2 md:flex">
+                          <ChoiceChip
+                            data-slot="mcp-family-personal"
+                            isPressed={scopeFamily === 'personal'}
+                            className="gap-2"
+                            onClick={() => handleFamilyChange('personal')}
+                          >
+                            <BrandIcon name="diary" className="size-[18px]" />
+                            {t('mcpSettings.tokens.familyPersonal')}
+                          </ChoiceChip>
+                          <ChoiceChip
+                            data-slot="mcp-family-household"
+                            isPressed={scopeFamily === 'household'}
+                            className="gap-2"
+                            onClick={() => handleFamilyChange('household')}
+                          >
+                            <BrandIcon name="household" className="size-[18px]" />
+                            {t('mcpSettings.tokens.familyHousehold')}
+                          </ChoiceChip>
+                        </div>
+                        <p className="text-xs leading-relaxed text-muted-foreground">
+                          {t('mcpSettings.tokens.familyBoundaryHint')}
+                        </p>
+                      </div>
+
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium">{t('mcpSettings.tokens.scopesLabel')}</p>
+                        <ScopeOptions scopes={availableScopes} selected={selectedScopes} onToggle={toggleScope} />
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <Button type="submit" data-slot="mcp-create-token-submit" disabled={busy || !canCreate}>
+                          <BrandIcon name="key" className="size-4" />
+                          {t('mcpSettings.tokens.createButton')}
+                        </Button>
+                        {/* Always in the layout, so typing a name moves nothing. */}
+                        <p className={cn('min-w-0 text-[13px] text-muted-foreground', canCreate && 'invisible')}>
+                          {t('mcpSettings.tokens.createNeeds')}
+                        </p>
+                      </div>
+                    </form>
+
+                    {createdToken !== null && (
+                      <CreatedToken
+                        token={createdToken.token}
+                        isVisible={isTokenVisible}
+                        onVisibleChange={setIsTokenVisible}
+                      />
+                    )}
+
+                    {state.data.tokens.length === 0 ?
+                      <EmptyPanel icon="key">{t('mcpSettings.tokens.empty')}</EmptyPanel>
+                    : <ul
+                        data-slot="mcp-tokens-list"
+                        className="divide-y divide-border border border-border md:-mx-(--card-pad) md:-mb-(--card-pad) md:border-x-0 md:border-b-0"
+                      >
+                        {state.data.tokens.map((token) => (
+                          <li
+                            key={token.id}
+                            className={cn(
+                              'grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 p-3.5 text-sm sm:grid-cols-[auto_minmax(0,1fr)_auto] md:px-(--card-pad) md:py-4',
+                              token.revokedAt !== null && 'opacity-60',
+                            )}
+                          >
+                            <IconTile name={token.scopeFamily === 'household' ? 'household' : 'key'} />
+                            <div className="min-w-0 space-y-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-medium text-foreground">{token.label}</span>
+                                <Badge variant={token.scopeFamily === 'household' ? 'secondary' : 'outline'}>
+                                  {token.scopeFamily === 'household' ?
+                                    t('mcpSettings.tokens.familyHousehold')
+                                  : t('mcpSettings.tokens.familyPersonal')}
+                                </Badge>
+                                {token.revokedAt !== null && (
+                                  <Badge variant="destructive">{t('mcpSettings.tokens.revoked')}</Badge>
+                                )}
+                              </div>
+                              <p className="font-mono text-xs leading-relaxed text-muted-foreground">
+                                {token.scopes.join(', ')}
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                {token.lastUsedAt === null ?
+                                  t('mcpSettings.tokens.neverUsed')
+                                : <Figures
+                                    text={t('mcpSettings.tokens.lastUsed', {
+                                      date: formatInstant(token.lastUsedAt, { timezone, language }),
+                                    })}
+                                  />
+                                }
+                              </p>
+                            </div>
+                            {token.revokedAt === null && (
+                              <Button
+                                type="button"
+                                variant="destructive-outline"
+                                size="sm"
+                                // Under the details on a phone: beside them it took a third of the row,
+                                // and the date and the list of rights broke into short lines.
+                                className="col-start-2 justify-self-start sm:col-start-3"
+                                disabled={busy}
+                                onClick={() => void handleRevokeToken(token.id)}
+                              >
+                                {t('mcpSettings.tokens.revoke')}
+                              </Button>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    }
+                  </div>
+                </SettingsSection>
+              </div>
+            }
+            aside={
+              <div className="space-y-6 md:space-y-8">
+                <SettingsSection label={t('mcpSettings.inbox.title')} description={t('mcpSettings.inbox.description')}>
+                  <div data-slot="mcp-write-inbox-card" className="space-y-4">
+                    {state.data.inbox.length === 0 ?
+                      <EmptyPanel icon="inbox">{t('mcpSettings.inbox.empty')}</EmptyPanel>
+                    : <>
+                        <WriteInboxList
+                          items={state.data.inbox}
+                          isBusy={busy}
+                          onDismiss={(itemId) => void handleDismissInboxItem(itemId)}
+                        />
+                        <Button
+                          type="button"
+                          data-slot="mcp-merge-inbox"
+                          disabled={busy}
+                          onClick={() => void handleMergeAllInbox()}
+                        >
+                          <BrandIcon name="check" className="size-4" />
+                          <Figures text={t('mcpSettings.inbox.mergeAll', { count: state.data.inbox.length })} />
+                        </Button>
+                      </>
+                    }
+                  </div>
+                </SettingsSection>
+
+                <SettingsSection label={t('mcpSettings.audit.title')} description={t('mcpSettings.audit.description')}>
+                  <div data-slot="mcp-audit-card">
+                    {state.data.audit.length === 0 ?
+                      <EmptyPanel icon="history">{t('mcpSettings.audit.empty')}</EmptyPanel>
+                    : <ActivityLogList entries={state.data.audit.slice(0, 20)} />}
+                  </div>
+                </SettingsSection>
+
+                <div className="flex justify-end">
+                  <Button type="button" variant="ghost" size="sm" onClick={() => void refresh()} disabled={busy}>
+                    <BrandIcon name="refresh" className="size-4" />
+                    {t('mcpSettings.refreshAll')}
                   </Button>
-                </>
-              )}
-            </div>
-          </SettingsSection>
-
-          <SettingsSection label={t('mcpSettings.audit.title')} description={t('mcpSettings.audit.description')}>
-            <div data-slot="mcp-audit-card">
-              {state.data.audit.length === 0 ? (
-                <EmptyPanel icon="history">{t('mcpSettings.audit.empty')}</EmptyPanel>
-              ) : (
-                <ActivityLogList entries={state.data.audit.slice(0, 20)} />
-              )}
-            </div>
-          </SettingsSection>
-
-          <div className="flex justify-end">
-            <Button type="button" variant="ghost" size="sm" onClick={() => void refresh()} disabled={busy}>
-              <BrandIcon name="refresh" className="size-4" />
-              {t('mcpSettings.refreshAll')}
-            </Button>
-          </div>
+                </div>
+              </div>
+            }
+          />
         </>
       )}
-    </div>
+    </SettingsSplitPage>
   );
 }

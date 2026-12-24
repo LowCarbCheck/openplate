@@ -41,11 +41,16 @@ import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
+import { PageColumn } from '#app/components/page-frame';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SettingsGroup, SettingsRow, SettingsSection } from '#app/components/settings/settings-section';
 import { Button } from '#app/components/ui/button';
 import { APP_NAME, REPO_LICENSE_URL, REPO_URL } from '#app/lib/brand';
 import { BUILD, formatBuildLabel } from '#app/lib/build-info';
+import { formatClockTime } from '#app/lib/format-clock-time';
+import { formatDatedDay } from '#app/lib/format-day-label';
+import { browserTimezone } from '#app/lib/format-instant';
+import { todayInTimezone } from '#app/lib/user-days';
 import { useHasLegalPages, useInstancePolicy } from '#app/hooks/use-public-config';
 import { useWhatsNewVisible } from '#app/hooks/use-whats-new-visible';
 import { cn } from '#app/lib/utils';
@@ -77,6 +82,9 @@ export const handle = {
  */
 const ABOUT_LINK_CLASS = '-my-3 inline-flex min-h-11 items-center py-3 text-primary underline-offset-4 hover:underline';
 
+/** A run of `AboutRow`: from `md` its hairlines run to the card's edges, as in every list. */
+const ABOUT_ROWS_CLASS = 'md:-mx-(--card-pad)';
+
 /**
  * One fact about this build: an icon, a label, and the value or link that
  * answers it.
@@ -88,8 +96,8 @@ const ABOUT_LINK_CLASS = '-my-3 inline-flex min-h-11 items-center py-3 text-prim
  */
 function AboutRow({ icon, label, children }: { icon: BrandIconName; label: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b py-3 last:border-b-0 last:pb-0">
-      <BrandIcon name={icon} className="h-4 w-4 shrink-0 text-primary" />
+    <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b py-3 last:border-b-0 last:pb-0 md:px-(--card-pad) md:last:pb-3">
+      <BrandIcon name={icon} className="size-4 shrink-0 md:size-5" />
       <span className="min-w-0 flex-auto text-sm text-muted-foreground">{label}</span>
       <span className="ml-auto text-right text-sm font-medium">{children}</span>
     </div>
@@ -103,10 +111,11 @@ function useInstant(): (iso: string | null) => string | null {
     if (iso === null || iso === '') return null;
     const at = new Date(iso);
     if (Number.isNaN(at.getTime())) return null;
-    return new Intl.DateTimeFormat(i18n.resolvedLanguage ?? i18n.language, {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-    }).format(at);
+    const language = i18n.resolvedLanguage ?? i18n.language;
+    const timezone = browserTimezone();
+    // WITH ITS YEAR, always: a build is as old as it is, and this line is where a person reads it.
+    const day = formatDatedDay(todayInTimezone(timezone, at), language);
+    return `${day}, ${formatClockTime(at.getTime(), { timezone, language })}`;
   };
 }
 
@@ -135,14 +144,20 @@ function ReleaseStatus({
 
   if (!server.updateAvailable) {
     return (
-      <p data-release-status="current" className="text-sm text-muted-foreground">
+      <p
+        data-release-status="current"
+        className="text-sm text-muted-foreground md:-mx-(--card-pad) md:mb-0 md:border-b md:px-(--card-pad) md:py-4"
+      >
         {t('about.updates.upToDate')}
       </p>
     );
   }
 
   return (
-    <div data-release-status="behind" className="space-y-1 bg-muted/50 px-3 py-3">
+    <div
+      data-release-status="behind"
+      className="space-y-1 bg-muted/50 px-3 py-3 md:-mx-(--card-pad) md:mb-0 md:border-b md:px-(--card-pad) md:py-4"
+    >
       <p className="text-sm font-medium">{t('about.updates.behindTitle')}</p>
       <p className="text-sm text-muted-foreground break-words">
         {t('about.updates.behindVersions', { running: server.currentVersion, latest: server.latest })}
@@ -187,15 +202,19 @@ export function UpdatesCardView({
   const nextAllowed = instant(server?.nextCheckAllowedAt ?? null);
 
   return (
-    <SettingsSection label={t('about.updates.title')} description={t('about.updates.description')}>
+    <SettingsSection
+      label={t('about.updates.title')}
+      description={t('about.updates.description')}
+      contentClassName="md:pt-0 md:pb-4"
+    >
       <ReleaseStatus server={server} updatesAreSomeoneElsesJob={updatesAreSomeoneElsesJob} />
 
-      <div>
+      <div className={cn(ABOUT_ROWS_CLASS, 'md:border-b')}>
         <AboutRow icon="tag" label={t('about.updates.running')}>
           <span className="font-mono tabular-nums">{formatBuildLabel(BUILD)}</span>
         </AboutRow>
         <AboutRow icon="calendar" label={t('about.updates.built')}>
-          <span className="font-mono tabular-nums">{instant(BUILD.builtAt) ?? BUILD.builtAt}</span>
+          <span className="tabular-nums">{instant(BUILD.builtAt) ?? BUILD.builtAt}</span>
         </AboutRow>
         <AboutRow icon="update" label={t('about.updates.latest')}>
           {!enabled && <span className="text-muted-foreground">{t('about.updates.disabled')}</span>}
@@ -212,7 +231,7 @@ export function UpdatesCardView({
             glyphs in one four-row list read as one repeated fact. */}
         {enabled && (
           <AboutRow icon="history" label={t('about.updates.lastChecked')}>
-            <span className="text-muted-foreground">{checked ?? t('about.updates.never')}</span>
+            <span className="text-muted-foreground tabular-nums">{checked ?? t('about.updates.never')}</span>
           </AboutRow>
         )}
       </div>
@@ -305,7 +324,7 @@ export default function SettingsAbout() {
   const isWhatsNewVisible = useWhatsNewVisible();
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <PageColumn width="reading" className="space-y-5 md:space-y-8">
       {/* No version row here. It used to be the only place the build was
           readable, and it is now the first line of the Updates section directly
           below, where it sits beside the build time and the latest release it
@@ -313,31 +332,38 @@ export default function SettingsAbout() {
           apart read as a discrepancy the reader has to rule out. */}
       {/* `space-y-0`: `AboutRow` draws its own hairline between rows, so the
           section's default row gap must not reopen a second one. */}
-      <SettingsSection label={t('about.title')} description={t('about.description')} contentClassName="space-y-0">
-        <AboutRow icon="document" label={t('about.licence')}>
-          <a href={REPO_LICENSE_URL} target="_blank" rel="noopener" className={ABOUT_LINK_CLASS}>
-            {t('about.licenceValue')}
-          </a>
-        </AboutRow>
-        <AboutRow icon="open-source" label={t('about.source')}>
-          <a href={REPO_URL} target="_blank" rel="noopener" className={ABOUT_LINK_CLASS}>
-            {t('about.sourceValue', { appName: APP_NAME })}
-          </a>
-        </AboutRow>
-        {/* The one row here that stays in the app: the release notes ship in the
-            bundle (ADR-0018), so this is a page and not a link to GitHub. Behind
-            the same switch as the card (`useWhatsNewVisible`): the page itself
-            stays open at its URL, only this door to it follows the setting. */}
-        {isWhatsNewVisible && (
-          <AboutRow icon="star" label={t('about.whatsNew')}>
-            <Link to="/settings/whats-new" className={ABOUT_LINK_CLASS}>
-              {t('about.whatsNewValue')}
-            </Link>
+      <SettingsSection
+        label={t('about.title')}
+        description={t('about.description')}
+        repeatsPageTitle
+        contentClassName="space-y-0 md:py-0"
+      >
+        <div className={ABOUT_ROWS_CLASS}>
+          <AboutRow icon="document" label={t('about.licence')}>
+            <a href={REPO_LICENSE_URL} target="_blank" rel="noopener" className={ABOUT_LINK_CLASS}>
+              {t('about.licenceValue')}
+            </a>
           </AboutRow>
-        )}
+          <AboutRow icon="open-source" label={t('about.source')}>
+            <a href={REPO_URL} target="_blank" rel="noopener" className={ABOUT_LINK_CLASS}>
+              {t('about.sourceValue', { appName: APP_NAME })}
+            </a>
+          </AboutRow>
+          {/* The one row here that stays in the app: the release notes ship in the
+              bundle (ADR-0018), so this is a page and not a link to GitHub. Behind
+              the same switch as the card (`useWhatsNewVisible`): the page itself
+              stays open at its URL, only this door to it follows the setting. */}
+          {isWhatsNewVisible && (
+            <AboutRow icon="star" label={t('about.whatsNew')}>
+              <Link to="/settings/whats-new" className={ABOUT_LINK_CLASS}>
+                {t('about.whatsNewValue')}
+              </Link>
+            </AboutRow>
+          )}
+        </div>
       </SettingsSection>
       <LegalGroup />
       <UpdatesCard />
-    </div>
+    </PageColumn>
   );
 }

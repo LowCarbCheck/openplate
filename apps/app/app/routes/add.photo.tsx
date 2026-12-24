@@ -1,5 +1,5 @@
 import type { Route } from './+types/add.photo';
-import { useEffect, useMemo, useReducer, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { Form, redirect, useFetcher, useNavigation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
@@ -121,6 +121,7 @@ import { fileToBase64 } from '#app/lib/file-to-base64';
 import { MEAL_LABEL_KEYS, mealTypeFormField } from '#app/lib/meal-choice';
 import { mealTypeForCapture } from '#app/lib/scan-capture-time';
 import { handleLogUsual, readUsualAtSlot, LOG_USUAL_INTENT } from '#app/lib/usual-at-slot';
+import { PageColumn, PageSplit } from '#app/components/page-frame';
 import { UsualAtSlot } from '#app/components/usual-at-slot';
 import { MealSelectField } from '#app/components/meal-select-field';
 import { showFoodAddedToast } from '#app/lib/food-added-toast';
@@ -1984,37 +1985,49 @@ function ScanFlow({
   // picture would just be a way to log the wrong thing.
   const showUsual = state.phase === 'idle' && file === null && typedText === null;
 
+  const capture = (
+    <UploadForm
+      managedModel={managedAi?.model ?? null}
+      phase={state.phase}
+      file={file}
+      typedText={typedText}
+      previewUrl={previewUrl}
+      isProcessing={isProcessing}
+      selectionError={selectionError}
+      elapsedSeconds={elapsedSeconds}
+      error={failedIdentify?.error ?? silentFailure}
+      failureCause={failedIdentify?.failureCause}
+      retryAfterSeconds={failedIdentify?.retryAfterSeconds}
+      quota={failedIdentify?.quota}
+      allowanceEndsAt={allowanceEndsAt}
+      trialScansGranted={trialScansGranted}
+      accountTrialScans={accountTrialScans}
+      plansAvailable={plansAvailable}
+      provider={failedIdentify?.provider}
+      usage={failedIdentify?.usage}
+      modelId={failedIdentify?.modelId}
+      monthlyUsage={monthlyUsage}
+      logDate={logDate}
+      logDateLabel={logDateLabel}
+      onPick={handlePick}
+      onCancel={() => dispatch({ type: 'cancel' })}
+      onRetry={handleRetry}
+    />
+  );
+
   return (
-    <>
-      <UploadForm
-        managedModel={managedAi?.model ?? null}
-        phase={state.phase}
-        file={file}
-        typedText={typedText}
-        previewUrl={previewUrl}
-        isProcessing={isProcessing}
-        selectionError={selectionError}
-        elapsedSeconds={elapsedSeconds}
-        error={failedIdentify?.error ?? silentFailure}
-        failureCause={failedIdentify?.failureCause}
-        retryAfterSeconds={failedIdentify?.retryAfterSeconds}
-        quota={failedIdentify?.quota}
-        allowanceEndsAt={allowanceEndsAt}
-        trialScansGranted={trialScansGranted}
-        accountTrialScans={accountTrialScans}
-        plansAvailable={plansAvailable}
-        provider={failedIdentify?.provider}
-        usage={failedIdentify?.usage}
-        modelId={failedIdentify?.modelId}
-        monthlyUsage={monthlyUsage}
-        logDate={logDate}
-        logDateLabel={logDateLabel}
-        onPick={handlePick}
-        onCancel={() => dispatch({ type: 'cancel' })}
-        onRetry={handleRetry}
-      />
-      {showUsual && <UsualAtSlot slot={usualSlot} offers={usualOffers} className="mt-4" />}
-    </>
+    // THE USUAL FOODS UNDER THE CAMERA until the two stand side by side: over it, they would leave with the first
+    // pick and lift the whole card. So this split keeps the phone's order up to the width of its two columns.
+    <PageSplit
+      phoneOrder="main-first"
+      className={cn(
+        'gap-4 md:max-[75rem]:[&>[data-slot=page-split-aside]]:order-none',
+        // Nothing usual at this meal: no side column, and the camera takes the reading width instead of its share.
+        usualOffers.length === 0 && 'min-[75rem]:grid-cols-[minmax(0,42rem)]',
+      )}
+      main={capture}
+      aside={showUsual && <UsualAtSlot slot={usualSlot} offers={usualOffers} />}
+    />
   );
 }
 
@@ -2524,6 +2537,19 @@ export function UploadForm({
   // Picks are blocked only while preparing a photo or during a committed request;
   // the free grace window still accepts a re-pick (which re-arms it).
   const pickDisabled = isProcessing || phase === 'dispatching';
+
+  const [isDropTarget, setIsDropTarget] = useState(false);
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+    // Refusing the browser's own answer is what makes a box a drop target; without it the picture opens as a page.
+    event.preventDefault();
+    setIsDropTarget(!pickDisabled);
+  };
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDropTarget(false);
+    if (pickDisabled) return;
+    onPick('library', event.dataTransfer.files[0] ?? null);
+  };
   // After a cancel or a failed attempt we rest at idle-with-an-intake and offer
   // a manual, deliberately-quiet analyze, this app never nudges the user to
   // spend. A sentence qualifies exactly as a prepared photo does.
@@ -2536,8 +2562,8 @@ export function UploadForm({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             {isTextIntake ?
-              <BrandIcon name="text" className="h-5 w-5" />
-            : <BrandIcon name="camera" className="h-5 w-5" />}{' '}
+              <BrandIcon name="text" className="h-5 w-5 md:hidden" />
+            : <BrandIcon name="camera" className="h-5 w-5 md:hidden" />}
             {captureTitle}
           </CardTitle>
           <CardDescription>{captureDescription}</CardDescription>
@@ -2577,7 +2603,7 @@ export function UploadForm({
                   and a box you can type into while it does would be a promise
                   the screen cannot keep. */}
               {isTextIntake && (
-                <figure className="relative w-full border bg-muted/40 p-4">
+                <figure className="relative w-full bg-muted/50 p-4 md:min-h-32">
                   <blockquote className="text-sm break-words whitespace-pre-wrap">{typedText}</blockquote>
                   {phase === 'dispatching' && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/60 backdrop-blur">
@@ -2588,41 +2614,63 @@ export function UploadForm({
                 </figure>
               )}
 
-              {!isTextIntake && file && previewUrl && (
-                <div className="relative aspect-video max-h-72 w-full overflow-hidden bg-muted sm:max-h-80">
-                  <img src={previewUrl} alt={previewAlt} className="h-full w-full object-cover" />
-                  {phase === 'grace' && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background/60 p-4 backdrop-blur">
-                      {/* The grace window is the one in-flight state that used
+              {/* ONE BOX FROM `md`, empty or full. It is the drop zone while there is no picture, with its two
+                  buttons inside, and the picture with the same buttons under it afterwards: one height in both
+                  states, so a pick moves nothing below it. A dashed box in a wide window says "drop it here", so
+                  a dropped picture takes the way of one chosen from the library. */}
+              {!isTextIntake && (
+                <div
+                  data-slot="photo-drop"
+                  onDragOver={handleDragOver}
+                  onDragLeave={() => setIsDropTarget(false)}
+                  onDrop={handleDrop}
+                  className={cn(
+                    'flex flex-col gap-2 md:h-88 md:gap-4',
+                    file === null &&
+                      'md:items-center md:justify-center md:border-2 md:border-dashed md:border-input md:bg-muted/40 md:p-8',
+                    isDropTarget && 'md:border-ring md:bg-primary/5',
+                  )}
+                >
+                  {file && previewUrl && (
+                    <div className="relative aspect-video max-h-72 w-full overflow-hidden bg-muted sm:max-h-80 md:aspect-auto md:max-h-none md:min-h-0 md:flex-1">
+                      <img src={previewUrl} alt={previewAlt} className="h-full w-full object-cover" />
+                      {phase === 'grace' && (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background/60 p-4 backdrop-blur">
+                          {/* The grace window is the one in-flight state that used
                           to sit completely still, a frozen sentence over a
                           blurred photo, which reads as a hang. The dots carry
                           "we're on it" without competing with the spinner that
                           takes over the moment the request is actually
                           dispatched. */}
-                      <LoadingDots />
-                      <p className="text-sm font-medium">{t('scan.analyzing.starting')}</p>
-                      <Button type="button" variant="secondary" onClick={onCancel} className="h-11 w-full">
-                        {t('scan.capture.cancel')}
-                      </Button>
+                          <LoadingDots />
+                          <p className="text-sm font-medium">{t('scan.analyzing.starting')}</p>
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            onClick={onCancel}
+                            className="h-11 w-full md:h-9 md:w-auto"
+                          >
+                            {t('scan.capture.cancel')}
+                          </Button>
+                        </div>
+                      )}
+                      {phase === 'dispatching' && (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/60 backdrop-blur">
+                          <BrandIcon name="loader" className="h-6 w-6 animate-spin text-primary" />
+                          <p className="text-sm font-medium">{getIdentifyStageMessage(elapsedSeconds, t, 'photo')}</p>
+                        </div>
+                      )}
                     </div>
                   )}
-                  {phase === 'dispatching' && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/60 backdrop-blur">
-                      <BrandIcon name="loader" className="h-6 w-6 animate-spin text-primary" />
-                      <p className="text-sm font-medium">{getIdentifyStageMessage(elapsedSeconds, t, 'photo')}</p>
+
+                  {!file && (
+                    <div className="flex aspect-video max-h-44 w-full flex-col items-center justify-center gap-2 border-2 border-dashed border-border p-4 text-center md:aspect-auto md:max-h-none md:w-auto md:gap-3 md:border-0 md:p-0">
+                      <BrandIcon name="camera" className="size-8 text-muted-foreground md:size-12" />
+                      <p className="text-sm font-medium md:text-base">{emptyTitle}</p>
                     </div>
                   )}
-                </div>
-              )}
 
-              {!isTextIntake && !file && (
-                <div className="flex aspect-video max-h-44 w-full flex-col items-center justify-center gap-2 border-2 border-dashed border-border p-4 text-center">
-                  <BrandIcon name="camera" className="h-8 w-8 text-muted-foreground" />
-                  <p className="text-sm font-medium">{emptyTitle}</p>
-                </div>
-              )}
-
-              {/* ONE shutter. There used to be a second button here for a
+                  {/* ONE shutter. There used to be a second button here for a
                   nutrition panel, which asked the person to classify their own
                   photograph before taking it and could only be got wrong after
                   the paid call had been made. The model classifies each item
@@ -2635,32 +2683,37 @@ export function UploadForm({
                   hidden inputs above stay mounted either way, because the
                   element whose `click()` lands on the gesture stack must not
                   be able to unmount. */}
-              {!isTextIntake && (
-                <div className="flex flex-col gap-2">
-                  <Button
-                    type="button"
-                    onClick={() => cameraInputRef.current?.click()}
-                    disabled={pickDisabled}
-                    className="h-14 w-full text-base"
+                  <div
+                    className={cn(
+                      'flex shrink-0 flex-col gap-2 md:flex-row md:items-center',
+                      // Two German labels are wider than the box at 768 px.
+                      file === null && 'md:flex-wrap md:justify-center',
+                    )}
                   >
-                    <BrandIcon name="camera" className="h-5 w-5" /> {t('scan.capture.takePhoto')}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => libraryInputRef.current?.click()}
-                    disabled={pickDisabled}
-                    className="h-11 w-full"
-                  >
-                    {t('scan.capture.chooseLibrary')}
-                  </Button>
+                    <Button
+                      type="button"
+                      onClick={() => cameraInputRef.current?.click()}
+                      disabled={pickDisabled}
+                      className="h-14 w-full text-base md:h-10 md:w-auto md:px-5 md:text-sm"
+                    >
+                      <BrandIcon name="camera" className="size-5 md:size-6" /> {t('scan.capture.takePhoto')}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => libraryInputRef.current?.click()}
+                      disabled={pickDisabled}
+                      className="h-11 w-full md:h-10 md:w-auto"
+                    >
+                      {t('scan.capture.chooseLibrary')}
+                    </Button>
+                    {file && !isProcessing && (
+                      <p className="min-w-0 truncate text-xs text-muted-foreground tabular-nums md:ml-auto">
+                        {file.name} · {formatFileSize(file.size)}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              )}
-
-              {!isTextIntake && file && !isProcessing && (
-                <p className="min-w-0 truncate text-xs text-muted-foreground">
-                  {file.name} · {formatFileSize(file.size)}
-                </p>
               )}
 
               {/* THE STATUS SLOT, HELD FROM THE FIRST PAINT: the "preparing"
@@ -2683,7 +2736,7 @@ export function UploadForm({
             </div>
 
             {error && (
-              <IntakeFailureAlert subject={isTextIntake ? 'text' : 'photo'} title={alertTitle}>
+              <IntakeFailureAlert title={alertTitle}>
                 {
                   isPhotoQualityFailure ?
                     <>
@@ -2728,15 +2781,19 @@ export function UploadForm({
                 retryAfterSeconds,
                 hasPaidWindow,
               }) && (
-              <PlanOfferCompact placement="ai-limit" />
-            )}
+                <div className="md:max-w-85">
+                  <PlanOfferCompact placement="ai-limit" />
+                </div>
+              )}
 
             {error && failedAttemptCreditLine && (
-              <p className="text-xs text-muted-foreground"><Figures text={failedAttemptCreditLine} /></p>
+              <p className="text-xs text-muted-foreground">
+                <Figures text={failedAttemptCreditLine} />
+              </p>
             )}
 
             {canAnalyze && (
-              <Button type="button" variant="secondary" onClick={onRetry} className="h-11 w-full">
+              <Button type="button" variant="secondary" onClick={onRetry} className="w-full md:h-10 md:w-auto md:px-6">
                 {t('scan.capture.analyze')}
               </Button>
             )}
@@ -2744,7 +2801,9 @@ export function UploadForm({
         </CardContent>
         {monthlyUsageLine && (
           <CardFooter>
-            <p className="text-xs text-muted-foreground"><Figures text={monthlyUsageLine} /></p>
+            <p className="text-xs text-muted-foreground">
+              <Figures text={monthlyUsageLine} />
+            </p>
           </CardFooter>
         )}
       </Card>
@@ -2775,11 +2834,11 @@ function MatchNetCarbBadge({ netCarbsPer100g }: { netCarbsPer100g: number | null
   return (
     <span
       className={cn(
-        'inline-flex w-fit items-center whitespace-nowrap px-2 py-0.5 font-label text-xs font-medium',
+        'inline-flex w-fit items-center whitespace-nowrap px-2 py-0.5 text-xs font-medium tabular-nums',
         carbStatusBadgeClass[carbStatus],
       )}
     >
-      <Figures text={t('scan.review.match.netCarbs', { value: formatMacroNumberIn(i18n.language, netCarbsPer100g) })} />
+      {t('scan.review.match.netCarbs', { value: formatMacroNumberIn(i18n.language, netCarbsPer100g) })}
     </span>
   );
 }
@@ -2799,7 +2858,7 @@ const MATCH_TIER_LABEL_KEY = {
 function MatchTierChip({ tier }: { tier: MatchTier }) {
   const { t } = useTranslation();
   return (
-    <span className={cn('whitespace-nowrap px-2 py-0.5 font-label text-xs font-medium', matchTierChipClass[tier])}>
+    <span className={cn('whitespace-nowrap px-2 py-0.5 text-xs font-medium', matchTierChipClass[tier])}>
       {t(MATCH_TIER_LABEL_KEY[tier])}
     </span>
   );
@@ -2822,7 +2881,8 @@ function CuratedMatchCard({
   const { t, i18n } = useTranslation();
   const macroSummary = formatCuratedMacroSummary(match, t, i18n.language);
   return (
-    <div className="space-y-2 border bg-muted/40 p-3">
+    // A FILL AND NO BORDER: it stands inside the food's own card, and a box in a box is what the eye counts first.
+    <div className="space-y-2 bg-muted/50 p-3 md:p-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-xs font-medium text-muted-foreground">{t('scan.review.match.foundIn')}</p>
@@ -2879,7 +2939,9 @@ function CuratedMatchCard({
           )}
           <MatchNetCarbBadge netCarbsPer100g={match.netCarbsPer100g} />
           {macroSummary && (
-            <p className="text-xs text-muted-foreground"><Figures text={t('scan.review.match.per100g', { summary: macroSummary })} /></p>
+            <p className="text-xs text-muted-foreground">
+              <Figures text={t('scan.review.match.per100g', { summary: macroSummary })} />
+            </p>
           )}
           {match.url && (
             <a
@@ -2920,7 +2982,7 @@ function MatchOptionRow({ match, applied, onUse }: { match: FoodMatch; applied: 
     // otherwise starves the text column down to a sliver, truncating the
     // title and wrapping the macro line one word per line. At sm+: original
     // side-by-side layout (thumbnail + text | button).
-    <div className="flex flex-col gap-2 border bg-background p-2 sm:flex-row sm:items-start sm:gap-3">
+    <div className="flex flex-col gap-2 py-3 sm:flex-row sm:items-start sm:gap-3">
       <div className="flex min-w-0 flex-1 items-start gap-3">
         {match.imageUrl && (
           <div className="h-12 w-12 shrink-0 overflow-hidden bg-muted">
@@ -2937,7 +2999,9 @@ function MatchOptionRow({ match, applied, onUse }: { match: FoodMatch; applied: 
             <MatchTierChip tier={matchTier(match.score)} />
           </div>
           {macroSummary && (
-            <p className="text-xs text-muted-foreground"><Figures text={t('scan.review.match.per100g', { summary: macroSummary })} /></p>
+            <p className="text-xs text-muted-foreground">
+              <Figures text={t('scan.review.match.per100g', { summary: macroSummary })} />
+            </p>
           )}
         </div>
       </div>
@@ -3411,7 +3475,7 @@ export function ConfirmDraftForm({
     // Back from the diary lands on a plate draft that has already been logged.
     // React Router reads this flag for the action redirect
     // (`startRedirectNavigation`, router.js:624-628 and :1024).
-    <Form method="post" replace {...getFormProps(form)} className="space-y-4 pb-40 md:pb-0">
+    <Form method="post" replace {...getFormProps(form)} className="space-y-4 pb-40 md:space-y-6 md:pb-0">
       <input type="hidden" name="_intent" value="confirm" />
       {/* Which way in this draft arrived by. Outside every collapsible for the
           same reason the date is: it must submit whatever the person expands. */}
@@ -3455,114 +3519,163 @@ export function ConfirmDraftForm({
           photograph: `typedText` is null there, and the plate itself was the
           evidence. */}
       {typedText !== null && (
-        <figure className="space-y-1">
+        // As wide as the foods it is checked against, so its right edge is theirs beside the 340 px column.
+        <figure className="space-y-1 md:space-y-2 min-[75rem]:mr-93">
           <figcaption className="text-xs text-muted-foreground">{t('scan.textIntake.label')}</figcaption>
-          <blockquote className="border bg-muted/40 p-3 text-sm break-words whitespace-pre-wrap">
+          <blockquote className="border bg-card p-3 text-sm break-words whitespace-pre-wrap md:p-4">
             {typedText}
           </blockquote>
         </figure>
       )}
-      {/* Plate-wide, and above the food cards: the person sees which slot the
-          photo landed in before they scroll, and changes it in one tap. */}
-      <MealSelectField
-        id={fields.mealType.id}
-        name={fields.mealType.name}
-        label={t('add.portion.meal')}
-        value={mealType}
-        onChange={setMealType}
-        errorId={fields.mealType.errorId}
-        errors={fields.mealType.errors}
-      />
-      {form.errors && form.errors.length > 0 && (
-        <Alert variant="destructive">
-          <BrandIcon name="alert" className="h-4 w-4" />
-          <AlertDescription>{form.errors.join(', ')}</AlertDescription>
-        </Alert>
-      )}
+      {/* THE FOODS, AND WHAT THEY ADD UP TO BESIDE THEM. From 1200 px the side column holds the meal, the sum and
+          the button, and it stays on screen while a person works through a long plate. Under that width there is
+          no second column: its two parts join the list, the meal over the foods and the bar under them, which is
+          the phone's order too. */}
+      <PageSplit
+        className={cn(
+          'gap-4 md:gap-4 min-[75rem]:gap-x-8',
+          'max-[75rem]:[&>*]:contents min-[75rem]:[&>[data-slot=page-split-aside]]:self-stretch',
+        )}
+        aside={
+          <div className="contents min-[75rem]:sticky min-[75rem]:top-24 min-[75rem]:flex min-[75rem]:flex-col min-[75rem]:gap-5 min-[75rem]:border min-[75rem]:bg-card min-[75rem]:p-(--card-pad)">
+            {/* Plate-wide, and above the food cards: the person sees which slot the
+                photo landed in before they scroll, and changes it in one tap. */}
+            <MealSelectField
+              id={fields.mealType.id}
+              name={fields.mealType.name}
+              label={t('add.portion.meal')}
+              value={mealType}
+              onChange={setMealType}
+              errorId={fields.mealType.errorId}
+              errors={fields.mealType.errors}
+              className="grid gap-2 max-[75rem]:order-first md:max-[75rem]:max-w-85"
+            />
 
-      {/* Above the food cards and not inside one: the line is about the whole
+            {/* The action bar. On a phone it sits above the app's bottom tab bar (h-14), and the extra 1.5rem of
+                bottom padding is the clearance for `BottomNav`'s raised plus, which overhangs the tab bar's top
+                edge by ~24px and paints above this bar, so it only ever covers empty space, never the button.
+                From `md` it is STICKY under the list, not fixed to the window: a fixed bar ran over the sidebar.
+                From 1200 px it is the foot of the card in the side column. */}
+            <div className="fixed inset-x-0 bottom-14 z-40 border-t bg-background pb-[calc(env(safe-area-inset-bottom)+1.5rem)] md:sticky md:inset-x-auto md:bottom-0 md:pb-0 md:max-[75rem]:order-last md:max-[75rem]:border md:max-[75rem]:bg-card min-[75rem]:static min-[75rem]:bg-transparent min-[75rem]:pt-5">
+              <div className="mx-auto max-w-2xl space-y-1.5 px-4 pt-2 pb-1.5 md:mx-0 md:max-w-none md:p-0 md:max-[75rem]:flex md:max-[75rem]:items-center md:max-[75rem]:justify-between md:max-[75rem]:gap-4 md:max-[75rem]:space-y-0 md:max-[75rem]:px-6 md:max-[75rem]:py-3 min-[75rem]:space-y-4">
+                <p data-slot="review-summary" className="text-sm font-medium">
+                  {summary.count > 0 ?
+                    <Figures
+                      text={t('scan.review.addingSummary', {
+                        count: summary.count,
+                        netCarbs: formatMacroNumberIn(i18n.language, summary.netCarbs),
+                      })}
+                    />
+                  : t('scan.review.noneSelected')}
+                </p>
+                <SubmitButton
+                  pending={isSaving}
+                  pendingLabel={t('scan.review.saving')}
+                  className="w-full md:h-10 md:px-6 md:max-[75rem]:w-auto"
+                >
+                  {t('scan.review.confirmAndLog')}
+                </SubmitButton>
+              </div>
+            </div>
+          </div>
+        }
+        main={
+          <>
+            {form.errors && form.errors.length > 0 && (
+              <Alert variant="destructive">
+                <BrandIcon name="alert" className="h-4 w-4" />
+                <AlertDescription>{form.errors.join(', ')}</AlertDescription>
+              </Alert>
+            )}
+
+            {/* Above the food cards and not inside one: the line is about the whole
           scan, and a person reads it before the first chip. */}
-      {hasNotCheckedBox && <CautionsNotCheckedNote note={notCheckedLine} />}
+            {hasNotCheckedBox && <CautionsNotCheckedNote note={notCheckedLine} />}
 
-      {itemViews.map((view) => {
-        const { itemFieldset, macrosFieldset, preview, foodMatches, index } = view;
-        const included = !excludedIndexes.has(index);
-        const dismissed = dismissedIndexes.has(index);
-        const carbStatus = preview ? getCarbStatus(preview.netCarbsPer100g) : null;
-        const mutedPreview = preview ? formatMacroPreviewMuted(preview, t, i18n.language) : '';
+            {itemViews.map((view) => {
+              const { itemFieldset, macrosFieldset, preview, foodMatches, index } = view;
+              const included = !excludedIndexes.has(index);
+              const dismissed = dismissedIndexes.has(index);
+              const carbStatus = preview ? getCarbStatus(preview.netCarbsPer100g) : null;
+              const mutedPreview = preview ? formatMacroPreviewMuted(preview, t, i18n.language) : '';
 
-        const applyMatch = (match: FoodMatch) => {
-          form.update({ name: itemFieldset.macros.name, value: matchMacrosToFormValues(match.macrosPer100g) });
-          form.update({ name: itemFieldset.curatedSource.name, value: toCuratedSource(match.slug) });
-        };
-        const isApplied = (match: FoodMatch): boolean => view.appliedCuratedSource === toCuratedSource(match.slug);
+              const applyMatch = (match: FoodMatch) => {
+                form.update({ name: itemFieldset.macros.name, value: matchMacrosToFormValues(match.macrosPer100g) });
+                form.update({ name: itemFieldset.curatedSource.name, value: toCuratedSource(match.slug) });
+              };
+              const isApplied = (match: FoodMatch): boolean =>
+                view.appliedCuratedSource === toCuratedSource(match.slug);
 
-        const topMatch = foodMatches[0];
-        const hasConfidentTop = foodMatches.length > 0 && isConfidentTier(matchTier(topMatch.score));
-        const primaryMatch = !dismissed && hasConfidentTop ? topMatch : undefined;
-        // Alternates: the runners-up when the top is confident, otherwise every
-        // (weak) match, all hidden behind the "See other matches" disclosure.
-        let alternateMatches: FoodMatch[] = [];
-        if (!dismissed) alternateMatches = primaryMatch ? foodMatches.slice(1) : foodMatches;
+              const topMatch = foodMatches[0];
+              const hasConfidentTop = foodMatches.length > 0 && isConfidentTier(matchTier(topMatch.score));
+              const primaryMatch = !dismissed && hasConfidentTop ? topMatch : undefined;
+              // Alternates: the runners-up when the top is confident, otherwise every
+              // (weak) match, all hidden behind the "See other matches" disclosure.
+              let alternateMatches: FoodMatch[] = [];
+              if (!dismissed) alternateMatches = primaryMatch ? foodMatches.slice(1) : foodMatches;
 
-        return (
-          <Card key={index} className={cn('transition-opacity', !included && 'opacity-60')}>
-            <CardContent className="space-y-3 p-4">
-              {/* Whole header row toggles inclusion, the label enlarges the hit area. */}
-              <label className="-m-1 flex cursor-pointer items-start justify-between gap-3 p-1 transition-colors hover:bg-muted/50">
-                <div className="min-w-0 space-y-1">
-                  <p className="truncate text-sm font-medium">{view.displayName || t('scan.review.unnamedFood')}</p>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {/* WHERE THIS ITEM'S NUMBERS CAME FROM. A transcribed panel
+              return (
+                <Card key={index} className={cn('transition-opacity', !included && 'opacity-60')}>
+                  <CardContent className="space-y-3 p-4 md:space-y-4 md:p-(--card-pad)">
+                    {/* Whole header row toggles inclusion, the label enlarges the hit area. */}
+                    <label className="-m-1 flex cursor-pointer items-start justify-between gap-3 p-1 transition-colors hover:bg-muted/50">
+                      <div className="min-w-0 space-y-1 md:space-y-2">
+                        <div className="space-y-1 md:flex md:flex-wrap md:items-center md:gap-x-3 md:gap-y-1 md:space-y-0">
+                          <p className="truncate text-sm font-medium md:text-base">
+                            {view.displayName || t('scan.review.unnamedFood')}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-2">
+                            {/* WHERE THIS ITEM'S NUMBERS CAME FROM. A transcribed panel
                         and an estimate off a photograph of food are not the
                         same kind of number, and after the merge they sit in
                         the same list, so the one that can be checked against
                         the package in the person's hand says so. Text, not a
                         colour: a tint alone would carry the whole meaning. */}
-                    {view.isFromLabel && (
-                      <span className="inline-flex w-fit items-center border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                        {t('scan.review.fromLabel')}
-                      </span>
-                    )}
-                    {view.confidence === 'low' && (
-                      <span className="inline-flex w-fit items-center bg-accent-amber-surface px-2 py-0.5 text-xs font-medium text-accent-amber">
-                        {t('scan.review.doubleCheck')}
-                      </span>
-                    )}
-                  </div>
-                  {/* THE CAUTIONS, before confirming, so a person can drop the
+                            {view.isFromLabel && (
+                              <span className="inline-flex w-fit items-center border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                                {t('scan.review.fromLabel')}
+                              </span>
+                            )}
+                            {view.confidence === 'low' && (
+                              <span className="inline-flex w-fit items-center bg-accent-amber-surface px-2 py-0.5 text-xs font-medium text-accent-amber">
+                                {t('scan.review.doubleCheck')}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        {/* THE CAUTIONS, before confirming, so a person can drop the
                       item (M219/03 D5). Decided here at render time from the
                       model's raw flags and the profile; nothing about the
                       decision is posted. Their own row under the badges,
                       because a hedged sentence wraps and a badge row that
                       wrapped a sentence read as two badges. */}
-                  <FoodCautionChips cautions={view.cautions} />
-                </div>
-                <span className="flex shrink-0 items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    name={itemFieldset.include.name}
-                    checked={included}
-                    onChange={(event) => handleIncludeToggle(index, event.currentTarget.checked)}
-                    className="h-4 w-4 accent-primary"
-                  />
-                  {t('scan.review.include')}
-                </span>
-              </label>
+                        <FoodCautionChips cautions={view.cautions} />
+                      </div>
+                      <span className="flex shrink-0 items-center gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          name={itemFieldset.include.name}
+                          checked={included}
+                          onChange={(event) => handleIncludeToggle(index, event.currentTarget.checked)}
+                          className="h-4 w-4 accent-primary"
+                        />
+                        {t('scan.review.include')}
+                      </span>
+                    </label>
 
-              {/* Always-rendered hidden fields, kept outside the collapsible so they always submit. */}
-              <input {...getInputProps(itemFieldset.confidence, { type: 'text' })} hidden readOnly />
-              <input {...getInputProps(itemFieldset.curatedSource, { type: 'hidden' })} />
-              {/* What kind of number this is, and whose product it is. Both are
+                    {/* Always-rendered hidden fields, kept outside the collapsible so they always submit. */}
+                    <input {...getInputProps(itemFieldset.confidence, { type: 'text' })} hidden readOnly />
+                    <input {...getInputProps(itemFieldset.curatedSource, { type: 'hidden' })} />
+                    {/* What kind of number this is, and whose product it is. Both are
                   the model's answer rather than the person's, so both are
                   hidden fields rather than inputs, and both are outside the
                   collapsible so they always submit. */}
-              <input {...getInputProps(itemFieldset.macroSource, { type: 'hidden' })} />
-              <input {...getInputProps(itemFieldset.brand, { type: 'hidden' })} />
-              <input {...getInputProps(itemFieldset.flags, { type: 'hidden' })} />
-              <input {...getInputProps(itemFieldset.aiName, { type: 'hidden' })} />
-              <input {...getInputProps(itemFieldset.nameTranslations, { type: 'hidden' })} />
-              {/* The applied match's two snapshotted facts. DERIVED every render
+                    <input {...getInputProps(itemFieldset.macroSource, { type: 'hidden' })} />
+                    <input {...getInputProps(itemFieldset.brand, { type: 'hidden' })} />
+                    <input {...getInputProps(itemFieldset.flags, { type: 'hidden' })} />
+                    <input {...getInputProps(itemFieldset.aiName, { type: 'hidden' })} />
+                    <input {...getInputProps(itemFieldset.nameTranslations, { type: 'hidden' })} />
+                    {/* The applied match's two snapshotted facts. DERIVED every render
                   from `curatedSource` + the live macro fields (never `form.update`d
                   like `curatedSource` is), so a later macro edit can withdraw the
                   net-carbs figure, a stored copy couldn't. Rendered
@@ -3571,53 +3684,60 @@ export function ConfirmDraftForm({
                   be submitted, so the input itself is the gate; here the value is
                   already `undefined` unless it is genuinely upstream-authoritative,
                   and an empty value decodes straight back to "none". */}
-              <input
-                type="hidden"
-                name={itemFieldset.netCarbsPer100g.name}
-                value={encodeAuthoritativeNetCarbs(view.appliedSnapshot.netCarbsPer100g)}
-              />
-              <input
-                type="hidden"
-                name={itemFieldset.micronutrientsPer100g.name}
-                value={encodeMicronutrients(view.appliedSnapshot.micronutrientsPer100g)}
-              />
-              <input
-                type="hidden"
-                name={itemFieldset.attribution.name}
-                value={view.appliedSnapshot.attribution ?? ''}
-              />
-              <input
-                type="hidden"
-                name={itemFieldset.matchIsEstimate.name}
-                value={view.appliedSnapshot.isEstimate ? 'true' : 'false'}
-              />
-              {/* Same "derived every render from `curatedSource`, never withdrawn by an
+                    <input
+                      type="hidden"
+                      name={itemFieldset.netCarbsPer100g.name}
+                      value={encodeAuthoritativeNetCarbs(view.appliedSnapshot.netCarbsPer100g)}
+                    />
+                    <input
+                      type="hidden"
+                      name={itemFieldset.micronutrientsPer100g.name}
+                      value={encodeMicronutrients(view.appliedSnapshot.micronutrientsPer100g)}
+                    />
+                    <input
+                      type="hidden"
+                      name={itemFieldset.attribution.name}
+                      value={view.appliedSnapshot.attribution ?? ''}
+                    />
+                    <input
+                      type="hidden"
+                      name={itemFieldset.matchIsEstimate.name}
+                      value={view.appliedSnapshot.isEstimate ? 'true' : 'false'}
+                    />
+                    {/* Same "derived every render from `curatedSource`, never withdrawn by an
                   edit" treatment as `attribution` above, not `netCarbsPer100g`'s
                   clear-on-edit treatment, see `resolveAppliedMatchSnapshot`'s doc. */}
-              {/* THE ITEM'S OWN PANEL CONVENTION WINS. `appliedSnapshot` only
+                    {/* THE ITEM'S OWN PANEL CONVENTION WINS. `appliedSnapshot` only
                   ever holds a curated match's basis, and a transcribed panel
                   has one of its own that no match can improve on: an EU
                   crispbread whose fibre legitimately exceeds its carbohydrate
                   reads as a false sanity warning, and worse as a wrong net
                   carb, without it. */}
-              <input
-                type="hidden"
-                name={itemFieldset.carbBasis.name}
-                value={view.identifiedFood?.carbBasis ?? view.appliedSnapshot.carbBasis ?? ''}
-              />
+                    <input
+                      type="hidden"
+                      name={itemFieldset.carbBasis.name}
+                      value={view.identifiedFood?.carbBasis ?? view.appliedSnapshot.carbBasis ?? ''}
+                    />
 
-              <div className="space-y-2">
-                <p className="text-sm text-muted-foreground">
-                  {view.portionHint ?
-                    <Figures text={t('scan.review.portionWithHint', {
-                      hint: view.portionHint,
-                      grams: formatMacroNumberIn(i18n.language, view.currentGrams),
-                    })} />
-                  : <Figures text={t('scan.review.portionGrams', { grams: formatMacroNumberIn(i18n.language, view.currentGrams) })} />}
-                </p>
-                {(view.hasChips || view.printedServing !== null) && (
-                  <div className="flex flex-wrap gap-2">
-                    {/* THE PANEL'S OWN SERVING, first. It is the only portion on
+                    <div className="space-y-2">
+                      <p className="text-sm text-muted-foreground">
+                        {view.portionHint ?
+                          <Figures
+                            text={t('scan.review.portionWithHint', {
+                              hint: view.portionHint,
+                              grams: formatMacroNumberIn(i18n.language, view.currentGrams),
+                            })}
+                          />
+                        : <Figures
+                            text={t('scan.review.portionGrams', {
+                              grams: formatMacroNumberIn(i18n.language, view.currentGrams),
+                            })}
+                          />
+                        }
+                      </p>
+                      {(view.hasChips || view.printedServing !== null) && (
+                        <div className="flex flex-wrap gap-2">
+                          {/* THE PANEL'S OWN SERVING, first. It is the only portion on
                         this screen that is a printed fact rather than an
                         estimate, so it leads, and it is offered rather than
                         forced: somebody eating half a bar should not have to
@@ -3629,235 +3749,235 @@ export function ConfirmDraftForm({
                         `LocalPersonalFood` has no field for one and adding one
                         would be a local-store version bump for a value that
                         has already done its work by the time they confirm. */}
-                    {view.printedServing !== null && (
-                      <button
-                        key="printed-serving"
-                        type="button"
-                        aria-pressed={view.currentGrams === view.printedServing.grams}
-                        onClick={() =>
-                          form.update({
-                            name: itemFieldset.estimatedGrams.name,
-                            value: String(view.printedServing?.grams ?? view.currentGrams),
-                          })
-                        }
-                        className={choiceChipClass(view.currentGrams === view.printedServing.grams)}
-                      >
-                        {view.printedServing.asPrinted}
-                      </button>
-                    )}
-                    {view.hasChips &&
-                      PORTION_SCALE_OPTIONS.map((option) => {
-                        const isSelected = view.selectedMultiplier === option.multiplier;
-                        const labelKey = PORTION_SCALE_LABEL_KEY.get(option.multiplier);
-                        return (
-                          <button
-                            key={option.multiplier}
-                            type="button"
-                            aria-pressed={isSelected}
-                            onClick={() =>
-                              form.update({
-                                name: itemFieldset.estimatedGrams.name,
-                                value: String(scalePortionGrams(view.baseGrams, option.multiplier)),
-                              })
-                            }
-                            className={choiceChipClass(isSelected)}
-                          >
-                            <Figures text={`${labelKey ? t(labelKey) : option.label} (${option.hint})`} />
-                          </button>
-                        );
-                      })}
-                  </div>
-                )}
+                          {view.printedServing !== null && (
+                            <button
+                              key="printed-serving"
+                              type="button"
+                              aria-pressed={view.currentGrams === view.printedServing.grams}
+                              onClick={() =>
+                                form.update({
+                                  name: itemFieldset.estimatedGrams.name,
+                                  value: String(view.printedServing?.grams ?? view.currentGrams),
+                                })
+                              }
+                              className={choiceChipClass(view.currentGrams === view.printedServing.grams)}
+                            >
+                              {view.printedServing.asPrinted}
+                            </button>
+                          )}
+                          {view.hasChips &&
+                            PORTION_SCALE_OPTIONS.map((option) => {
+                              const isSelected = view.selectedMultiplier === option.multiplier;
+                              const labelKey = PORTION_SCALE_LABEL_KEY.get(option.multiplier);
+                              return (
+                                <button
+                                  key={option.multiplier}
+                                  type="button"
+                                  aria-pressed={isSelected}
+                                  onClick={() =>
+                                    form.update({
+                                      name: itemFieldset.estimatedGrams.name,
+                                      value: String(scalePortionGrams(view.baseGrams, option.multiplier)),
+                                    })
+                                  }
+                                  className={choiceChipClass(isSelected)}
+                                >
+                                  <Figures text={`${labelKey ? t(labelKey) : option.label} (${option.hint})`} />
+                                </button>
+                              );
+                            })}
+                        </div>
+                      )}
+                    </div>
 
-                {/* The free grams field, in the open. The chips stop at 2x of
+                    {/* HOW MUCH, AND WHAT THAT IS. One under the other on a phone, one row from `md`. */}
+                    <div className="space-y-3 md:flex md:items-end md:justify-between md:gap-6 md:space-y-0">
+                      {/* The free grams field, in the open. The chips stop at 2x of
                     the estimate, so somebody who ate 300 g of a food read off
                     a 100 g panel has to be able to say so without opening
                     anything. This is the ONLY grams input on the card: a
                     second one under the same name would post the field
                     twice. */}
-                <div className="grid gap-1.5 pt-2">
-                  <Label htmlFor={itemFieldset.estimatedGrams.id}>{t('scan.review.gramsLabel')}</Label>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="icon"
-                      className="h-11 w-11 shrink-0"
-                      aria-label={t('entry.edit.decreaseGrams')}
-                      onClick={() =>
-                        form.update({
-                          name: itemFieldset.estimatedGrams.name,
-                          value: String(stepPortionGrams(view.currentGrams, -SCAN_GRAMS_STEP)),
-                        })
-                      }
-                    >
-                      <BrandIcon name="minus" className="h-4 w-4" />
-                    </Button>
-                    <Input
-                      {...getInputProps(itemFieldset.estimatedGrams, { type: 'number', step: '0.1' })}
-                      inputMode="decimal"
-                      className="h-11 w-28 text-center font-mono tabular-nums"
-                    />
-                    <span className="text-sm text-muted-foreground">g</span>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="icon"
-                      className="h-11 w-11 shrink-0"
-                      aria-label={t('entry.edit.increaseGrams')}
-                      onClick={() =>
-                        form.update({
-                          name: itemFieldset.estimatedGrams.name,
-                          value: String(stepPortionGrams(view.currentGrams, SCAN_GRAMS_STEP)),
-                        })
-                      }
-                    >
-                      <BrandIcon name="add" className="h-4 w-4" />
-                    </Button>
-                  </div>
-                  <FieldError id={itemFieldset.estimatedGrams.errorId} errors={itemFieldset.estimatedGrams.errors} />
-                </div>
-              </div>
+                      <div className="grid shrink-0 gap-1.5 pt-1 md:pt-0">
+                        <Label htmlFor={itemFieldset.estimatedGrams.id}>{t('scan.review.gramsLabel')}</Label>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="shrink-0"
+                            aria-label={t('entry.edit.decreaseGrams')}
+                            onClick={() =>
+                              form.update({
+                                name: itemFieldset.estimatedGrams.name,
+                                value: String(stepPortionGrams(view.currentGrams, -SCAN_GRAMS_STEP)),
+                              })
+                            }
+                          >
+                            <BrandIcon name="minus" className="h-4 w-4" />
+                          </Button>
+                          <Input
+                            {...getInputProps(itemFieldset.estimatedGrams, { type: 'number', step: '0.1' })}
+                            inputMode="decimal"
+                            className="w-28 text-center tabular-nums md:w-24"
+                          />
+                          <span className="text-sm text-muted-foreground">g</span>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="shrink-0"
+                            aria-label={t('entry.edit.increaseGrams')}
+                            onClick={() =>
+                              form.update({
+                                name: itemFieldset.estimatedGrams.name,
+                                value: String(stepPortionGrams(view.currentGrams, SCAN_GRAMS_STEP)),
+                              })
+                            }
+                          >
+                            <BrandIcon name="add" className="h-4 w-4" />
+                          </Button>
+                        </div>
+                        <FieldError
+                          id={itemFieldset.estimatedGrams.errorId}
+                          errors={itemFieldset.estimatedGrams.errors}
+                        />
+                      </div>
 
-              {preview && carbStatus ?
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span
-                    data-slot="net-carbs-badge"
-                    className={cn(
-                      'inline-flex w-fit items-center px-2 py-0.5 font-label text-xs font-medium',
-                      carbStatusBadgeClass[carbStatus],
+                      {preview && carbStatus ?
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 md:min-h-9 md:min-w-0 md:justify-end">
+                          <span
+                            data-slot="net-carbs-badge"
+                            className={cn(
+                              'inline-flex w-fit items-center px-2 py-0.5 text-xs font-medium tabular-nums md:text-sm',
+                              carbStatusBadgeClass[carbStatus],
+                            )}
+                          >
+                            {t('scan.review.netCarbsForPortion', {
+                              value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion),
+                            })}
+                          </span>
+                          {mutedPreview && (
+                            <span className="text-xs text-muted-foreground">
+                              <Figures text={mutedPreview} />
+                            </span>
+                          )}
+                        </div>
+                      : <p className="text-xs text-muted-foreground">{t('scan.review.macrosUnknown')}</p>}
+                    </div>
+
+                    {preview && view.sanityIssues.length > 0 && (
+                      <div className="space-y-1 border border-accent-amber-border bg-accent-amber-surface p-2 text-xs text-accent-amber">
+                        {view.sanityIssues.map((issue) => (
+                          <p key={issue.code}>{issue.message}</p>
+                        ))}
+                      </div>
                     )}
-                  >
-                    <Figures text={t('scan.review.netCarbsForPortion', {
-                      value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion),
-                    })} />
-                  </span>
-                  {mutedPreview && (
-                    <span className="text-xs text-muted-foreground">
-                      <Figures text={mutedPreview} />
-                    </span>
-                  )}
-                </div>
-              : <p className="text-xs text-muted-foreground">{t('scan.review.macrosUnknown')}</p>}
 
-              {preview && view.sanityIssues.length > 0 && (
-                <div className="space-y-1 border border-accent-amber-border bg-accent-amber-surface p-2 text-xs text-accent-amber">
-                  {view.sanityIssues.map((issue) => (
-                    <p key={issue.code}>{issue.message}</p>
-                  ))}
-                </div>
-              )}
-
-              {!dismissed && (primaryMatch || alternateMatches.length > 0) && (
-                <div className="space-y-2">
-                  {primaryMatch && (
-                    <CuratedMatchCard
-                      match={primaryMatch}
-                      tier={matchTier(primaryMatch.score)}
-                      applied={isApplied(primaryMatch)}
-                      onUse={() => applyMatch(primaryMatch)}
-                      onDismiss={() => handleDismiss(index)}
-                    />
-                  )}
-                  {alternateMatches.length > 0 && (
-                    <Collapsible>
-                      <div className="flex items-center justify-between gap-2">
-                        <CollapsibleTrigger asChild>
-                          <button
-                            type="button"
-                            className="group flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-                          >
-                            <BrandIcon name="chevron-down" className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180" />
-                            {t('scan.review.seeOtherMatches')}
-                          </button>
-                        </CollapsibleTrigger>
-                        {!primaryMatch && (
-                          <button
-                            type="button"
-                            onClick={() => handleDismiss(index)}
-                            aria-label={t('scan.review.match.dismiss')}
-                            className="rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground"
-                          >
-                            <BrandIcon name="close" className="h-4 w-4" />
-                          </button>
+                    {!dismissed && (primaryMatch || alternateMatches.length > 0) && (
+                      <div className="space-y-2">
+                        {primaryMatch && (
+                          <CuratedMatchCard
+                            match={primaryMatch}
+                            tier={matchTier(primaryMatch.score)}
+                            applied={isApplied(primaryMatch)}
+                            onUse={() => applyMatch(primaryMatch)}
+                            onDismiss={() => handleDismiss(index)}
+                          />
+                        )}
+                        {alternateMatches.length > 0 && (
+                          <Collapsible>
+                            <div className="flex items-center justify-between gap-2">
+                              <CollapsibleTrigger asChild>
+                                <button
+                                  type="button"
+                                  className="group flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                                >
+                                  <BrandIcon
+                                    name="chevron-down"
+                                    className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180"
+                                  />
+                                  {t('scan.review.seeOtherMatches')}
+                                </button>
+                              </CollapsibleTrigger>
+                              {!primaryMatch && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleDismiss(index)}
+                                  aria-label={t('scan.review.match.dismiss')}
+                                  className="rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground"
+                                >
+                                  <BrandIcon name="close" className="h-4 w-4" />
+                                </button>
+                              )}
+                            </div>
+                            <CollapsibleContent className="divide-y divide-border pt-1">
+                              {alternateMatches.map((match) => (
+                                <MatchOptionRow
+                                  key={match.slug}
+                                  match={match}
+                                  applied={isApplied(match)}
+                                  onUse={() => applyMatch(match)}
+                                />
+                              ))}
+                            </CollapsibleContent>
+                          </Collapsible>
                         )}
                       </div>
-                      <CollapsibleContent className="space-y-2 pt-2">
-                        {alternateMatches.map((match) => (
-                          <MatchOptionRow
-                            key={match.slug}
-                            match={match}
-                            applied={isApplied(match)}
-                            onUse={() => applyMatch(match)}
+                    )}
+
+                    {/* Fine-tune: forceMount keeps the inputs in the DOM (so they always submit) while collapsed. */}
+                    <Collapsible>
+                      <CollapsibleTrigger asChild>
+                        <button
+                          type="button"
+                          className="group flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                          <BrandIcon
+                            name="chevron-down"
+                            className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180"
                           />
-                        ))}
+                          {t('scan.review.fineTune')}
+                        </button>
+                      </CollapsibleTrigger>
+                      <CollapsibleContent forceMount className="space-y-3 pt-1 data-[state=closed]:hidden">
+                        {/* Grams is NOT here: it is the visible stepper above, and
+                      one name can only be posted once. */}
+                        <div className="grid gap-1">
+                          <Label htmlFor={itemFieldset.name.id}>{t('scan.review.foodLabel')}</Label>
+                          <Input {...getInputProps(itemFieldset.name, { type: 'text' })} />
+                          <FieldError id={itemFieldset.name.errorId} errors={itemFieldset.name.errors} />
+                        </div>
+                        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+                          {MACRO_FIELD_LABEL_KEYS.map(([macroKey, labelKey]) => (
+                            <div key={macroKey} className="grid gap-1">
+                              <Label htmlFor={macrosFieldset[macroKey].id}>{t(labelKey)}</Label>
+                              <Input {...getInputProps(macrosFieldset[macroKey], { type: 'number', step: '0.1' })} />
+                              <FieldError
+                                id={macrosFieldset[macroKey].errorId}
+                                errors={macrosFieldset[macroKey].errors}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          <Figures text={t('scan.review.macrosPer100gNote')} />
+                        </p>
                       </CollapsibleContent>
                     </Collapsible>
-                  )}
-                </div>
-              )}
+                  </CardContent>
+                </Card>
+              );
+            })}
 
-              {/* Fine-tune: forceMount keeps the inputs in the DOM (so they always submit) while collapsed. */}
-              <Collapsible>
-                <CollapsibleTrigger asChild>
-                  <button
-                    type="button"
-                    className="group flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <BrandIcon name="chevron-down" className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-180" />
-                    {t('scan.review.fineTune')}
-                  </button>
-                </CollapsibleTrigger>
-                <CollapsibleContent forceMount className="space-y-3 pt-1 data-[state=closed]:hidden">
-                  {/* Grams is NOT here: it is the visible stepper above, and
-                      one name can only be posted once. */}
-                  <div className="grid gap-1">
-                    <Label htmlFor={itemFieldset.name.id}>{t('scan.review.foodLabel')}</Label>
-                    <Input {...getInputProps(itemFieldset.name, { type: 'text' })} />
-                    <FieldError id={itemFieldset.name.errorId} errors={itemFieldset.name.errors} />
-                  </div>
-                  <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-                    {MACRO_FIELD_LABEL_KEYS.map(([macroKey, labelKey]) => (
-                      <div key={macroKey} className="grid gap-1">
-                        <Label htmlFor={macrosFieldset[macroKey].id}>{t(labelKey)}</Label>
-                        <Input {...getInputProps(macrosFieldset[macroKey], { type: 'number', step: '0.1' })} />
-                        <FieldError id={macrosFieldset[macroKey].errorId} errors={macrosFieldset[macroKey].errors} />
-                      </div>
-                    ))}
-                  </div>
-                  <p className="text-xs text-muted-foreground"><Figures text={t('scan.review.macrosPer100gNote')} /></p>
-                </CollapsibleContent>
-              </Collapsible>
-            </CardContent>
-          </Card>
-        );
-      })}
-
-      {scanCostLine && <p className="text-xs text-muted-foreground"><Figures text={scanCostLine} /></p>}
-
-      {/* Sticky mobile action bar. Sits above the app's bottom tab bar (h-14) on
-          mobile. On desktop it is STICKY in the column, not fixed to the window:
-          a fixed bar ran over the sidebar and stood off the line of the cards
-          above it. The extra 1.5rem of
-          mobile bottom padding is the clearance for `BottomNav`'s raised Scan
-          button (M129/04), which overhangs the tab bar's top edge by ~24px and
-          paints above this bar, the padding guarantees it only ever covers
-          empty space, never the "Confirm & log" button. */}
-      <div className="fixed inset-x-0 bottom-14 z-40 border-t bg-background pb-[calc(env(safe-area-inset-bottom)+1.5rem)] md:sticky md:inset-x-auto md:bottom-0 md:border md:bg-card md:pb-1">
-        <div className="mx-auto max-w-2xl space-y-1.5 px-4 pb-1.5 pt-2 md:space-y-2 md:py-3">
-          <p className="text-sm font-medium">
-            {summary.count > 0 ?
-              <Figures text={t('scan.review.addingSummary', {
-                count: summary.count,
-                netCarbs: formatMacroNumberIn(i18n.language, summary.netCarbs),
-              })} />
-            : t('scan.review.noneSelected')}
-          </p>
-          <SubmitButton pending={isSaving} pendingLabel={t('scan.review.saving')} className="w-full">
-            {t('scan.review.confirmAndLog')}
-          </SubmitButton>
-        </div>
-      </div>
+            {scanCostLine && (
+              <p className="text-xs text-muted-foreground">
+                <Figures text={scanCostLine} />
+              </p>
+            )}
+          </>
+        }
+      />
     </Form>
   );
 }
@@ -3868,8 +3988,6 @@ export default function ScanPlate({ loaderData, actionData }: Route.ComponentPro
   // honest note replaces any hope of a scan; recents-based logging via /add
   // still works. `OfflineBanner` renders nothing while online.
   const offlineNote = <OfflineBanner message={t('scan.offline')} className="mb-4" />;
-  // The app's one column (DESIGN.md section 5). On a wide window the card ran the
-  // width of the page under the narrow tabs above it.
 
   // THE ONE READ OF THE RULE on this screen (M192): the instance's own AI when
   // this is a managed instance and the account has an allowance, the device's
@@ -3881,17 +3999,17 @@ export default function ScanPlate({ loaderData, actionData }: Route.ComponentPro
   // instead of the old hard redirect to /settings/ai.
   if (effective === null) {
     return (
-      <div className="mx-auto max-w-2xl">
+      <PageColumn width="reading">
         {offlineNote}
         <ConnectCard logDate={loaderData.logDate} />
-      </div>
+      </PageColumn>
     );
   }
   // The identify result now rides a fetcher inside `ScanFlow`; only confirm-step
   // re-validation failures come back through navigation `actionData`.
   const confirmResult = actionData?.intent === 'confirm' ? actionData.submission : undefined;
   return (
-    <div className="mx-auto max-w-2xl">
+    <PageColumn width="full">
       {offlineNote}
       <ScanFlow
         managedAi={managedAi}
@@ -3905,6 +4023,6 @@ export default function ScanPlate({ loaderData, actionData }: Route.ComponentPro
         usualOffers={loaderData.usualOffers}
         cautionProfile={loaderData.cautionProfile}
       />
-    </div>
+    </PageColumn>
   );
 }

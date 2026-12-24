@@ -36,6 +36,17 @@ const CALENDAR_COMPONENTS = { Chevron: CalendarChevron };
 const CELL_WIDTH = 'w-[calc((100vw-3.5rem)/7)] max-w-11';
 
 /**
+ * The two month arrows. From `md` they are quiet 32 px keys on the caption's own
+ * line, inside the picker's padding. They used to stand in the popover's corners,
+ * because the nearest positioned box was the popover, not the months.
+ */
+const MONTH_ARROW_CLASS = cn(
+  buttonVariants({ variant: 'outline', size: 'icon-sm' }),
+  'bg-transparent opacity-50 hover:opacity-100 focus-visible:opacity-100',
+  'md:border-transparent md:text-muted-foreground md:opacity-100 md:hover:text-foreground md:aria-disabled:opacity-50',
+);
+
+/**
  * shadcn-style wrapper around react-day-picker v10. v10 reworked the theming
  * API from v8's flat classname list to the `UI`/`DayFlag`/`SelectionState`
  * enum keys (see `react-day-picker`'s `UI.d.ts`) and replaced the old
@@ -58,27 +69,22 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
       showOutsideDays={showOutsideDays}
       className={cn('p-1 md:p-3', className)}
       classNames={{
-        months: 'flex flex-col sm:flex-row gap-2',
+        months: 'flex flex-col sm:flex-row gap-2 md:relative',
         month: 'flex flex-col gap-4',
-        month_caption: 'flex justify-center pt-1 relative items-center w-full min-h-11 md:min-h-0',
+        month_caption: 'flex justify-center pt-1 relative items-center w-full min-h-11 md:min-h-8 md:pt-0',
         caption_label: 'text-sm font-medium',
-        nav: 'flex items-center justify-between absolute inset-x-0 top-0',
-        button_previous: cn(
-          buttonVariants({ variant: 'outline' }),
-          'size-11 bg-transparent p-0 opacity-50 hover:opacity-100 md:h-7 md:w-7',
-        ),
-        button_next: cn(
-          buttonVariants({ variant: 'outline' }),
-          'size-11 bg-transparent p-0 opacity-50 hover:opacity-100 md:h-7 md:w-7',
-        ),
+        // `z-10`: the caption is a positioned box that comes later and lies over the arrows, so it took their taps.
+        nav: 'flex items-center justify-between absolute inset-x-0 top-0 z-10',
+        button_previous: MONTH_ARROW_CLASS,
+        button_next: MONTH_ARROW_CLASS,
         month_grid: 'w-full border-collapse',
         weekdays: 'flex gap-0.5 md:gap-0',
-        weekday: `text-muted-foreground ${CELL_WIDTH} text-[0.8rem] font-normal md:w-9`,
+        weekday: `text-muted-foreground ${CELL_WIDTH} text-xs font-normal md:w-9`,
         week: 'flex w-full mt-1.5 gap-0.5 md:mt-2 md:gap-0',
         day: 'relative p-0 text-center text-sm focus-within:relative focus-within:z-20',
         day_button: cn(
           buttonVariants({ variant: 'ghost' }),
-          `h-11 ${CELL_WIDTH} p-0 font-normal aria-selected:opacity-100 md:h-9 md:w-9`,
+          `h-11 ${CELL_WIDTH} p-0 font-normal tabular-nums aria-selected:opacity-100 md:h-9 md:w-9`,
         ),
         range_start: 'day-range-start',
         range_end: 'day-range-end',

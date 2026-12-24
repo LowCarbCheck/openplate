@@ -17,6 +17,8 @@
  * - The first paint is final: a `layout-shift` total of 0 on an empty day and
  *   on a logged one.
  * - Copying yesterday moves nothing at or above the composer.
+ * - On a wide window a running fast leaves the today card its height. The strip
+ *   stood in the column beside it, and the card grew an empty hole as tall.
  *
  * THE LEAD IS FOUND BY ITS SLOT, `[data-slot="budget-lead"]`, and its figure
  * by `budget-lead-figure`. Words are wordsmith-owned copy and are never pinned
@@ -347,6 +349,35 @@ test('copying yesterday moves nothing at or above the composer', async ({ page }
     .filter((source) => heroSource.test(source))
     .filter((source) => !/dy 0 px/u.test(source));
   expect(heroMoves, 'a hero node moved up or down').toEqual([]);
+});
+
+test('a running fast stands under the today card and leaves it its height, at 1311 px', async ({ page }) => {
+  await page.setViewportSize({ width: 1311, height: 879 });
+  await completeOnboarding(page);
+  await saveCarbCeiling(page, '100');
+  // One food first: from `md` a diary with none opens with an invitation in the lead's place.
+  await logFoodManually(page, LOGGED_FOOD);
+  await openLead(page);
+  const hero = page.locator('main .surface-brand');
+  await settleFrames(page);
+  const before = await heightOf(hero);
+
+  await page.goto('/fasting');
+  await page.getByRole('button', { name: EN.fasting.plan.submitNow, exact: true }).click();
+  await expect(page.getByRole('button', { name: EN.fasting.active.end, exact: true })).toBeVisible();
+  await openLead(page);
+  // CONTROL: the strip is on the page, so the height below is read beside it.
+  // The chip in the header is a link to the timer too, so the strip is named by its own label.
+  const strip = page
+    .locator('main a[href="/fasting"]')
+    .filter({ has: page.getByText(EN.fasting.strip.fasting, { exact: true }) });
+  await expect(strip).toBeVisible();
+  await settleFrames(page);
+  expect(Math.abs((await heightOf(hero)) - before), 'the strip stretched the today card').toBeLessThanOrEqual(1);
+  const heroBox = await hero.boundingBox();
+  const stripBox = await strip.boundingBox();
+  if (heroBox === null || stripBox === null) throw new Error('the today card or the strip has no box');
+  expect(stripBox.y, 'the strip stands under the today card').toBeGreaterThanOrEqual(heroBox.y + heroBox.height);
 });
 
 for (const locale of SUPPORTED_LANGUAGES) {

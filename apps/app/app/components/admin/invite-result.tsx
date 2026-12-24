@@ -68,7 +68,7 @@ export function InviteResult({ email, delivery, next }: InviteResultProps) {
       </CardHeader>
       <CardContent className="space-y-4">
         {delivery.link !== null && <CopyableLink link={delivery.link} />}
-        <Button type="button" variant="outline" className="h-11" onClick={next.onClick}>
+        <Button type="button" variant="outline" onClick={next.onClick}>
           {next.kind === 'invite-another' ? t('admin.invite.again') : t('admin.invite.back')}
         </Button>
       </CardContent>
@@ -130,7 +130,7 @@ export function CopyableLinkView({ link, pageOrigin }: CopyableLinkViewProps) {
 
   return (
     <div className="space-y-2">
-      <p className="break-all border bg-muted/30 p-3 font-mono text-xs">{link}</p>
+      <p className="break-all border bg-muted/30 p-3 font-mono text-xs md:border-0 md:bg-muted/50">{link}</p>
       {warning !== null && (
         <p data-slot="link-origin-warning" className="flex items-start gap-2 text-sm text-accent-amber">
           <BrandIcon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
@@ -141,7 +141,7 @@ export function CopyableLinkView({ link, pageOrigin }: CopyableLinkViewProps) {
           </span>
         </p>
       )}
-      <Button type="button" variant="outline" className="h-11" onClick={() => void copy()}>
+      <Button type="button" variant="outline" onClick={() => void copy()}>
         {isCopied ?
           <BrandIcon name="check" className="h-4 w-4" />
         : <BrandIcon name="copy" className="h-4 w-4" />}

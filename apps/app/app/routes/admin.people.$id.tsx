@@ -59,6 +59,7 @@ import { PersonDetail, type PersonActivityState } from '#app/components/admin/pe
 import { useSyncSession } from '#app/components/sync-status';
 import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
+import { ADMIN_HANDLE } from '#app/lib/admin/admin-handle';
 import { currentAdminClient } from '#app/lib/admin/admin-session';
 import type { AdminClient } from '#app/lib/admin/admin-client';
 import type { AdminAccountView } from '#app/lib/admin/admin-wire';
@@ -67,6 +68,8 @@ import { useAppNavigate } from '#app/hooks/use-app-navigate';
 /** Where the account read is. One `kind`, so a spinner and an error can never be on screen together. */
 type PersonState =
   { kind: 'loading' } | { kind: 'forbidden' } | { kind: 'failed' } | { kind: 'ready'; person: AdminAccountView };
+
+export const handle = ADMIN_HANDLE;
 
 export default function AdminPersonPage() {
   const { t } = useTranslation();
@@ -214,7 +217,7 @@ export default function AdminPersonPage() {
           <CardDescription>{t('admin.person.notFound')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button type="button" variant="outline" className="h-11" onClick={() => void load()}>
+          <Button type="button" variant="outline" onClick={() => void load()}>
             {t('admin.people.retry')}
           </Button>
         </CardContent>

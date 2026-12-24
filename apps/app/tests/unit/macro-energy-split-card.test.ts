@@ -88,6 +88,20 @@ describe('MacroEnergySplitCard', () => {
     assert.ok(!html.includes('macro-split-average'));
   });
 
+  it('names each share of the average beside its dot', () => {
+    const html = render([loggedDay('2026-07-13')]);
+    const legend = [...html.matchAll(/<dt[^>]*>([^<]*)<\/dt>.*?data-slot="macro-share"[^>]*>([^<]*)</g)];
+
+    assert.deepEqual(
+      legend.map((match) => [match[1], match[2]]),
+      [
+        ['Carbs', '50%'],
+        ['Protein', '50%'],
+        ['Fat', '0%'],
+      ],
+    );
+  });
+
   it('draws one row per week at the wide ranges, and one per day otherwise', () => {
     const days = ['2026-07-13', '2026-07-14', '2026-07-20'].map((date) => loggedDay(date));
 

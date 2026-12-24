@@ -723,6 +723,68 @@ export function buildNutrientRows({
   });
 }
 
+/** A published source up to its year, "DGE Referenzwerte, 3. Auflage (2025)" or "US Intakes (IOM, 1998)", and what follows it. */
+const DATED_SOURCE_PATTERN = /^(.+) \((?:(.+), )?(\d{4})\)(?:, (.+))?$/;
+
+/** The reference most rows of a list share, so the list can state it once. */
+export interface SharedReference {
+  segment: ReferenceSegment;
+  /** The shared document, with one year or the span of its years: "EFSA Dietary Reference Values (2014-2017)". */
+  source: string;
+  /** The rows this line speaks for. Every other row states its own reference. */
+  keys: ReadonlySet<NutrientKey>;
+}
+
+/** Rows that share a group of people, a table and its publisher, while `selectSharedReference` counts them. */
+interface SourcedRows {
+  segment: ReferenceSegment;
+  name: string;
+  publisher: string | null;
+  keys: NutrientKey[];
+  years: number[];
+}
+
+/**
+ * The document a published source names, without the nutrient behind the year.
+ * Null for an undated source, and for one that adds an amount ("600 mg/day
+ * phytate level"): that says how the figure was chosen, so its row keeps it.
+ */
+function readSourceDocument(source: string): { name: string; publisher: string | null; year: number } | null {
+  const match = DATED_SOURCE_PATTERN.exec(source);
+  if (match === null) return null;
+  const [, name = '', publisher = null, year = '', detail = ''] = match;
+  return /^\d/.test(detail) ? null : { name, publisher, year: Number(year) };
+}
+
+/**
+ * The person's group and the published table behind most rows of a list.
+ *
+ * @param rows - the rendered rows.
+ * @returns the shared line and the rows it covers, or null when no two rows share one.
+ */
+export function selectSharedReference(rows: readonly NutrientRow[]): SharedReference | null {
+  const groups = new Map<string, SourcedRows>();
+  for (const { key, reference } of rows) {
+    if (reference.kind !== 'available') continue;
+    const document = readSourceDocument(reference.source);
+    if (document === null) continue;
+    const { name, publisher, year } = document;
+    const { segment } = reference;
+    const id = JSON.stringify([segment, name, publisher]);
+    const group = groups.get(id) ?? { segment, name, publisher, keys: [], years: [] };
+    groups.set(id, { ...group, keys: [...group.keys, key], years: [...group.years, year] });
+  }
+
+  const [largest] = [...groups.values()].toSorted((a, b) => b.keys.length - a.keys.length);
+  if (largest === undefined || largest.keys.length < 2) return null;
+
+  const from = Math.min(...largest.years);
+  const to = Math.max(...largest.years);
+  const span = from === to ? `${from}` : `${from}-${to}`;
+  const dated = largest.publisher === null ? span : `${largest.publisher}, ${span}`;
+  return { segment: largest.segment, source: `${largest.name} (${dated})`, keys: new Set(largest.keys) };
+}
+
 /**
  * Below this share of the reference intake, the window is "light on" a nutrient
  * and earns food suggestions. Strictly a threshold on a RATIO WE COMPUTED, not

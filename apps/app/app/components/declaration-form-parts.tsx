@@ -18,6 +18,12 @@ import { ContentBlocks } from '#app/components/content-article';
 import { FieldError } from '#app/components/field-error';
 import type { ContentBlock } from '#app/lib/content/markdown';
 
+/** The form under the page's text. From `md` a field is as wide as a name or an address, not as the text column. */
+export const DECLARATION_FORM_CLASS = 'not-prose mt-8 space-y-6 md:max-w-md md:space-y-2';
+
+/** A field that can have no error. From `md` it keeps the error line's room too, so the fields stand evenly. */
+export const UNCHECKED_FIELD_CLASS = 'space-y-2 md:pb-7';
+
 /** A field error in a box that is one line tall before it has anything to say. */
 export function ReservedFieldError({ id, errors }: { id?: string; errors?: string[] }) {
   return (
@@ -46,7 +52,7 @@ export function DeclarationSubmitError({
 }) {
   const { t } = useTranslation();
   return (
-    <div aria-live="polite" className="min-h-21 text-sm text-red-600 dark:text-red-400">
+    <div aria-live="polite" className="min-h-21 text-sm text-destructive-ink">
       {failure === 'invalid' && <p>{t('declarations.errors.invalid')}</p>}
       {failure === 'rate-limited' && <p>{t('declarations.errors.rateLimited')}</p>}
       {failure === 'unreachable' && <ContentBlocks blocks={unavailable} />}

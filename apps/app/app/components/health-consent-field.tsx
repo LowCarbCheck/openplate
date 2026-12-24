@@ -77,7 +77,7 @@ export function HealthConsentField({ inputProps, messageId, message, isMessageSh
       <p
         id={messageId}
         data-slot="health-consent-message"
-        className={cn('text-sm text-red-600 dark:text-red-400', !isMessageShown && 'invisible')}
+        className={cn('text-sm text-destructive-ink', !isMessageShown && 'invisible')}
       >
         {message}
       </p>

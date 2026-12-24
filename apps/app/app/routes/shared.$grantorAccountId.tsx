@@ -23,6 +23,7 @@ import type { MetaFunction } from 'react-router';
 import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
+import { PageColumn } from '#app/components/page-frame';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SharedDiaryView } from '#app/components/shared-diary-view';
 import { useSyncSession } from '#app/components/sync-status';
@@ -80,13 +81,14 @@ export default function SharedPatientDiary() {
   }, [grantorAccountId, session.account]);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <Button asChild variant="outline" size="sm">
+    <PageColumn width="full" className="space-y-6 md:space-y-8">
+      {/* From `md` the frame above the page already draws the way back. */}
+      <Button asChild variant="outline" size="sm" className="md:hidden">
         <Link to="/shared">{t('sharing.clinician.back')}</Link>
       </Button>
 
       {session.account === null && (
-        <Card>
+        <Card className="md:max-w-reading">
           <CardHeader>
             <CardTitle>{t('sharing.clinician.title')}</CardTitle>
           </CardHeader>
@@ -105,6 +107,6 @@ export default function SharedPatientDiary() {
         <p className="text-sm text-destructive-ink">{result.message}</p>
       )}
       {result !== null && result.status === 'opened' && <SharedDiaryView diary={result.diary} />}
-    </div>
+    </PageColumn>
   );
 }

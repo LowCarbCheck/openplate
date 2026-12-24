@@ -51,7 +51,7 @@ export function FeedbackPhoto({ reportId, state }: FeedbackPhotoProps) {
   }
 
   return (
-    <p className="flex items-center gap-2 border border-dashed px-4 py-6 text-sm text-muted-foreground">
+    <p className="flex items-center gap-2 border border-dashed px-4 py-6 text-sm md:justify-center md:border-0 md:bg-muted/50 text-muted-foreground">
       <BrandIcon name="image-off" className="h-4 w-4 shrink-0" />
       {state.kind === 'none' && t('admin.feedback.noPhoto')}
       {state.kind === 'loading' && t('admin.feedback.photoLoading')}

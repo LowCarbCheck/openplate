@@ -12,6 +12,7 @@
  * session is open, and only the download failed.
  */
 import { useTranslation } from 'react-i18next';
+import { DOOR_ACTION_CLASS } from '#app/components/door-shell';
 import { BrandIcon } from '#app/components/brand-icons';
 
 import { Button } from '#app/components/ui/button';
@@ -36,7 +37,7 @@ export function FirstPullStatus({ phase, onRetry }: { phase: FirstPullVisiblePha
     <div className="space-y-3">
       <p className="text-sm font-medium">{t('signIn.pullFailedTitle')}</p>
       <p className="text-sm text-muted-foreground">{phase.message}</p>
-      <Button type="button" className="h-11 w-full" onClick={onRetry}>
+      <Button type="button" className={DOOR_ACTION_CLASS} onClick={onRetry}>
         {t('errors.tryAgain')}
       </Button>
     </div>

@@ -45,7 +45,8 @@
       "carbsSummary": "{{value}} g de carbohidratos",
       "description": "Alimentos que has añadido tú. Edita los valores o elimina uno aquí.",
       "editAria": "Editar {{name}}",
-      "empty": "Aún no has añadido ningún alimento. Usa «Añadir manualmente» para crear uno. Aparecerá aquí.",
+      "emptyHowTo": "Usa «Añadir manualmente» para crear uno. Aparecerá aquí.",
+      "emptyLead": "Todavía no has añadido ningún alimento.",
       "fallbackName": "Alimento",
       "name": "Nombre",
       "per100g": "por 100 g: {{summary}}",
@@ -330,7 +331,8 @@
       "broccoli": "brócoli",
       "flaxseed": "semillas de lino",
       "almonds": "almendras"
-    }
+    },
+    "emptyTitle": "Registra algo para hoy"
   },
   "cautions": {
     "contains": {
@@ -1000,6 +1002,8 @@
       "deleteLabel": "Eliminar el ayuno de {{when}}",
       "deleteTitle": "¿Eliminar este ayuno?",
       "empty": "Aún no hay ayunos. Tu primer ayuno aparecerá aquí.",
+      "goal": "Objetivo",
+      "length": "Duración",
       "stillOpen": "Aún abierto",
       "stillOpenHint": "Iniciado {{when}}, nunca terminado.",
       "title": "Tus ayunos"
@@ -1280,7 +1284,7 @@
       "body": "Elige un límite máximo de carbohidratos netos diarios, un mínimo de proteínas, un objetivo de calorías, o ninguno en absoluto. openplate nunca inventa un objetivo que no hayas establecido.",
       "points": {
         "grid": "Análisis guarda un registro de 13 semanas de los días en que cumples tus objetivos, huecos incluidos.",
-        "ring": "Un anillo en tu diario muestra lo que queda de hoy.",
+        "ring": "Una barra en tu diario muestra lo que queda de hoy.",
         "tone": "Superar un objetivo se muestra como un número en ámbar. Nunca es una penalización.",
         "weight": "Pésate cuando quieras; el gráfico suaviza las oscilaciones diarias."
       },
@@ -1567,7 +1571,8 @@
       "notPublished": "No hay una cantidad de referencia publicada para este nutriente.",
       "segmentLactation": "Lactancia",
       "segmentPregnancy": "Embarazo",
-      "segmentSexAge": "{{sex}}, {{band}}"
+      "segmentSexAge": "{{sex}}, {{band}}",
+      "shared": "Referencia: {{segment}} · {{source}}"
     },
     "snapshot": {
       "coverageNone": "Ninguno de los alimentos registrados aquí incluye datos de vitaminas o minerales. Los platos estimados por IA y los alimentos que escribiste tú mismo no tienen ninguno.",
@@ -2101,7 +2106,8 @@
         "allowanceSpentPlans": "Has agotado los análisis con IA de hoy. Inténtalo de nuevo mañana o consulta los planes.",
         "allowanceSpentWeek": "Has agotado los análisis de IA de esta semana. Se restablecen el {{weekday}} a las {{time}}.",
         "allowanceSpentWeekPlans": "Has agotado los análisis de IA de esta semana. Se restablecen el {{weekday}} a las {{time}}, o consulta los planes.",
-        "allowanceSpentWeekUndated": "Has agotado los análisis de IA de esta semana. Se restablecen al comenzar la próxima semana."
+        "allowanceSpentWeekUndated": "Has agotado los análisis de IA de esta semana. Se restablecen al comenzar la próxima semana.",
+        "unreadable": "La IA envió una respuesta que no pudimos leer. Inténtalo de nuevo."
       },
       "readPhoto": "No se pudo leer esa foto. Prueba con otra.",
       "titles": {
@@ -2266,7 +2272,7 @@
       "importHeading": "Importar una copia de seguridad",
       "importSuccess": "Copia de seguridad importada. Tu diario ahora incluye los datos importados.",
       "importing": "Importando…",
-      "photosNote": "Las fotos del plato no se incluyen en esta descarga: se conservan solo en este dispositivo (mira \"Fotos en este dispositivo\" más abajo), nunca se empaquetan en una copia de seguridad ni en una exportación. Tu descarga contiene solo los números que registraste.",
+      "photosNote": "Las fotos del plato no se incluyen en esta descarga: se conservan solo en este dispositivo (mira \"Fotos en este dispositivo\"), nunca se empaquetan en una copia de seguridad ni en una exportación. Tu descarga contiene solo los números que registraste.",
       "keysNote": "La descarga en formato JSON contiene la clave privada que se usa cuando alguien comparte su diario contigo, y la semilla de tu seudónimo de investigación. Guarda este archivo en un lugar seguro, al igual que tu diario.",
       "preparing": "Preparando…",
       "share": {
@@ -2506,7 +2512,7 @@
     },
     "mainGoal": {
       "lead": "El número que tu diario muestra primero.",
-      "noTargetHint": "Aún no tienes un objetivo de calorías. Establece uno abajo para ver una barra.",
+      "noTargetHint": "Aún no tienes un objetivo de calorías. Establece uno para ver una barra.",
       "save": "Guardar objetivo principal",
       "saved": "Objetivo principal guardado",
       "title": "Objetivo principal"
@@ -2534,6 +2540,7 @@
     },
     "capabilities": {
       "lead": "Este servidor tiene límites.",
+      "nothingNamed": "Este servidor no especifica límites.",
       "tasks": "Este servidor no procesa {{tasks, list}}.",
       "task": {
         "plateImage": "fotos del plato",
@@ -2786,6 +2793,7 @@
       "noEntries": "Todavía no hay entradas en este diario.",
       "dayNetCarbs": "{{grams}} g de carbohidratos netos",
       "entryGrams": "{{grams}} g",
+      "disclaimer": "Conteos descriptivos procedentes únicamente de este diario. No constituyen asesoramiento médico ni un diagnóstico.",
       "gone": "Este diario no está disponible. Es posible que se haya dejado de compartir o que aún no se haya sincronizado nada."
     }
   },
@@ -3086,7 +3094,7 @@
       "noEntry": "Sin entradas",
       "overGoal": "Por encima de tu objetivo",
       "average": "Media de 7 días",
-      "totalCarbs": "Contorno: carbohidratos totales, el hueco corresponde a fibra y polialcoholes"
+      "totalCarbs": "Contorno: carbohidratos totales"
     },
     "loading": "Cargando tu progreso…",
     "metric": {
@@ -3107,12 +3115,6 @@
       "averaged": "Tuviste una media de <strong>{{value}}</strong> de carbohidratos netos al día",
       "eatingWindow": "Ventana de alimentación mediana de ~{{duration}} a lo largo de {{days}} días",
       "estimateShare": "~{{percent}}% de las calorías de esta semana son estimadas por IA",
-      "macro": {
-        "carbs": "Carbohidratos",
-        "fat": "Grasa",
-        "fiber": "Fibra",
-        "protein": "Proteína"
-      },
       "metProtein": "{{days}} de {{total}} días registrados alcanzaron tu objetivo de {{goal}} g de proteína",
       "noChange": "sin cambios",
       "noEntries": "Aún no hay entradas registradas esta semana.",
@@ -3179,7 +3181,6 @@
       "noteGrams": "Cada proporción es el peso en gramos de ese macronutriente respecto al total de los tres.",
       "titleGrams": "Tus macronutrientes por peso",
       "average": "Media",
-      "share": "{{macro}} {{percent}}%",
       "row": "{{date}}: {{ratio}}",
       "partial": "{{date}}: faltan algunos macronutrientes, por lo que no hay desglose"
     },
@@ -3949,13 +3950,14 @@
     "leadPhoto": "Lo que tienes en casa. Fotografía un estante.",
     "leadWords": "Lo que tienes en casa. Escribe la lista.",
     "leadClosed": "Lo que tienes en casa. Mantén la lista a mano.",
+    "needsProvider": "Conecta una IA para leer tu estantería a partir de una foto.",
     "empty": "Todavía no hay nada aquí. Haz una foto a tu nevera o escribe lo que tienes.",
     "emptyPhoto": "Todavía no hay nada aquí. Fotografía tu nevera.",
     "emptyWords": "Todavía no hay nada aquí. Escribe lo que tienes.",
     "composerLabel": "¿Qué tienes?",
     "reading": "Leyendo tus elementos...",
     "door": {
-      "title": "¿Qué hay en la nevera?",
+      "title": "¿Qué hay en tu despensa?",
       "line": "Haz una foto a un estante y guarda la lista en este dispositivo."
     },
     "units": {
@@ -4012,13 +4014,28 @@
       "netCarbs": "Carbohidratos netos",
       "fiber": "Fibra",
       "fat": "Grasas",
-      "ofLeft": "de {{left}} restantes"
+      "ofLeft": "de {{left}} restantes",
+      "reached": "objetivo alcanzado"
     },
     "errors": {
       "title": "No ha funcionado",
       "failed": "No pudimos crear una comida. Inténtalo de nuevo en un momento.",
       "noModel": "Esta instancia no tiene ningún modelo de IA en este momento, así que no se puede armar ninguna comida. Intenta de nuevo más tarde.",
       "logFailed": "No pudimos registrar eso. Inténtalo de nuevo en un momento."
+    },
+    "needsAi": {
+      "title": "Las sugerencias de comidas necesitan una IA",
+      "body": "Una IA redacta las recetas a partir de tu despensa y de lo que te queda en el día. Tu despensa funciona sin ella."
+    },
+    "units": {
+      "piece_one": "{{amount}} pieza",
+      "piece_other": "{{amount}} piezas",
+      "g": "{{amount}} g",
+      "ml": "{{amount}} ml",
+      "tbsp_one": "{{amount}} cda.",
+      "tbsp_other": "{{amount}} cdas.",
+      "tsp_one": "{{amount}} cdta.",
+      "tsp_other": "{{amount}} cdtas."
     }
   },
   "awards": {
@@ -4368,7 +4385,8 @@
     "tagsAndSymptomsHeading": "Etiquetas de digestión y síntomas",
     "timelineHeading": "Cronología diaria",
     "empty": "No hay comidas ni registros guardados en este periodo de 30 días.",
-    "disclaimer": "Solo registro personal. Recuentos descriptivos de tu propio diario, no constituyen asesoramiento médico ni diagnóstico."
+    "disclaimer": "Solo registro personal. Recuentos descriptivos de tu propio diario, no constituyen asesoramiento médico ni diagnóstico.",
+    "symptomsColumn": "Síntomas"
   },
   "experiments": {
     "title": "Autoexperimentos",

@@ -56,7 +56,7 @@ export function OperatorVisibilityCard() {
         ))}
       </ul>
       <p className="text-sm"><Figures text={t('account.operatorSees.activity', { days: USAGE_COUNTER_RETENTION_DAYS })} /></p>
-      <p className="border bg-muted/30 p-3 text-xs text-muted-foreground">
+      <p className="border bg-muted/30 p-3 text-xs text-muted-foreground md:border-0 md:bg-muted/50 md:px-4 md:text-sm">
         {t('account.operatorSees.notTheDiary')}
       </p>
     </SettingsSection>

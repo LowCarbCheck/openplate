@@ -283,7 +283,7 @@ export function PlanOrder({
 
   return (
     <div data-slot="plan-order" data-order-mode={mode.kind}>
-      <SettingsSection label={offer.texts.heading} contentClassName="space-y-4">
+      <SettingsSection label={offer.texts.heading} contentClassName="space-y-4 md:space-y-5">
         {/* THE PRICES ARE DATA. Every figure on the cards is the biller's
             `grossCents`, or arithmetic on it (`plan-prices.ts`), and the term
             under each is the biller's own sentence. */}
@@ -313,7 +313,7 @@ export function PlanOrder({
           <section
             data-slot="plan-what-happens"
             aria-label={t('plan.order.whatHappensLabel')}
-            className="space-y-2 border bg-muted/40 p-3 text-sm"
+            className="space-y-2 border bg-muted/40 p-3 text-sm md:border-0 md:bg-muted/50 md:p-4"
           >
             {whatHappensParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -379,7 +379,8 @@ export function PlanOrder({
         <Button
           type="button"
           data-slot="plan-order-button"
-          className="w-full"
+          // The one main action of the page: 40px and as wide as its words from `md`.
+          className="w-full md:h-10 md:w-auto md:px-6"
           onClick={onOrder}
           disabled={held !== null || isOrdering}
         >

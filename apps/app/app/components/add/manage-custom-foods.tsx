@@ -23,6 +23,7 @@
  * owning route.
  */
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useFetcher } from 'react-router';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
@@ -33,23 +34,16 @@ import type { MacroEntryBasis } from '#app/lib/portions';
 import type { CarbBasis } from '#app/lib/net-carbs';
 import { CARB_BASIS_AUTOMATIC_VALUE, CarbBasisField } from '#app/components/carb-basis-field';
 import { Figures } from '#app/components/figures';
-import { LIST_ROW_CLASS, LIST_STACK_CLASS } from '#app/components/list-row';
+import { EmptyPanel } from '#app/components/empty-panel';
 import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { choiceChipClass } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
 import { displayFoodName } from '#app/lib/food-name';
-import { Button } from '#app/components/ui/button';
+import { Button, buttonVariants } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { SubmitButton } from '#app/components/submit-button';
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '#app/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '#app/components/ui/sheet';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -113,8 +107,10 @@ export type EditFoodResult = z.infer<typeof editFoodResultSchema>;
 /** Compact per-100g carbs/calorie summary; null fields are skipped, never shown as 0. Exported for direct testability. */
 export function formatPer100gLine(macros: Macros, t: Translate, language: string): string {
   const parts: string[] = [];
-  if (macros.carbs !== null) parts.push(t('add.custom.carbsSummary', { value: formatMacroNumberIn(language, macros.carbs) }));
-  if (macros.kcal !== null) parts.push(t('add.custom.caloriesSummary', { value: formatMacroNumberIn(language, macros.kcal) }));
+  if (macros.carbs !== null)
+    parts.push(t('add.custom.carbsSummary', { value: formatMacroNumberIn(language, macros.carbs) }));
+  if (macros.kcal !== null)
+    parts.push(t('add.custom.caloriesSummary', { value: formatMacroNumberIn(language, macros.kcal) }));
   return parts.join(' · ');
 }
 
@@ -123,6 +119,12 @@ function editFailureMessage(reason: EditFoodResult['reason'], t: Translate): str
   if (reason === 'carbs-required') return t('add.errors.carbsRequired');
   return t('add.errors.saveFailed');
 }
+
+/** A food is a card of its own on a phone, and a row of the one card from `md` (DESIGN.md section 6, "Rows"). */
+const FOOD_ROW_CLASS = 'p-3 max-md:border max-md:bg-card md:px-(--card-pad)';
+
+/** The form's fields are 40 px on a phone, where they stand in pairs. From `md` they are every field's 36 px. */
+const FORM_FIELD_CLASS = 'max-md:h-10';
 
 /** The inline edit form for one custom food: name + per-100g/per-serving macro entry, same convention as `ManualAddForm`. */
 function EditFoodForm({
@@ -152,7 +154,10 @@ function EditFoodForm({
     const data = parsed.data;
     shownResult.current = fetcher.data;
     if (data.ok) {
-      publishStatus({ text: t('add.custom.updated', { name: data.name ?? displayFoodName(food, i18n.language) }), tone: 'success' });
+      publishStatus({
+        text: t('add.custom.updated', { name: data.name ?? displayFoodName(food, i18n.language) }),
+        tone: 'success',
+      });
       onSaved();
       return;
     }
@@ -160,17 +165,20 @@ function EditFoodForm({
   }, [fetcher.data, food, i18n.language, onSaved, t]);
 
   return (
-    <fetcher.Form method="post" className={cn(LIST_ROW_CLASS, 'space-y-3')}>
+    <fetcher.Form
+      method="post"
+      className={cn(FOOD_ROW_CLASS, '@container/food space-y-3 md:space-y-4 md:py-(--card-pad)')}
+    >
       <input type="hidden" name="_intent" value="editFood" />
       <input type="hidden" name="foodId" value={food.id} />
       <input type="hidden" name="macroBasis" value={basis} />
-      <div className="grid gap-1">
+      <div className="grid gap-1 md:gap-2">
         <Label htmlFor={`edit-name-${food.id}`}>{t('add.custom.name')}</Label>
         <Input
           id={`edit-name-${food.id}`}
           name="name"
           defaultValue={displayFoodName(food, i18n.language)}
-          className="h-10"
+          className={FORM_FIELD_CLASS}
         />
       </div>
       <div className="flex items-center gap-2">
@@ -192,7 +200,7 @@ function EditFoodForm({
         </button>
       </div>
       {basis === 'perServing' && (
-        <div className="grid max-w-32 gap-1">
+        <div className="grid max-w-32 gap-1 md:gap-2">
           <Label htmlFor={`edit-serving-${food.id}`}>{t('add.custom.servingSize')}</Label>
           <Input
             id={`edit-serving-${food.id}`}
@@ -201,21 +209,23 @@ function EditFoodForm({
             step="0.1"
             value={servingGrams}
             onChange={(event) => setServingGrams(event.target.value)}
-            className="h-10"
+            className={FORM_FIELD_CLASS}
           />
         </div>
       )}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 md:gap-4 md:@lg/food:grid-cols-4">
         {MACRO_FIELD_LABEL_KEYS.map(([key, labelKey]) => (
-          <div key={key} className="grid gap-1">
-            <Label htmlFor={`edit-${key}-${food.id}`}>{t(labelKey)}</Label>
+          <div key={key} className="grid content-end gap-1 md:gap-2">
+            <Label htmlFor={`edit-${key}-${food.id}`} className="md:leading-tight">
+              {t(labelKey)}
+            </Label>
             <Input
               id={`edit-${key}-${food.id}`}
               name={key}
               type="number"
               step="0.1"
               defaultValue={food.macrosPer100g[key] ?? ''}
-              className="h-10"
+              className={FORM_FIELD_CLASS}
             />
           </div>
         ))}
@@ -230,20 +240,14 @@ function EditFoodForm({
         availableLabel={t('add.custom.carbBasis.available')}
         automaticLabel={t('add.custom.carbBasis.automatic')}
       />
-      <div className="flex justify-end gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="h-11 md:h-8"
-          onClick={onCancel}
-          disabled={isSaving}
-        >
-          {t('add.custom.cancel')}
-        </Button>
-        <SubmitButton pending={isSaving} pendingLabel={t('add.custom.savePending')} size="sm" className="h-11 md:h-8">
+      {/* A phone ends the row at the thumb, with Save last. From `md` Save starts it, as in every form. */}
+      <div className="flex flex-row-reverse gap-2 md:flex-row">
+        <SubmitButton pending={isSaving} pendingLabel={t('add.custom.savePending')} className="max-md:px-3">
           {t('add.custom.save')}
         </SubmitButton>
+        <Button type="button" variant="outline" className="max-md:px-3" onClick={onCancel} disabled={isSaving}>
+          {t('add.custom.cancel')}
+        </Button>
       </div>
     </fetcher.Form>
   );
@@ -281,24 +285,31 @@ function CustomFoodRow({
   const summary = formatPer100gLine(food.macrosPer100g, t, i18n.language);
 
   return (
-    <div data-slot="custom-food-row" className={cn(LIST_ROW_CLASS, 'flex items-start justify-between gap-3')}>
+    <div
+      data-slot="custom-food-row"
+      className={cn(FOOD_ROW_CLASS, 'flex items-start justify-between gap-3 md:items-center')}
+    >
       <div className="min-w-0 flex-1 space-y-1">
         <p className="truncate text-sm font-medium">{displayFoodName(food, i18n.language)}</p>
-        {summary && <p className="text-xs text-muted-foreground"><Figures text={t('add.custom.per100g', { summary })} /></p>}
+        {summary && (
+          <p className="text-xs text-muted-foreground">
+            <Figures text={t('add.custom.per100g', { summary })} />
+          </p>
+        )}
       </div>
       {/* A thumb's width apart, and a thumb each: these two keys sat 4 px
           apart at 32 px square, and the right-hand one deletes a food. `md`
           puts the compact pair back for a pointer. */}
-      <div className="flex shrink-0 items-center gap-2 md:gap-1">
+      <div className="flex shrink-0 items-center gap-2 md:-mr-1.5 md:gap-1">
         <Button
           type="button"
           variant="ghost"
           size="icon-sm"
-          className="size-11 md:size-8"
+          className="md:text-muted-foreground"
           onClick={onEdit}
           aria-label={t('add.custom.editAria', { name: displayFoodName(food, i18n.language) })}
         >
-          <BrandIcon name="edit" className="h-4 w-4" />
+          <BrandIcon name="edit" />
         </Button>
         <AlertDialog>
           <AlertDialogTrigger asChild>
@@ -306,20 +317,23 @@ function CustomFoodRow({
               type="button"
               variant="ghost"
               size="icon-sm"
-              className="size-11 md:size-8"
+              className="text-muted-foreground"
               aria-label={t('add.custom.removeAria', { name: displayFoodName(food, i18n.language) })}
             >
-              <BrandIcon name="trash" className="size-4 text-muted-foreground" />
+              <BrandIcon name="trash" />
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>{t('add.custom.removeTitle', { name: displayFoodName(food, i18n.language) })}</AlertDialogTitle>
+              <AlertDialogTitle>
+                {t('add.custom.removeTitle', { name: displayFoodName(food, i18n.language) })}
+              </AlertDialogTitle>
               <AlertDialogDescription>{t('add.custom.removeDescription')}</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>{t('add.custom.cancel')}</AlertDialogCancel>
               <AlertDialogAction
+                className={buttonVariants({ variant: 'destructive' })}
                 onClick={() => deleteFetcher.submit({ _intent: 'deleteFood', foodId: food.id }, { method: 'post' })}
               >
                 {t('add.custom.remove')}
@@ -343,13 +357,40 @@ function CustomFoodRow({
  * see `/foods`' route file for its (small, deliberate) duplicate of `/add`'s
  * handlers, following this app's own "your foods" precedent below.
  */
-export function CustomFoodsList({ foods }: { foods: LocalPersonalFood[] }) {
+export function CustomFoodsList({
+  foods,
+  emptyAction,
+}: {
+  foods: LocalPersonalFood[];
+  /** The way to the first food, where the list is a page. The `/add` sheet opens from that way already. */
+  emptyAction?: ReactNode;
+}) {
   const { t } = useTranslation();
   const [editingId, setEditingId] = useState<string | null>(null);
 
+  if (foods.length === 0) {
+    return (
+      <>
+        {emptyAction !== undefined && (
+          <EmptyPanel
+            variant="page"
+            icon="food"
+            title={t('add.custom.emptyLead')}
+            action={emptyAction}
+            className="max-md:hidden"
+          >
+            {t('add.custom.emptyHowTo')}
+          </EmptyPanel>
+        )}
+        <p className={cn('text-sm text-muted-foreground', emptyAction !== undefined && 'md:hidden')}>
+          {t('add.custom.emptyLead')} {t('add.custom.emptyHowTo')}
+        </p>
+      </>
+    );
+  }
+
   return (
-    <div className={LIST_STACK_CLASS}>
-      {foods.length === 0 && <p className="text-sm text-muted-foreground">{t('add.custom.empty')}</p>}
+    <div className="max-md:space-y-3 md:divide-y md:divide-border md:border md:bg-card">
       {foods.map((food) => (
         <CustomFoodRow
           key={food.id}
@@ -376,9 +417,16 @@ export function ManageCustomFoodsSheet({ foods }: { foods: LocalPersonalFood[] }
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button type="button" variant="ghost" size="sm" className="min-h-11 px-0 font-normal text-muted-foreground underline decoration-current/40 underline-offset-4 hover:bg-transparent hover:decoration-current md:min-h-8">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="min-h-11 px-0 font-normal text-muted-foreground underline decoration-current/40 underline-offset-4 hover:bg-transparent hover:decoration-current md:min-h-8"
+        >
           <Figures
-            text={foods.length > 0 ? t('add.custom.triggerWithCount', { total: foods.length }) : t('add.custom.trigger')}
+            text={
+              foods.length > 0 ? t('add.custom.triggerWithCount', { total: foods.length }) : t('add.custom.trigger')
+            }
           />
         </Button>
       </SheetTrigger>
@@ -387,7 +435,7 @@ export function ManageCustomFoodsSheet({ foods }: { foods: LocalPersonalFood[] }
           <SheetTitle>{t('add.custom.title')}</SheetTitle>
           <SheetDescription>{t('add.custom.description')}</SheetDescription>
         </SheetHeader>
-        <div className="px-4 pb-4">
+        <div className="px-4 pb-4 md:[--card-pad:--spacing(4)]">
           <CustomFoodsList foods={foods} />
         </div>
       </SheetContent>

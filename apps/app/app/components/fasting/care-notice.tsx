@@ -17,8 +17,14 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Figures } from '#app/components/figures';
+import {
+  FASTING_SHEET_BODY_CLASS,
+  FASTING_SHEET_CLASS,
+  FASTING_SHEET_HEADER_CLASS,
+} from '#app/components/fasting/fasting-sheet-class';
 import { Button } from '#app/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
+import { cn } from '#app/lib/utils';
 
 export interface CareSheetProps {
   /** Whether the sheet is showing. Owned by the caller. */
@@ -39,19 +45,20 @@ export function CareSheet({ isOpen, onOpenChange, onUnderstood }: CareSheetProps
 
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
-      <SheetContent
-        side="bottom"
-        className="motion-reduce:transition-none motion-reduce:animate-none pb-[env(safe-area-inset-bottom)]"
-      >
-        <SheetHeader>
-          <SheetTitle>{t('fasting.care.title')}</SheetTitle>
+      <SheetContent side="bottom" className={FASTING_SHEET_CLASS}>
+        <SheetHeader className={FASTING_SHEET_HEADER_CLASS}>
+          <SheetTitle className="md:text-lg">{t('fasting.care.title')}</SheetTitle>
         </SheetHeader>
 
-        <div className="space-y-3 px-4 pb-4">
-          <p className="text-sm text-muted-foreground"><Figures text={t('fasting.care.who')} /></p>
+        <div className={cn('space-y-3', FASTING_SHEET_BODY_CLASS)}>
+          <p className="text-sm text-muted-foreground">
+            <Figures text={t('fasting.care.who')} />
+          </p>
           <p className="text-sm text-muted-foreground">{t('fasting.care.stop')}</p>
-          <p className="text-sm text-muted-foreground"><Figures text={t('fasting.care.water')} /></p>
-          <Button type="button" className="h-11 w-full sm:h-9 sm:w-auto" onClick={onUnderstood}>
+          <p className="text-sm text-muted-foreground">
+            <Figures text={t('fasting.care.water')} />
+          </p>
+          <Button type="button" size="lg" className="max-md:h-11 max-md:px-4 max-sm:w-full" onClick={onUnderstood}>
             {t('fasting.care.understood')}
           </Button>
         </div>
@@ -68,7 +75,7 @@ export function PregnancyNotice(): ReactElement {
   const { t } = useTranslation();
 
   return (
-    <div className="border border-border/60 bg-muted/40 px-4 py-3">
+    <div className="border border-border/60 bg-muted/40 px-4 py-3 md:px-(--card-pad)">
       <p className="text-sm text-muted-foreground">{t('fasting.care.pregnancyNotice')}</p>
     </div>
   );

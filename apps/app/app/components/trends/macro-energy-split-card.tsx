@@ -22,8 +22,8 @@
  */
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
-import { Figures } from '#app/components/figures';
 import { Tooltip, TooltipContent, TooltipTrigger } from '#app/components/ui/tooltip';
+import { MacroLegend } from '#app/components/macro-legend';
 import { MACRO_SWATCH_CLASS } from '#app/components/macro-ratio-bar';
 import { dateLabelLocale } from '#app/i18n/date-locale';
 import { MacroBasisToggle } from '#app/components/macro-basis-toggle';
@@ -39,13 +39,6 @@ import { cn } from '#app/lib/utils';
 const SPLIT_ORDER = ['carbs', 'protein', 'fat'] as const;
 
 type SplitMacro = (typeof SPLIT_ORDER)[number];
-
-/** The capitalised macro name shown beside each average swatch. */
-const MACRO_NAME_KEY = {
-  carbs: 'trends.recap.macro.carbs',
-  protein: 'trends.recap.macro.protein',
-  fat: 'trends.recap.macro.fat',
-} satisfies Record<SplitMacro, string>;
 
 /** The lower-case, mid-sentence macro noun a row's accessible sentence reads. */
 const MACRO_NOUN_KEY = {
@@ -104,12 +97,13 @@ function SplitBar({ shares, date }: { shares: MacroEnergyShares | null; date: st
       data-state="split"
       className="flex h-2.5 w-full overflow-hidden bg-muted"
     >
-      {SPLIT_ORDER.map((macro, index) => (
+      {/* No segment without a share, and none narrower than its own seam: see `SlotShareCard`. */}
+      {SPLIT_ORDER.filter((macro) => shares[macro] > 0).map((macro, index) => (
         <div
           key={macro}
           data-slot="macro-split-segment"
           data-macro={macro}
-          className={cn(MACRO_SWATCH_CLASS[macro], index > 0 && 'border-l-2 border-card')}
+          className={cn('min-w-1', MACRO_SWATCH_CLASS[macro], index > 0 && 'border-l-2 border-card')}
           style={{ width: `${shares[macro]}%` }}
         />
       ))}
@@ -117,20 +111,25 @@ function SplitBar({ shares, date }: { shares: MacroEnergyShares | null; date: st
   );
 }
 
+/** The range average on each basis; the two are null together, on a range where no day has a split. */
+type RangeAverages = Record<MacroShareBasis, MacroEnergyShares>;
+
 /** The range average: its bar, and each share named in text beside its swatch. */
-function AverageSplit({ shares, t }: { shares: MacroEnergyShares; t: Translate }) {
+function AverageSplit({ averages, basis, t }: { averages: RangeAverages; basis: MacroShareBasis; t: Translate }) {
+  const figureOf = (macro: SplitMacro, figureBasis: MacroShareBasis): string =>
+    t('diary.macroRatio.share', { percent: Math.round(averages[figureBasis][macro]) });
   return (
     <div data-slot="macro-split-average" className="space-y-2">
       <p className="text-xs font-medium text-foreground">{t('trends.split.average')}</p>
-      <SplitBar shares={shares} date="average" />
-      <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-        {SPLIT_ORDER.map((macro) => (
-          <span key={macro} className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className={cn('h-2.5 w-2.5', MACRO_SWATCH_CLASS[macro])} />
-            <Figures text={t('trends.split.share', { macro: t(MACRO_NAME_KEY[macro]), percent: Math.round(shares[macro]) })} />
-          </span>
-        ))}
-      </p>
+      <SplitBar shares={averages[basis]} date="average" />
+      <MacroLegend
+        phone="line"
+        basis={basis}
+        entries={SPLIT_ORDER.map((macro) => ({
+          macro,
+          figures: { kcal: figureOf(macro, 'kcal'), grams: figureOf(macro, 'grams') },
+        }))}
+      />
     </div>
   );
 }
@@ -188,10 +187,9 @@ export function MacroEnergySplitView({
   const labelOf = (date: string): string => formatDate.format(new Date(`${date}T00:00:00Z`));
   // The average is pooled over the DAYS, whatever the rows are: averaging the
   // weekly rows would weigh a week with one logged day like a full one.
-  const average = computeRangeEnergySplit(
-    days.map((day) => day.summary),
-    basis,
-  );
+  const summaries = days.map((day) => day.summary);
+  const kcalAverage = computeRangeEnergySplit(summaries, 'kcal');
+  const gramAverage = computeRangeEnergySplit(summaries, 'grams');
   const rows: SplitRow[] = (isWeekly ? bucketByWeek(days) : days).map((day) => ({
     date: day.date,
     hasLogs: day.hasLogs,
@@ -213,9 +211,11 @@ export function MacroEnergySplitView({
           <BasisText basis={basis} kcal={t('trends.split.note')} grams={t('trends.split.noteGrams')} />
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
-        {average !== null && <AverageSplit shares={average} t={t} />}
-        <ul className="space-y-1.5">
+      <CardContent className="space-y-4 md:space-y-6">
+        {kcalAverage !== null && gramAverage !== null && (
+          <AverageSplit averages={{ kcal: kcalAverage, grams: gramAverage }} basis={basis} t={t} />
+        )}
+        <ul className="space-y-1.5 md:space-y-2.5">
           {rows.map((row) => {
             const dateLabel = isWeekly ? t('trends.chart.bar.week', { date: labelOf(row.date) }) : labelOf(row.date);
             return (
@@ -228,10 +228,14 @@ export function MacroEnergySplitView({
                   <li data-slot="macro-split-row" data-date={row.date} className="flex items-center gap-3">
                     {/* `w-32` and no `truncate`: "Woche vom 14. Sept." needs 121px,
                     and every German row used to read "Woche vom 22..." with the
-                    one thing that tells the rows apart cut off. */}
+                    one thing that tells the rows apart cut off. A single
+                    day is short, and from `md` it leaves its room to the bar. */}
                     <span
                       aria-hidden="true"
-                      className="w-32 shrink-0 break-words text-xs font-mono tabular-nums text-muted-foreground"
+                      className={cn(
+                        'w-32 shrink-0 break-words text-xs tabular-nums text-muted-foreground',
+                        !isWeekly && 'md:w-14',
+                      )}
                     >
                       {dateLabel}
                     </span>

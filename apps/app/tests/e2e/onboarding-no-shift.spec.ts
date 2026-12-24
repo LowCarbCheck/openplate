@@ -227,6 +227,22 @@ test('typing a calorie target on the first step moves nothing', async ({ page })
   );
 });
 
+test('Continue without a carb limit or a calorie target moves nothing on a desktop', async ({ page }) => {
+  // The error under the limits pushed the calorie field down by 28 px, away from the pointer that aims at it.
+  await page.setViewportSize({ width: 1311, height: 879 });
+  await openFirstStep(page);
+  await page.locator('input[name="eatingStyle"][value="low-carb-low-kcal"]').check();
+  await expect(page.locator('#kcalTarget')).toBeVisible();
+
+  const submit = page.getByRole('button', { name: EN.onboarding.actions.continue });
+  const reading = await watch(page, 'Continue with two empty answers', async () => {
+    await submit.click();
+    await expect(page.locator('#carbPreset-error')).toBeVisible();
+    await expect(page.locator('#kcalTarget-error')).toBeVisible();
+  });
+  expectNoShift(reading, 'the two error lines');
+});
+
 test('typing both weights, switching the unit and leaving the field moves nothing', async ({ page }) => {
   await reachWeightStep(page);
   const current = page.locator('#currentWeightKg');

@@ -45,10 +45,16 @@ import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { PhotoCacheCard } from '#app/components/photo-cache-card';
 import { useInstancePolicy } from '#app/hooks/use-public-config';
 import { Button } from '#app/components/ui/button';
-import { SettingsSection } from '#app/components/settings/settings-section';
+import {
+  SETTINGS_ACTION_ROW_CLASS,
+  SETTINGS_PART_CLASS,
+  SettingsSection,
+} from '#app/components/settings/settings-section';
+import { SettingsSplit } from '#app/components/settings/settings-split';
 import { YazioImportSection } from '#app/components/settings/yazio-import-section';
 import { YazioRemoveSection } from '#app/components/settings/yazio-remove-section';
 import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
+import { cn } from '#app/lib/utils';
 
 export { RouteErrorBoundary as ErrorBoundary };
 
@@ -183,9 +189,11 @@ function ImportBackupSection() {
   // `scroll-mt-20`: the diary links here by hash, and the pinned app header
   // (see `app-wrapper.tsx`) would otherwise cover the heading.
   return (
-    <div id="import-backup" className="scroll-mt-20 space-y-2 border-t pt-4">
-      <p className="text-sm font-medium">{t('settings.data.importHeading')}</p>
-      <p className="text-xs text-muted-foreground">{t('settings.data.importDescription')}</p>
+    <div id="import-backup" className={cn('scroll-mt-20', SETTINGS_PART_CLASS, SETTINGS_ACTION_ROW_CLASS)}>
+      <div className="space-y-2 md:space-y-1">
+        <p className="text-sm font-medium">{t('settings.data.importHeading')}</p>
+        <p className="text-xs text-muted-foreground md:text-sm">{t('settings.data.importDescription')}</p>
+      </div>
       <input
         ref={fileInputRef}
         type="file"
@@ -198,11 +206,11 @@ function ImportBackupSection() {
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full justify-center sm:h-10 sm:w-auto"
+        className="w-full sm:w-auto"
         disabled={isImporting}
         onClick={() => fileInputRef.current?.click()}
       >
-        <BrandIcon name="import" />
+        <BrandIcon name="upload" />
         {isImporting ? t('settings.data.importing') : t('settings.data.importButton')}
       </Button>
     </div>
@@ -219,30 +227,36 @@ function DownloadButtons() {
   };
 
   return (
-    <div className="flex flex-col gap-2 sm:flex-row">
+    // One under the other beside the open sidebar of a tablet: in French the two are wider than the card there. Not a
+    // wrap, because the shorter "Preparing" would move them back into one row while the file is made.
+    <div className="flex flex-col gap-2 sm:flex-row md:max-lg:flex-col md:max-lg:items-start">
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full justify-center sm:h-10 sm:w-auto"
+        className="w-full sm:w-auto"
         disabled={isDownloading !== null}
         onClick={() => handleDownload('csv', downloadDiaryCsv)}
       >
-        <BrandIcon name="export" />
+        <BrandIcon name="download" />
         {isDownloading === 'csv' ? t('settings.data.preparing') : t('settings.data.downloadCsv')}
       </Button>
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full justify-center sm:h-10 sm:w-auto"
+        className="w-full sm:w-auto"
         disabled={isDownloading !== null}
         onClick={() => handleDownload('json', downloadEverythingJson)}
       >
-        <BrandIcon name="export" />
+        <BrandIcon name="download" />
         {isDownloading === 'json' ? t('settings.data.preparing') : t('settings.data.downloadJson')}
       </Button>
     </div>
   );
 }
+
+/** The German label is longer than the side column, so a label may take a second line and the button grows with it. */
+const SHARE_BUTTON_CLASS =
+  'h-auto min-h-11 w-full max-w-full whitespace-normal text-left sm:w-auto md:h-auto md:min-h-9 md:py-1.5 min-[75rem]:w-full min-[75rem]:justify-start';
 
 function CopyForMyAiSection() {
   const { t } = useTranslation();
@@ -269,19 +283,21 @@ function CopyForMyAiSection() {
     setCopied(true);
   }
 
+  // From 1200px this stands in the narrow side column, so the two buttons go
+  // back under each other and share its width.
   return (
     <SettingsSection label={t('settings.data.share.heading')} description={t('settings.data.share.description')}>
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap min-[75rem]:flex-col min-[75rem]:flex-nowrap">
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full justify-center sm:h-10 sm:w-auto"
+          className={SHARE_BUTTON_CLASS}
           onClick={() => void handleCopy()}
         >
           <BrandIcon name="copy" />
           {copied ? t('settings.data.share.copied') : t('settings.data.share.copyAi')}
         </Button>
-        <Button asChild variant="outline" className="h-11 w-full justify-center sm:h-10 sm:w-auto">
+        <Button asChild variant="outline" className={SHARE_BUTTON_CLASS}>
           <Link to="/summary">
             <BrandIcon name="clinician-brief" />
             <Figures text={t('settings.data.share.openSummary')} />
@@ -302,33 +318,43 @@ export default function SettingsData() {
   const { serverHoldsTheDiary } = useInstancePolicy();
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      {/* `scroll-mt-20`: the backup nudge banner links here by hash, and the
-          pinned app header (see `app-wrapper.tsx`) would otherwise cover it.
-          The anchor is a wrapper rather than the section itself, so the id
-          travels with the heading and not with the box under it. */}
-      <div id="your-data" className="scroll-mt-20">
-        <SettingsSection
-          label={t('settings.data.exportTitle')}
-          description={t(serverHoldsTheDiary ? 'settings.data.descriptionManaged' : 'settings.data.description')}
-        >
-          <DownloadButtons />
-          <p className="text-xs text-muted-foreground">{t('settings.data.photosNote')}</p>
-          <p className="text-xs text-muted-foreground">{t('settings.data.keysNote')}</p>
-          <ImportBackupSection />
-          <YazioImportSection />
-        </SettingsSection>
-      </div>
+    <SettingsSplit
+      main={
+        // `scroll-mt-20`: the backup nudge banner links here by hash, and the
+        // pinned app header (see `app-wrapper.tsx`) would otherwise cover it.
+        // The anchor is a wrapper rather than the section itself, so the id
+        // travels with the heading and not with the box under it.
+        <div id="your-data" className="scroll-mt-20">
+          <SettingsSection
+            label={t('settings.data.exportTitle')}
+            description={t(serverHoldsTheDiary ? 'settings.data.descriptionManaged' : 'settings.data.description')}
+            contentClassName="md:space-y-(--card-pad)"
+          >
+            <div className="space-y-4 md:space-y-3">
+              <DownloadButtons />
+              <div className="space-y-4 text-xs text-muted-foreground md:space-y-1 md:text-sm">
+                <p>{t('settings.data.photosNote')}</p>
+                <p>{t('settings.data.keysNote')}</p>
+              </div>
+            </div>
+            <ImportBackupSection />
+            <YazioImportSection />
+          </SettingsSection>
+        </div>
+      }
+      aside={
+        <>
+          <CopyForMyAiSection />
 
-      <CopyForMyAiSection />
+          <PhotoCacheCard />
 
-      <PhotoCacheCard />
-
-      {/* LAST ON THE PAGE, on purpose. It appears only after a store read
-          finds imported rows, so it must sit where nothing is below it:
-          anywhere higher, its arrival would push the blocks under it down
-          (DESIGN.md section 7). */}
-      <YazioRemoveSection />
-    </div>
+          {/* LAST ON THE PAGE, on purpose. It appears only after a store read
+              finds imported rows, so it must sit where nothing is below it:
+              anywhere higher, its arrival would push the blocks under it down
+              (DESIGN.md section 7). */}
+          <YazioRemoveSection />
+        </>
+      }
+    />
   );
 }

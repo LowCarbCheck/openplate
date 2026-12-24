@@ -39,6 +39,7 @@ import { Figures } from '#app/components/figures';
 import { BrandIcon } from '#app/components/brand-icons';
 
 import type { Route } from './+types/recover';
+import { DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { Button } from '#app/components/ui/button';
@@ -49,6 +50,7 @@ import { getFirstDataAt, restoreBackup } from '#app/lib/local-store';
 import { useInstancePolicy } from '#app/hooks/use-public-config';
 import { trackBackupImported } from '#app/lib/matomo-events';
 import { reportError } from '#app/lib/report-error';
+import { cn } from '#app/lib/utils';
 
 export { RouteErrorBoundary as ErrorBoundary };
 
@@ -93,8 +95,10 @@ function useFirstDataLabel(): string | null {
  * store. On success the page does a FULL navigation rather than a client-side
  * one: the store and its persister were just rewritten wholesale, and a fresh
  * document is the one way to be sure every route re-reads them from scratch.
+ *
+ * @param isMainAction - whether the file is the page's own next step, and so its one filled button.
  */
-function RestoreFromBackup() {
+function RestoreFromBackup({ isMainAction }: { isMainAction: boolean }) {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<RestoreStatus>('idle');
@@ -132,7 +136,8 @@ function RestoreFromBackup() {
       />
       <Button
         type="button"
-        className="h-11 w-full justify-center sm:w-auto"
+        variant={isMainAction ? 'default' : 'outline'}
+        className={cn('h-11 w-full justify-center sm:w-auto', isMainAction && 'md:h-10')}
         disabled={status === 'restoring'}
         onClick={() => fileInputRef.current?.click()}
       >
@@ -163,11 +168,12 @@ export default function Recover() {
   const { serverHoldsTheDiary } = useInstancePolicy();
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 text-foreground">
-      <Card className="w-full max-w-md">
+    <DoorShell className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10 text-foreground">
+      <Card className={cn(DOOR_CARD_CLASS, 'max-w-md')}>
         <CardHeader>
-          <BrandIcon name="alert" className="h-6 w-6 text-muted-foreground" />
-          <CardTitle data-slot="recover-title" className="text-balance">
+          {/* On a desktop the title starts on the shell's one top line, so nothing stands over it. */}
+          <BrandIcon name="alert" className="size-6 text-muted-foreground lg:hidden" />
+          <CardTitle data-slot="recover-title" className={DOOR_TITLE_CLASS}>
             {t('recover.title')}
           </CardTitle>
           <CardDescription>{t(serverHoldsTheDiary ? 'recover.leadManaged' : 'recover.lead')}</CardDescription>
@@ -181,19 +187,22 @@ export default function Recover() {
               exists on this instance. An open instance renders nothing: there
               is no account and no second copy to sign in to. */}
           {serverHoldsTheDiary && (
-            <Button asChild className="h-11 w-full justify-center sm:w-auto">
+            <Button asChild className="h-11 w-full justify-center sm:w-auto md:h-10">
               <Link to="/sign-in">{t('chrome.signIn')}</Link>
             </Button>
           )}
           {firstDataLabel !== null && (
-            <p className="text-sm text-muted-foreground"><Figures text={t('recover.firstDataAt', { date: firstDataLabel })} /></p>
+            <p className="text-sm text-muted-foreground">
+              <Figures text={t('recover.firstDataAt', { date: firstDataLabel })} />
+            </p>
           )}
-          <div className="space-y-2 border-t pt-4">
-            <h2 className="text-sm font-medium text-balance">{t('recover.restoreHeading')}</h2>
-            <RestoreFromBackup />
+          <div className="space-y-2 border-t pt-4 md:pt-6">
+            <h2 className="font-body text-sm font-semibold text-balance">{t('recover.restoreHeading')}</h2>
+            {/* Where the server holds a copy, signing in is the way back and the file is the second one. */}
+            <RestoreFromBackup isMainAction={!serverHoldsTheDiary} />
           </div>
-          <div className="space-y-2 border-t pt-4">
-            <h2 className="text-sm font-medium text-balance">{t('recover.noBackupHeading')}</h2>
+          <div className="space-y-2 border-t pt-4 md:pt-6">
+            <h2 className="font-body text-sm font-semibold text-balance">{t('recover.noBackupHeading')}</h2>
             <p className="text-sm text-muted-foreground">{t('recover.noBackupBody')}</p>
             <Button asChild variant="outline" className="h-11 w-full justify-center sm:w-auto">
               <Link to="/onboarding">{t('recover.startFresh')}</Link>
@@ -201,6 +210,6 @@ export default function Recover() {
           </div>
         </CardContent>
       </Card>
-    </main>
+    </DoorShell>
   );
 }

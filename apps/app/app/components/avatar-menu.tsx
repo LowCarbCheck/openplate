@@ -86,9 +86,9 @@ import {
 import { THEME_OPTIONS, useThemePreference, type Theme } from './theme-selector';
 import { AvatarAccountStrip } from './avatar-account-strip';
 import { useSyncSession } from './sync-status';
+import { useAvatarLabel } from '#app/hooks/use-avatar-label';
 import { useInstancePolicy, useSyncServerUrl } from '#app/hooks/use-public-config';
 import { resolveAvatarMenuDoor, type AvatarMenuDoor } from '#app/lib/sync/sync-menu-state';
-import { resolveAvatarLabel } from '#app/lib/avatar-name';
 import { openSignOutDialog } from '#app/lib/sync/sign-out-progress';
 import { adminNavigationItem, footerNavigationItems, planNavigationItem, type NavigationItem } from './app-sidebar';
 import { cn } from '#app/lib/utils';
@@ -141,7 +141,7 @@ function SignOutRow() {
 
   return (
     <DropdownMenuItem onSelect={() => openSignOutDialog()} className="cursor-pointer py-2">
-      <BrandIcon name="log-out" className="h-4 w-4 shrink-0 text-primary" />
+      <BrandIcon name="log-out" className="h-4 w-4 shrink-0" />
       <span>{t('signOut.menuItem')}</span>
     </DropdownMenuItem>
   );
@@ -154,7 +154,7 @@ function SignInRow() {
   return (
     <DropdownMenuItem asChild className="cursor-pointer py-2">
       <Link to="/sign-in">
-        <BrandIcon name="log-in" className="h-4 w-4 shrink-0 text-primary" />
+        <BrandIcon name="log-in" className="h-4 w-4 shrink-0" />
         <span>{t('signIn.title')}</span>
       </Link>
     </DropdownMenuItem>
@@ -168,7 +168,7 @@ function NavigationMenuRow({ item }: { item: NavigationItem }) {
   return (
     <DropdownMenuItem asChild className="cursor-pointer py-2">
       <Link to={item.to}>
-        <BrandIcon name={item.icon} className="h-4 w-4 shrink-0 text-primary" />
+        <BrandIcon name={item.icon} className="h-4 w-4 shrink-0" />
         <span>{t(item.labelKey)}</span>
       </Link>
     </DropdownMenuItem>
@@ -243,8 +243,9 @@ function ThemeRow() {
               // it — go away.
               '[&>span:first-child]:hidden',
               'flex-1 cursor-pointer flex-col justify-center gap-1 py-2 pl-2 pr-2 text-[11px] font-medium',
-              'text-muted-foreground data-[state=checked]:bg-background data-[state=checked]:text-foreground',
-              'data-[state=checked]:shadow-sm data-[state=checked]:ring-1 data-[state=checked]:ring-primary/30',
+              // The picked option is ink, never teal (DESIGN.md section 2).
+              'text-muted-foreground data-[state=checked]:bg-foreground data-[state=checked]:text-background',
+              'data-[state=checked]:focus:bg-foreground data-[state=checked]:focus:text-background',
             )}
           >
             <BrandIcon name={option.icon} className="h-4 w-4" />
@@ -293,11 +294,7 @@ export function AvatarMenu({ showsPlanEntry }: AvatarMenuProps) {
   // rules, the email cut and the silent reopening window, are
   // `resolveAvatarLabel`'s. The menu's own label says "This device" in that
   // window, as the door under it already treats it as signed out.
-  const avatarLabel = resolveAvatarLabel({
-    displayName: session.account?.displayName ?? null,
-    isResuming: session.isResuming,
-    hasSyncServer: syncServerUrl !== null,
-  });
+  const avatarLabel = useAvatarLabel();
   const menuLabel = avatarLabel.kind === 'name' ? avatarLabel.name : t('chrome.thisDevice');
   const buttonWords = avatarLabel.kind === 'pending' ? '' : menuLabel;
   const triggerLabel =
@@ -318,26 +315,30 @@ export function AvatarMenu({ showsPlanEntry }: AvatarMenuProps) {
             right padding so this trigger sits the same visual distance from
             the header's right edge as the brand mark sits from the left
             edge. Otherwise the default size's
-            16px right padding stacks on top of the header's own `px-4`. */}
+            16px right padding stacks on top of the header's own `px-4`.
+            Right to left and reversed back, for the reason `app-wrapper.tsx`
+            gives at the box around it. */}
         <Button
           variant="ghost"
           data-slot="avatar-menu-trigger"
-          className="flex items-center gap-2 pr-2 -mr-2"
+          className="flex flex-row-reverse items-center gap-2 pr-2 -mr-2 [direction:rtl]"
           aria-label={triggerLabel}
         >
-          {/* THE NAME'S BOX IS A FIXED `w-40` FROM THE FIRST PAINT, and it
-              sits LEFT of the circle with its text set to the right, so the
-              words end beside the circle whatever their length. The session
-              arrives after the header is drawn, so this box starts empty and
-              is filled with a name of any length; a box sized by its words
-              would push the fast chip beside it, and squeeze the page title,
-              each time. Fixed, only the words change. 160 px holds the
-              longest "This device" of the six languages (Italian, 18
-              characters of Victor Mono at 14 px, 151 px) with room to spare,
-              and `truncate` ends a longer name in an ellipsis. `shrink-0`
-              keeps the flex row from giving the width back, and `h-5` (the
-              one line `text-sm` draws) keeps the empty box a box, not a
-              zero-height line waiting for its words.
+          {/* THE NAME'S BOX IS AS WIDE AS ITS WORDS, AND `w-40` UNTIL IT HAS
+              THEM. It sits LEFT of the circle, whose place is fixed, so the
+              words end beside the circle whatever their length. A box of one
+              fixed width left a hole of 85 px between the fast chip and "This
+              device". The account's name arrives after the header is drawn, on
+              an instance with a core server only: until then the empty box
+              holds the most a name may take, so its arrival can only give the
+              page title room, never take it. Nothing visible stands left of the
+              box in that time, because the fast chip waits for the name too
+              (`FastChipSlot`). `max-w-40` and `truncate` end a long name in
+              an ellipsis, and `h-5` keeps the empty box a box.
+
+              NO NAME BETWEEN `md` AND `lg`: the sidebar leaves the header 464
+              px there, and the page title needs them. The circle carries the
+              name for a screen reader, and the menu says it first.
 
               `key` BECAUSE THE WORDS ARE NEW, NOT MOVED. Right-aligned text
               that is replaced in place starts at another x, and Chrome
@@ -350,7 +351,10 @@ export function AvatarMenu({ showsPlanEntry }: AvatarMenuProps) {
           <span
             key={buttonWords}
             data-slot="avatar-menu-name"
-            className="hidden h-5 w-40 shrink-0 truncate text-right text-sm sm:block"
+            className={cn(
+              'hidden h-5 max-w-40 shrink-0 truncate text-right text-sm [direction:ltr] sm:block md:max-lg:hidden',
+              avatarLabel.kind === 'pending' && 'w-40',
+            )}
           >
             {buttonWords}
           </span>
@@ -361,9 +365,11 @@ export function AvatarMenu({ showsPlanEntry }: AvatarMenuProps) {
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
+      {/* `md:mr-2` takes back the button's own `-mr-2`, so the menu ends on the
+          frame's right edge, under the circle and in line with the cards. */}
       <DropdownMenuContent
         align="end"
-        className="surface-menu w-64 border-sidebar-border bg-sidebar text-sidebar-foreground shadow-lg"
+        className="surface-menu w-64 md:mr-2 border-sidebar-border bg-sidebar text-sidebar-foreground shadow-lg"
       >
         {/* WHO THIS IS: the account's name, or the device when there is no
             name to show. The email used to sit under this label as well; the

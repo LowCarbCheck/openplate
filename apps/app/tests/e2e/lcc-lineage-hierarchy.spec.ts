@@ -79,26 +79,38 @@ async function seedDevice(page: Page): Promise<void> {
   }
 }
 
-/** One card title, and how big the text under it is. */
+/** One card title, and how big the largest text drawn beside or under it is. */
 interface TitleRead {
   text: string;
   px: number;
   describedPx: number | null;
 }
 
-/** Every card title in `main`. */
+/**
+ * Every card title in `main`.
+ *
+ * THE SIZE OF DRAWN TEXT. The neighbour of a title can be a box that draws no word itself (the kcal
+ * and g switch), and a box carries the page's inherited 16 px whatever its buttons are set in. So
+ * the read asks every element in the neighbour that holds words of its own, and takes the largest.
+ */
 async function readTitles(page: Page): Promise<TitleRead[]> {
   return page.locator('main [data-slot="card-title"]').evaluateAll((titles) =>
     titles.map((title) => {
-        const next = title.nextElementSibling;
-        const described =
-          next !== null && (next.textContent ?? '').trim() !== '' ? parseFloat(getComputedStyle(next).fontSize) : null;
-        return {
-          text: (title.textContent ?? '').trim().slice(0, 30),
-          px: parseFloat(getComputedStyle(title).fontSize),
-          describedPx: described,
-        };
-      }),
+      const next = title.nextElementSibling;
+      const beside = next === null ? [] : [next, ...next.querySelectorAll('*')];
+      const sizes = beside
+        .filter((element) =>
+          [...element.childNodes].some(
+            (node) => node.nodeType === Node.TEXT_NODE && (node.textContent ?? '').trim() !== '',
+          ),
+        )
+        .map((element) => parseFloat(getComputedStyle(element).fontSize));
+      return {
+        text: (title.textContent ?? '').trim().slice(0, 30),
+        px: parseFloat(getComputedStyle(title).fontSize),
+        describedPx: sizes.length === 0 ? null : Math.max(...sizes),
+      };
+    }),
   );
 }
 
@@ -143,6 +155,17 @@ test('every card title is one size and stands clear of the text under it, on a d
   const forced = (await readTitles(page)).find((read) => read.text === 'Old title');
   expect(forced, 'the control title must be found by the same reader').toBeDefined();
   expect(forced === undefined ? null : flawed(forced), 'a 16px title over 14px text must be flagged').not.toBeNull();
+
+  // CONTROL FOR THE RATIO ALONE: a title of the right size over 16px words that stand inside a 12px box.
+  await page.evaluate((titlePx) => {
+    const card = document.createElement('div');
+    card.dataset.slot = 'card';
+    card.innerHTML = `<div><div data-slot="card-title" style="font-size:${titlePx}px">Loud neighbour</div><div style="font-size:12px"><p style="font-size:16px">Body</p></div></div>`;
+    document.querySelector('main')?.append(card);
+  }, CARD_TITLE_PX);
+  const crowded = (await readTitles(page)).find((read) => read.text === 'Loud neighbour');
+  expect(crowded?.describedPx, 'the reader sees the words and not the box around them').toBe(16);
+  expect(crowded === undefined ? null : flawed(crowded), '18px over 16px text must be flagged').toContain('under');
 });
 
 /** What a stat tile shows, read from the page. */

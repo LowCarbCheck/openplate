@@ -1,6 +1,6 @@
 /**
- * Finds the figures inside a finished sentence, so a component can draw them
- * in the mono face and leave the words in Inter.
+ * Finds the figures inside a finished sentence, so a component can keep each
+ * one on a line with its unit and give its digits one width.
  *
  * WHY A SPLIT AND NOT TWO STRINGS. The app's sentences come whole from the
  * translation catalogs ("620 of 1,950 kcal, 3 entries"), and word order
@@ -10,7 +10,7 @@
  *
  * A figure is a run of digits with its separators (`1,240`, `16:8`, `50/50`)
  * and the unit that belongs to it (`25 g`, `40%`, Turkish `%40`), with the sign or the `~` in front of it. Digits
- * inside a word ("B12") are part of the word and stay in Inter.
+ * inside a word ("B12") are part of the word.
  */
 
 /** One piece of a sentence: a figure, or the words between two figures. */

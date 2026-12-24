@@ -49,6 +49,7 @@ import { bodyMetricsFormKey } from '#app/models/body-metrics';
 import type { BodyMetrics } from '#app/models/body-metrics';
 import { ReproductiveStatusFields } from '#app/components/reproductive-status-fields';
 import type { ReproductiveStatusValue } from '#app/components/reproductive-status-fields';
+import { PageColumn } from '#app/components/page-frame';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SubmitButton } from '#app/components/submit-button';
 import { FieldError } from '#app/components/field-error';
@@ -103,7 +104,10 @@ export function HydrateFallback() {
   const { t } = useTranslation();
 
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('lifePhase.loading')}
     </output>
   );
@@ -178,7 +182,7 @@ function LifePhaseSection({ metrics, today }: { metrics: BodyMetrics; today: str
   });
 
   return (
-    <SettingsSection label={t('lifePhase.title')} description={t('lifePhase.description')}>
+    <SettingsSection label={t('lifePhase.title')} description={t('lifePhase.description')} repeatsPageTitle>
       <fetcher.Form method="post" {...getFormProps(form)} className="space-y-6">
         {/*
           The stored sex answer, not a field on this page: this page does not
@@ -216,13 +220,13 @@ function LifePhaseSection({ metrics, today }: { metrics: BodyMetrics; today: str
           {t('cautions.guidance')}
         </p>
         {/* The one-line source attribution the sentence above summarises. */}
-        <p data-slot="cautions-source" className="text-xs text-muted-foreground">
+        <p data-slot="cautions-source" className="text-xs text-muted-foreground md:-mt-5">
           {t('cautions.source')}
         </p>
 
         <FieldError id={form.errorId} errors={form.errors} />
 
-        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')} className="h-11 sm:h-9">
+        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')}>
           {t('bodyMetrics.save')}
         </SubmitButton>
       </fetcher.Form>
@@ -234,12 +238,12 @@ export default function SettingsLifePhase({ loaderData }: Route.ComponentProps) 
   const { bodyMetrics, today } = loaderData;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <PageColumn width="reading">
       {/* KEYED off the stored record, for the same reason the body metrics card
           is: the chips and the dates are seeded once from the store, so only a
           remount can show what a save just wrote. The key moves when the STORE
           moves, never while somebody is typing. */}
       <LifePhaseSection key={bodyMetricsFormKey(bodyMetrics)} metrics={bodyMetrics} today={today} />
-    </div>
+    </PageColumn>
   );
 }

@@ -13,7 +13,7 @@
  *
  * Not a `Card`: a `Card` would bring `p-6` plus a header/content split, and the
  * whole point is that this is ONE ROW. It borrows `Card`'s resting look
- * (`border bg-card shadow-sm`, no radius, DESIGN.md section 5) so it reads as
+ * (`border bg-card`, no radius and no shadow, DESIGN.md section 5) so it reads as
  * a sibling of the tiles below without paying their padding.
  */
 import type { ReactElement } from 'react';
@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { BrandIcon } from '#app/components/brand-icons';
 import { Link } from '#app/components/link';
 import { SECTION_EYEBROW_CLASS } from '#app/components/typography';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 import { useCurrentFast } from '#app/hooks/use-current-fast';
 import { useFeatureGate } from '#app/hooks/use-feature-gate';
@@ -36,6 +37,8 @@ export interface FastStripRowProps {
   fast: LocalFast;
   /** The clock reading every figure is derived against. */
   nowMs: number;
+  /** The strip's place on the page, passed to the row. */
+  className?: string;
 }
 
 /**
@@ -43,7 +46,7 @@ export interface FastStripRowProps {
  * renderable under `renderToStaticMarkup`, which can never run the hook's
  * effects, exactly as `FastChip` is separate from `FastChipSlot`.
  */
-export function FastStripRow({ fast, nowMs }: FastStripRowProps): ReactElement {
+export function FastStripRow({ fast, nowMs, className }: FastStripRowProps): ReactElement {
   const { t } = useTranslation();
   const timeline = resolveFastTimeline(fast, nowMs);
 
@@ -62,9 +65,13 @@ export function FastStripRow({ fast, nowMs }: FastStripRowProps): ReactElement {
   return (
     <Link
       to="/fasting"
-      className="flex items-center gap-3 border bg-card px-3 py-2.5 shadow-sm transition-colors hover:border-primary/40 hover:bg-primary/5"
+      className={cn(
+        'flex items-center gap-3 border bg-card px-3 py-2.5 transition-colors hover:border-primary/40 hover:bg-primary/5 md:px-(--card-pad) md:py-3',
+        FOCUS_RING_CLASS,
+        className,
+      )}
     >
-      <BrandIcon name="fasting" className="size-4 shrink-0 text-primary" />
+      <BrandIcon name="fasting" className="size-4 shrink-0 text-primary md:size-5" />
       <span className="min-w-0 flex-1">
         {/*
           The `SectionEyebrow` recipe, by its exported class string rather than
@@ -75,7 +82,7 @@ export function FastStripRow({ fast, nowMs }: FastStripRowProps): ReactElement {
           went grey.
         */}
         <span className={cn('block', SECTION_EYEBROW_CLASS)}>{eyebrow}</span>
-        <span className="block truncate text-sm font-medium font-mono tabular-nums">{line}</span>
+        <span className="block truncate text-sm font-medium tabular-nums">{line}</span>
       </span>
       <BrandIcon name="chevron-right" className="size-4 shrink-0 text-muted-foreground" />
     </Link>
@@ -93,10 +100,10 @@ export function FastStripRow({ fast, nowMs }: FastStripRowProps): ReactElement {
  * disappears when the fast does, and the two surfaces that show a running fast
  * now share one implementation.
  */
-export function FastStrip(): ReactElement | null {
+export function FastStrip({ className }: { className?: string }): ReactElement | null {
   const { fast, nowMs } = useCurrentFast({ intervalMs: STRIP_TICK_MS });
   // The dashboard's row is the live chip's twin and is gated with it (M2/05).
   const { isOpen: isFastingOpen } = useFeatureGate('fasting', { isReady: fast !== null });
   if (fast === null || !isFastingOpen) return null;
-  return <FastStripRow fast={fast} nowMs={nowMs} />;
+  return <FastStripRow fast={fast} nowMs={nowMs} className={className} />;
 }

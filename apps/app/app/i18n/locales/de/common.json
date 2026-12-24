@@ -45,7 +45,8 @@
       "carbsSummary": "{{value}} g Kohlenhydrate",
       "description": "Lebensmittel, die du selbst angelegt hast. Hier kannst du die Werte ändern oder eins löschen.",
       "editAria": "{{name}} bearbeiten",
-      "empty": "Du hast noch keine Lebensmittel hinzugefügt. Nutze „Manuell hinzufügen“, um eines zu erstellen. Es wird dann hier angezeigt.",
+      "emptyHowTo": "Nutze „Manuell hinzufügen“, um eines zu erstellen. Es wird dann hier angezeigt.",
+      "emptyLead": "Du hast noch keine Lebensmittel hinzugefügt.",
       "fallbackName": "Lebensmittel",
       "name": "Name",
       "per100g": "pro 100 g: {{summary}}",
@@ -330,7 +331,8 @@
       "broccoli": "Brokkoli",
       "flaxseed": "Leinsamen",
       "almonds": "Mandeln"
-    }
+    },
+    "emptyTitle": "Trage etwas für heute ein"
   },
   "cautions": {
     "contains": {
@@ -970,9 +972,9 @@
       "startsIn": "in {{duration}}"
     },
     "duration": {
-      "hoursMinutes": "{{hours}} Std {{minutes}} Min",
-      "hoursOnly": "{{hours}} Std",
-      "minutesOnly": "{{minutes}} Min"
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "hoursOnly": "{{hours}} h",
+      "minutesOnly": "{{minutes}} min"
     },
     "end": {
       "confirm": "Fasten speichern",
@@ -1000,6 +1002,8 @@
       "deleteLabel": "Fasten vom {{when}} entfernen",
       "deleteTitle": "Dieses Fasten entfernen?",
       "empty": "Noch keine Fastenzeiten. Deine erste erscheint hier.",
+      "goal": "Ziel",
+      "length": "Dauer",
       "stillOpen": "Läuft noch",
       "stillOpenHint": "Gestartet {{when}}, nie beendet.",
       "title": "Deine Fasten"
@@ -1280,7 +1284,7 @@
       "body": "Wähle ein tägliches Netto-Kohlenhydrate-Limit, ein Protein-Minimum, ein Kalorienziel oder gar keins. openplate erfindet niemals ein Ziel, das du nicht selbst festgelegt hast.",
       "points": {
         "grid": "Einblicke hält über 13 Wochen fest, an welchen Tagen du deine Ziele erreichst, Lücken inklusive.",
-        "ring": "Ein Ring im Tagebuch zeigt, was von heute übrig ist.",
+        "ring": "Ein Balken im Tagebuch zeigt, was von heute übrig ist.",
         "tone": "Über dem Ziel ist eine Zahl in Bernstein. Nie ein Vorwurf.",
         "weight": "Wieg dich, wann du magst; das Diagramm glättet die täglichen Schwankungen."
       },
@@ -1567,7 +1571,8 @@
       "notPublished": "Hierzu ist kein Referenzwert veröffentlicht.",
       "segmentLactation": "Stillzeit",
       "segmentPregnancy": "Schwangerschaft",
-      "segmentSexAge": "{{sex}}, {{band}}"
+      "segmentSexAge": "{{sex}}, {{band}}",
+      "shared": "Referenz: {{segment}} · {{source}}"
     },
     "snapshot": {
       "coverageNone": "Keines der hier eingetragenen Lebensmittel enthält Angaben zu Vitaminen oder Mineralstoffen. Von der KI geschätzte Teller und selbst eingegebene Lebensmittel enthalten keine.",
@@ -2101,7 +2106,8 @@
         "allowanceSpentPlans": "Du hast die heutigen KI-Scans aufgebraucht. Versuche es morgen wieder oder sieh dir die Tarife an.",
         "allowanceSpentWeek": "Du hast die KI-Scans dieser Woche aufgebraucht. Sie stehen am {{weekday}} um {{time}} wieder zur Verfügung.",
         "allowanceSpentWeekPlans": "Du hast die KI-Scans dieser Woche aufgebraucht. Sie stehen am {{weekday}} um {{time}} wieder zur Verfügung, oder sieh dir die Tarife an.",
-        "allowanceSpentWeekUndated": "Du hast die KI-Scans dieser Woche aufgebraucht. Sie stehen wieder zur Verfügung, wenn die nächste Woche beginnt."
+        "allowanceSpentWeekUndated": "Du hast die KI-Scans dieser Woche aufgebraucht. Sie stehen wieder zur Verfügung, wenn die nächste Woche beginnt.",
+        "unreadable": "Die KI hat eine Antwort gesendet, die wir nicht lesen konnten. Versuche es erneut."
       },
       "readPhoto": "Das Foto konnte nicht gelesen werden. Versuche es mit einem anderen.",
       "titles": {
@@ -2266,7 +2272,7 @@
       "importHeading": "Backup importieren",
       "importSuccess": "Backup importiert. Dein Tagebuch enthält jetzt die importierten Daten.",
       "importing": "Wird importiert…",
-      "photosNote": "Fotos von deinen Mahlzeiten sind in diesem Download nicht enthalten: Sie werden nur auf diesem Gerät gespeichert (siehe „Fotos auf diesem Gerät“ unten) und nie in ein Backup oder einen Export gepackt. Dein Download enthält nur die erfassten Werte.",
+      "photosNote": "Fotos von deinen Mahlzeiten sind in diesem Download nicht enthalten: Sie werden nur auf diesem Gerät gespeichert (siehe „Fotos auf diesem Gerät“) und nie in ein Backup oder einen Export gepackt. Dein Download enthält nur die erfassten Werte.",
       "keysNote": "Dein JSON-Download enthält den privaten Schlüssel, der verwendet wird, wenn jemand sein Tagebuch mit dir teilt, sowie den Seed für dein Forschungspseudonym. Verwahre diese Datei sicher, genau wie dein Tagebuch.",
       "preparing": "Wird vorbereitet…",
       "share": {
@@ -2506,7 +2512,7 @@
     },
     "mainGoal": {
       "lead": "Die Zahl, die dein Tagebuch zuerst anzeigt.",
-      "noTargetHint": "Du hast noch kein Kalorienziel festgelegt. Lege unten eins fest, um einen Balken zu sehen.",
+      "noTargetHint": "Du hast noch kein Kalorienziel festgelegt. Lege eins fest, um einen Balken zu sehen.",
       "save": "Hauptziel speichern",
       "saved": "Hauptziel gespeichert",
       "title": "Hauptziel"
@@ -2534,6 +2540,7 @@
     },
     "capabilities": {
       "lead": "Dieser Server hat Einschränkungen.",
+      "nothingNamed": "Dieser Server nennt keine Limits.",
       "tasks": "Dieser Server unterstützt {{tasks, list}} nicht.",
       "task": {
         "plateImage": "Tellerfotos",
@@ -2786,6 +2793,7 @@
       "noEntries": "In diesem Tagebuch steht noch nichts.",
       "dayNetCarbs": "{{grams}} g Netto-KH",
       "entryGrams": "{{grams}} g",
+      "disclaimer": "Nur beschreibende Zählwerte aus diesem Tagebuch. Kein medizinischer Rat und keine Diagnose.",
       "gone": "Dieses Tagebuch ist nicht verfügbar. Vielleicht wurde das Teilen beendet, oder es wurde noch nichts synchronisiert."
     }
   },
@@ -3086,7 +3094,7 @@
       "noEntry": "Kein Eintrag",
       "overGoal": "Über dem Ziel",
       "average": "7-Tage-Durchschnitt",
-      "totalCarbs": "Umriss: Gesamtkohlenhydrate, die Lücke sind Ballaststoffe und Zuckeralkohole"
+      "totalCarbs": "Umriss: Gesamtkohlenhydrate"
     },
     "loading": "Fortschritt wird geladen…",
     "metric": {
@@ -3107,12 +3115,6 @@
       "averaged": "Im Schnitt waren es <strong>{{value}}</strong> Netto-KH am Tag",
       "eatingWindow": "Essensfenster im Mittel ~{{duration}} an {{days}} Tagen",
       "estimateShare": "~{{percent}} % der Kalorien dieser Woche sind KI-Schätzungen",
-      "macro": {
-        "carbs": "Kohlenhydrate",
-        "fat": "Fett",
-        "fiber": "Ballaststoffe",
-        "protein": "Eiweiß"
-      },
       "metProtein": "An {{days}} von {{total}} eingetragenen Tagen hast du dein Eiweißziel von {{goal}} g erreicht",
       "noChange": "unverändert",
       "noEntries": "Diese Woche ist noch nichts eingetragen.",
@@ -3179,7 +3181,6 @@
       "noteGrams": "Jeder Anteil entspricht dem Gewicht dieses Makronährstoffs in Gramm bezogen auf alle drei zusammen.",
       "titleGrams": "Deine Makronährstoffe nach Gewicht",
       "average": "Durchschnitt",
-      "share": "{{macro}} {{percent}}%",
       "row": "{{date}}: {{ratio}}",
       "partial": "{{date}}: Einige Makronährstoffe fehlen, daher gibt es keine Aufteilung"
     },
@@ -3949,13 +3950,14 @@
     "leadPhoto": "Was du zu Hause hast. Fotografiere ein Regal.",
     "leadWords": "Was du zu Hause hast. Schreibe die Liste.",
     "leadClosed": "Was du zu Hause hast. Führe die Liste manuell.",
+    "needsProvider": "Verbinde eine KI, um dein Regal anhand eines Fotos einzulesen.",
     "empty": "Hier ist noch nichts. Fotografiere deinen Kühlschrank oder schreibe auf, was du hast.",
     "emptyPhoto": "Noch nichts vorhanden. Fotografiere deinen Kühlschrank.",
     "emptyWords": "Noch nichts vorhanden. Schreibe auf, was du da hast.",
     "composerLabel": "Was hast du da?",
     "reading": "Einträge werden gelesen...",
     "door": {
-      "title": "Was ist im Kühlschrank?",
+      "title": "Was ist im Vorrat?",
       "line": "Fotografiere ein Regal und behalte die Liste auf diesem Gerät."
     },
     "units": {
@@ -4012,13 +4014,28 @@
       "netCarbs": "Netto-Kohlenhydrate",
       "fiber": "Ballaststoffe",
       "fat": "Fett",
-      "ofLeft": "von {{left}} übrig"
+      "ofLeft": "von {{left}} übrig",
+      "reached": "Ziel erreicht"
     },
     "errors": {
       "title": "Das hat nicht geklappt",
       "failed": "Es konnte keine Mahlzeit zusammengestellt werden. Versuche es gleich noch einmal.",
       "noModel": "Auf dieser Instanz ist gerade kein KI-Modell verfügbar, daher kann keine Mahlzeit erstellt werden. Versuch es später noch einmal.",
       "logFailed": "Wir konnten das nicht eintragen. Versuche es gleich noch einmal."
+    },
+    "needsAi": {
+      "title": "Mahlzeitenideen erfordern eine KI",
+      "body": "Eine KI verfasst die Rezepte anhand deiner Vorratskammer und dessen, was dir heute noch verbleibt. Deine Vorratskammer funktioniert auch ohne KI."
+    },
+    "units": {
+      "piece_one": "{{amount}} Stück",
+      "piece_other": "{{amount}} Stück",
+      "g": "{{amount}} g",
+      "ml": "{{amount}} ml",
+      "tbsp_one": "{{amount}} EL",
+      "tbsp_other": "{{amount}} EL",
+      "tsp_one": "{{amount}} TL",
+      "tsp_other": "{{amount}} TL"
     }
   },
   "awards": {
@@ -4368,7 +4385,8 @@
     "tagsAndSymptomsHeading": "Verdauungs-Tags und Symptome",
     "timelineHeading": "Tagesverlauf",
     "empty": "In diesem 30-Tage-Fenster wurden keine Mahlzeiten oder Check-ins erfasst.",
-    "disclaimer": "Nur persönliche Aufzeichnungen. Deskriptive Zählungen aus deinem eigenen Tagebuch, keine medizinische Beratung oder Diagnose."
+    "disclaimer": "Nur persönliche Aufzeichnungen. Deskriptive Zählungen aus deinem eigenen Tagebuch, keine medizinische Beratung oder Diagnose.",
+    "symptomsColumn": "Symptome"
   },
   "experiments": {
     "title": "Selbstexperimente",

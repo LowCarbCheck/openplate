@@ -200,7 +200,7 @@ function WhatsNewCardBody(): ReactElement | null {
       {/* A COLUMN ON A PHONE, two-up only from `md`. The leads are whole
           sentences, so a row that shared its width with two keys would leave
           them a column barely wider than one word. */}
-      <CardContent className="flex flex-col items-start gap-3 p-4">
+      <CardContent className="flex flex-col items-start gap-3 p-4 md:px-(--card-pad) md:py-5">
         <p className="min-w-0 text-sm font-medium break-words">
           {t('whatsNew.card.title', { version: newest.version })}
         </p>
@@ -217,12 +217,12 @@ function WhatsNewCardBody(): ReactElement | null {
           </p>
         )}
         <div className="flex w-full flex-wrap items-center gap-2">
-          <Button asChild size="sm" className="h-11 md:h-8">
+          <Button asChild size="sm">
             <Link to="/settings/whats-new" onClick={openTheNotes}>
               {t('whatsNew.card.open')}
             </Link>
           </Button>
-          <Button type="button" size="sm" variant="ghost" className="h-11 md:h-8" onClick={dismiss}>
+          <Button type="button" size="sm" variant="ghost" onClick={dismiss}>
             {t('whatsNew.card.dismiss')}
           </Button>
         </div>

@@ -35,9 +35,9 @@ export default function SurfacesSection(): ReactElement {
             key={box.handle}
             state={`surface-brand-${box.handle}`}
             label={`surface-brand, ${box.label}`}
-            reach="Open Today (/dashboard): the Today so far hero wears it, as a Card with overflow hidden and shadow-sm."
+            reach="Open Today (/dashboard): the Today so far hero wears it, as a Card with overflow hidden."
           >
-            <AppCard className={cn('surface-brand overflow-hidden shadow-sm', box.height)} />
+            <AppCard className={cn('surface-brand overflow-hidden', box.height)} />
           </Card>
         ))}
       </Group>

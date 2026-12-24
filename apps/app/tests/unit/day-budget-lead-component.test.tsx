@@ -219,7 +219,7 @@ describe('the ledger', () => {
       fiber: 19,
       entryCount: 5,
     });
-    assert.match(markup, /^<ul data-slot="budget-ledger" class="border bg-card">/);
+    assert.match(markup, /^<ul data-slot="budget-ledger" class="@container border bg-card">/);
     const metrics = [...markup.matchAll(/data-slot="budget-row" data-metric="([a-zA-Z]+)"/g)].map((match) => match[1]);
     // Net carbs leads, so it is not in the ledger; calories is, because a calorie target is set.
     assert.deepEqual(metrics, ['calories', 'protein', 'fat', 'fiber']);
@@ -244,9 +244,9 @@ describe('the ledger', () => {
   it("keeps every row's three columns the same fixed width, so the meters are one length", () => {
     const markup = renderLedger({ netCarbs: 74, protein: 82, fat: 104, fiber: 19, entryCount: 5 });
     const columns = [...markup.matchAll(/grid-cols-\[([^\]]+)\]/g)].map((match) => match[1]);
-    // Three rows, each declaring a phone template and a wider one.
-    assert.equal(columns.length, 6);
-    assert.equal(new Set(columns).size, 2, 'rows size their columns differently');
+    // Three rows, each declaring a phone template, a wider one and the desktop's.
+    assert.equal(columns.length, 9);
+    assert.equal(new Set(columns).size, 3, 'rows size their columns differently');
     assert.doesNotMatch(columns.join(' '), /\bauto\b/, "an auto column sizes itself to the row's own number");
   });
 

@@ -323,17 +323,18 @@ export function selectRecentlyEndedFast(fasts: readonly LocalFast[], nowMs: numb
 // ---------------------------------------------------------------------------
 
 /**
- * Compact duration: "16h 4m" / "16h" / "42m" / "0m". Minutes are dropped when
+ * Compact duration: "16 h 4 min" / "16 h" / "42 min" / "0 min". Minutes are dropped when
  * they are zero AND there is at least one hour, so a preset target renders as
- * "16h" rather than "16h 0m". Sub-minute durations render "0m" rather than
- * "0h 0m", a fast that has just started reads as zero minutes, not as broken.
+ * "16 h" rather than "16 h 0 min". Sub-minute durations render "0 min" rather than
+ * "0 h 0 min", a fast that has just started reads as zero minutes, not as broken.
  * Truncates rather than rounds: an elapsed figure must never claim a minute
  * that has not finished.
  *
- * Takes `t` because the units are language-dependent (German writes
- * "16 Std 4 Min", period-free on purpose: this string is interpolated at the
- * END of sentences like `fasting.toast.ended`, and a trailing "Std." there
- * would render "0 Min.."), the same device `formatHeroStat` uses.
+ * Takes `t` because the units are language-dependent (Turkish writes "16 sa
+ * 4 dk"; every other language takes the symbols "h" and "min", period-free on
+ * purpose: this string is interpolated at the END of sentences like
+ * `fasting.toast.ended`, and a trailing "Std." there would render "0 Min.."),
+ * the same device `formatHeroStat` uses.
  */
 export function formatFastDuration(ms: number, t: Translate): string {
   const totalMinutes = Math.floor(Math.max(0, ms) / MS_PER_MINUTE);
@@ -360,14 +361,14 @@ export function formatFastClock(ms: number): string {
   return `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
-/** "+2h 14m", `formatFastDuration` with a sign, minute resolution. */
+/** "+2 h 14 min", `formatFastDuration` with a sign, minute resolution. */
 export function formatFastOvertime(ms: number, t: Translate): string {
   return `+${formatFastDuration(ms, t)}`;
 }
 
 /**
  * What this fast was aiming at, as a label: the protocol id for a preset
- * ("16:8"), the formatted duration for a custom one ("9h"). Never invents a
+ * ("16:8"), the formatted duration for a custom one ("9 h"). Never invents a
  * protocol name for a custom duration.
  */
 export function fastTargetLabel(fast: LocalFast, t: Translate): string {

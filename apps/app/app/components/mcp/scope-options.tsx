@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 import { BrandIcon } from '#app/components/brand-icons';
 import type { HouseholdMcpScope, PersonalMcpScope } from '#app/lib/sync/hosted-mcp-actions';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 
 const SCOPE_TEXT_KEYS = {
@@ -40,7 +41,7 @@ export function ScopeOptions({
 }): ReactElement {
   const { t } = useTranslation();
   return (
-    <div className="grid gap-2 sm:grid-cols-2">
+    <div className="grid gap-2 sm:grid-cols-2 md:gap-x-6 md:gap-y-0">
       {scopes.map((scope) => {
         const isSelected = selected.includes(scope);
         return (
@@ -51,8 +52,11 @@ export function ScopeOptions({
             data-slot={`mcp-scope-${scope}`}
             onClick={() => onToggle(scope)}
             className={cn(
-              'flex min-h-14 items-start gap-2.5 border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'flex min-h-14 items-start gap-2.5 border px-3 py-2.5 text-left transition-colors',
+              FOCUS_RING_CLASS,
               isSelected ? 'border-primary bg-primary/5' : 'border-border bg-background hover:bg-muted/50',
+              // Ten rows of a check list from `md`, not ten boxes in the card.
+              'md:-mx-2 md:border-0 md:bg-transparent md:px-2 md:py-2 md:hover:bg-muted/50',
             )}
           >
             <span

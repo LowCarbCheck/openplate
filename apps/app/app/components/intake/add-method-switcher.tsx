@@ -38,6 +38,7 @@ import { z } from 'zod';
 import { NavLink } from '#app/components/link';
 import { ADD_METHODS, readAddDraft, type AddMethod } from '#app/lib/add-drafts';
 import { ADD_DESCRIBE_PATH, ADD_PHOTO_PATH, ADD_SEARCH_PATH, buildIntakeHref } from '#app/lib/intake-hrefs';
+import { FOCUS_RING_INSET_CLASS } from '#app/lib/focus-class';
 import { MEAL_TYPES } from '#app/lib/meal-choice';
 import { parseDateParam } from '#app/lib/user-days';
 import { cn } from '#app/lib/utils';
@@ -131,7 +132,9 @@ export function AddMethodSwitcher({ isBusy }: { isBusy: boolean }) {
     <nav
       aria-label={t('add.methods.label')}
       data-slot="add-method-switcher"
-      className="mx-auto grid w-full max-w-2xl grid-cols-3 gap-1 border bg-card p-1"
+      // ON A PHONE THE ROW FILLS THE COLUMN. From `md` it is the app's own 36 px switch, as wide as its words
+      // and on the frame's left edge like every other control; `auto-cols-fr` keeps the three segments one width.
+      className="mx-auto grid w-full max-w-2xl grid-cols-3 gap-1 border bg-card p-1 md:mx-0 md:w-fit md:grid-flow-col md:grid-cols-none md:auto-cols-fr md:gap-0 md:p-px"
     >
       {ADD_METHODS.map((method) => (
         <NavLink
@@ -148,10 +151,10 @@ export function AddMethodSwitcher({ isBusy }: { isBusy: boolean }) {
               // One box for every state: the same padding, the same weight,
               // the same height, so selecting, busying or relabelling a
               // segment never moves anything.
-              'flex min-h-11 min-w-0 items-center justify-center px-1 py-1.5 text-center text-sm font-medium leading-tight transition-colors',
-              'hyphens-auto break-words focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden',
-              'aria-disabled:cursor-not-allowed aria-disabled:opacity-60',
-              isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
+              'flex min-h-11 min-w-0 items-center justify-center px-1 py-1.5 text-center text-sm font-medium leading-tight transition-colors md:min-h-8 md:px-5 md:py-1',
+              'hyphens-auto break-words aria-disabled:cursor-not-allowed aria-disabled:opacity-60',
+              FOCUS_RING_INSET_CLASS,
+              isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
             )
           }
         >

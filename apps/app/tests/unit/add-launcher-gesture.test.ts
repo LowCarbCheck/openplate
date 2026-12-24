@@ -137,8 +137,10 @@ describe('a back-dated day survives the photo path', () => {
     // after the playground review. The count and the `scanTo` check are the
     // point, not the component's name: a surface that forgets the target
     // writes a back-dated photo to today with nothing on screen saying so.
-    const renders = diary.match(/<IntakeComposer [^>]*\/>/g) ?? [];
-    assert.equal(renders.length, 4, 'three empty states plus the non-empty day');
+    const renders = diary.match(/<IntakeComposer\s[^>]*\/>/g) ?? [];
+    // The first-ever and the welcome-back day share one panel, the ordinary empty day has its own, and a day
+    // with entries has two places for it: the toolbar of a wide window, and the page under it.
+    assert.equal(renders.length, 4, 'two empty panels plus the two places of a day with entries');
     for (const render of renders) assert.match(render, /scanTo=\{scanTo\}/);
     assert.doesNotMatch(diary, /<AddFoodActions [^>]*\/>/, 'a three-button row is back on the diary');
   });
@@ -252,7 +254,10 @@ describe('the launcher carries the day the person is looking at', () => {
   it('reads the day from the current URL, not from a prop it is never given', () => {
     // `AddLauncher` is rendered prop-less from the global bottom nav, so the
     // URL is the only place the viewed day can come from.
-    assert.match(launcher, /const viewedDate = parseDateParam\(new URLSearchParams\(location\.search\)\.get\('date'\)\);/);
+    assert.match(
+      launcher,
+      /const viewedDate = parseDateParam\(new URLSearchParams\(location\.search\)\.get\('date'\)\);/,
+    );
   });
 
   it('builds both doors it owns through the shared builder', () => {

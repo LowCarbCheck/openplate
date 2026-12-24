@@ -94,8 +94,8 @@ const EMPTY_LINE = '\u00a0';
  * nothing the person is reading (`settings.plan.tsx`).
  *
  * THE BOX IS THE SAME EMPTY AS FULL. The sentence has two lines of room
- * (`min-h-10`) and the button is 44 px (`h-11`), stacked, so the slot is 92 px
- * whatever it says and the line arriving, leaving or being replaced by a failure
+ * (`min-h-10`) and the button has one height, stacked, so the slot is 92 px on a
+ * phone and 84 px from `md` whatever it says and the line arriving, leaving or being replaced by a failure
  * moves nothing below it (DESIGN.md section 7). A first version put the button
  * beside the sentence and measured 60 px on a phone, because a button that
  * is nowrap leaves the sentence about 170 px, so the sentence grew a third line.
@@ -144,7 +144,7 @@ export function PendingChangeSlot({
         type="button"
         variant="secondary"
         data-slot="plan-pending-keep"
-        className="h-11 self-start"
+        className="self-start"
         onClick={onKeepPlan}
         disabled={isKeeping}
       >
@@ -227,7 +227,7 @@ export function PlanStatusCard({
       <SettingsSection label={heading} description={status} contentClassName="space-y-3">
         {/* ONE ROW FROM A SMALL SCREEN UP: the date on the left, Manage on the
             right. On a phone it wraps, and the button keeps its 44 px. */}
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 md:flex-nowrap">
           <PeriodLine standing={standing} />
           {/* MANAGE IS DRAWN ONLY WHERE THERE IS SOMETHING TO MANAGE. The
               biller answers a 404 for an account with no customer, and a

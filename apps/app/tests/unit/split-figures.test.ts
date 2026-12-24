@@ -1,6 +1,7 @@
 /**
  * `splitFigures` finds the numbers in a finished sentence, so a component can
- * draw them in the mono face and leave the words in Inter (DESIGN.md section 4).
+ * keep each one on one line with its unit and a step heavier than the words around it, in the face
+ * of those words (DESIGN.md section 4).
  *
  * The one promise that must never break: the parts joined together are the
  * sentence, in every language, whatever the pattern thinks a figure is.
@@ -50,9 +51,10 @@ describe('splitFigures', () => {
 });
 
 describe('Figures', () => {
-  it('draws the figure in the mono role and the words without it', () => {
+  it('draws the figure unbroken, in the face and the weight of its line', () => {
     const markup = renderToStaticMarkup(createElement(Figures, { text: '3 of 7 days' }));
-    assert.match(FIGURE_CLASS, /\bfont-mono tabular-nums\b/);
+    assert.match(FIGURE_CLASS, /^whitespace-nowrap tabular-nums$/);
+    assert.doesNotMatch(FIGURE_CLASS, /\bfont-(?:mono|label|title)\b/, 'one line, one face');
     assert.equal(
       markup,
       `<span><span class="${FIGURE_CLASS}">3</span> of <span class="${FIGURE_CLASS}">7</span> days</span>`,

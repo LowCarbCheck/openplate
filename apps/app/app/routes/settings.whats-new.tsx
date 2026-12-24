@@ -24,11 +24,12 @@ import type { MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 import enReleases from '#app/i18n/locales/en/releases.json';
+import { PageColumn } from '#app/components/page-frame';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SettingsSection } from '#app/components/settings/settings-section';
 import { REPO_URL } from '#app/lib/brand';
 import { BUILD } from '#app/lib/build-info';
-import { dateLabelLocale } from '#app/i18n/date-locale';
+import { formatDatedDay } from '#app/lib/format-day-label';
 import { metaLanguage, metaTitle } from '#app/i18n/meta-title';
 import {
   decideWhatsNew,
@@ -70,37 +71,33 @@ const SHIPPED_RELEASES: readonly ReleaseEntry[] = entriesFromCatalog(enReleases)
 const ALL_RELEASES_URL = `${REPO_URL}/releases`;
 
 /** The class an external link wears on the About pages, so the row is a finger tall. */
-const RELEASES_LINK_CLASS = 'inline-flex min-h-11 items-center py-3 text-primary underline-offset-4 hover:underline';
+const RELEASES_LINK_CLASS =
+  'inline-flex min-h-11 items-center py-3 text-primary underline-offset-4 hover:underline md:min-h-12 md:px-(--card-pad) md:text-sm';
 
-/**
- * The release date in the reader's own language.
- *
- * `timeZone: 'UTC'` because the value is a calendar DATE, not an instant: read
- * in a negative offset, a plain `Date` would draw the day before.
- */
+/** A release date in the reader's own language. One the generator could not write is printed as it stands. */
 function useReleaseDate(): (date: string) => string {
   const { i18n } = useTranslation();
-  const formatter = new Intl.DateTimeFormat(dateLabelLocale(i18n.resolvedLanguage ?? i18n.language), {
-    timeZone: 'UTC',
-    dateStyle: 'medium',
-  });
-  return (date) => {
-    const at = new Date(`${date}T00:00:00Z`);
-    // A date the generator could not write is printed as it stands rather than
-    // as "Invalid Date", which is the one string a reader can do nothing with.
-    return Number.isNaN(at.getTime()) ? date : formatter.format(at);
-  };
+  const language = i18n.resolvedLanguage ?? i18n.language;
+  return (date) => (Number.isNaN(Date.parse(date)) ? date : formatDatedDay(date, language));
 }
 
-/** One release: its version, its date, and its groups of leads. */
+/**
+ * One release: its version, its date, and its groups of leads. From `md` the
+ * version and the date are a column of their own, so an eye that looks for one
+ * release runs down one edge and does not read the notes.
+ */
 function ReleaseBlock({ entry, isUnseen }: { entry: ReleaseEntry; isUnseen: boolean }): ReactElement {
   const { t } = useTranslation(['common', 'releases']);
   const formatDate = useReleaseDate();
 
   return (
-    <section data-slot="release" data-version={entry.version} className="space-y-3">
-      <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-        <h3 className="min-w-0 text-sm font-semibold break-words font-mono tabular-nums">v{entry.version}</h3>
+    <section
+      data-slot="release"
+      data-version={entry.version}
+      className="space-y-3 md:grid md:grid-cols-[8rem_minmax(0,1fr)] md:gap-x-6 md:space-y-0 md:p-(--card-pad)"
+    >
+      <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 md:content-start">
+        <h3 className="min-w-0 text-sm font-semibold break-words tabular-nums md:text-base">v{entry.version}</h3>
         {/* A WORD, not a coloured block. The page already orders the releases
             newest first, so this only has to answer "where did I get to". */}
         {isUnseen && (
@@ -108,20 +105,26 @@ function ReleaseBlock({ entry, isUnseen }: { entry: ReleaseEntry; isUnseen: bool
             {t('whatsNew.new')}
           </span>
         )}
-        <span className="ml-auto text-xs text-muted-foreground font-mono tabular-nums">{formatDate(entry.date)}</span>
+        <span className="ml-auto text-xs text-muted-foreground tabular-nums md:ml-0 md:basis-full md:text-sm">
+          {formatDate(entry.date)}
+        </span>
       </div>
-      {entry.groups.map((group) => (
-        <div key={group.group} className="min-w-0 space-y-1">
-          <h4 className="text-xs font-medium text-muted-foreground">{t(`whatsNew.groups.${group.group}`)}</h4>
-          <ul className="min-w-0 list-disc space-y-1 pl-5 text-sm">
-            {group.keys.map((key) => (
-              <li key={key} className="break-words">
-                {t(key, { ns: 'releases' })}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <div className="min-w-0 space-y-3 md:space-y-4">
+        {entry.groups.map((group) => (
+          <div key={group.group} className="min-w-0 space-y-1">
+            <h4 className="text-xs font-medium text-muted-foreground md:leading-6">
+              {t(`whatsNew.groups.${group.group}`)}
+            </h4>
+            <ul className="min-w-0 list-disc space-y-1 pl-5 text-sm">
+              {group.keys.map((key) => (
+                <li key={key} className="break-words">
+                  {t(key, { ns: 'releases' })}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -165,8 +168,8 @@ export default function SettingsWhatsNew(): ReactElement {
   }, []);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      <SettingsSection label={t('whatsNew.title')}>
+    <PageColumn width="reading">
+      <SettingsSection label={t('whatsNew.title')} repeatsPageTitle contentClassName="md:space-y-0 md:divide-y md:p-0">
         {SHIPPED_RELEASES.map((entry) => (
           <ReleaseBlock key={entry.version} entry={entry} isUnseen={unseenVersions.includes(entry.version)} />
         ))}
@@ -174,6 +177,6 @@ export default function SettingsWhatsNew(): ReactElement {
           {t('whatsNew.allReleases')}
         </a>
       </SettingsSection>
-    </div>
+    </PageColumn>
   );
 }

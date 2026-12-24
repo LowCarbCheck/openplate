@@ -55,9 +55,16 @@ import { parseWithZod } from '@conform-to/zod/v4';
 import { z } from 'zod';
 
 import type { Route } from './+types/kuendigung';
+import { Textarea } from '#app/components/ui/textarea';
 import { ContentArticle, ContentBlocks } from '#app/components/content-article';
 import { CredentialSubmitButton } from '#app/components/credential-submit-button';
-import { DeclarationSubmitError, ReservedFieldError, type DeclarationFailure } from '#app/components/declaration-form-parts';
+import {
+  DECLARATION_FORM_CLASS,
+  UNCHECKED_FIELD_CLASS,
+  DeclarationSubmitError,
+  ReservedFieldError,
+  type DeclarationFailure,
+} from '#app/components/declaration-form-parts';
 import PublicWrapper from '#app/components/public-wrapper';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
@@ -76,10 +83,15 @@ export async function loader({ request }: Route.LoaderArgs) {
   return { page: await loadContentPageOrThrow({ request, slug: 'kuendigung' }) };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData }) => [{ title: contentPageTitle(loaderData?.page.title ?? null) }];
+export const meta: Route.MetaFunction = ({ loaderData }) => [
+  { title: contentPageTitle(loaderData?.page.title ?? null) },
+];
 
 const TERMINATION_TYPES = ['ordentlich', 'ausserordentlich'] as const;
 type TerminationType = (typeof TERMINATION_TYPES)[number];
+
+/** A picked option is drawn in ink: teal is for the button that sends the form. */
+const RADIO_CLASS = 'size-4 checked:border-foreground checked:bg-transparent checked:text-foreground';
 
 const TIMING_OPTIONS = ['earliest', 'onDate'] as const;
 type Timing = (typeof TIMING_OPTIONS)[number];
@@ -194,18 +206,18 @@ export default function Kuendigung({ loaderData }: Route.ComponentProps) {
       >
         {serverUrl === null ?
           <ContentBlocks blocks={unavailable} />
-        : <form {...getFormProps(form)} className="not-prose mt-8 space-y-6">
+        : <form {...getFormProps(form)} className={DECLARATION_FORM_CLASS}>
             <fieldset className="space-y-2">
               <legend className="text-sm font-medium">{t('declarations.cancel.terminationTypeLabel')}</legend>
               {TERMINATION_TYPES.map((option) => (
-                <label key={option} className="flex min-h-11 items-center gap-2 text-sm">
+                <label key={option} className="flex min-h-11 items-center gap-2 text-sm md:min-h-8">
                   <input
                     type="radio"
                     name={fields.terminationType.name}
                     value={option}
                     checked={terminationType === option}
                     onChange={() => setTerminationType(option)}
-                    className="size-4 accent-primary"
+                    className={RADIO_CLASS}
                   />
                   {t(
                     `declarations.cancel.terminationType${option === 'ordentlich' ? 'Ordentlich' : 'Ausserordentlich'}`,
@@ -220,12 +232,7 @@ export default function Kuendigung({ loaderData }: Route.ComponentProps) {
             {terminationType === 'ausserordentlich' && (
               <div className="space-y-2">
                 <Label htmlFor={fields.reason.id}>{t('declarations.cancel.reasonLabel')}</Label>
-                <textarea
-                  id={fields.reason.id}
-                  name={fields.reason.name}
-                  rows={3}
-                  className="w-full resize-none border border-input bg-transparent dark:bg-muted/40 px-3 py-2 text-base outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
-                />
+                <Textarea id={fields.reason.id} name={fields.reason.name} rows={3} />
                 <ReservedFieldError id={fields.reason.errorId} errors={fields.reason.errors} />
               </div>
             )}
@@ -247,7 +254,7 @@ export default function Kuendigung({ loaderData }: Route.ComponentProps) {
               <ReservedFieldError id={fields.email.errorId} errors={fields.email.errors} />
             </div>
 
-            <div className="space-y-2">
+            <div className={UNCHECKED_FIELD_CLASS}>
               <Label htmlFor={fields.contractReference.id}>{t('declarations.cancel.contractReferenceLabel')}</Label>
               <Input {...getInputProps(fields.contractReference, { type: 'text' })} />
             </div>
@@ -255,14 +262,14 @@ export default function Kuendigung({ loaderData }: Route.ComponentProps) {
             <fieldset className="space-y-2">
               <legend className="text-sm font-medium">{t('declarations.cancel.timingLabel')}</legend>
               {TIMING_OPTIONS.map((option) => (
-                <label key={option} className="flex min-h-11 items-center gap-2 text-sm">
+                <label key={option} className="flex min-h-11 items-center gap-2 text-sm md:min-h-8">
                   <input
                     type="radio"
                     name={fields.timing.name}
                     value={option}
                     checked={timing === option}
                     onChange={() => setTiming(option)}
-                    className="size-4 accent-primary"
+                    className={RADIO_CLASS}
                   />
                   {t(`declarations.cancel.timing${option === 'earliest' ? 'Earliest' : 'OnDate'}`)}
                 </label>
@@ -270,12 +277,12 @@ export default function Kuendigung({ loaderData }: Route.ComponentProps) {
               <ReservedFieldError id={fields.timing.errorId} errors={fields.timing.errors} />
             </fieldset>
 
-            <div className="space-y-2">
+            <div className={UNCHECKED_FIELD_CLASS}>
               <Label htmlFor={fields.requestedDate.id}>{t('declarations.cancel.requestedDateLabel')}</Label>
               <Input {...getInputProps(fields.requestedDate, { type: 'date' })} />
             </div>
 
-            <CredentialSubmitButton disabled={isSubmitting} className="h-11 w-full sm:w-auto">
+            <CredentialSubmitButton disabled={isSubmitting} className="h-11 w-full sm:w-auto md:h-10 md:px-6">
               {t('declarations.cancel.submit')}
             </CredentialSubmitButton>
 

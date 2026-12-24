@@ -19,9 +19,13 @@
  * The geometry is deliberately dull: one 48-unit box, `currentColor`, lucide's
  * stroke weight, so a card reads as a button with an icon rather than as an
  * illustration.
+ *
+ * FROM `lg` THE CARD DRAWS THE BRAND ICON INSTEAD. There the three cards stand
+ * in one row in the middle of a window, and two thin line drawings beside the
+ * solid brand microphone read as two sets.
  */
 import type { ReactNode } from 'react';
-import { BrandIcon } from '#app/components/brand-icons';
+import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
 
 import type { WayToLogId } from '#app/lib/ways-to-log';
 
@@ -30,7 +34,7 @@ function Glyph({ children }: { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 48 48"
-      className="size-10 shrink-0 text-primary"
+      className="size-10 shrink-0 text-primary lg:hidden"
       fill="none"
       stroke="currentColor"
       strokeWidth={2}
@@ -115,6 +119,12 @@ function SpeakGlyph() {
   return <BrandIcon name="mic" className="size-10 shrink-0 text-primary" />;
 }
 
+/** The brand icon of the two ways that have a drawing of their own, for the window that has no use for it. */
+const WIDE_ICON = { photo: 'camera', type: 'manual-entry' } as const satisfies Record<
+  Exclude<WayToLogId, 'speak'>,
+  BrandIconName
+>;
+
 /**
  * The drawing for one way in.
  *
@@ -122,7 +132,13 @@ function SpeakGlyph() {
  * @returns the card's glyph.
  */
 export default function WayToLogAnimation({ way }: { way: WayToLogId }) {
-  if (way === 'photo') return <PhotoGlyph />;
   if (way === 'speak') return <SpeakGlyph />;
-  return <TypeGlyph />;
+  return (
+    <>
+      {way === 'photo' ?
+        <PhotoGlyph />
+      : <TypeGlyph />}
+      <BrandIcon name={WIDE_ICON[way]} className="size-10 shrink-0 text-primary max-lg:hidden" />
+    </>
+  );
 }

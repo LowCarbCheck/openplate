@@ -60,9 +60,9 @@ describe('MacroBasisToggle', () => {
       const html = render(basis);
       assert.ok(!/primary/.test(html), `${basis}: the teal budget has no room for a toggle`);
       assert.equal([...html.matchAll(/\bbg-foreground text-background\b/g)].length, 1, `${basis}: one option is filled`);
-      // Control: the other option wears a transparent border of the same width, so nothing resizes.
-      assert.equal([...html.matchAll(/\bborder-transparent\b/g)].length, 1);
-      assert.equal([...html.matchAll(/\bborder-2\b/g)].length, 2);
+      // Control: the other option is there and has no fill. Neither wears a border, so nothing resizes.
+      assert.equal([...html.matchAll(/<button [^>]*\btext-muted-foreground\b/g)].length, 1);
+      assert.ok(!/<button [^>]*class="[^"]*(?<![\w-])border/.test(html), `${basis}: an option carries a border`);
     }
   });
 

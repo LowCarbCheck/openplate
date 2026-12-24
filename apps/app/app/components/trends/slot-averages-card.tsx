@@ -34,21 +34,38 @@ function SlotAverageRow({ slot, averages, language }: { slot: MealType; averages
   const { t } = useTranslation();
 
   return (
-    <li data-slot="slot-average-row" data-slot-name={slot} className="space-y-1.5 border-b border-border pb-3 last:border-0 last:pb-0">
-      <p className="text-sm font-medium text-foreground">{t(MEAL_LABEL_KEYS[slot])}</p>
-      <p className="text-xs text-muted-foreground">
-        <Figures text={t('trends.meals.averages.loggedDays', { days: averages.loggedDays, total: averages.totalDays })} />
-      </p>
+    <li
+      data-slot="slot-average-row"
+      data-slot-name={slot}
+      className="space-y-1.5 border-b border-border pb-3 last:border-0 last:pb-0 @lg:flex @lg:items-center @lg:gap-4 @lg:space-y-0 @lg:pb-4 @lg:last:pb-0"
+    >
+      <div className="space-y-1.5 @lg:w-36 @2xl:w-44 @lg:shrink-0 @lg:space-y-0.5">
+        <p className="text-sm font-medium text-foreground">{t(MEAL_LABEL_KEYS[slot])}</p>
+        <p className="text-xs text-muted-foreground">
+          <Figures
+            text={t('trends.meals.averages.loggedDays', { days: averages.loggedDays, total: averages.totalDays })}
+          />
+        </p>
+      </div>
       {/* One column below 400px: two columns left 13px between a label and its
           own value, so "Calories 333.4 kcal" read as one phrase, and a Turkish
           label that wrapped in three of the four blocks made the rows of the
-          same card different heights. */}
+          same card different heights. Four columns where the CARD has the
+          room, so a meal is one line of a table. */}
       {averages.loggedDays > 0 && (
-        <dl className="grid grid-cols-1 gap-y-1.5 text-sm font-mono tabular-nums min-[400px]:grid-cols-2 min-[400px]:gap-x-4">
+        <dl className="grid grid-cols-1 gap-y-1.5 text-sm min-[400px]:grid-cols-2 min-[400px]:gap-x-4 @lg:flex-1 @lg:grid-cols-4">
           {METRIC_ROWS.map((row) => (
-            <div key={row.key} className="flex items-baseline justify-between gap-2">
+            <div
+              key={row.key}
+              className="flex items-baseline justify-between gap-2 @lg:block @lg:space-y-0.5 @lg:text-right"
+            >
               <dt className="text-xs text-muted-foreground">{t(row.labelKey)}</dt>
-              <dd data-slot="slot-average-value" data-metric={row.key} data-value={averages[row.key] ?? ''}>
+              <dd
+                data-slot="slot-average-value"
+                data-metric={row.key}
+                data-value={averages[row.key] ?? ''}
+                className="font-mono tabular-nums @lg:[word-spacing:-0.35em]"
+              >
                 {averages[row.key] === null ? '—' : formatMeasureIn(language, averages[row.key] ?? 0, row.unit)}
               </dd>
             </div>
@@ -72,8 +89,8 @@ export function SlotAveragesCard({ slots, averages }: { slots: readonly MealType
       <CardHeader>
         <CardTitle>{t('trends.meals.averages.title')}</CardTitle>
       </CardHeader>
-      <CardContent>
-        <ul className="space-y-3">
+      <CardContent className="@container">
+        <ul className="space-y-3 @lg:space-y-4">
           {slots.map((slot) => (
             <SlotAverageRow key={slot} slot={slot} averages={averages[slot]} language={i18n.language} />
           ))}

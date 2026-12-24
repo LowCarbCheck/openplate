@@ -55,7 +55,7 @@ export function InviteOnlyDialog() {
             (DESIGN.md §1) and this is the secondary of the two. `h-10`
             overrides the `sm` size's 32px box for the same reason the button
             next to it does, since both have to be tappable on a phone. */}
-        <Button variant="ghost" size="sm" className="h-10 px-3 text-muted-foreground">
+        <Button variant="ghost" size="sm" className="h-10 px-3 text-muted-foreground md:h-9">
           {t('chrome.requestAccess')}
         </Button>
       </AlertDialogTrigger>

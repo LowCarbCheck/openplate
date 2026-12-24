@@ -45,6 +45,7 @@ import { Button } from '#app/components/ui/button';
 import type { RepeatYesterdayOffer } from '#app/lib/copy-day';
 import { formatWeekdayName } from '#app/lib/format-day-label';
 import { useCopyYesterdayToast, type CopyYesterdayResult } from '#app/hooks/use-copy-yesterday-toast';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 
 /** Everything a repeat surface needs, so a surface only decides where to draw it. */
@@ -114,7 +115,11 @@ function RepeatYesterdayButton({
   const { label, hint, hintId, isCopying, Form } = useCopyDoor(offer);
 
   return (
-    <Form method="post" action="/diary" className={cn('space-y-1', className)}>
+    <Form
+      method="post"
+      action="/diary"
+      className={cn('space-y-1 md:flex md:items-center md:gap-3 md:space-y-0', className)}
+    >
       <CopyFields targetDate={offer.targetDate} />
       <button
         type="submit"
@@ -122,15 +127,18 @@ function RepeatYesterdayButton({
         aria-describedby={hintId}
         className={cn(
           'inline-flex min-h-10 w-full items-center justify-center gap-1.5 border border-dashed border-primary/50 bg-card/60 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/5 disabled:opacity-60',
+          // From `md` it is the outline button of the 36 px scale, with its sentence beside it.
+          'md:h-9 md:min-h-0 md:w-auto md:shrink-0 md:gap-2.5 md:border-solid md:border-muted-foreground/45 md:bg-background md:text-foreground md:hover:bg-accent',
+          FOCUS_RING_CLASS,
           isCopying && 'pulse-soft',
         )}
       >
-        <BrandIcon name="copy-day" className="h-4 w-4" />
+        <BrandIcon name="copy-day" className="size-4 md:size-5" />
         {label}
       </button>
       {/* The count is the whole answer to "what will this do to my day", so it
           is on the screen and not only in the accessible name. */}
-      <p id={hintId} className="text-center text-xs text-muted-foreground">
+      <p id={hintId} className="text-center text-xs text-muted-foreground md:text-left md:text-sm">
         <Figures text={hint} />
       </p>
     </Form>
@@ -195,10 +203,7 @@ function RepeatYesterdayGhostBody({
         </span>
         <span className="mt-2.5 flex flex-col gap-1.5" aria-hidden="true">
           {ghostRows.map((width) => (
-            <span
-              key={width}
-              className={cn('h-2 border border-dashed border-primary/30 bg-primary/5', width)}
-            />
+            <span key={width} className={cn('h-2 border border-dashed border-primary/30 bg-primary/5', width)} />
           ))}
         </span>
         {/* The hint is drawn INSIDE the card, because the card is the button,
@@ -248,7 +253,13 @@ export function RepeatYesterdayGhost({
  * button that said only "Copy" would be one of many to a screen reader, and the
  * visible word stays inside the name.
  */
-function RepeatYesterdayRowBody({ offer, className }: { offer: RepeatYesterdayOffer; className?: string }): ReactElement {
+function RepeatYesterdayRowBody({
+  offer,
+  className,
+}: {
+  offer: RepeatYesterdayOffer;
+  className?: string;
+}): ReactElement {
   const { t, i18n } = useTranslation();
   const { hintId, isCopying, Form } = useCopyDoor(offer);
   const titleId = useId();
@@ -283,7 +294,7 @@ function RepeatYesterdayRowBody({ offer, className }: { offer: RepeatYesterdayOf
           disabled={isCopying}
           aria-labelledby={`${titleId} ${buttonTextId}`}
           aria-describedby={hintId}
-          className="min-w-24 text-xs"
+          className="min-w-24 text-xs md:text-sm"
         >
           <span id={buttonTextId}>{isCopying ? t('diary.copy.copying') : t('diary.copy.rowButton')}</span>
         </Button>

@@ -7,9 +7,7 @@ import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { getCarbStatus, carbStatusBadgeClass } from '#app/utils/carb-status';
 import { matchTierChipClass, type MatchTier } from '#app/lib/match-quality';
 import { cn } from '#app/lib/utils';
-import { Badge } from '#app/components/ui/badge';
-import { Figures } from '#app/components/figures';
-import { CHIP_NEUTRAL, LIST_ROW_CLASS } from '#app/components/list-row';
+import { CHIP_NEUTRAL, LIST_CARD_ROW_CLASS, LIST_CARD_ROW_LINK_CLASS } from '#app/components/list-row';
 import { BrandIcon } from '#app/components/brand-icons';
 import { displayFoodName } from '#app/lib/food-name';
 
@@ -131,7 +129,16 @@ export interface SearchResultCandidate {
  * it advances to the portion step (DESIGN.md §3 for the carb-status colors;
  * §6 for the zinc source chips).
  */
-export function SearchResultRow({ candidate, onSelect }: { candidate: SearchResultCandidate; onSelect: () => void }) {
+export function SearchResultRow({
+  candidate,
+  onSelect,
+  isInPictureList = false,
+}: {
+  candidate: SearchResultCandidate;
+  onSelect: () => void;
+  /** Whether another row of this list has a picture. A row without one then draws an icon in the picture's place. */
+  isInPictureList?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   // `authoritativeNetCarbsPer100g` is not optional politeness — omitting it
   // here is what made this list disagree with the portion step for the same
@@ -152,22 +159,29 @@ export function SearchResultRow({ candidate, onSelect }: { candidate: SearchResu
     candidate.source === 'recent' && candidate.timesLogged > 1 ?
       t('add.results.loggedTimes', { times: candidate.timesLogged })
     : null;
+  // THREE STATES ARE CHIPS, the calories are words, and the net carbs are the row's figure. On a phone they run in
+  // one wrapping line under the name. From `md` the figure leaves that line for the row's right edge, where the
+  // rows of a list line up and can be read as a column.
   return (
     <button
       type="button"
       data-slot="search-result-row"
       onClick={onSelect}
-      className={cn(
-        LIST_ROW_CLASS,
-        'flex min-h-11 w-full items-center gap-3 text-left transition-all duration-200 hover:border-primary/40 hover:shadow-md',
-      )}
+      className={cn(LIST_CARD_ROW_CLASS, LIST_CARD_ROW_LINK_CLASS)}
     >
       {candidate.imageUrl && (
-        <div className="h-12 w-12 shrink-0 overflow-hidden bg-muted">
+        <div className="h-12 w-12 shrink-0 overflow-hidden bg-muted md:size-10">
           <img src={candidate.imageUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
         </div>
       )}
-      <div className="min-w-0 flex-1 space-y-1">
+      {/* ONE LEFT EDGE FOR THE NAMES of a list from `md`: a picture on some rows and nothing on the others gave the
+          list two. The tile is the picture's own box. A phone keeps the width for the name. */}
+      {!candidate.imageUrl && isInPictureList && (
+        <div className="hidden size-10 shrink-0 items-center justify-center bg-muted text-muted-foreground md:flex">
+          <BrandIcon name="meal" className="size-5" />
+        </div>
+      )}
+      <div className="min-w-0 flex-1 space-y-1 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-x-6 md:gap-y-0.5 md:space-y-0">
         {/* line-clamp (not a single-line `truncate`) so a long database
             descriptor wraps to a second line instead of clipping mid-word —
             defect: names like "Eggs boiled, with remoulade sauce, diluted…"
@@ -179,43 +193,52 @@ export function SearchResultRow({ candidate, onSelect }: { candidate: SearchResu
             the same mass as the "your usual" shelf above it. It is a footnote
             on the chips, so it rides in the chip row, and the row is a name
             over a facts line. */}
-        <div data-slot="search-result-facts" className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        <div data-slot="search-result-facts" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 md:contents">
           {candidate.source !== 'curated' && (
-            <Badge
-              variant="outline"
-              className="border-transparent bg-muted text-foreground"
-            >
+            // The section's own heading says it from `md`, one line above the first row.
+            <span className="bg-muted px-2 py-0.5 text-xs font-medium text-foreground md:hidden">
               {t(PROVENANCE_LABEL_KEYS[candidate.source])}
-            </Badge>
-          )}
-          {candidate.source === 'curated' && shouldShowMatchTierChip(candidate.matchTier) && (
-            <span
-              className={cn('px-2 py-0.5 font-label text-xs font-medium', matchTierChipClass[candidate.matchTier])}
-            >
-              {t(MATCH_TIER_LABEL_KEYS[candidate.matchTier])}
             </span>
           )}
           {preview && carbStatus && (
-            <span className={cn('px-2 py-0.5 font-label text-xs font-medium', carbStatusBadgeClass[carbStatus])}>
-              <Figures text={t('add.results.netCarbs', { value: formatMacroNumberIn(i18n.language, preview.netCarbsPer100g) })} />
+            <span
+              data-slot="search-result-net-carbs"
+              className={cn(
+                'px-2 py-0.5 text-xs font-medium tabular-nums max-md:order-1 md:col-start-2 md:row-span-2 md:row-start-1 md:justify-self-end md:text-sm',
+                carbStatusBadgeClass[carbStatus],
+              )}
+            >
+              {t('add.results.netCarbs', { value: formatMacroNumberIn(i18n.language, preview.netCarbsPer100g) })}
             </span>
           )}
-          {/* HOW OFTEN, AS A CHIP. It was a bare grey sentence at the end of
-              the row, which is the quietest thing on it, and it is the one fact
-              that separates the food somebody eats every week from the one they
-              logged once. `CHIP_NEUTRAL` is the named recipe for "a figure
-              beside a label" and carries no colour decision, so a much-logged
-              row gains weight without gaining a hue. */}
-          {loggedHint && (
-            <span data-slot="logged-count" className={cn(CHIP_NEUTRAL, 'text-xs font-medium font-mono tabular-nums')}>
-              {loggedHint}
-            </span>
-          )}
-          {summary && (
-            <span className="min-w-0 truncate text-xs text-muted-foreground">
-              <Figures text={t('add.results.per100g', { summary })} />
-            </span>
-          )}
+          {/* `md:flex-wrap`: in five languages the chip and the calories are wider than the row at 768 px. The calories
+              then take a line of their own, and neither is broken or cut. */}
+          <span className="contents md:col-start-1 md:row-start-2 md:flex md:min-w-0 md:flex-wrap md:items-center md:gap-x-2 md:gap-y-1">
+            {candidate.source === 'curated' && shouldShowMatchTierChip(candidate.matchTier) && (
+              <span className={cn('px-2 py-0.5 text-xs font-medium', matchTierChipClass[candidate.matchTier])}>
+                {t(MATCH_TIER_LABEL_KEYS[candidate.matchTier])}
+              </span>
+            )}
+            {/* HOW OFTEN, AS A CHIP. It was a bare grey sentence at the end of
+                the row, which is the quietest thing on it, and it is the one fact
+                that separates the food somebody eats every week from the one they
+                logged once. `CHIP_NEUTRAL` is the named recipe for "a figure
+                beside a label" and carries no colour decision, so a much-logged
+                row gains weight without gaining a hue. */}
+            {loggedHint && (
+              <span
+                data-slot="logged-count"
+                className={cn(CHIP_NEUTRAL, 'shrink-0 text-xs font-medium whitespace-nowrap max-md:order-2')}
+              >
+                {loggedHint}
+              </span>
+            )}
+            {summary && (
+              <span className="min-w-0 truncate text-xs text-muted-foreground tabular-nums max-md:order-3">
+                {t('add.results.per100g', { summary })}
+              </span>
+            )}
+          </span>
         </div>
       </div>
       <BrandIcon name="chevron-right" className="h-4 w-4 shrink-0 text-muted-foreground" />

@@ -23,6 +23,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrandIcon } from '#app/components/brand-icons';
 import { Figures } from '#app/components/figures';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 import { dateLabelLocale } from '#app/i18n/date-locale';
 import { describeAdherenceDay, type AdherenceDayDescription } from '#app/lib/adherence-message';
@@ -193,7 +194,7 @@ const AdherenceCell = memo(function AdherenceCell({
               // every side into the 2px gap — bigger than the painted square,
               // with zero overlap between neighbours.
               "relative block aspect-square w-full after:absolute after:-inset-[1px] after:content-['']",
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
+              FOCUS_RING_CLASS,
               fillClassForDay(day),
               day.isToday && 'outline outline-[1.5px] outline-offset-[1px] outline-foreground/55',
             )}
@@ -327,7 +328,7 @@ export function AdherenceGrid({
               <li
                 key={name}
                 aria-hidden="true"
-                className="flex items-center justify-end pr-1 font-label text-xs leading-none text-muted-foreground"
+                className="flex items-center justify-end pr-1 text-xs leading-none text-muted-foreground"
               >
                 {LABELLED_WEEKDAY_ROWS.has(row) ? name : ''}
               </li>
@@ -356,14 +357,15 @@ export function AdherenceGrid({
         changes on every hover and would flood a screen reader, which reads the
         per-cell `aria-label` instead.
       */}
-      <div className="min-h-[2.75rem] text-xs text-muted-foreground">
+      <div className={cn('min-h-[2.75rem] text-xs text-muted-foreground', !interactive && 'md:min-h-0')}>
         {activeDay !== null && activeDescription !== null ?
           <AdherenceDayReadout day={activeDay} description={activeDescription} tone="surface" />
         : <div className="space-y-0.5">
             <p>
               <Figures text={summarySentence(grid, t)} />
             </p>
-            <p>{t('trends.grid.captionIdle')}</p>
+            {/* A read-only grid has no day to pick. */}
+            <p className={cn(!interactive && 'md:hidden')}>{t('trends.grid.captionIdle')}</p>
           </div>
         }
       </div>
@@ -405,12 +407,12 @@ function hasRoomForLabel({ labels, weekIndex }: { labels: Map<number, string>; w
  */
 function MonthLabelRow({ labels, weekCount }: { labels: Map<number, string>; weekCount: number }): ReactNode {
   return (
-    <div className="grid grid-cols-[2rem_repeat(13,minmax(0,1fr))] gap-[2px]" aria-hidden="true">
+    <div className="grid grid-cols-[2rem_repeat(13,minmax(0,1fr))] gap-[2px] md:mb-1.5" aria-hidden="true">
       <span />
       {Array.from({ length: weekCount }, (_unused, weekIndex) => (
         <span
           key={weekIndex}
-          className="relative overflow-visible font-label text-xs leading-none whitespace-nowrap text-muted-foreground"
+          className="relative overflow-visible text-xs leading-none whitespace-nowrap text-muted-foreground"
         >
           {hasRoomForLabel({ labels, weekIndex }) ? labels.get(weekIndex) : ''}
         </span>

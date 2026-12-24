@@ -41,6 +41,7 @@ import { todayInTimezone } from '#app/lib/user-days';
 import { useAiConnectionStatusLine } from '#app/hooks/use-ai-connection-summary';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { InstallCard } from '#app/components/install-card';
+import { PageColumn } from '#app/components/page-frame';
 import { SettingsGroup, SettingsRow } from '#app/components/settings/settings-section';
 import { THEME_LABEL_KEYS, getStoredTheme, type Theme } from '#app/components/theme-selector';
 import { useInstancePolicy, useSyncServerUrl } from '#app/hooks/use-public-config';
@@ -463,9 +464,51 @@ export function buildSettingsHubGroups(facts: SettingsHubFacts): SettingsHubGrou
     .filter((group) => group.rows.length > 0);
 }
 
+/**
+ * What a group costs in height beside its rows: the label, the gap under it and
+ * the gap to the next group. Measured against a row (64px), it is one more row.
+ */
+const GROUP_COST_IN_ROWS = 1;
+
+function heightInRows(groups: readonly SettingsHubGroup[]): number {
+  return groups.reduce((sum, group) => sum + group.rows.length + GROUP_COST_IN_ROWS, 0);
+}
+
+/**
+ * The two columns of the wide hub. The groups keep their order: the first column
+ * reads down to its end, then the second. So a cut is the only choice, and the
+ * best cut is the one that leaves the two columns closest in height. On a tie the
+ * first column is the longer one, as a page's first column is.
+ */
+export function splitHubColumns(groups: readonly SettingsHubGroup[]): [SettingsHubGroup[], SettingsHubGroup[]] {
+  let cut = groups.length;
+  let smallestGap = Number.POSITIVE_INFINITY;
+  for (let candidate = 1; candidate <= groups.length; candidate += 1) {
+    const gap = Math.abs(heightInRows(groups.slice(0, candidate)) - heightInRows(groups.slice(candidate)));
+    if (gap <= smallestGap) {
+      cut = candidate;
+      smallestGap = gap;
+    }
+  }
+  return [groups.slice(0, cut), groups.slice(cut)];
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // Page
 ////////////////////////////////////////////////////////////////////////////////
+
+/** One column of the hub. Under 1200px of window the two stand under each other and read as one list. */
+const HUB_COLUMN_CLASS = 'min-w-0 space-y-5 md:space-y-8';
+
+function HubGroups({ groups }: { groups: readonly SettingsHubGroup[] }) {
+  return groups.map((group) => (
+    <SettingsGroup key={group.label} label={group.label}>
+      {group.rows.map((row) => (
+        <SettingsRow key={row.to} to={row.to} icon={row.icon} title={row.title} status={row.status} />
+      ))}
+    </SettingsGroup>
+  ));
+}
 
 export default function SettingsIndex() {
   const { t } = useTranslation();
@@ -502,25 +545,33 @@ export default function SettingsIndex() {
     version: BUILD.version,
   });
 
-  return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      {groups.map((group) => (
-        <SettingsGroup key={group.label} label={group.label}>
-          {group.rows.map((row) => (
-            <SettingsRow key={row.to} to={row.to} icon={row.icon} title={row.title} status={row.status} />
-          ))}
-        </SettingsGroup>
-      ))}
+  const [firstColumn, secondColumn] = splitHubColumns(groups);
 
-      {/* Renders nothing unless the app is installable and not already standalone.
+  // From 1200px the hub is a page of two columns, because fifteen rows in one
+  // 672px list left half of a wide window empty and the last groups below the
+  // fold. Between a phone and there it is one list on the reading column.
+  return (
+    <PageColumn
+      width="full"
+      className="space-y-5 md:max-[75rem]:max-w-reading md:space-y-8 min-[75rem]:grid min-[75rem]:grid-cols-2 min-[75rem]:items-start min-[75rem]:gap-8 min-[75rem]:space-y-0"
+    >
+      <div className={HUB_COLUMN_CLASS}>
+        <HubGroups groups={firstColumn} />
+      </div>
+
+      <div className={HUB_COLUMN_CLASS}>
+        <HubGroups groups={secondColumn} />
+
+        {/* Renders nothing unless the app is installable and not already standalone.
           `id="install"` is an anchor a link can jump straight to these
           instructions with; the phone drawer's "Install app" row was one,
           until the drawer went (M258). */}
-      {/* `scroll-mt-20` keeps this clear of the pinned app header (see
+        {/* `scroll-mt-20` keeps this clear of the pinned app header (see
           `app-wrapper.tsx`) when a link jumps here by hash. */}
-      <div id="install" className="scroll-mt-20">
-        <InstallCard />
+        <div id="install" className="scroll-mt-20">
+          <InstallCard />
+        </div>
       </div>
-    </div>
+    </PageColumn>
   );
 }

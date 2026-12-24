@@ -11,10 +11,11 @@
  *
  * The tightest place a name lands is an Undo status on a 360 px phone: the
  * Undo button leaves the text column 178 px (an Undo status draws no close
- * control), and the status face (Victor Mono at `text-xs`) is a flat 7 px a
- * character, so a line holds 25. A name of at most 25 characters therefore
- * always fits on one line, and the sentence's own words take the other: the
- * quick-add sentence has two lines, the delete sentence three.
+ * control), and the status face (Inter at `text-xs`) draws 25 characters of a
+ * food name in 150 to 165 px. So a name of at most 25 characters fits on one
+ * line, and the sentence's own words take the other: the quick-add sentence
+ * has two lines, the delete sentence three. Only a name in wide capitals runs
+ * past the line (25 of "W" are 297 px), and that one wraps.
  * `tests/e2e/undo-control-look.spec.ts` writes a 40 character German name at
  * 360 px and measures the sentence.
  *

@@ -40,7 +40,7 @@ import { expect, test, type Locator, type Page, type Route } from '@playwright/t
 
 import { EN } from './copy';
 import { E2E_APP_URL } from './env';
-import { completeOnboarding, logFoodManually } from './helpers';
+import { completeOnboarding, logFoodManually, PHONE_HEIGHT, PHONE_WIDTH } from './helpers';
 import {
   installShiftObserver,
   movedBetween,
@@ -83,6 +83,10 @@ const PIXEL_PNG = Buffer.from(
 
 /** A touch target on a phone, DESIGN.md section 6. */
 const TOUCH_TARGET_PX = 44;
+
+/** The window of the desktop pass, and a row of buttons on it (DESIGN.md section 6). */
+const DESKTOP = { width: 1311, height: 879 } as const;
+const DESKTOP_CONTROL_PX = 36;
 
 /** How far the control nudges the switcher to show the geometry reader sees a move. */
 const CONTROL_NUDGE_PX = 8;
@@ -236,7 +240,10 @@ function bottomBarLink(page: Page, label: string): Locator {
  * @param page - a page with the bottom bar on screen.
  */
 async function enterSearchByTheBar(page: Page): Promise<void> {
-  await page.locator('[data-slot="bottom-nav-shell"] nav').getByRole('button', { name: EN.nav.add, exact: true }).click();
+  await page
+    .locator('[data-slot="bottom-nav-shell"] nav')
+    .getByRole('button', { name: EN.nav.add, exact: true })
+    .click();
   await page
     .locator('[data-slot="sheet-content"]')
     .getByRole('link', { name: EN.launcher.searchFoods, exact: true })
@@ -533,6 +540,30 @@ test('the switcher sits in one box on all three screens and marks the one it is 
   }, CONTROL_NUDGE_PX);
   const nudged = await switcherBox(page);
   expect(nudged.top - before.top, 'the geometry reader does not see a move').toBe(CONTROL_NUDGE_PX);
+});
+
+test('on a wide window the switcher is as wide as its words and sits in one box on all three screens', async ({
+  page,
+}) => {
+  await completeOnboarding(page);
+  await page.setViewportSize(DESKTOP);
+  await page.goto(METHOD_PATHS.search);
+  await expect(methodLink(page, 'search')).toHaveAttribute('aria-current', 'page');
+  await settleFrames(page);
+  const onSearch = await switcherBox(page);
+  expect(onSearch.height, 'the switcher is one row of the desktop scale').toBe(DESKTOP_CONTROL_PX);
+  expect(onSearch.width * 2, 'a switch of three words is no bar over the page').toBeLessThan(DESKTOP.width);
+
+  for (const method of ['describe', 'photo'] as const) {
+    await switchTo(page, method);
+    await settleFrames(page);
+    expect(await switcherBox(page), `the switcher moved between Search and ${method}`).toEqual(onSearch);
+  }
+
+  // THE CONTROL: the phone's switcher is another box, so the reader is not blind to one.
+  await page.setViewportSize({ width: PHONE_WIDTH, height: PHONE_HEIGHT });
+  await settleFrames(page);
+  expect(await switcherBox(page), 'CONTROL: the phone draws its own box').not.toEqual(onSearch);
 });
 
 test('typing in the composer shifts nothing and leaves the switcher where it is', async ({ page }) => {

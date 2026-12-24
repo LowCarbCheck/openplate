@@ -14,7 +14,9 @@
  *   the root: the tokens measured well and the screen still wore the page's colours.
  * - The two links stand in the sidebar's footer on one line, and on the collapsed icon rail as two
  *   icons, one above the other, inside the rail and each with its name.
- * - Collapsing the rail leaves the primary rows at the height they had.
+ * - The toggle is in the panel: right of the wordmark while it is open, the first item under the mark on the rail,
+ *   and it keeps the focus. Collapsing moves nothing else: the mark and every icon but the second link stay where
+ *   they are, to the pixel.
  *
  * WHAT IT DOES NOT PROVE: how far apart the surfaces are. `tests/unit/menu-surface-contrast.test.ts`
  * measures that from the tokens. The phone's own two links are walked in `three-tab-bar.spec.ts`.
@@ -33,8 +35,8 @@ const THEMES = ['light', 'dark'] as const;
 const DESKTOP = { width: 1440, height: 900 } as const;
 const PHONE = { width: 390, height: 844 } as const;
 
-/** `--sidebar-width-icon`, the collapsed rail: 3rem. */
-const RAIL_WIDTH_PX = 48;
+/** `--sidebar-width-icon`, the collapsed rail: 3.75rem, a 36 px button with 12 px on each side. */
+const RAIL_WIDTH_PX = 60;
 
 /** The site in the test's language, then the source code. */
 const LINK_HREFS = [projectSiteUrl('en', '/'), REPO_URL] as const;
@@ -96,13 +98,37 @@ function readSidebarLinks(page: Page): Promise<LinkReading[]> {
   );
 }
 
-/** The tops of the primary rows, by address. */
-function readRowTops(page: Page): Promise<Record<string, number>> {
-  return page
-    .locator('[data-slot="sidebar-content"] a')
-    .evaluateAll((links) =>
-      Object.fromEntries(links.map((link) => [link.getAttribute('href') ?? '', link.getBoundingClientRect().top])),
+/**
+ * The middle of the mark and of every icon in the panel, by the address it leads to, as `x,y` in whole pixels. The
+ * source code link is left out: it goes under the other one on the rail, on purpose.
+ */
+function readIconPlaces(page: Page): Promise<Record<string, string>> {
+  return sidebarPanel(page)
+    .locator('a')
+    .evaluateAll(
+      (links, movingHref) =>
+        Object.fromEntries(
+          links
+            .filter((link) => link.getAttribute('href') !== movingHref)
+            .flatMap((link) => {
+              // The version has no icon and is not on the rail.
+              const picture = link.querySelector('img, svg')?.getBoundingClientRect();
+              if (picture === undefined) return [];
+              const place = [picture.left + picture.width / 2, picture.top + picture.height / 2].map(Math.round);
+              const isMark = link.querySelector('img') !== null;
+              return [[`${isMark ? 'mark' : 'icon'} ${link.getAttribute('href') ?? ''}`, place.join(',')]];
+            }),
+        ),
+      REPO_URL,
     );
+}
+
+/** The toggle's box. */
+async function toggleBox(page: Page): Promise<{ left: number; right: number; top: number; bottom: number }> {
+  return page.locator('[data-slot="sidebar-trigger"]').evaluate((button) => {
+    const { left, right, top, bottom } = button.getBoundingClientRect();
+    return { left, right, top, bottom };
+  });
 }
 
 test.beforeEach(async ({ page }) => {
@@ -160,11 +186,17 @@ test('the sidebar ends in the site and the source code, on one line and on the c
   const wide = await readSidebarLinks(page);
   expect(wide.map(({ href }) => href), 'the site, then the source code').toEqual([...LINK_HREFS]);
   expect(new Set(wide.map(({ top }) => top)).size, 'expanded: both on one line').toBe(1);
-  const rowsBefore = await readRowTops(page);
+  const placesBefore = await readIconPlaces(page);
+  const word = await sidebarPanel(page)
+    .locator('a:has(img) > span')
+    .evaluate((element) => element.getBoundingClientRect().right);
+  const openToggle = await toggleBox(page);
+  expect(openToggle.left, 'open: the toggle is right of the wordmark').toBeGreaterThan(word);
 
   await page.locator('[data-slot="sidebar-trigger"]').click();
   await expect(page.locator('[data-slot="sidebar"][data-state="collapsed"]')).toHaveCount(1);
   await settleAnimations(page);
+  await expect(page.locator('[data-slot="sidebar-trigger"]'), 'one button, so the focus stays on it').toBeFocused();
 
   const [site, source, ...more] = await readSidebarLinks(page);
   if (site === undefined || source === undefined) throw new Error('the collapsed rail lost a link');
@@ -183,8 +215,16 @@ test('the sidebar ends in the site and the source code, on one line and on the c
     await expect(link, `${name} keeps its name on the rail`).toHaveAttribute('href', href);
     await expect(link).toHaveAttribute('target', '_blank');
   }
-  // The section label folds away on the rail (`-mt-8`), so the rows move up by one amount, together.
-  const rowsAfter = await readRowTops(page);
-  const moves = new Set(Object.entries(rowsBefore).map(([href, top]) => Math.round(top - (rowsAfter[href] ?? 0))));
-  expect(moves.size, `the rows keep their distance to each other: ${[...moves].join(', ')}`).toBe(1);
+
+  // The toggle takes the line of the section label, so no row makes room for it.
+  const railToggle = await toggleBox(page);
+  const firstRow = await page
+    .locator('[data-slot="sidebar-content"] a')
+    .first()
+    .evaluate((row) => row.getBoundingClientRect().top);
+  expect(railToggle.top, 'on the rail the toggle is under the mark').toBeGreaterThanOrEqual(logo.bottom);
+  expect(railToggle.bottom, 'and over the first row').toBeLessThanOrEqual(firstRow);
+  expect(railToggle.right, 'and inside the rail').toBeLessThanOrEqual(RAIL_WIDTH_PX);
+  expect(Object.keys(placesBefore).length, 'CONTROL: the mark, the rows and the site were read').toBeGreaterThan(8);
+  expect(await readIconPlaces(page), 'collapsing moves no icon').toEqual(placesBefore);
 });

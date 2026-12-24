@@ -112,18 +112,21 @@ export function PeopleToolbar({ filter, onFilterChange, labels, counts, shown, t
               ref={searchRef}
               type="search"
               autoComplete="off"
-              className="h-11 pl-9 pr-11 md:h-11"
+              className="pl-9 pr-11"
               placeholder={t('admin.filter.searchPlaceholder')}
               value={filter.query}
               onChange={(event) => onFilterChange({ ...filter, query: event.target.value })}
             />
-            <ClearSearchButton
-              isEmpty={filter.query === ''}
-              onClear={() => {
-                onFilterChange({ ...filter, query: '' });
-                searchRef.current?.focus();
-              }}
-            />
+            {/* The button is drawn for the 44px box of a phone. */}
+            <span className="contents md:[&>button]:size-9">
+              <ClearSearchButton
+                isEmpty={filter.query === ''}
+                onClear={() => {
+                  onFilterChange({ ...filter, query: '' });
+                  searchRef.current?.focus();
+                }}
+              />
+            </span>
             <kbd
               aria-hidden="true"
               className={`pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center border px-1.5 text-[11px] text-muted-foreground sm:flex ${
@@ -140,7 +143,6 @@ export function PeopleToolbar({ filter, onFilterChange, labels, counts, shown, t
             <Label htmlFor="admin-people-label">{t('admin.filter.labelLabel')}</Label>
             <NativeSelect
               id="admin-people-label"
-              className="md:h-11"
               value={labelOptionValue(filter.label)}
               onChange={(event) => onFilterChange({ ...filter, label: readLabelOption(event.target.value, labels) })}
             >
@@ -159,7 +161,6 @@ export function PeopleToolbar({ filter, onFilterChange, labels, counts, shown, t
           <Label htmlFor="admin-people-sort">{t('admin.filter.sortLabel')}</Label>
           <NativeSelect
             id="admin-people-sort"
-            className="md:h-11"
             value={filter.sort}
             onChange={(event) => onFilterChange({ ...filter, sort: readSort(event.target.value) })}
           >

@@ -1,64 +1,64 @@
 {
   "producedBy": "openplate-brand, scripts/ship.ts",
   "repo": "git@github.com:LowCarbCheck/openplate-brand.git",
-  "ref": "v0.5.0",
-  "commit": "72a8b0df49c2d2837ade64709aec8b802fd448f5",
+  "ref": "main",
+  "commit": "d308f2d02db98cc79ed4e88ac811a2985e33bfef",
   "worktree": "clean",
   "generator": "scripts/sync-brand-icons.ts",
   "module": {
     "file": "app/components/brand-icons.tsx",
-    "sha256": "a5fee5f6251addc92adac555c258842e043899706bb1853d1920ffee32bf3fc2"
+    "sha256": "131063c771d28149cbf0414b3ca01f8ca3df2a90f739e7d06d89d30422479ce1"
   },
   "icons": {
     "scan": {
       "meaning": "An AI photo scan of a meal: a viewfinder around a dish, the dome of the mark.",
-      "sha256": "7611b713441d0b1d48b7c1c0e9ec962423ff549e6feae7ae10ae6dfb5795a466",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 8V5a2 2 0 0 1 2-2h3\"/>\n  <path d=\"M16 3h3a2 2 0 0 1 2 2v3\"/>\n  <path d=\"M21 16v3a2 2 0 0 1-2 2h-3\"/>\n  <path d=\"M8 21H5a2 2 0 0 1-2-2v-3\"/>\n  <path d=\"M8.5 14.5a3.5 3.5 0 0 1 7 0z\" fill=\"currentColor\"/>\n  <path d=\"M6.5 14.5h11\"/>\n</svg>\n"
+      "sha256": "3dfcd79998f258a9e7f6f24eda1d5083a87fd26f79c5b4ed1e19eeae5d05e269",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 8V4a1 1 0 0 1 1-1h4\"/>\n  <path d=\"M16 3a5 5 0 0 1 5 5\"/>\n  <path d=\"M21 16v4a1 1 0 0 1-1 1h-4\"/>\n  <path d=\"M8 21a5 5 0 0 1-5-5\"/>\n  <path d=\"M7 15a5 5 0 0 1 10 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "diary": {
       "meaning": "The food diary: a notebook with the leaf of the mark on its cover.",
-      "sha256": "7e9e44886ed5e57744d2e73d601e572fde4e33ece513860c0a3225d3e6998c57",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/>\n  <path d=\"M8 3v18\"/>\n  <path d=\"M11.5 15a5 5 0 0 1 5-5a5 5 0 0 1-5 5z\" fill=\"currentColor\"/>\n</svg>\n"
+      "sha256": "8014af97b3d0db70ed51a4da604db4e683bdb359e7150c2dc128179058f5ed78",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3H15a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H9a5 5 0 0 1-5-5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M8 3v18\"/>\n  <path d=\"M11 15a6 6 0 0 1 6-6a6 6 0 0 1-6 6z\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "trends": {
-      "meaning": "Progress over time: a line rising across a chart.",
-      "sha256": "4987eefc3cb82d9587b780d98b4b336c51efabdaf26055e66f261a80173bca36",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/>\n  <path d=\"M7 15l3.5-4 3 2.5L19 7\"/>\n</svg>\n"
+      "meaning": "Progress over time: a line that rises over the ground it has covered.",
+      "sha256": "62bb18c68176b0db7dc48c69ead4a0465abd261c6167397ac827504c0aaa8516",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 17l5.5-6 4 3.5L21 5v16H3z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"none\"/>\n  <path d=\"M3 17l5.5-6 4 3.5L21 5\"/>\n  <path d=\"M3 21h18\"/>\n</svg>\n"
     },
     "manual-entry": {
       "meaning": "Typing in a food by hand: a keyboard.",
-      "sha256": "df235cb42a6635f4422719c9b12ed5b50282081a14a7f90fbffcce9f54ff829a",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/>\n  <path d=\"M6 10h.01M10 10h.01M14 10h.01M18 10h.01\"/>\n  <path d=\"M8 14h8\"/>\n</svg>\n"
+      "sha256": "a44f8774b7c0fe71c2969bed97cce226bba5f161b6493c52f91a4a72dfd075e3",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4.5 6H19.5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2H4.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M6.3 10h.01M10.1 10h.01M13.9 10h.01M17.7 10h.01\"/>\n  <path d=\"M8 14h8\"/>\n</svg>\n"
     },
     "fasting": {
-      "meaning": "A timed fast: a timer, with the time that has passed filled in.",
-      "sha256": "c6c1db00fb1fb59486d6d72aa2926c99ce5a3dbcc00351015c26f629ee249f79",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"13\" r=\"8\"/>\n  <path d=\"M10 2h4\"/>\n  <path d=\"M12 13V8.5a4.5 4.5 0 0 1 4.5 4.5z\" fill=\"currentColor\"/>\n</svg>\n"
+      "meaning": "A timed fast: a timer with sixteen of the twenty-four hours filled in.",
+      "sha256": "b3ea880d1d23d077ec1a5c4baab931a056f05ae7e5f8219cbf7f23c5cc0eb7f2",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 13V5a8 8 0 1 1-6.93 12z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"none\"/>\n  <circle cx=\"12\" cy=\"13\" r=\"8\"/>\n  <path d=\"M9.5 3h5\"/>\n  <path d=\"M12 8.5V13l-3.5 2\"/>\n</svg>\n"
     },
     "pantry": {
-      "meaning": "Saved foods kept for later: a fridge with the leaf of the mark on its door.",
-      "sha256": "9dc3c23c8a79fed5fdfb8692ed094dc632f068a1013784d6c1dc6d0de9f0ed98",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/>\n  <path d=\"M5 9h14\"/>\n  <path d=\"M9 4.5v2\"/>\n  <path d=\"M10 18a4 4 0 0 1 4-4a4 4 0 0 1-4 4z\" fill=\"currentColor\"/>\n</svg>\n"
+      "meaning": "Saved foods kept for later: a jar with the leaf of the mark on its label.",
+      "sha256": "6f68aa1b3a20e7737e0a1a3ceb5ae4930c6d45b7547cb86387a91acb4328a0aa",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M7 3H17a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/>\n  <path d=\"M8 7H16a3 3 0 0 1 3 3V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V10a3 3 0 0 1 3-3z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9 17a6 6 0 0 1 6-6a6 6 0 0 1-6 6z\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "self-host": {
       "meaning": "Running openplate on your own server: a server with two units.",
-      "sha256": "e7af6554bc9702b8bae6861d11def58028c8a61577a1ecf0a3999aa7d3057d4c",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"7\" rx=\"2\"/>\n  <rect x=\"3\" y=\"14\" width=\"18\" height=\"7\" rx=\"2\"/>\n  <path d=\"M7 6.5h.01M7 17.5h.01\"/>\n</svg>\n"
+      "sha256": "a8b8835e8153ec58330f9a9e96b41410499a2bb17b9572f6291b9a769ffe103c",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3H19a2 2 0 0 1 2 2V8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M5 14H19a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z\"/>\n  <path d=\"M7 6.5h.01M7 17.5h.01\"/>\n</svg>\n"
     },
     "open-source": {
-      "meaning": "Code anybody can read: an eye between two code brackets.",
-      "sha256": "54e6b9229d24153b47ccb38d82293d2d3d826612da07045b47ea8fa67ab0f847",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M7 8l-4 4 4 4\"/>\n  <path d=\"M17 8l4 4-4 4\"/>\n  <path d=\"M8.5 12a4 4 0 0 1 7 0a4 4 0 0 1-7 0z\"/>\n  <path d=\"M12 12h.01\"/>\n</svg>\n"
+      "meaning": "Code anybody can read: the lens of the mark as the slash between two code brackets.",
+      "sha256": "d22cfd36e607f0885fc3e8cf0a438242079fb37ac4c90c607ed23b68237b411a",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6.5 8l-4 4 4 4M17.5 8l4 4-4 4\"/>\n  <path d=\"M9.5 18a10 10 0 0 1 5-12a10 10 0 0 1-5 12z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "privacy": {
       "meaning": "Your data stays yours: a shield guarding the lens of the mark.",
-      "sha256": "cbb5336cc3dba1708dfab80dcffb57de72e25441ae1d4f48565c7c893b17d57f",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z\"/>\n  <path d=\"M12 8.5a4 4 0 0 1 0 7a4 4 0 0 1 0-7z\" fill=\"currentColor\"/>\n</svg>\n"
+      "sha256": "14e760cd12ee22a1270269bf80f1e8a6c506ebd62076a22168fe409374e788e6",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 7.5a5 5 0 0 1 0 8a5 5 0 0 1 0-8z\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "device": {
       "meaning": "The diary stored encrypted on your own device: a phone with a lock.",
-      "sha256": "599aed72b70337efeb7ad91effb1d1be435554804bcf2d44d56aef35e0c25eaa",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"5.5\" y=\"2\" width=\"13\" height=\"20\" rx=\"2\"/>\n  <rect x=\"8.5\" y=\"11\" width=\"7\" height=\"5\" rx=\"1\"/>\n  <path d=\"M10 11V9a2 2 0 0 1 4 0v2\"/>\n</svg>\n"
+      "sha256": "036b289fd3ebd730f42df64b0e2024e41afe9859e616c191a95cf64a110f9f85",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M7.5 3H16.5a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H7.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M10 12v-1.5a2 2 0 0 1 4 0V12\"/>\n  <path d=\"M9.5 12h5v3.5h-5z\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "check": {
       "meaning": "Included, in a plan matrix or a list.",
@@ -76,69 +76,69 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 12h16\"/>\n  <path d=\"M14 6l6 6-6 6\"/>\n</svg>\n"
     },
     "overview": {
-      "meaning": "The dashboard: a wide panel for today above two smaller tiles, one holding the dome.",
-      "sha256": "4376b4c9f39ee4bc7a101c19dff32e3a51de2db140d3b469d21ef58bdb76e937",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"8\" rx=\"2\"/>\n  <rect x=\"3\" y=\"15\" width=\"7\" height=\"6\" rx=\"1.5\"/>\n  <path d=\"M14 20.5a3.5 3.5 0 0 1 7 0z\" fill=\"currentColor\"/>\n</svg>\n"
+      "meaning": "The dashboard: three tiles laid out like the three portions of the mark.",
+      "sha256": "962c1b0305be04a165d9fafd05ad6c15e5eb955bbc01223af16ed07fd97c61cf",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 3H7a4 4 0 0 1 4 4V20a1 1 0 0 1-1 1H7a4 4 0 0 1-4-4V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M16 3H18a3 3 0 0 1 3 3V10a1 1 0 0 1-1 1H18a3 3 0 0 1-3-3V4a1 1 0 0 1 1-1z\"/>\n  <path d=\"M15 21v-2a3 3 0 0 1 6 0v2z\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "recipes": {
       "meaning": "Recipes and dishes a person cooks: a pot under a lid shaped like the dome.",
-      "sha256": "4909b7c2c824d78ccd61ce1feab5ab51306204ce52eae4611bb9349332a57ea4",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 10h16\"/>\n  <path d=\"M6 10a6 5.5 0 0 1 12 0\"/>\n  <path d=\"M5 10v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-8\"/>\n  <path d=\"M2 14h3M19 14h3\"/>\n  <circle cx=\"12\" cy=\"3\" r=\"1\" fill=\"currentColor\"/>\n</svg>\n"
+      "sha256": "812fdaf95f694d08a22aa7152b5338aac1580d5a42451efc77421e95008ee186",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6 11v6a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-6z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M3 11h18\"/>\n  <path d=\"M6.5 11a5.5 5.5 0 0 1 11 0\"/>\n  <circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "shopping-list": {
-      "meaning": "What to buy next: a basket with the leaf of the mark inside.",
-      "sha256": "44917f4b8f64f6e599b1ee8b665e59f08dfbaa9497a63661113ca537191334d5",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 10h18l-1.8 9.3a2 2 0 0 1-2 1.7H6.8a2 2 0 0 1-2-1.7z\"/>\n  <path d=\"M8 10l3-6.5M16 10l-3-6.5\"/>\n  <path d=\"M10 18a4 4 0 0 1 4-4a4 4 0 0 1-4 4z\" fill=\"currentColor\"/>\n</svg>\n"
+      "meaning": "What to buy next: a basket with a handle shaped like the dome.",
+      "sha256": "72eaf0b49996fd9f323f208da3d035edeee01d479b50ed40cba3d527fe57b793",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 10h18l-1.7 8.9a2 2 0 0 1-2 1.6H6.7a2 2 0 0 1-2-1.6z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M6.5 10a5.5 5.5 0 0 1 11 0\"/>\n  <path d=\"M9.5 14v2.5M14.5 14v2.5\"/>\n</svg>\n"
     },
     "nutrients": {
       "meaning": "Vitamins and minerals: a plant with two leaves, one of them solid.",
-      "sha256": "b4e7d2b0a103b1e499111db4ef38a5a6da15685a849bf48d2973ff049babd647",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 21v-9\"/>\n  <path d=\"M12 12a7 7 0 0 1 7-7a7 7 0 0 1-7 7z\" fill=\"currentColor\"/>\n  <path d=\"M12 17a7 7 0 0 0-7-7a7 7 0 0 0 7 7z\"/>\n  <path d=\"M8 21h8\"/>\n</svg>\n"
+      "sha256": "5d1bdc15a61092d821fc361c633ec5da385a54fd691d28cb8cf6436b26af1efe",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 21v-9\"/>\n  <path d=\"M12 12a9 9 0 0 1 9-9a9 9 0 0 1-9 9z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 18a7 7 0 0 0-7-7a7 7 0 0 0 7 7z\" fill=\"currentColor\"/>\n  <path d=\"M8.5 21h7\"/>\n</svg>\n"
     },
     "goals": {
-      "meaning": "A daily goal to aim for: a target with a solid centre.",
-      "sha256": "52248311a423d8e4152da5cc0962396534059bf0eda3550807c8dc06cce376b5",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"5\"/>\n  <path d=\"M12 12h.01\"/>\n</svg>\n"
+      "meaning": "A daily goal to aim for: a target hit by a dart that carries the leaf of the mark.",
+      "sha256": "54ce780125e138879e546c542ab204bdd62335303cfda6ce2368aaca5643d17f",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M13.5 5.2A8 8 0 1 0 18.8 10.5\"/>\n  <path d=\"M11 13L15 9\"/>\n  <path d=\"M15 9a6 6 0 0 1 6-6a6 6 0 0 1-6 6z\" fill=\"currentColor\"/>\n  <circle cx=\"11\" cy=\"13\" r=\"4.5\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"none\"/>\n</svg>\n"
     },
     "check-in": {
-      "meaning": "A note on how the body feels: a drop with the leaf of the mark inside.",
-      "sha256": "01fff9e7f64b5439adabe5ef306d2f25c7ece7d002f60f954d788b0c62580f0c",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 2.5c3.8 4 6.8 7.4 6.8 11.7a6.8 6.8 0 0 1-13.6 0C5.2 9.9 8.2 6.5 12 2.5z\"/>\n  <path d=\"M9.5 17a5 5 0 0 1 5-5a5 5 0 0 1-5 5z\" fill=\"currentColor\"/>\n</svg>\n"
+      "meaning": "A note on how the body feels: a drop with a smile.",
+      "sha256": "f62c7a19eda4030a3421754665cf3e8c74ca4272b1d0b4b6f0f3542c42f74c67",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3c3.7 3.9 6.8 7 6.8 11.2a6.8 6.8 0 0 1-13.6 0C5.2 10 8.3 6.9 12 3z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9 14.5a3.5 3.5 0 0 0 6 0\"/>\n</svg>\n"
     },
     "label-check": {
       "meaning": "A food label checked for what a person avoids: a printed label with a tick.",
-      "sha256": "02446844b9437fdfd5276a1e7bdda5f77f24814ebcb25bae10238439d688b8d0",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M20 11V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4\"/>\n  <path d=\"M8 8h8M8 12.5h4\"/>\n  <path d=\"M13.5 18l2.8 2.8L21 16\"/>\n</svg>\n"
+      "sha256": "a545a0f02e9a2712dc80c369239c4909f4e736419e6916233d09d9344d76679c",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M20 11V8a5 5 0 0 0-5-5H5a1 1 0 0 0-1 1v12a5 5 0 0 0 5 5h1a7.8 7.8 0 0 1 10-10z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"none\"/>\n  <path d=\"M20 11V8a5 5 0 0 0-5-5H5a1 1 0 0 0-1 1v12a5 5 0 0 0 5 5h1\"/>\n  <path d=\"M8 8h6M8 12h3\"/>\n  <path d=\"M13.5 18l2.8 2.8L21 16\"/>\n</svg>\n"
     },
     "experiments": {
       "meaning": "A test a person runs on their own habits: a flask, part filled.",
-      "sha256": "d9251c639a02d82a319767908716ee28178ae0754efcff5f4fe391f19bf1c669",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M8.5 3h7\"/>\n  <path d=\"M10 3v6.5L4.7 18.2A1.9 1.9 0 0 0 6.3 21h11.4a1.9 1.9 0 0 0 1.6-2.8L14 9.5V3\"/>\n  <path d=\"M7.5 14.5h9\"/>\n</svg>\n"
+      "sha256": "8c2f8fdc0930123cdaaa100d9f19766f7a991b98d2e848c1df2f10853ef0e210",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M7 14h10l2.4 4a2 2 0 0 1-1.7 3H6.3a2 2 0 0 1-1.7-3z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"none\"/>\n  <path d=\"M9 3h6\"/>\n  <path d=\"M10 3v6L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9V3\"/>\n  <path d=\"M7 14h10\"/>\n</svg>\n"
     },
     "household": {
       "meaning": "A vault one family shares: a house with the leaf of the mark inside.",
-      "sha256": "d75a354a6bca6e5168a5c2fc3a6b0e06c94ebdeb2011410636a1d045d5ab6779",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M2.5 11L12 3l9.5 8\"/>\n  <path d=\"M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5\"/>\n  <path d=\"M9.5 17a5 5 0 0 1 5-5a5 5 0 0 1-5 5z\" fill=\"currentColor\"/>\n</svg>\n"
+      "sha256": "f6fee36c1ad820acaa7c4045dd833c25ae49ff2f5a19f215222c504bffebd037",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 10.5L12 3.5l8 7V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9 17a6 6 0 0 1 6-6a6 6 0 0 1-6 6z\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "mcp": {
-      "meaning": "An AI agent connected to the diary: the leaf of the mark joining two nodes.",
-      "sha256": "30df8b1cca926f89e66ba839729607f336eec97bd8ddb04d3ca62f15e8490234",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"4.7\" cy=\"19.3\" r=\"2.2\"/>\n  <circle cx=\"19.3\" cy=\"4.7\" r=\"2.2\"/>\n  <path d=\"M6.3 17.7L8.5 15.5M15.5 8.5l2.2-2.2\"/>\n  <path d=\"M8.5 15.5a7 7 0 0 1 7-7a7 7 0 0 1-7 7z\" fill=\"currentColor\"/>\n  <path d=\"M3 9.5V5a2 2 0 0 1 2-2h4.5\"/>\n  <path d=\"M21 14.5V19a2 2 0 0 1-2 2h-4.5\"/>\n</svg>\n"
+      "meaning": "An AI agent connected to the diary: the head of a small robot.",
+      "sha256": "ef22f61c7941d9fd49196a7aa3f0b1f6ab0869638f68318676b6b174cbb2080e",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 8V5\"/>\n  <circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/>\n  <path d=\"M5 9H15a5 5 0 0 1 5 5V19a1 1 0 0 1-1 1H9a5 5 0 0 1-5-5V10a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9 13.5v2M15 13.5v2\"/>\n</svg>\n"
     },
     "clinician-brief": {
       "meaning": "A printed summary for a doctor: a page with a pulse line.",
-      "sha256": "72565e29a5a4ea0e7506ac44c3b5b0621ecffea4b779d23239eaef05890c7344",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/>\n  <path d=\"M14 3v5h5\"/>\n  <path d=\"M8 14.5h1.8l1.4-2.8 1.9 4.8 1.2-2H16\"/>\n</svg>\n"
+      "sha256": "b1f0646b40ef09d3b5fdb62c2c78cb990fb88f6c2aea09069f9148145b3c0117",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6 3H14a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H10a5 5 0 0 1-5-5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M5 13h3.5l1.5-3 2.5 6 1.5-3h5\"/>\n</svg>\n"
     },
     "clinician": {
       "meaning": "A doctor or a dietitian: a stethoscope.",
-      "sha256": "127ed1a3af759aaa022da1344b8c497386084fedaaf0a81d3a71d98ab0e72d9e",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3v5.5a4.5 4.5 0 0 0 9 0V3\"/>\n  <path d=\"M9.5 13v2.5a5 5 0 0 0 10 0v-2\"/>\n  <circle cx=\"19.5\" cy=\"11.5\" r=\"2\"/>\n</svg>\n"
+      "sha256": "ff8ac887989fe101889d9fe3c207dc8599201f95194fb02af06ebfbbdac9a748",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6 3H4v5a4 4 0 0 0 8 0V3h-2\"/>\n  <path d=\"M8 12v3.5a5 5 0 0 0 10 0\"/>\n  <circle cx=\"18\" cy=\"12.5\" r=\"3\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "settings": {
       "meaning": "Settings for the app and the account: a cog.",
-      "sha256": "59ce6707b947d73c9fc343fd3ff780886bc5e385580833211575d05b1726226e",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M10.1 5.1L10.4 2.4L13.6 2.4L13.9 5.1L15.5 5.7L17.6 4.1L19.9 6.4L18.3 8.5L18.9 10.1L21.6 10.4L21.6 13.6L18.9 13.9L18.3 15.5L19.9 17.6L17.6 19.9L15.5 18.3L13.9 18.9L13.6 21.6L10.4 21.6L10.1 18.9L8.5 18.3L6.4 19.9L4.1 17.6L5.7 15.5L5.1 13.9L2.4 13.6L2.4 10.4L5.1 10.1L5.7 8.5L4.1 6.4L6.4 4.1L8.5 5.7z\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"3\"/>\n</svg>\n"
+      "sha256": "1526b340b55395dbb1a7fd756c8c4697712172c7edeeafe07440de294f2cda97",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M9.55 5.87L10.21 3.18L13.79 3.18L14.45 5.87L16.08 6.82L18.74 6.04L20.53 9.14L18.53 11.06L18.53 12.94L20.53 14.86L18.74 17.96L16.08 17.18L14.45 18.13L13.79 20.82L10.21 20.82L9.55 18.13L7.92 17.18L5.26 17.96L3.47 14.86L5.47 12.94L5.47 11.06L3.47 9.14L5.26 6.04L7.92 6.82z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"2.8\"/>\n</svg>\n"
     },
     "more": {
       "meaning": "More places to go: three dots in a row.",
@@ -147,38 +147,38 @@
     },
     "account": {
       "meaning": "The account that is signed in: a person inside a circle.",
-      "sha256": "172c316c6a1fdfeac9bde805813ac0c821c2eb0094019d65a32cca0eb9b87f45",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <circle cx=\"12\" cy=\"10\" r=\"3\"/>\n  <path d=\"M6.3 19a6.5 6.5 0 0 1 11.4 0\"/>\n</svg>\n"
+      "sha256": "ab28bb861a7353faf7bc74ab61386c6dd63d0213dfdd7a174e3f82ec1bda5590",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <circle cx=\"12\" cy=\"10\" r=\"3\"/>\n  <path d=\"M6 18.5a7 7 0 0 1 12 0\"/>\n</svg>\n"
     },
     "plan": {
       "meaning": "The paid plan and how it is billed: a payment card.",
-      "sha256": "f6ba383710743231be47bababbe61242b8722f152981b4a558606717921f8cb3",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"2\"/>\n  <path d=\"M2.5 10h19\"/>\n  <path d=\"M6.5 15h3\"/>\n</svg>\n"
+      "sha256": "4397e66d90e5ed7bab6136120bcb466345a19c1a2250000dea1c0536b3a4ef44",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 5H16a5 5 0 0 1 5 5V18a1 1 0 0 1-1 1H8a5 5 0 0 1-5-5V6a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M3 10h18\"/>\n  <path d=\"M13.5 15h3.5\"/>\n</svg>\n"
     },
     "meal": {
       "meaning": "A meal on the table: the dome of the mark on a plate.",
-      "sha256": "1d80ddedd904b60e25fe19c464c27bac0e84cda68a926a3d8c4fa5c950ae5502",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 16a8 8 0 0 1 16 0z\"/>\n  <path d=\"M2 20h20\"/>\n  <path d=\"M12 8V5\"/>\n  <circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/>\n</svg>\n"
+      "sha256": "9734ca9daa9da8a423f29ea31de8615d8f966b6218097a6627b9d88031301258",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 16a8 8 0 0 1 16 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M3 20h18\"/>\n  <circle cx=\"12\" cy=\"5\" r=\"1\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "food": {
       "meaning": "One food: an apple with the leaf of the mark.",
-      "sha256": "3815dea806b4a657bf91706b9a79212dd17b70d412c3a10c4b47557322b9b03e",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 9.5c-1.5-1.2-3-1.5-4.3-1.1C5.4 9 4 11.2 4 13.8c0 3.9 2.7 7.7 5.2 7.7 1 0 1.8-.5 2.8-.5s1.8.5 2.8.5c2.5 0 5.2-3.8 5.2-7.7 0-2.6-1.4-4.8-3.7-5.4-1.3-.4-2.8-.1-4.3 1.1z\"/>\n  <path d=\"M12 6a4 4 0 0 1 4-4a4 4 0 0 1-4 4z\" fill=\"currentColor\"/>\n</svg>\n"
+      "sha256": "eeba95b2d7234fcd1292d86fa613f44466bb86da16c3709fa1ac9e263b2ac9f0",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 9.5c-1.5-1.2-3-1.5-4.3-1.1C5.4 9 4 11.2 4 13.8c0 3.9 2.7 7.2 5.2 7.2 1 0 1.8-.5 2.8-.5s1.8.5 2.8.5c2.5 0 5.2-3.3 5.2-7.2 0-2.6-1.4-4.8-3.7-5.4-1.3-.4-2.8-.1-4.3 1.1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 7a4 4 0 0 1 4-4a4 4 0 0 1-4 4z\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "saved": {
       "meaning": "A food, a meal or a page kept for later: a bookmark.",
-      "sha256": "8f800a2bb9855889b0b1ad5f2ec36f4757b3529a83e0cbe15101d5586fc65b0b",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M7 3h10a1.5 1.5 0 0 1 1.5 1.5V21L12 16.5 5.5 21V4.5A1.5 1.5 0 0 1 7 3z\"/>\n</svg>\n"
+      "sha256": "70b34564ea8c5f7a7e1449f19ba0b525fe2cf456b1a363694147feeaeef2c2a2",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6 4a1 1 0 0 1 1-1h6a5 5 0 0 1 5 5v13l-6-4.5L6 21z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "health": {
       "meaning": "Health and life phase: a heart with a pulse line.",
-      "sha256": "8d549a00ee2f5963444e948808e85e8201930a122a99fd5a607c5d9b67a68338",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 20.5C6 16.5 3 13 3 9a4.7 4.7 0 0 1 9-2.2A4.7 4.7 0 0 1 21 9c0 4-3 7.5-9 11.5z\"/>\n  <path d=\"M7.5 12h2l1.5-2.5 2 4 1.2-1.5h2.3\"/>\n</svg>\n"
+      "sha256": "53eb4860248d9bc7c48be7a4ae5f2fbfd2deb3576d71e978fd76c64a8e840a2e",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 20.5c-5.5-3.6-9-7-9-11.2A4.8 4.8 0 0 1 7.8 4.5c1.8 0 3.3 1 4.2 2.5.9-1.5 2.4-2.5 4.2-2.5A4.8 4.8 0 0 1 21 9.3c0 4.2-3.5 7.6-9 11.2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M3.6 12H9l2-3.5 2.5 5.5 1.5-2h5.4\"/>\n</svg>\n"
     },
     "award": {
-      "meaning": "Something a person completed: a medal with the leaf of the mark.",
-      "sha256": "7e3c020574417fc2b9086e74d879cf4a95123080900f04683cb92893b2d9f0b1",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"9\" r=\"6.5\"/>\n  <path d=\"M8.5 15l-1.5 6.5 5-3 5 3L15.5 15\"/>\n  <path d=\"M10 11a4 4 0 0 1 4-4a4 4 0 0 1-4 4z\" fill=\"currentColor\"/>\n</svg>\n"
+      "meaning": "Something a person completed: a cup whose bowl is the dome turned over.",
+      "sha256": "9d7c5ddb87e9f9ede5ad5cc5a055218bb0a6b00922f1fef0e85079c008c0c571",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M7 3h10v6a5 5 0 0 1-10 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M7 5H3v1.5a4 4 0 0 0 4 4M17 5h4v1.5a4 4 0 0 1-4 4\"/>\n  <path d=\"M12 14v7\"/>\n  <path d=\"M8 21h8\"/>\n</svg>\n"
     },
     "add": {
       "meaning": "Add something new: a plus.",
@@ -197,8 +197,8 @@
     },
     "trash": {
       "meaning": "Delete something for good: a waste bin.",
-      "sha256": "99afe29f88cf6fbd651c1e2aa1bdd4379feed9db8c84601bc5c71bc16fcfc2eb",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 6.5h16\"/>\n  <path d=\"M9 6.5V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5v2\"/>\n  <path d=\"M6 6.5l.8 12.6a2 2 0 0 0 2 1.9h6.4a2 2 0 0 0 2-1.9L18 6.5\"/>\n  <path d=\"M10 11v5.5M14 11v5.5\"/>\n</svg>\n"
+      "sha256": "ab36b855932986b61ec7048ffb2888aa42fdc0fa97bc5b987feac9ce4c75c1c5",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 6.5h16\"/>\n  <path d=\"M9 6.5V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5v2\"/>\n  <path d=\"M5 6.5l1 12.7a2 2 0 0 0 2 1.8h8a2 2 0 0 0 2-1.8l1-12.7\"/>\n  <path d=\"M10 11v5.5M14 11v5.5\"/>\n</svg>\n"
     },
     "copy": {
       "meaning": "Copy to the clipboard: one sheet on top of another.",
@@ -207,8 +207,8 @@
     },
     "copy-day": {
       "meaning": "Log a past day or meal again: a copied sheet with a plus.",
-      "sha256": "aa026c7c7a40d52d2df5fe5cf82134b4120840417ca67e42f074738fe66052ba",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8.5\" y=\"8.5\" width=\"12.5\" height=\"12.5\" rx=\"2\"/>\n  <path d=\"M5 15.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8.5a2 2 0 0 1 2 2\"/>\n  <path d=\"M14.75 12v5.5M12 14.75h5.5\"/>\n</svg>\n"
+      "sha256": "698f81b9574144ef2575db35e8a8f48cc534857a26ccce57f176a934225329d1",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M9 8H17a4 4 0 0 1 4 4V20a1 1 0 0 1-1 1H12a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M5 16H4a1 1 0 0 1-1-1V7a4 4 0 0 1 4-4h8a1 1 0 0 1 1 1\"/>\n  <path d=\"M14.5 11.5v6M11.5 14.5h6\"/>\n</svg>\n"
     },
     "undo": {
       "meaning": "Take the last change back: an arrow that turns around.",
@@ -230,16 +230,6 @@
       "sha256": "bf41ca50ae955794c73468f0159bd27528fe4c91675d4e22c581eb909ab9909a",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M17 2.5L20.5 6 17 9.5\"/>\n  <path d=\"M3.5 11V9a3 3 0 0 1 3-3h14\"/>\n  <path d=\"M7 21.5L3.5 18 7 14.5\"/>\n  <path d=\"M20.5 13v2a3 3 0 0 1-3 3h-14\"/>\n</svg>\n"
     },
-    "export": {
-      "meaning": "Take data out as a file: a page with an arrow going up.",
-      "sha256": "a68795ac9e9ee802fcf3cafe9ef4094970d51e7a2cd48481a976496fe0890527",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/>\n  <path d=\"M14 3v5h5\"/>\n  <path d=\"M12 18v-6\"/>\n  <path d=\"M9.5 14.2L12 11.7l2.5 2.5\"/>\n</svg>\n"
-    },
-    "import": {
-      "meaning": "Bring data in from a file: a page with an arrow going down.",
-      "sha256": "44560c72b219ac37adc0fa1a70c31818a5a186864121e2b264c6f79330c22748",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/>\n  <path d=\"M14 3v5h5\"/>\n  <path d=\"M12 11.7v6\"/>\n  <path d=\"M9.5 15.5L12 18l2.5-2.5\"/>\n</svg>\n"
-    },
     "share": {
       "meaning": "Hand something to another person or app: an arrow leaving a box.",
       "sha256": "59279b28bacec0a72c38f752f587a9a7fc8e07c1f8f398d91e1d6708a93ab654",
@@ -247,8 +237,8 @@
     },
     "print": {
       "meaning": "Print a page: a printer with paper.",
-      "sha256": "bbaab61e524bd9d03dab5bd0f58b9de1c4f5307881465492f70907f2b52d9c90",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M7 8V3h10v5\"/>\n  <path d=\"M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/>\n  <path d=\"M7 14h10v7H7z\"/>\n</svg>\n"
+      "sha256": "5ba47730ea721b47d6e2a257d6b5efb8dac1235912bb50c5e65bb5eb62a73f3d",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M7 8V3h10v5\"/>\n  <path d=\"M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/>\n  <path d=\"M7 14h10v7H7z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "download": {
       "meaning": "Save a file to this device: an arrow into a tray.",
@@ -262,23 +252,23 @@
     },
     "send": {
       "meaning": "Send a message or a request: a paper plane.",
-      "sha256": "23da7bb034e151a9e68d32835e5ce079645666869399172f50988c427e07650e",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M21 3L3 10l7 4 4 7z\"/>\n  <path d=\"M21 3L10 14\"/>\n</svg>\n"
+      "sha256": "6fbfc766e8d6f32ba17330263c4c27dc84f1724b85d903d40b95c13ac496d48b",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M21 3L3 10l7 4 4 7z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M21 3L10 14\"/>\n</svg>\n"
     },
     "connect": {
       "meaning": "Connect an outside service: a plug.",
-      "sha256": "b364c8f24fe7b2288b801892590e4cb345860c67ea5e96e9a5eae142321e4324",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M9 2.5V8M15 2.5V8\"/>\n  <path d=\"M6 8h12v3.5a6 6 0 0 1-12 0z\"/>\n  <path d=\"M12 17.5v4\"/>\n</svg>\n"
+      "sha256": "1d4042e5b2da7d851c15ce35972c09f4f8c55852a390fc2a2e079c1592b7e9a6",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M9 3v5M15 3v5\"/>\n  <path d=\"M5.5 8h13v2.5a6.5 6.5 0 0 1-13 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 17v4\"/>\n</svg>\n"
     },
     "camera": {
       "meaning": "Take a photo: a camera.",
-      "sha256": "ac418a99a8718b8526781c4798f4755f245019f69edc89a710f186b0f57e1fc4",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 9a2 2 0 0 1 2-2h2.5L9 4.5h6L16.5 7H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>\n  <circle cx=\"12\" cy=\"13\" r=\"3.5\"/>\n</svg>\n"
+      "sha256": "5f2e2286f8f5dcf7341ca6bf2385b3b2d240b09fef2ee9d76dbd3b5c2fe95f20",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 10a2 2 0 0 1 2-2h2.5a4.5 4.5 0 0 1 9 0H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <circle cx=\"12\" cy=\"13\" r=\"3.5\"/>\n</svg>\n"
     },
     "mic": {
       "meaning": "Speak instead of typing: a microphone.",
-      "sha256": "9cff5436bc6ef6128fcc16cdfee32ac39a672a840abd8e4c2fe825e51d8e42a0",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"9\" y=\"2.5\" width=\"6\" height=\"11\" rx=\"3\"/>\n  <path d=\"M5.5 11a6.5 6.5 0 0 0 13 0\"/>\n  <path d=\"M12 17.5v4\"/>\n</svg>\n"
+      "sha256": "dd0763c739bf0fabe3249bcb8816b0016aad7f91442e7b822716bfa5bbd8fe5f",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M5 11a7 7 0 0 0 14 0\"/>\n  <path d=\"M12 18v3\"/>\n</svg>\n"
     },
     "text": {
       "meaning": "Words typed by a person: a capital letter T.",
@@ -347,8 +337,8 @@
     },
     "check-circle": {
       "meaning": "Finished and saved: a tick inside a circle.",
-      "sha256": "f432c1c658a51bdf74403e5d8a48251b2dd599c10e9d9007e8055ecb0b754158",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path d=\"M8 12.5l2.8 2.8L16 9.5\"/>\n</svg>\n"
+      "sha256": "8eea8afb082375443af2e5f810d4c3f38ef4b85d505ff3fb2b6473b5d87aafb9",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M8 12.5l2.8 2.8L16 9.5\"/>\n</svg>\n"
     },
     "close": {
       "meaning": "Close or clear: a cross.",
@@ -357,18 +347,18 @@
     },
     "alert": {
       "meaning": "A warning worth reading: a triangle with a mark.",
-      "sha256": "d830709957b19938da3384d4814273a0093f677fe937d58eb43e95068bff2710",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M10.3 4.2L2.7 17.5a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z\"/>\n  <path d=\"M12 9.5v4\"/>\n  <path d=\"M12 17h.01\"/>\n</svg>\n"
+      "sha256": "618da6ddf368d55dff5f1c30247ffed550745471401c5f97a6671316838985b3",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M10.3 4.2L2.7 17.5a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 9.5v4\"/>\n  <path d=\"M12 17h.01\"/>\n</svg>\n"
     },
     "alert-circle": {
       "meaning": "Something failed and needs attention: a circle with a mark.",
-      "sha256": "d6dcd180727df112c6e980b52f2bb3c6a3486e5870400bfb2477f270b887ced6",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path d=\"M12 7.5V13\"/>\n  <path d=\"M12 16.5h.01\"/>\n</svg>\n"
+      "sha256": "e25accd79184b07e51bf980827eab59ddb8d25f9b73dc5b710d97efd2c2408d9",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 7.5V13\"/>\n  <path d=\"M12 16.5h.01\"/>\n</svg>\n"
     },
     "info": {
       "meaning": "More detail about something: the letter i in a circle.",
-      "sha256": "07ed9a13a4742afb308d00783c4c26a17e1c75e27df5c4a3f55e0395df772826",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path d=\"M12 11v5.5\"/>\n  <path d=\"M12 7.5h.01\"/>\n</svg>\n"
+      "sha256": "a55fc6bb05c19567e1d4df0804f57bc36e73235e7357b5ed68a12e362809b294",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 11.5v5\"/>\n  <path d=\"M12 7.5h.01\"/>\n</svg>\n"
     },
     "loader": {
       "meaning": "Work in progress: an open ring, turned by the app.",
@@ -377,48 +367,48 @@
     },
     "update": {
       "meaning": "A newer version is ready: an arrow up inside a circle.",
-      "sha256": "0ba91dcaf593962f6b24a83af39c41f874a6b97753eefef661e80b86ca87bd79",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path d=\"M12 16.5v-9\"/>\n  <path d=\"M8.5 11L12 7.5l3.5 3.5\"/>\n</svg>\n"
+      "sha256": "9d15757ceab8d51ef423f2a7e9693e0902879c4ab8fb8ce028143defd3ce6153",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 16.5v-9M8.5 11L12 7.5l3.5 3.5\"/>\n</svg>\n"
     },
     "bell": {
       "meaning": "A reminder or a notification: a bell.",
-      "sha256": "fd40bbe315928647ba5ba6e2abfd86093451ec8f57d28c9730d00995e4f04bde",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6 10a6 6 0 0 1 12 0c0 4 1 5.5 2.5 7h-17C5 15.5 6 14 6 10z\"/>\n  <path d=\"M10 20.5a2.3 2.3 0 0 0 4 0\"/>\n</svg>\n"
+      "sha256": "1654a811fdb24611d35215a4ed5f1f73857c742f19a6933f8af41133d2b12f51",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3a6.5 6.5 0 0 0-6.5 6.5c0 4-1 5.5-2.5 7.5h18c-1.5-2-2.5-3.5-2.5-7.5A6.5 6.5 0 0 0 12 3z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M10 21h4\"/>\n</svg>\n"
     },
     "clock": {
       "meaning": "A time of day: a clock face.",
-      "sha256": "a4046192b04380aca52ce9a99b4ab27dda2b1b2fe4f6163b4096e52093128284",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path d=\"M12 7v5l3 2\"/>\n</svg>\n"
+      "sha256": "a6db0f525b21705db773fe1b12d0a2875d135e556aea49f49838c25364ebcba1",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 7v5l3 2\"/>\n</svg>\n"
     },
     "history": {
       "meaning": "What happened before: a clock turned back.",
-      "sha256": "7a71996183696b732a2ccf83182dcb333bdf512a665dc29f0ce8fbf13f7ee3ab",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 12a8 8 0 1 0 2.3-5.7L4 8.5\"/>\n  <path d=\"M4 3.5v5h5\"/>\n  <path d=\"M12 8v4.5l3 1.5\"/>\n</svg>\n"
+      "sha256": "fbb504790e1368824c8062ba3824820b6345f1915f815b6b4d73af6bad01344e",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"none\"/>\n  <path d=\"M4 12a8 8 0 1 0 2.3-5.7L4 8.5\"/>\n  <path d=\"M4 3.5v5h5\"/>\n  <path d=\"M12 8v4.5l3 1.5\"/>\n</svg>\n"
     },
     "calendar": {
-      "meaning": "A date or a range of days: a calendar page.",
-      "sha256": "db18e1c8db6f5f65107122160bc2c3b001f1bacbd11114165baadec9aaec5102",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"17.5\" rx=\"2\"/>\n  <path d=\"M8 2v4M16 2v4\"/>\n  <path d=\"M3 10h18\"/>\n  <path d=\"M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01\"/>\n</svg>\n"
+      "meaning": "A date or a range of days: a calendar page with one day marked.",
+      "sha256": "28c72ba4c90962955a6261ed0e4d84e0e655d92bd96dc2787de85f325942c526",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 5H15a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H9a5 5 0 0 1-5-5V6a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M4 10h16\"/>\n  <path d=\"M8 3v4M16 3v4\"/>\n  <path d=\"M13 14.5h2.5v2H13z\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "flame": {
       "meaning": "Energy in calories, or a run of days: a flame.",
-      "sha256": "e7cd677fce45f00a57f0d52309b1edebcd2a65ea53c41ea0d6cf4f6ddc0f98b0",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12.5 2.5c.3 3.8 6 6.2 6 12a6.5 6.5 0 0 1-13 0c0-2.6 1.2-4.3 2.6-5.7.3 1.7.9 2.7 1.9 3.2-.4-3.7.3-6.8 2.5-9.5z\"/>\n</svg>\n"
+      "sha256": "c118cd1996ffdca3d844d98020f3328602af167f88bdad89d844d43641bccffb",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12.5 3c.4 3.6 6.5 6 6.5 11a7 7 0 0 1-14 0c0-2.7 1.3-4.6 2.8-6 .3 1.7.9 2.8 2 3.3-.4-3.5.4-5.7 2.7-8.3z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "tag": {
       "meaning": "A price or a category: a tag on a string.",
-      "sha256": "5de212795974db6358f7ea1f2c6cb1ecb7f71f2c0d4673de923cd95261250dbb",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 5a2 2 0 0 1 2-2h6.5a2 2 0 0 1 1.4.6l7.5 7.5a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1-2.8 0l-7.5-7.5A2 2 0 0 1 3 11.5z\"/>\n  <path d=\"M8 8h.01\"/>\n</svg>\n"
+      "sha256": "7cbf53bf20e4ba188e7bd05b01687091a50919dcfd91bca1108e2c48b8737e64",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 5a2 2 0 0 1 2-2h6.5a2 2 0 0 1 1.4.6l7.5 7.5a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1-2.8 0l-7.5-7.5A2 2 0 0 1 3 11.5z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M8 8h.01\"/>\n</svg>\n"
     },
     "star": {
       "meaning": "A favourite or a highlight: a star.",
-      "sha256": "2ebbce1ab5c97b008da8a163dfae52cc295c3053f380944468396beb0771c4f9",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1L6.4 20l1.2-6.2L3 9.5l6.3-.8z\"/>\n</svg>\n"
+      "sha256": "09b1a843960ee4703bab83e53b339cc2555e3b2d0086602d2fc83808406bfe41",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1L6.4 20l1.2-6.2L3 9.5l6.3-.8z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "sparkles": {
       "meaning": "Something an AI worked out: a bright star and a small one.",
-      "sha256": "92173a341e99d6f190d8b3fd1fd03310a1e35a380bc12ea243c97a13bfeae748",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M10.5 4.5c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.5 7.5-7.5z\"/>\n  <path d=\"M19 3v4M17 5h4\"/>\n</svg>\n"
+      "sha256": "00214ead6a23c79abe50798a8d09fddd4b0c68c37b11456afbb944db421f8ea9",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M10.5 5.5a7.5 7.5 0 0 0 7.5 7.5a7.5 7.5 0 0 0-7.5 7.5a7.5 7.5 0 0 0-7.5-7.5a7.5 7.5 0 0 0 7.5-7.5z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M19 3v4M17 5h4\"/>\n</svg>\n"
     },
     "activity": {
       "meaning": "Activity over time: a pulse line.",
@@ -427,153 +417,153 @@
     },
     "chart": {
       "meaning": "Figures compared side by side: three bars on an axis.",
-      "sha256": "71c5a9749755ca2ee7902c2df27c711e51cf8b66348c3973721c91b04863d3f1",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/>\n  <path d=\"M8 17v-4M13 17V7M18 17v-7\"/>\n</svg>\n"
+      "sha256": "9ace6c1337e91c7b212cf47bed6f13dc738b83ee31869c821df981072cf6e42a",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M9 13H4a1 1 0 0 0-1 1v7h18v-9a3 3 0 0 0-3-3h-3\"/>\n  <path d=\"M9 21V4a1 1 0 0 1 1-1h2a3 3 0 0 1 3 3v15z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "gauge": {
-      "meaning": "How much of a limit is used: a dial with a needle.",
-      "sha256": "a4a7a2f4ed84e04be5f3676ef72b95a4bff08028ff0e0b0e4beb446eb6b7ac2e",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 18.5a9 9 0 1 1 14 0\"/>\n  <path d=\"M12 13.5l3.5-4\"/>\n  <path d=\"M12 13.5h.01\"/>\n</svg>\n"
+      "meaning": "How much of a limit is used: a dial shaped like the dome, with a needle.",
+      "sha256": "18115cf3edad1abbe854a521b83fe291cb183e378ba25393d7a1b9ffd621d530",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 17a9 9 0 0 1 18 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 17l4-4.5\"/>\n</svg>\n"
     },
     "lock": {
       "meaning": "Closed to everybody else: a padlock.",
-      "sha256": "2c59b988504a7fc53ac0a131b25bba4fdc2c420e15e19f3e961b1360d5104e58",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"4\" y=\"10.5\" width=\"16\" height=\"11\" rx=\"2\"/>\n  <path d=\"M8 10.5V7a4 4 0 0 1 8 0v3.5\"/>\n  <path d=\"M12 15v2.5\"/>\n</svg>\n"
+      "sha256": "1ef534cf7788ce2f29f95cdffeb278490502a273bfa6e5a314e6fd7f2fe1a8f5",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6 11H18a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>\n  <path d=\"M12 15v2\"/>\n</svg>\n"
     },
     "key": {
       "meaning": "A secret that opens something: a key.",
-      "sha256": "cc7340043c5d8200021345f6a8570ad10ee14d9b0146dce664744a34b9c440b8",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"7.5\" cy=\"16.5\" r=\"4.5\"/>\n  <path d=\"M10.7 13.3L20.5 3.5\"/>\n  <path d=\"M16.5 7.5l3 3\"/>\n</svg>\n"
+      "sha256": "b139942b9e57bced240b970984024c46c36a34fe88b8107d25c9da06711ffe76",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"8\" cy=\"16\" r=\"5\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M11.5 12.5L21 3\"/>\n  <path d=\"M17 7l3 3\"/>\n</svg>\n"
     },
     "fingerprint": {
       "meaning": "A code two people compare to know each other: a fingerprint.",
-      "sha256": "396fc672936007f0cd8b7fc7a50e9aadfa31bf198b2905c86b39256528e2d1f6",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4.5 15.5c.3-1.3.3-2.8.3-4.3a7.2 7.2 0 0 1 14.4 0c0 2.8 0 4.8-.5 7\"/>\n  <path d=\"M8.3 20c.6-2.5.5-5.5.5-8.8a3.2 3.2 0 0 1 6.4 0c0 4 0 6.7-.8 10\"/>\n  <path d=\"M12 11.5c0 4 0 6.5-.5 9.5\"/>\n</svg>\n"
+      "sha256": "2c520bb74422cfdb09760cd05dddb76b15d3e3febf5c6eb574150769c483dd2e",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 16v-5a8 8 0 0 1 16 0v4\"/>\n  <path d=\"M8 20v-9a4 4 0 0 1 8 0v8\"/>\n  <path d=\"M12 11v10\"/>\n</svg>\n"
     },
     "shield": {
       "meaning": "Protected by default: a shield.",
-      "sha256": "340b6dd11b9020e56deea4d7063233ff0dfac4817bb90e4526cc9fd46ab590b3",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z\"/>\n</svg>\n"
+      "sha256": "3be74255f6e59f2b18c3bb66c1c88dc447324e7dd110341f7ad5dcda9bdc0bb4",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "shield-check": {
       "meaning": "Checked and safe: a shield with a tick.",
-      "sha256": "eec538be480f6a062b896002de5549a1ea8ebe03e74a0e5957a9ab37d15e95b1",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z\"/>\n  <path d=\"M8.5 12l2.5 2.5 4.5-4.5\"/>\n</svg>\n"
+      "sha256": "7426d877250f90eda6dbf40c73f188af8ccea8b1093e18350d07dde0c46902e5",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M8.5 11.5l2.5 2.5 4.5-4.5\"/>\n</svg>\n"
     },
     "shield-alert": {
       "meaning": "Safety needs a look: a shield with a mark.",
-      "sha256": "8ca145337a71b4a14208b4a903ce5911f3f5187f87feb75b895e5428c67e55f7",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z\"/>\n  <path d=\"M12 7.5V12\"/>\n  <path d=\"M12 15.5h.01\"/>\n</svg>\n"
+      "sha256": "c8f10c68ed3a6046493e9688e696f30de8ff0837d42516709f98c3da8edb43c7",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 7.5v4\"/>\n  <path d=\"M12 15.5h.01\"/>\n</svg>\n"
     },
     "shield-question": {
       "meaning": "Not checked yet: a shield with a question mark.",
-      "sha256": "c36a0ff19e96af0e060e685b7f3efae0f16d81cc525c257d60bd683cc15b8700",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z\"/>\n  <path d=\"M9.8 9.5a2.2 2.2 0 1 1 3.3 1.9c-.7.4-1.1.9-1.1 1.6\"/>\n  <path d=\"M12 16h.01\"/>\n</svg>\n"
+      "sha256": "53e1db42e06346ee726ab966022f99b1edfb2df06d0a8352c6290e140a908e33",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9.8 8.7a2.2 2.2 0 1 1 3.3 1.9c-.7.4-1.1.9-1.1 1.6\"/>\n  <path d=\"M12 15.7h.01\"/>\n</svg>\n"
     },
     "shield-off": {
       "meaning": "Access refused or taken back: a shield with a cross.",
-      "sha256": "d575a412cb8ea11a3c238f954e2cb58f5f6f04376b2a7720504bdbcc7866b3b2",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 2.5l7.5 3V11c0 4.8-3.2 8.7-7.5 10.5C7.7 19.7 4.5 15.8 4.5 11V5.5z\"/>\n  <path d=\"M9.5 9l5 5M14.5 9l-5 5\"/>\n</svg>\n"
+      "sha256": "0b3378846aeacbd95f5f84de5e4255c1f501624479cd34e65cb15f8a0d150cb6",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3h14a1 1 0 0 1 1 1v6.5c0 5-3.3 8.2-8 10.5-4.7-2.3-8-5.5-8-10.5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9.5 8.5l5 5M14.5 8.5l-5 5\"/>\n</svg>\n"
     },
     "eye": {
       "meaning": "Show something hidden: an open eye in the shape of the lens.",
-      "sha256": "54e325f547048a84b7e0c8030b62cf0d98488784d3665181a52a693775e8e103",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M2.5 12a11 11 0 0 1 19 0a11 11 0 0 1-19 0z\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"3\"/>\n</svg>\n"
+      "sha256": "fde6657573217dee149e9786e57d91db82a88322c3276002bb7ffc1db00fc06d",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M2.5 12a10 10 0 0 1 19 0a10 10 0 0 1-19 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"2.5\"/>\n</svg>\n"
     },
     "eye-off": {
       "meaning": "Hidden from view: a closed eye with a line through it.",
-      "sha256": "696da79a91a13667b97c649b430af365dc10ce1e779157e5061a59e5380636ea",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M9.8 6.8A11 11 0 0 1 21.5 12a12 12 0 0 1-2.5 3\"/>\n  <path d=\"M6 8.2A12 12 0 0 0 2.5 12a11 11 0 0 0 12.5 5\"/>\n  <path d=\"M4 4l16 16\"/>\n</svg>\n"
+      "sha256": "c517f26d05f2809b5d7f6cf821a53ba7b7b78ef2475f3e59aed26cee7ba3b764",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M11 5.2A10 10 0 0 1 21.5 12a10 10 0 0 1-1.5 2.9\"/>\n  <path d=\"M13 18.8A10 10 0 0 1 2.5 12A10 10 0 0 1 4 9.1\"/>\n  <path d=\"M4 4l16 16\"/>\n</svg>\n"
     },
     "wifi-off": {
-      "meaning": "No connection right now: a signal with a line through it.",
-      "sha256": "960a31b74cb97973aef9204132e28b8250222112addd58c6f1979655dc820cfb",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 4l16 16\"/>\n  <path d=\"M2.5 9.3A14 14 0 0 1 6 7\"/>\n  <path d=\"M10.5 5.6a14 14 0 0 1 11 3.7\"/>\n  <path d=\"M5.5 13A9.5 9.5 0 0 1 9 10.7\"/>\n  <path d=\"M8.7 16.5a5 5 0 0 1 6.3-.3\"/>\n  <path d=\"M12 20h.01\"/>\n</svg>\n"
+      "meaning": "No connection right now: a signal with a cross under it.",
+      "sha256": "efb36f98a6d6d7746ba08f493fced14c8551cc40911a458f7536cbfada0b83ed",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M2.5 10.1a13 13 0 0 1 19 0\"/>\n  <path d=\"M6.3 13.3a8 8 0 0 1 11.4 0\"/>\n  <path d=\"M9.5 16.5l5 5M14.5 16.5l-5 5\"/>\n</svg>\n"
     },
     "server-off": {
       "meaning": "A server that does not answer: a server with a cross under it.",
-      "sha256": "455290ee19f078b5dd38d6879f48e6ad2296426d51cf7db795803da5424a0e5d",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"8\" rx=\"2\"/>\n  <path d=\"M7 7h.01\"/>\n  <path d=\"M9 15l6 6M15 15l-6 6\"/>\n</svg>\n"
+      "sha256": "18cee670de25305825051ef38f642c935128cf9941053367f76fd094a4bab004",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3H19a2 2 0 0 1 2 2V9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M7 7h.01\"/>\n  <path d=\"M9 15l6 6M15 15l-6 6\"/>\n</svg>\n"
     },
     "storage": {
       "meaning": "Where data is kept: a stack of discs.",
-      "sha256": "5a5e0295577ade5cc9576a24c60d797fe2d13ae48dc5acd592b46621c01a653b",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/>\n  <path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13\"/>\n  <path d=\"M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>\n</svg>\n"
+      "sha256": "68f7f231bb83d81a86cb0d2923efca2b1f03668aea8b3ca5e0d467739703f441",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6c0-1.7-3.6-3-8-3S4 4.3 4 6z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M4 6c0 1.7 3.6 3 8 3s8-1.3 8-3M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>\n</svg>\n"
     },
     "sun": {
       "meaning": "The light theme: a sun.",
-      "sha256": "ba69e6bfd821fd461fb242fbc7ef4773d2b497aa7c933cec6485df7774780f6d",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"4\"/>\n  <path d=\"M12 2.5v1.5M12 20v1.5M2.5 12H4M20 12h1.5M5.3 5.3l1.1 1.1M17.6 17.6l1.1 1.1M5.3 18.7l1.1-1.1M17.6 6.4l1.1-1.1\"/>\n</svg>\n"
+      "sha256": "a5585e835f3576f27947911ac7d1ab82d7a198ec5df9759ad7f5ccd713fdee75",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M12 3v1M12 20v1M3 12h1M20 12h1M5.6 5.6l.7.7M17.7 17.7l.7.7M5.6 18.4l.7-.7M17.7 6.3l.7-.7\"/>\n</svg>\n"
     },
     "moon": {
       "meaning": "The dark theme: a crescent moon.",
-      "sha256": "a408f34f6fe726ef467e7259da05db4de5e94fd2cf6b9d1aade51da7fae71588",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M20.5 14.5a9 9 0 1 1-11-11a7 7 0 0 0 11 11z\"/>\n</svg>\n"
+      "sha256": "bc4b45c9f7605244eca0db1dbe3804a7c097d36cdd0d144181d691a9141e05a8",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M21 14.2a9 9 0 1 1-11-11a7 7 0 0 0 11 11z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "monitor": {
       "meaning": "Follow the theme of this device: a screen on a stand.",
-      "sha256": "767b069f376cae541f482fe8e642917342ef554aba24da26381159d249347c9d",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"2.5\" y=\"4\" width=\"19\" height=\"13\" rx=\"2\"/>\n  <path d=\"M8.5 21h7\"/>\n  <path d=\"M12 17v4\"/>\n</svg>\n"
+      "sha256": "24f43bfae8bf9fbb392117ddba94009d057e723c49a043a541f2108af03d17c1",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 4H19a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M8 21h8M12 17v4\"/>\n</svg>\n"
     },
     "sidebar": {
       "meaning": "Open or close the side panel: a window with a rail.",
-      "sha256": "4c91c30e5d4c2a4a2bd09bed964ec36b219ee82fbe95a1182b23e88c6649fcc2",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/>\n  <path d=\"M9 4v16\"/>\n</svg>\n"
+      "sha256": "7adf0b66b8236b41256a7ba7d3e4fd4811b374546c7500b62b8f18fe099ef1ec",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 4h4v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9\"/>\n</svg>\n"
     },
     "user": {
-      "meaning": "One person: a head and shoulders.",
-      "sha256": "0c5af8b9abc0472d8ed893bd9d6ae57e9e6acb2ffe149b9092bfef5c8b4e71cc",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"8\" r=\"4.5\"/>\n  <path d=\"M4 21a8 8 0 0 1 16 0\"/>\n</svg>\n"
+      "meaning": "One person: a head over shoulders shaped like the dome.",
+      "sha256": "633902843fc226329e91f82e3631a6bcebe3fda8faebf369e1145c0a7c4cb232",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"7\" r=\"4\"/>\n  <path d=\"M4 21a8 6.5 0 0 1 16 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "user-plus": {
       "meaning": "Invite a person: a head and shoulders with a plus.",
-      "sha256": "141953eac409d6a579c0e0d9853e62ec13d500516a374a45a33c9c31494dc1e2",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"9.5\" cy=\"8\" r=\"4\"/>\n  <path d=\"M2.5 20.5a7 7 0 0 1 14 0\"/>\n  <path d=\"M19 7.5v6M16 10.5h6\"/>\n</svg>\n"
+      "sha256": "f0b3863652ef07e487fa56dc0b74ab4f4add2782fb557b6ee0f928520072f64e",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"9\" cy=\"7.5\" r=\"3.5\"/>\n  <path d=\"M2.5 21a6.5 6.5 0 0 1 13 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M18.5 7.5v5M16 10h5\"/>\n</svg>\n"
     },
     "users": {
       "meaning": "More than one person: two people side by side.",
-      "sha256": "c868bf822a5eabc64c0bdfcff2d4a4cbfa3e0bf4ff9d43d0c06ea6540530436e",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"9\" cy=\"8\" r=\"4\"/>\n  <path d=\"M2 20.5a7 7 0 0 1 14 0\"/>\n  <path d=\"M16 4.3a4 4 0 0 1 0 7.4\"/>\n  <path d=\"M18.7 14.5A7 7 0 0 1 22 20.5\"/>\n</svg>\n"
+      "sha256": "ebe684ac7d3b8cd861145cf5a9da39a226f00ea642302ca79bb15af2bbe9cc71",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"9\" cy=\"7.5\" r=\"3.5\"/>\n  <path d=\"M2.5 21a6.5 6.5 0 0 1 13 0z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M15.5 4a3.6 3.6 0 0 1 0 7\"/>\n  <path d=\"M18 14.7c2.2 1 3.5 3.3 3.5 6.3H19\"/>\n</svg>\n"
     },
     "child": {
       "meaning": "A child somebody cares for: a small smiling face.",
-      "sha256": "e66bb16951bc93b2bbf925a258e3b9e553a38cce8612e955f5bb5d9129cf653b",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12.5\" r=\"8.5\"/>\n  <path d=\"M9 11.5h.01M15 11.5h.01\"/>\n  <path d=\"M9 15.5a4.2 4.2 0 0 0 6 0\"/>\n  <path d=\"M12 4c-1.3 1-1.2 2.7.4 3\"/>\n</svg>\n"
+      "sha256": "995bf0d3ca189fe6f1fa3e46f05bf0c681f999040b016dcf55d3e7f01ddce968",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9 11.5h.01M15 11.5h.01\"/>\n  <path d=\"M9 15.5a4.2 4.2 0 0 0 6 0\"/>\n  <path d=\"M12 3c-1.5 1.2-1.2 3.6.8 3.8\"/>\n</svg>\n"
     },
     "organization": {
-      "meaning": "A practice, a study or a company: a building.",
-      "sha256": "da7046a235df3e1c0fc243416be8cb6035f0650c78c2ad565640944b30d51ebf",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/>\n  <path d=\"M9 7.5h.01M15 7.5h.01M9 11.5h.01M15 11.5h.01\"/>\n  <path d=\"M10 21v-4.5h4V21\"/>\n</svg>\n"
+      "meaning": "A practice, a study or a company: a building with a domed door.",
+      "sha256": "29c0ab8599e2cf2d7a63fe05eeba2942d07349ba92d02a0453cc4c986369ba86",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M3 21h18\"/>\n  <path d=\"M9.5 7h.01M14.5 7h.01M9.5 11h.01M14.5 11h.01\"/>\n  <path d=\"M10.5 21v-3a1.5 1.5 0 0 1 3 0v3z\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "mail": {
       "meaning": "An email: a closed envelope.",
-      "sha256": "4fce81b2788410e512e2f36426f5adf6a20ec938033b5ceed293cba8635fcaf2",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"2\"/>\n  <path d=\"M3.5 7.5l7.3 5.3a2 2 0 0 0 2.4 0l7.3-5.3\"/>\n</svg>\n"
+      "sha256": "6a5b954208766869a13ac314a51ce3ad5ab6e729561b2580f2d8edc512ac702c",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M3.6 6.5L12 13l8.4-6.5\"/>\n</svg>\n"
     },
     "mail-check": {
       "meaning": "An email that was sent: an envelope with a tick.",
-      "sha256": "29325edd5335bab7dc52baa74987fe2d11e68dcd1f42f066f4976efe063d1d1d",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M21.5 11V7a2 2 0 0 0-2-2h-15a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2H11\"/>\n  <path d=\"M3.5 7.5l7.3 5.3a2 2 0 0 0 2.4 0l7.3-5.3\"/>\n  <path d=\"M14.5 18l2.5 2.5 4.5-4.5\"/>\n</svg>\n"
+      "sha256": "0ebdb63ddc506f1c9c4e1b33a2bcf20504ce02db8e1257cdd27fcac1403123b9",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M21 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5a8 8 0 0 1 11-8z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"none\"/>\n  <path d=\"M21 11V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5\"/>\n  <path d=\"M3.6 6.5L12 13l8.4-6.5\"/>\n  <path d=\"M14 18.2l2.5 2.5 4.5-4.5\"/>\n</svg>\n"
     },
     "document": {
       "meaning": "A page of text or a legal text: a sheet with lines.",
-      "sha256": "ba172baa1432f0b246fe9cdb7ca1605fe3aa09baabbaeb4214caeeff1f2ba152",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/>\n  <path d=\"M14 3v5h5\"/>\n  <path d=\"M9 13h6M9 17h4\"/>\n</svg>\n"
+      "sha256": "560f84f7afb8573277b090f389e9b187acb624f3b4f23040896594261119a99b",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6 3H14a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H10a5 5 0 0 1-5-5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9 11h6M9 15h4\"/>\n</svg>\n"
     },
     "document-off": {
       "meaning": "A file that cannot be read: a sheet with a cross.",
-      "sha256": "ff926649ef86f116e8d31294c8e4c7b58ce7cfff8eb3c948d9f29cb27de631cd",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/>\n  <path d=\"M14 3v5h5\"/>\n  <path d=\"M9.8 12.5l4.4 4.4M14.2 12.5l-4.4 4.4\"/>\n</svg>\n"
+      "sha256": "aefe3ade0d451cfbedce8fbe3954a62f94163966228183261bc035a71a5f7333",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M6 3H14a5 5 0 0 1 5 5V20a1 1 0 0 1-1 1H10a5 5 0 0 1-5-5V4a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9.5 10l5 5M14.5 10l-5 5\"/>\n</svg>\n"
     },
     "image": {
-      "meaning": "A picture: a framed landscape.",
-      "sha256": "4da6aaef11121bbd7d6cee61c00de2ba50d2590f0c238ad58fc8451a2260eb4b",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/>\n  <circle cx=\"8.5\" cy=\"9.5\" r=\"1.5\"/>\n  <path d=\"M20.5 16l-4.1-4.1a1.5 1.5 0 0 0-2.1 0L6.5 20\"/>\n</svg>\n"
+      "meaning": "A picture: a framed hill under a sun.",
+      "sha256": "36abb2da815c98ecdf9645187066ec68dd088a825cb44047be79543805969cb4",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 4H16a5 5 0 0 1 5 5V19a1 1 0 0 1-1 1H8a5 5 0 0 1-5-5V5a1 1 0 0 1 1-1z\"/>\n  <path d=\"M8 20a6.5 6.5 0 0 1 13-.5v0a.5.5 0 0 1-.5.5z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <circle cx=\"8\" cy=\"9\" r=\"1\" fill=\"currentColor\"/>\n</svg>\n"
     },
     "image-off": {
       "meaning": "A picture that is gone: a frame with a cross.",
-      "sha256": "eaf76acab62de1a359a83d09a3d827b818561fe571ba23176ee75b77f8ab01e1",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/>\n  <path d=\"M9 9l6 6M15 9l-6 6\"/>\n</svg>\n"
+      "sha256": "cc11b3ba07a7532822a18a32153d46bf85c49dc50202a81d96e775ab188919d5",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 4H16a5 5 0 0 1 5 5V19a1 1 0 0 1-1 1H8a5 5 0 0 1-5-5V5a1 1 0 0 1 1-1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9.5 9.5l5 5M14.5 9.5l-5 5\"/>\n</svg>\n"
     },
     "qr-code": {
       "meaning": "A code to scan with a phone: three squares and dots.",
@@ -581,19 +571,19 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/>\n  <rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/>\n  <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>\n  <path d=\"M14.5 14.5h.01M20.5 14.5h.01M17.5 17.5h.01M14.5 20.5h.01M20.5 20.5h.01\"/>\n</svg>\n"
     },
     "feedback": {
-      "meaning": "A message to the person who runs this instance: a speech bubble with a mark.",
-      "sha256": "4f5b788135e2e162f98a0d60f02ef2b887554b70a1097d434f1472ff59249bd1",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 3.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.5l-5 4v-4H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z\"/>\n  <path d=\"M12 7v3\"/>\n  <path d=\"M12 13h.01\"/>\n</svg>\n"
+      "meaning": "A message to the person who runs this instance: a speech bubble with two lines.",
+      "sha256": "cf8db421cda5e1bdace8dfbf48fc9aa40faef8fba94327d15089b6cded236c8a",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 21V11a7 7 0 0 1 7-7h4a7 7 0 0 1 0 14H6z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M9 9.5h6M9 13h3\"/>\n</svg>\n"
     },
     "announcement": {
       "meaning": "News about the app: a megaphone.",
-      "sha256": "af7487d1a36718edaedc19dd63fea52af47fff204f3fe12162404d0797c085b7",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 10.5v3A1.5 1.5 0 0 0 4.5 15H7l10 4.5v-15L7 9H4.5A1.5 1.5 0 0 0 3 10.5z\"/>\n  <path d=\"M7 15v4.5h3v-3\"/>\n  <path d=\"M21 10v4\"/>\n</svg>\n"
+      "sha256": "70f2fdbfe1986ccf25ed8062819413d8ec2eaa169bb7b7be5c092258646ec11c",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4 10v4a1 1 0 0 0 1 1h3l9 4.5v-15L8 9H5a1 1 0 0 0-1 1z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M7 15v3.5a2 2 0 0 0 4 0v-2\"/>\n  <path d=\"M20.5 10v4\"/>\n</svg>\n"
     },
     "globe": {
-      "meaning": "Open to everybody on the internet: a globe.",
-      "sha256": "ad545090287ad7b9c1957f78d4413b373e5482301051bba64a5235f6465f7d2f",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path d=\"M3 12h18\"/>\n  <path d=\"M12 3a12 12 0 0 1 0 18a12 12 0 0 1 0-18z\"/>\n</svg>\n"
+      "meaning": "Open to everybody on the internet: a globe with the lens of the mark as its meridian.",
+      "sha256": "c2c0b64036ab9ef3954b5f2ea7796abe8fc2fa59ac77f84ac49f8b4a75f37eee",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n  <path d=\"M3 12h18\"/>\n  <path d=\"M12 3a12 12 0 0 1 0 18a12 12 0 0 1 0-18z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n</svg>\n"
     },
     "github": {
       "meaning": "The source code on GitHub: the cat of that site as a line drawing.",
@@ -602,13 +592,13 @@
     },
     "terminal": {
       "meaning": "A command typed on a computer: a terminal window.",
-      "sha256": "bb049b67337a813fce7342b606f8357c140e749ea80a7d1d33f6fc4d228c9e5b",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/>\n  <path d=\"M7 9.5l3 2.5-3 2.5\"/>\n  <path d=\"M12.5 15h4\"/>\n</svg>\n"
+      "sha256": "8bb4b9a3b09e6d8ea8d76e9a592ed8b813526b99653b87dbd4675b11edc82eb1",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5 4H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M7 9l3 3-3 3M13 15h4\"/>\n</svg>\n"
     },
     "inbox": {
       "meaning": "Changes that wait for a look: a tray.",
-      "sha256": "945604c1f15e02f487bd77c5a78eb706d77241c0856fa50363863394d9114ef6",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M5.5 4.5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z\"/>\n  <path d=\"M3 13h5l1.5 3h5l1.5-3h5\"/>\n</svg>\n"
+      "sha256": "3dbc8ee4618e6d00f5337168ce455013c51a09ed7eadce86fcf598b236018849",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3 13h5a4 4 0 0 0 8 0h5v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n  <path d=\"M3 13l3-9h12l3 9\"/>\n</svg>\n"
     }
   }
 }

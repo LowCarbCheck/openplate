@@ -27,9 +27,10 @@
  *   at rest, the field's `getBoundingClientRect().top` is read before and after
  *   it is released, and a `layout-shift` total of 0 is required. CONTROL: the
  *   same readers see a block pushed in above the composer.
- * - /pantry: a server that runs neither pantry task gets the card in place of
- *   the list; a server that runs only one loses only the other way in.
- *   CONTROL: no `capabilities` shows the whole strip and no card.
+ * - /pantry: a server that runs neither pantry task loses the strip and keeps
+ *   the list, which needs no AI, with a line that names the way to another
+ *   provider; a server that runs only one loses only the other way in.
+ *   CONTROL: no `capabilities` shows the whole strip and no line.
  * - /pantry/recipes: the card replaces the page AND no request is sent, which
  *   is the point, because the screen buys its answer on arrival. CONTROL: the
  *   same shelf with no `capabilities` sends the request.
@@ -67,11 +68,13 @@ const COPY = z
       send: z.string(),
       unsupported: z.object({ meal: z.string(), choose: z.string() }),
     }),
-    intakeUnsupported: z.object({ title: z.string(), choose: z.string() }),
+    intakeUnsupported: z.object({ title: z.string(), choose: z.string(), pantry: z.string() }),
+    pantry: z.object({ review: z.object({ addLine: z.string(), nameLabel: z.string() }) }),
     settingsAi: z.object({
       capabilities: z.object({
         lead: z.string(),
         flagsPartial: z.string(),
+        nothingNamed: z.string(),
         task: z.object({ describe: z.string() }),
       }),
     }),
@@ -358,50 +361,53 @@ test('the notice arriving moves nothing: the field keeps its top and the page re
 // /pantry
 ////////////////////////////////////////////////////////////////////////////////
 
-/** The strip the pantry draws, the card it can draw instead, and the strip's two ways in. */
+/** The strip the pantry draws, the line it can draw instead, and the strip's two ways in. */
 function pantryParts(page: Page) {
   const strip = page.locator('main [data-slot="intake-composer"]');
   return {
     strip,
-    card: page.locator('main [data-slot="intake-unsupported-card"]'),
+    line: page.locator('main p').filter({ hasText: COPY.intakeUnsupported.pantry }),
     photo: strip.locator('[data-slot="intake-composer-photo"]'),
     words: strip.locator('a[href^="/add/describe"]').first(),
   };
 }
 
-test('a server that reads no pantry gets the card in place of the list, with the way to another provider', async ({
-  page,
-}) => {
+test('a server that reads no pantry keeps the list by hand, with the way to another provider', async ({ page }) => {
   await prepare(page, newServerState(PLATE_ONLY));
   await page.goto('/pantry');
-  const { strip, card } = pantryParts(page);
+  const { strip, line } = pantryParts(page);
 
-  await expect(card).toBeVisible();
-  await expect(card).toContainText(COPY.intakeUnsupported.title);
-  await expect(card.getByRole('link', { name: COPY.intakeUnsupported.choose })).toHaveAttribute('href', '/settings/ai');
+  await expect(line).toBeVisible();
+  await expect(line.getByRole('link', { name: COPY.intakeUnsupported.choose })).toHaveAttribute('href', '/settings/ai');
   await expect(strip).toHaveCount(0);
+
+  // The list itself needs no AI: a line typed by hand is saved like any other.
+  await page.getByRole('button', { name: COPY.pantry.review.addLine }).click();
+  await page.getByRole('textbox', { name: COPY.pantry.review.nameLabel }).fill('Eggs');
+  await page.getByRole('button', { name: EN.pantry.review.saveList }).click();
+  await expect.poll(() => pantryRowsOnDisk(page)).toBe(1);
 });
 
-test('CONTROL: the same stub with no capabilities shows the whole strip and no card', async ({ page }) => {
+test('CONTROL: the same stub with no capabilities shows the whole strip and no line', async ({ page }) => {
   await prepare(page, newServerState(null));
   await page.goto('/pantry');
-  const { strip, card, photo, words } = pantryParts(page);
+  const { strip, line, photo, words } = pantryParts(page);
 
   await expect(strip).toBeVisible();
   await expect(photo).toBeVisible();
   await expect(words).toBeVisible();
-  await expect(card).toHaveCount(0);
+  await expect(line).toHaveCount(0);
 });
 
 test('a server that reads photos and not words keeps the camera and loses only the typing row', async ({ page }) => {
   await prepare(page, newServerState(NO_PANTRY_TEXT));
   await page.goto('/pantry');
-  const { strip, card, photo, words } = pantryParts(page);
+  const { strip, line, photo, words } = pantryParts(page);
 
   await expect(strip).toBeVisible();
   await expect(photo).toBeVisible();
   await expect(words).toHaveCount(0);
-  await expect(card).toHaveCount(0);
+  await expect(line).toHaveCount(0);
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -501,8 +507,10 @@ test('settings names what the server does not do, in a box that is the same heig
   await answered;
   await expect(slot).toBeAttached();
   await settleFrames(page);
-  await expect(slot).toHaveText('');
   await expect(page.getByText(COPY.settingsAi.capabilities.flagsPartial)).toHaveCount(0);
+  // The line for a server that named nothing is for a wide screen, so on a phone the box reads as empty.
+  await expect(slot.getByText(COPY.settingsAi.capabilities.nothingNamed)).toBeHidden();
+  expect(await slot.innerText(), 'the box says something on a phone').toBe('');
   expect(await slotHeight(), 'the box is a different height without the line').toBe(heightWith);
   expect(movedBetween(topsWith, await readTops(page)), 'the page under the box differs without the line').toEqual([]);
 });

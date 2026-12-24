@@ -34,6 +34,7 @@ import type { TrendMetric, TrendSlot } from '#app/lib/trend-chart';
 import { MEAL_LABEL_KEYS, MEAL_TYPES } from '#app/lib/meal-choice';
 import type { InsightsTab } from '#app/lib/insights-tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
+import { SEGMENTED_CLASS, segmentClass } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
 
 /** The selectable day ranges and their plain-language label keys, mirroring the loader's accepted values. */
@@ -112,7 +113,7 @@ export function TrendControls({ metric, range, slot, tab }: TrendSelection) {
     // width of a phone-sized tablet.
     <div data-slot="trend-controls" className="@container">
       <div className="grid grid-cols-2 gap-2 @xl:flex @xl:flex-wrap @xl:items-center">
-        <div data-slot="trend-metric-controls" className="min-w-0 @xl:w-44">
+        <div data-slot="trend-metric-controls" className="min-w-0 @xl:w-48">
           <Select
             value={metric}
             onValueChange={(value) => {
@@ -120,7 +121,7 @@ export function TrendControls({ metric, range, slot, tab }: TrendSelection) {
               if (chosen !== undefined) go({ metric: chosen.value });
             }}
           >
-            <SelectTrigger size="sm" className="w-full" aria-label={t('trends.controls.metricGroup')}>
+            <SelectTrigger className="w-full" aria-label={t('trends.controls.metricGroup')}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -132,7 +133,7 @@ export function TrendControls({ metric, range, slot, tab }: TrendSelection) {
             </SelectContent>
           </Select>
         </div>
-        <div data-slot="trend-slot-controls" className="min-w-0 @xl:w-44">
+        <div data-slot="trend-slot-controls" className="min-w-0 @xl:w-48">
           <Select
             value={slot}
             onValueChange={(value) => {
@@ -140,7 +141,7 @@ export function TrendControls({ metric, range, slot, tab }: TrendSelection) {
               if (chosen !== undefined) go({ slot: chosen.value });
             }}
           >
-            <SelectTrigger size="sm" className="w-full" aria-label={t('trends.controls.slotGroup')}>
+            <SelectTrigger className="w-full" aria-label={t('trends.controls.slotGroup')}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -155,10 +156,14 @@ export function TrendControls({ metric, range, slot, tab }: TrendSelection) {
         {/* Four short words, so a segmented row and not a third select: the
             window is the one control a person changes while looking at the
             chart, and one tap beats two. It takes the full second row on a
-            phone and the right-hand end of the one row on a desktop. */}
+            phone, and on a desktop it is as wide as its words, at the
+            right-hand end of the one row. */}
         <fieldset
           data-slot="trend-range-controls"
-          className="col-span-2 grid grid-cols-4 gap-0.5 border bg-card p-0.5 @xl:col-span-1 @xl:ml-auto @xl:w-96"
+          className={cn(
+            SEGMENTED_CLASS,
+            'col-span-2 grid grid-cols-4 gap-0.5 @xl:col-span-1 @xl:ml-auto @xl:inline-grid @xl:gap-0',
+          )}
         >
           <legend className="sr-only">{t('trends.controls.rangeGroup')}</legend>
           {RANGE_OPTIONS.map((option) => {
@@ -169,10 +174,7 @@ export function TrendControls({ metric, range, slot, tab }: TrendSelection) {
                 to={controlHref({ range: option.value, slot, tab, metric })}
                 preventScrollReset
                 aria-current={isActive ? 'true' : undefined}
-                className={cn(
-                  'flex min-h-11 min-w-0 items-center justify-center px-1 text-center text-xs font-medium leading-tight transition-colors md:min-h-7',
-                  isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
-                )}
+                className={cn(segmentClass(isActive), 'min-w-0 px-1 py-0 leading-tight md:px-4')}
               >
                 <Figures text={t(option.labelKey)} />
               </Link>

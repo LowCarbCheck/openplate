@@ -48,18 +48,14 @@ import type { FoodSuggestion } from '#app/lib/food-suggestions';
 import { SUGGESTION_FOODS } from '#app/data/suggestion-foods';
 import { formatMacroNumberIn } from '#app/lib/format-macro-number';
 import { MacroBasisToggle } from '#app/components/macro-basis-toggle';
+import { MacroLegend } from '#app/components/macro-legend';
 import { MacroRatioBar } from '#app/components/macro-ratio-bar';
 import { computeMacroShares, percentOfShare } from '#app/lib/macro-ratio';
-import type { MacroRatioGrams } from '#app/lib/macro-ratio';
+import type { MacroRatioGrams, MacroShareKey } from '#app/lib/macro-ratio';
 import { useMacroShareBasis } from '#app/lib/macro-share-basis';
 import type { MacroShareBasis } from '#app/lib/macro-share-basis';
 import { SectionEyebrow } from '#app/components/typography';
-import {
-  DATA_ROW_CLASS,
-  DATA_ROW_DOT_CLASS,
-  DATA_ROW_LABEL_CLASS,
-  DATA_ROW_VALUE_CLASS,
-} from '#app/components/list-row';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 
 /** How many suggestions the disclosure offers. Enough to feel like a choice, few enough to scan standing up. */
@@ -104,10 +100,7 @@ function ImpactMeter({ lit }: { lit: number }) {
   return (
     <span className="flex items-end gap-0.5" aria-hidden="true">
       {METER_BAR_HEIGHTS.map((height, index) => (
-        <span
-          key={height}
-          className={cn('w-1 bg-current', height, index >= lit && 'opacity-25')}
-        />
+        <span key={height} className={cn('w-1 bg-current', height, index >= lit && 'opacity-25')} />
       ))}
     </span>
   );
@@ -118,7 +111,17 @@ function ImpactMeter({ lit }: { lit: number }) {
  * renders through this, so a new lens cannot arrive with its own geometry or
  * its own palette.
  */
-function VerdictChip({ tone, lit, label, srLabel }: { tone: VerdictTone; lit: number; label: string; srLabel: string }) {
+function VerdictChip({
+  tone,
+  lit,
+  label,
+  srLabel,
+}: {
+  tone: VerdictTone;
+  lit: number;
+  label: string;
+  srLabel: string;
+}) {
   return (
     <span
       className={cn(
@@ -252,6 +255,17 @@ export function DayVerdictChip({ verdict }: { verdict: DayVerdict }) {
   return null;
 }
 
+/**
+ * The chip on a day with nothing logged: the same box, no level lit, and a
+ * statement instead of a grade. It keeps the chip's place, so the first entry
+ * changes the words and moves nothing under them.
+ */
+export function EmptyDayChip() {
+  const { t } = useTranslation();
+  const label = t('diary.empty.ordinary.line');
+  return <VerdictChip tone="muted" lit={0} label={label} srLabel={label} />;
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // Suggestions
 ////////////////////////////////////////////////////////////////////////////////
@@ -293,15 +307,19 @@ function SuggestionRow({
   return (
     <Link
       to={`${addBase}${separator}q=${encodeURIComponent(suggestion.food.name)}`}
-      className="group flex items-center gap-3 border border-border bg-card px-3 py-2.5 transition-colors hover:border-primary/50 hover:bg-primary/5"
+      className={cn(
+        'group flex items-center gap-3 border border-border bg-card px-3 py-2.5 transition-colors hover:border-primary/50 hover:bg-primary/5 md:border-0 md:bg-transparent md:px-0',
+        FOCUS_RING_CLASS,
+      )}
     >
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary/20 md:size-8">
         <BrandIcon name="add" className="h-4 w-4" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium text-foreground">{suggestion.food.name}</span>
-        <span className="block text-xs text-muted-foreground font-mono tabular-nums">
-          {Math.round(suggestion.servingGrams)} g · {describeSuggestion(suggestion, nutrient, (value) => formatMacroNumberIn(i18n.language, value), t)}
+        <span className="block text-xs text-muted-foreground tabular-nums">
+          {Math.round(suggestion.servingGrams)} g ·{' '}
+          {describeSuggestion(suggestion, nutrient, (value) => formatMacroNumberIn(i18n.language, value), t)}
         </span>
       </span>
     </Link>
@@ -365,20 +383,23 @@ function FoodSuggestions({
   // Licence credit rides with the numbers, at the point of display (DESIGN.md
   // §6), deduped, because four BLS-sourced foods owe one credit, not four.
   const attributions = Array.from(
-    new Set(suggestions.map((suggestion) => suggestion.food.attribution).filter((value): value is string => value !== null)),
+    new Set(
+      suggestions.map((suggestion) => suggestion.food.attribution).filter((value): value is string => value !== null),
+    ),
   );
 
   return (
     <div className="space-y-2.5 pt-3">
       <p className="text-xs text-muted-foreground">{t(SUGGESTION_INTRO_KEY[nutrient])}</p>
-      <ul className="space-y-2">
+      {/* Cards on a phone, one list with hairlines beside a mouse: this stands inside a card there. */}
+      <ul className="space-y-2 md:space-y-0 md:divide-y">
         {suggestions.map((suggestion) => (
           <li key={suggestion.food.slug}>
             <SuggestionRow suggestion={suggestion} nutrient={nutrient} addBase={addBase} />
           </li>
         ))}
       </ul>
-      <p className="text-[11px] leading-relaxed text-muted-foreground">
+      <p className="text-[11px] leading-relaxed text-muted-foreground md:text-xs">
         {t('diary.suggestions.attribution')}
         {attributions.length > 0 && ` ${attributions.join(' · ')}`}
       </p>
@@ -419,22 +440,27 @@ export function SuggestionsDisclosure({
   if (dominant === null || suggestions.length === 0) return null;
 
   return (
-    <div>
+    <div className="md:border-t md:pt-3 md:@2xl/details:col-span-2">
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="flex min-h-11 w-full items-center justify-between gap-2 border border-primary/25 bg-card/60 px-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-card"
+        className={cn(
+          'flex min-h-11 w-full items-center justify-between gap-2 border border-primary/25 bg-card/60 px-3.5 py-2.5 text-left text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-card md:min-h-9 md:border-0 md:bg-transparent md:px-0 md:hover:bg-transparent md:hover:text-primary',
+          FOCUS_RING_CLASS,
+        )}
       >
         <Figures text={t(SUGGESTION_DISCLOSURE_KEY[dominant.nutrient], { count: suggestions.length })} />
         {/* The chevron's rotation is `motion-safe:`-gated, so a reduced-motion
             visitor gets the state change without the spin. */}
-        <BrandIcon name="chevron-down"
+        <BrandIcon
+          name="chevron-down"
           className={cn(
-            'h-4 w-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200',
+            'h-4 w-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200 md:size-5',
             isOpen && 'rotate-180',
-          )} />
+          )}
+        />
       </button>
       {isOpen && (
         <div id={panelId} className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1">
@@ -449,26 +475,13 @@ export function SuggestionsDisclosure({
 // What you ate
 ////////////////////////////////////////////////////////////////////////////////
 
-/** Order + label keys for the macro figures, in the order the gram-basis `MacroRatioBar` draws its segments (Carbs · Fiber · Protein · Fat). */
-const MACRO_BREAKDOWN_FIGURES: { key: 'carbs' | 'fiber' | 'protein' | 'fat'; labelKey: string }[] = [
-  { key: 'carbs', labelKey: 'diary.macros.carbs' },
-  { key: 'fiber', labelKey: 'diary.macros.fiber' },
-  { key: 'protein', labelKey: 'diary.macros.protein' },
-  { key: 'fat', labelKey: 'diary.macros.fat' },
-];
-
-/** Status dot per macro, in the same token family as the ratio-bar segment above it, so a figure and its slice of the bar are visibly the same thing. */
-const MACRO_DOT_CLASS = {
-  carbs: 'bg-macro-carbs',
-  fiber: 'bg-macro-fiber',
-  protein: 'bg-macro-protein',
-  fat: 'bg-macro-fat',
-} satisfies Record<'carbs' | 'fiber' | 'protein' | 'fat', string>;
+/** The macros in the order the gram-basis `MacroRatioBar` draws its segments. */
+const MACRO_ORDER = ['carbs', 'fiber', 'protein', 'fat'] as const satisfies readonly MacroShareKey[];
 
 /**
- * The day's four macro SHARES, each on the shared data-row recipe
- * (`#app/components/list-row`), two to a line on a phone and four across from
- * `sm` (M129/01, restyled in M243 spec 05a).
+ * The day's four macro SHARES, drawn by the one key every macro bar has
+ * (`#app/components/macro-legend`). On a phone it is four tiles, two to a line
+ * and four across where the BLOCK is wide enough (M129/01, M243 spec 05a).
  *
  * THE FIGURE IS A PERCENTAGE, NOT A GRAM COUNT, and that is the reason this
  * block can sit under the budget rows at all.
@@ -501,7 +514,8 @@ const MACRO_DOT_CLASS = {
  * any sugar alcohols, and it is the one macro figure this app sets no goal
  * against.
  *
- * TWO DEVIATIONS FROM THE RECIPE, both because the cell is a half-width column
+ * TWO DEVIATIONS OF THE PHONE'S TILE from the data-row recipe
+ * (`#app/components/list-row`), both because the tile is a half-width column
  * rather than a full-width row:
  *
  * 1. **The dot is 10 px, not the recipe's 16.** A 16 px dot beside an 11 px
@@ -531,39 +545,28 @@ const MACRO_DOT_CLASS = {
  */
 export function MacroBreakdown({ grams, basis }: { grams: MacroRatioGrams; basis: MacroShareBasis }) {
   const { t } = useTranslation();
-  // Nothing logged means there is no ratio to state, and the bar above draws
-  // its empty track for the same reason. "0 %" would be a claim about the day
-  // rather than an admission about it, so the cells borrow the catalog's own
-  // word for a macro figure it does not have.
-  const shares = computeMacroShares(grams, basis);
-  // What the invisible fibre cell holds: its gram share, the text it shows in gram mode.
-  const gramShares = basis === 'grams' ? shares : computeMacroShares(grams, 'grams');
+  const shares = { kcal: computeMacroShares(grams, 'kcal'), grams: computeMacroShares(grams, 'grams') };
+
+  function figureOf(macro: MacroShareKey, figureBasis: MacroShareBasis): string | null {
+    const basisShares = shares[figureBasis];
+    // Nothing logged means there is no ratio to state, and the bar above draws
+    // its empty track for the same reason. "0 %" would be a claim about the day
+    // rather than an admission about it, so the cells borrow the catalog's own
+    // word for a macro figure it does not have.
+    if (basisShares === null) return t('diary.macros.unknown');
+    const percent = percentOfShare({ shares: basisShares, key: macro });
+    return percent === null ? null : t('diary.macroRatio.share', { percent: Math.round(percent) });
+  }
+
   return (
-    <dl data-slot="macro-breakdown" data-basis={basis} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-      {MACRO_BREAKDOWN_FIGURES.map(({ key, labelKey }) => {
-        const shown = shares === null ? null : percentOfShare({ shares, key });
-        const isReserved = shown === null && shares !== null;
-        const percent = isReserved && gramShares !== null ? percentOfShare({ shares: gramShares, key }) : shown;
-        return (
-          <div
-            key={key}
-            data-slot="macro-share-cell"
-            data-macro={key}
-            className={cn(DATA_ROW_CLASS, 'min-w-0 flex-wrap gap-x-1.5 gap-y-0 p-2', key === 'fiber' && 'order-last', isReserved && 'invisible')}
-          >
-            <span className={cn(DATA_ROW_DOT_CLASS, 'size-2.5', MACRO_DOT_CLASS[key])} aria-hidden="true" />
-            <dt className={cn(DATA_ROW_LABEL_CLASS, 'min-w-0 break-words font-label text-[11px] uppercase tracking-[0.08em]')}>
-              {t(labelKey)}
-            </dt>
-            <dd data-slot="macro-share" className={cn(DATA_ROW_VALUE_CLASS, 'text-foreground')}>
-              {percent === null ?
-                t('diary.macros.unknown')
-              : t('diary.macroRatio.share', { percent: Math.round(percent) })}
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
+    <MacroLegend
+      phone="tiles"
+      basis={basis}
+      entries={MACRO_ORDER.map((macro) => ({
+        macro,
+        figures: { kcal: figureOf(macro, 'kcal'), grams: figureOf(macro, 'grams') },
+      }))}
+    />
   );
 }
 
@@ -587,9 +590,17 @@ export function WhatYouAte({
   summary,
   caveat,
   kcalLine,
+  isDayEmpty = false,
 }: {
   summary: DaySummary;
   caveat: string | null;
+  /**
+   * Nothing is logged on this day: the label, the empty bar and one sentence.
+   * Three explanations of figures that are not there yet say less than that.
+   * The switch keeps its box, so the first entry leaves the label and the bar
+   * where they are and only adds lines under them.
+   */
+  isDayEmpty?: boolean;
   /** The calorie figure, or null when a calorie budget row already carries it. */
   kcalLine: ReactNode;
 }) {
@@ -606,19 +617,45 @@ export function WhatYouAte({
     fiber: summary.fiber,
   };
   return (
-    <div className="space-y-3">
+    <div className="@container/ate space-y-3">
       {/* The title row reserves the toggle's 44 px from the first paint, so
           the control's presence moves nothing. */}
       <div className="flex items-center justify-between gap-2">
         <SectionEyebrow as="h4">{t('diary.drilldown.whatYouAte')}</SectionEyebrow>
-        <MacroBasisToggle basis={basis} onChange={setBasis} idPrefix="what-you-ate-basis" />
+        <div className={cn(isDayEmpty && 'invisible')}>
+          <MacroBasisToggle basis={basis} onChange={setBasis} idPrefix="what-you-ate-basis" />
+        </div>
       </div>
       <MacroRatioBar grams={grams} basis={basis} className="h-2.5" />
+      {isDayEmpty ?
+        <p className="text-sm text-muted-foreground">{t('diary.macroRatio.empty')}</p>
+      : <WhatYouAteFigures grams={grams} basis={basis} caveat={caveat} kcalLine={kcalLine} />}
+    </div>
+  );
+}
+
+/** Everything under the bar of a day that has entries: the key, the notes and the door into Insights. */
+function WhatYouAteFigures({
+  grams,
+  basis,
+  caveat,
+  kcalLine,
+}: {
+  grams: MacroRatioGrams;
+  basis: MacroShareBasis;
+  caveat: string | null;
+  kcalLine: ReactNode;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
       <MacroBreakdown grams={grams} basis={basis} />
       <div className="space-y-1">
         {kcalLine}
         <p className="text-xs text-muted-foreground">{t('diary.drilldown.netCarbsMeaning')}</p>
-        <p className="text-xs text-muted-foreground"><Figures text={t('diary.drilldown.fiberEnergyNote')} /></p>
+        <p className="text-xs text-muted-foreground">
+          <Figures text={t('diary.drilldown.fiberEnergyNote')} />
+        </p>
         {caveat && <p className="text-xs text-muted-foreground">{caveat}</p>}
       </div>
       {/*
@@ -634,10 +671,10 @@ export function WhatYouAte({
       <Link
         to="/trends?tab=nutrition"
         data-slot="day-summary-insights-link"
-        className="inline-flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline"
+        className="inline-flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline md:min-h-5 md:text-sm"
       >
         {t('trends.overview.openInsights', { name: t('trends.title') })}
       </Link>
-    </div>
+    </>
   );
 }

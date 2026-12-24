@@ -78,25 +78,45 @@ function makeSnapshot(): LocalStoreSnapshot {
   };
 }
 
+/** The view of {@link makeSnapshot}, as markup. */
+function renderSharedDiary(language: 'en' | 'de'): string {
+  const view = createElement(SharedDiaryView, {
+    diary: {
+      grantorAccountId: 42,
+      blobVersion: 1,
+      createdAt: '2026-12-20T19:00:00.000Z',
+      snapshot: partitionSnapshot(makeSnapshot()).shareable,
+    },
+  });
+  return renderToStaticMarkup(withI18n(view, language));
+}
+
+/** Every word of three letters and more that the markup shows, in lower case. */
+function wordsOf(html: string): Set<string> {
+  const text = html.replaceAll(/<[^>]*>/g, ' ').replaceAll('&#x27;', "'");
+  return new Set(text.toLowerCase().match(/\p{L}{3,}/gu) ?? []);
+}
+
 describe('SharedDiaryView descriptive 30-day summary (M7 Spec 08)', () => {
+  it('draws no English word in German', () => {
+    const german = wordsOf(renderSharedDiary('de'));
+    const shared = [...wordsOf(renderSharedDiary('en'))].filter((word) => german.has(word));
+    // A word that both languages draw is a food's own name, a unit, or a word German has too ("Verdauungs-Tags"). A
+    // fixed English word would stand in this list.
+    assert.deepEqual(shared.toSorted(), ['bristol', 'check', 'greek', 'ins', 'kcal', 'protein', 'tags', 'yoghurt']);
+  });
+
+  it('writes a day as a date and never as a key', () => {
+    for (const language of ['en', 'de'] as const) assert.doesNotMatch(renderSharedDiary(language), /\d{4}-\d{2}-\d{2}/);
+  });
+
   it('renders descriptive 30-day meal and check-in counts with zero trigger or lag claims', () => {
-    const html = renderToStaticMarkup(
-      withI18n(
-        createElement(SharedDiaryView, {
-          diary: {
-            grantorAccountId: 42,
-            blobVersion: 1,
-            createdAt: '2026-12-20T19:00:00.000Z',
-            snapshot: partitionSnapshot(makeSnapshot()).shareable,
-          },
-        }),
-      ),
-    );
+    const html = renderSharedDiary('en');
     assert.ok(html.includes('shared-thirty-day-summary'));
     assert.ok(html.includes('Greek yoghurt'));
-    assert.ok(html.includes('T4 (1)'));
-    assert.ok(html.includes('bloated (1)'));
-    assert.ok(html.includes('fatigue (1)'));
+    assert.ok(html.includes('4 · Smooth (1)'));
+    assert.ok(html.includes('Bloated (1)'));
+    assert.ok(html.includes('Fatigue (1)'));
     assert.ok(!html.toLowerCase().includes('trigger'));
     assert.ok(!html.toLowerCase().includes('worth a personal test'));
   });

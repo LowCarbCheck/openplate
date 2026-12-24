@@ -35,9 +35,13 @@ describe('the diary date navigator pins under the app header', () => {
   });
 
   it('wraps <DateNav> in <StickySubheader>', () => {
+    // From `lg` the bar is a toolbar: the composer stands in it beside the day. So the claim is that the
+    // navigator is INSIDE the bar, not that it is the only thing there.
+    const bars = diarySource.match(/<StickySubheader>[\s\S]*?<\/StickySubheader>/g) ?? [];
+    assert.equal(bars.length, 1, `expected one sticky bar in diary.tsx, found ${bars.length}`);
     assert.match(
-      diarySource,
-      /<StickySubheader>\s*<DateNav\b[^>]*\/>\s*<\/StickySubheader>/,
+      bars[0] ?? '',
+      /<DateNav\b[^>]*\/>/,
       'The `<DateNav ... />` in the diary page component must be wrapped in `<StickySubheader>` so it stays on ' +
         'screen while the day scrolls. Found a `<DateNav>` that is not inside one.',
     );

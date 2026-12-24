@@ -1,10 +1,11 @@
 /**
- * "What is happening in my body right now", the two renderings of
+ * "What is happening in my body right now", the three renderings of
  * `models/fasting-stages`: the three lines under the elapsed figure on the
- * active card, and the collapsed list of all six stages under it.
+ * active card, the collapsed list of all six stages under it, and the same
+ * list open, as the card in the desktop's side column.
  *
- * BOTH ARE PROP-DRIVEN. No clock, no store, no hook beyond `useTranslation`,
- * so `tests/unit/fasting-route.test.ts` can render either one under
+ * ALL ARE PROP-DRIVEN. No clock, no store, no hook beyond `useTranslation`,
+ * so `tests/unit/fasting-route.test.ts` can render each one under
  * `renderToStaticMarkup` and read the copy back.
  *
  * THE HEDGE IS NOT DECORATION. It appears under the stage name AND again at
@@ -26,7 +27,10 @@ import {
   stageAt,
   stageEnteredAtMs,
 } from '#app/models/fasting-stages';
+import { BrandIcon } from '#app/components/brand-icons';
 import { Figures } from '#app/components/figures';
+import { LIST_INSET_CLASS } from '#app/components/list-row';
+import { Card, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
 
 export interface StageLinesProps {
   /** ms fasted so far, the one input that picks the stage. */
@@ -56,7 +60,7 @@ export function StageLines({ elapsedMs, startAtMs, timezone, language }: StageLi
 
   return (
     <div className="space-y-1">
-      <p className="text-sm font-medium">
+      <p className="text-sm font-medium md:text-lg md:font-semibold md:leading-snug">
         {isFreshStage(elapsedMs, stage) ?
           t('fasting.stages.entered', {
             name,
@@ -64,11 +68,12 @@ export function StageLines({ elapsedMs, startAtMs, timezone, language }: StageLi
           })
         : name}
       </p>
-      <p className="text-xs text-muted-foreground">{t(HEDGE_KEY)}</p>
+      {/* From 1200 px the ladder stands beside this card and opens with the same sentence. */}
+      <p className="text-xs text-muted-foreground md:text-sm min-[75rem]:hidden">{t(HEDGE_KEY)}</p>
       {/* Nothing after `extended`: `nextStageAfter` returns null there, so the
           card never promises a stage that does not exist. */}
       {next !== null && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground md:text-sm">
           <Figures text={t('fasting.stages.next', { name: t(next.nameKey), hours: next.startsAtHours })} />
         </p>
       )}
@@ -79,6 +84,7 @@ export function StageLines({ elapsedMs, startAtMs, timezone, language }: StageLi
 export interface StageListProps {
   /** ms fasted so far; the stage containing it is the one marked current. */
   elapsedMs: number;
+  className?: string;
 }
 
 /**
@@ -89,14 +95,20 @@ export interface StageListProps {
  * state so it works before hydration and carries its own keyboard and
  * assistive-technology behaviour.
  */
-export function StageList({ elapsedMs }: StageListProps): ReactElement {
+export function StageList({ elapsedMs, className }: StageListProps): ReactElement {
   const { t } = useTranslation();
   const current = stageAt(elapsedMs);
 
   return (
-    <details className="border border-border/60 bg-card px-4 py-3">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center text-sm font-medium">
+    <details
+      className={cn('group border border-border/60 bg-card px-4 py-3 md:border-border md:px-(--card-pad)', className)}
+    >
+      <summary className="flex min-h-11 cursor-pointer list-none items-center text-sm font-medium md:justify-between">
         {t('fasting.stages.listTitle')}
+        <BrandIcon
+          name="chevron-down"
+          className="size-4 text-muted-foreground transition-transform group-open:rotate-180 max-md:hidden"
+        />
       </summary>
       <p className="mt-2 text-xs text-muted-foreground">{t(HEDGE_KEY)}</p>
       <ul className="mt-3 space-y-3">
@@ -118,5 +130,52 @@ export function StageList({ elapsedMs }: StageListProps): ReactElement {
         ))}
       </ul>
     </details>
+  );
+}
+
+export interface StageLadderCardProps {
+  /** ms fasted so far, or null while no fast runs, which marks no stage. */
+  elapsedMs: number | null;
+  className?: string;
+}
+
+/**
+ * The same six stages, open, one row each: the hour it starts at, the name and
+ * the sentence. For a column that has the room (from 1200 px of window), where
+ * a closed disclosure would be a line of text over an empty half of the page.
+ */
+export function StageLadderCard({ elapsedMs, className }: StageLadderCardProps): ReactElement {
+  const { t } = useTranslation();
+  const currentId = elapsedMs === null ? null : stageAt(elapsedMs).id;
+
+  return (
+    <Card data-slot="fasting-stage-ladder" className={className}>
+      <CardHeader className="pb-4">
+        <CardTitle>{t('fasting.stages.listTitle')}</CardTitle>
+        <CardDescription>{t(HEDGE_KEY)}</CardDescription>
+      </CardHeader>
+      <ol className={LIST_INSET_CLASS}>
+        {FASTING_STAGES.map((stage) => {
+          const isCurrent = stage.id === currentId;
+          return (
+            <li
+              key={stage.id}
+              aria-current={isCurrent ? 'true' : undefined}
+              className={cn('space-y-0.5 px-(--card-pad) py-3', isCurrent && 'bg-primary/5')}
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <p className={cn('text-sm font-medium', isCurrent && 'font-semibold text-primary')}>
+                  {t(stage.nameKey)}
+                </p>
+                <p className="shrink-0 text-xs text-muted-foreground">
+                  <Figures text={t('fasting.stages.fromHours', { hours: stage.startsAtHours })} />
+                </p>
+              </div>
+              <p className="text-xs leading-relaxed text-muted-foreground">{t(stage.sentenceKey)}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </Card>
   );
 }

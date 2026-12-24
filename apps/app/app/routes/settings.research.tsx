@@ -37,6 +37,8 @@ import { BrandIcon } from '#app/components/brand-icons';
 import { CONFIG } from '#app/config';
 import { Link } from '#app/components/link';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
+import { PageColumn } from '#app/components/page-frame';
+import { SettingsEmpty } from '#app/components/settings/settings-empty';
 import { ResearchSubmitPanel } from '#app/components/research-submit-panel';
 import { ResearchWindowLine } from '#app/components/research-window-line';
 import { useSyncSession } from '#app/components/sync-status';
@@ -113,8 +115,8 @@ export default function SettingsResearch() {
   }, [refresh]);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      <SettingsSection label={t('research.title')} description={t('research.intro')}>
+    <PageColumn width="reading" className="space-y-5 md:space-y-8">
+      <SettingsSection label={t('research.title')} description={t('research.intro')} repeatsPageTitle>
         {/* The two caveats ride above every list state, including the empty
             one: what a study receives is pseudonymised, and a stable
             pseudonym is not the same as being unidentifiable (ADR-0003's
@@ -124,12 +126,12 @@ export default function SettingsResearch() {
 
         {state.status === 'loading' && <BrandIcon name="loader" className="h-5 w-5 animate-spin" />}
         {state.status === 'signed-out' && <SignedOutNotice />}
-        {state.status === 'unavailable' && <p className="text-sm text-muted-foreground">{t('research.unavailable')}</p>}
+        {state.status === 'unavailable' && <SettingsEmpty icon="server-off">{t('research.unavailable')}</SettingsEmpty>}
         {state.status === 'ready' && (
           <EnrolmentsSection enrolments={state.enrolments} onChanged={() => void refresh()} />
         )}
       </SettingsSection>
-    </div>
+    </PageColumn>
   );
 }
 
@@ -139,7 +141,7 @@ function SignedOutNotice() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">{t('research.needsSession')}</p>
-      <Button asChild variant="outline" className="h-11">
+      <Button asChild variant="outline">
         <Link to="/settings/account">{t('research.needsSessionCta')}</Link>
       </Button>
     </div>
@@ -174,11 +176,12 @@ function EnrolmentsSection({
     }
   }
 
-  if (enrolments.length === 0) return <p className="text-sm text-muted-foreground">{t('research.enrolments.empty')}</p>;
+  if (enrolments.length === 0)
+    return <SettingsEmpty icon="experiments">{t('research.enrolments.empty')}</SettingsEmpty>;
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-sm font-medium">{t('research.enrolments.title')}</h2>
+    <div className="space-y-4 md:space-y-6">
+      <h2 className="text-sm font-medium md:text-lg">{t('research.enrolments.title')}</h2>
       {enrolments.map((enrolment) => (
         <EnrolmentCard
           key={enrolment.studyAccountId}
@@ -210,7 +213,7 @@ function EnrolmentCard({
   const name = enrolment.label ?? t('research.enrolments.unnamed', { studyAccountId: enrolment.studyAccountId });
 
   return (
-    <section className="space-y-3 border bg-card p-4">
+    <section className="space-y-3 border bg-card p-4 md:-mx-(--card-pad) md:space-y-4 md:border-x-0 md:border-b-0 md:px-(--card-pad) md:pt-(--card-pad) md:pb-0">
       <div className="space-y-1">
         <h3 className="text-sm font-medium">{name}</h3>
         <p className="text-xs text-muted-foreground">
@@ -260,8 +263,8 @@ function EnrolmentCard({
 
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <Button type="button" variant="outline" className="h-11" disabled={isBusy}>
-            {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin" />}
+          <Button type="button" variant="outline" disabled={isBusy}>
+            {isBusy && <BrandIcon name="loader" className="mr-2 h-4 w-4 animate-spin md:mr-0" />}
             {t('research.withdrawal.open')}
           </Button>
         </AlertDialogTrigger>

@@ -77,6 +77,7 @@ import { RouteErrorBoundary } from '#app/components/route-error-boundary';
 import { SubmitButton } from '#app/components/submit-button';
 import { FieldError } from '#app/components/field-error';
 import { SettingsSection } from '#app/components/settings/settings-section';
+import { SettingsSplit } from '#app/components/settings/settings-split';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import i18nSingleton from '#app/i18n/i18n';
@@ -264,7 +265,10 @@ export function HydrateFallback() {
   const { t } = useTranslation();
 
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('nutrition.loading')}
     </output>
   );
@@ -495,7 +499,7 @@ function EatingStyleCard({
 
         <FieldError id={form.errorId} errors={form.errors} />
 
-        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')} className="h-11 sm:h-9">
+        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')}>
           {t('settings.style.save')}
         </SubmitButton>
       </fetcher.Form>
@@ -542,12 +546,15 @@ function MainGoalCard({ mainGoal, kcalTarget }: { mainGoal: MainGoalId; kcalTarg
     <SettingsSection label={t('settings.mainGoal.title')} description={t('settings.mainGoal.lead')}>
       <fetcher.Form method="post" {...getFormProps(form)} className="space-y-4">
         <input type="hidden" name="_intent" value={INTENT.SAVE_MAIN_GOAL} />
-        <fieldset data-slot="main-goal-options" className="space-y-2">
+        <fieldset
+          data-slot="main-goal-options"
+          className="space-y-2 md:flex md:w-fit md:space-y-0 md:border md:bg-card md:p-px"
+        >
           <legend className="sr-only">{t('settings.mainGoal.title')}</legend>
           {MAIN_GOAL_IDS.map((goal) => {
             const isSelected = goal === selected;
             return (
-              <label key={goal} className={mainGoalRowClass(isSelected)}>
+              <label key={goal} className={mainGoalOptionClass(isSelected)}>
                 <input
                   type="radio"
                   name={fields.mainGoal.name}
@@ -556,7 +563,7 @@ function MainGoalCard({ mainGoal, kcalTarget }: { mainGoal: MainGoalId; kcalTarg
                   onChange={() => setSelected(goal)}
                   className="sr-only"
                 />
-                <span className="block text-sm font-medium">{t(MAIN_GOAL_LABEL_KEY[goal])}</span>
+                {t(MAIN_GOAL_LABEL_KEY[goal])}
               </label>
             );
           })}
@@ -571,7 +578,7 @@ function MainGoalCard({ mainGoal, kcalTarget }: { mainGoal: MainGoalId; kcalTarg
           </p>
         )}
         <FieldError id={fields.mainGoal.errorId} errors={fields.mainGoal.errors} />
-        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')} className="h-11 sm:h-9">
+        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')}>
           {t('settings.mainGoal.save')}
         </SubmitButton>
       </fetcher.Form>
@@ -579,11 +586,19 @@ function MainGoalCard({ mainGoal, kcalTarget }: { mainGoal: MainGoalId; kcalTarg
   );
 }
 
-/** A main goal row by selection state: the style card's row recipe, border and fill only. */
-function mainGoalRowClass(isSelected: boolean): string {
+/**
+ * One main goal by selection state. On a phone it is a box, as the styles above
+ * it. From `md` the three are the app's segmented control: three short words
+ * with no sentence under them do not need three rows of 570px.
+ */
+function mainGoalOptionClass(isSelected: boolean): string {
   return cn(
-    'block min-h-11 cursor-pointer border p-3 transition-colors focus-within:ring-2 focus-within:ring-primary',
-    isSelected ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40',
+    'block min-h-11 cursor-pointer border p-3 text-sm font-medium transition-colors',
+    'md:flex md:min-h-8 md:items-center md:border-0 md:px-3 md:py-1',
+    'has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-ring',
+    isSelected ?
+      'border-foreground bg-muted/50 md:bg-foreground md:text-background'
+    : 'hover:bg-muted/50 md:text-muted-foreground md:hover:bg-muted md:hover:text-foreground',
   );
 }
 
@@ -599,6 +614,9 @@ function NeedsAboutYou({ children }: { children: string }) {
     </p>
   );
 }
+
+/** A target is three or four digits, so from `md` its field is as wide as that. */
+const NUMBER_FIELD_CLASS = 'md:mt-1 md:max-w-40';
 
 function GoalsCard({
   goals,
@@ -716,7 +734,7 @@ function GoalsCard({
             onChange={(event) => setCarbCeiling(event.target.value)}
             aria-describedby={fields.goalNetCarbsCeilingG.errorId}
             aria-invalid={fields.goalNetCarbsCeilingG.errors?.length ? true : undefined}
-            className="h-11 sm:h-9"
+            className={NUMBER_FIELD_CLASS}
           />
           <FieldError id={fields.goalNetCarbsCeilingG.errorId} errors={fields.goalNetCarbsCeilingG.errors} />
         </div>
@@ -753,7 +771,7 @@ function GoalsCard({
             onChange={(event) => setProteinFloor(event.target.value)}
             aria-describedby={fields.goalProteinFloorG.errorId}
             aria-invalid={fields.goalProteinFloorG.errors?.length ? true : undefined}
-            className="h-11 sm:h-9"
+            className={NUMBER_FIELD_CLASS}
           />
           <FieldError id={fields.goalProteinFloorG.errorId} errors={fields.goalProteinFloorG.errors} />
         </div>
@@ -784,7 +802,7 @@ function GoalsCard({
             onChange={(event) => setKcalTarget(event.target.value)}
             aria-describedby={fields.goalKcalTarget.errorId}
             aria-invalid={fields.goalKcalTarget.errors?.length ? true : undefined}
-            className="h-11 sm:h-9"
+            className={NUMBER_FIELD_CLASS}
           />
           <p className="text-xs text-muted-foreground">{t('goals.kcal.approximateNote')}</p>
           <FieldError id={fields.goalKcalTarget.errorId} errors={fields.goalKcalTarget.errors} />
@@ -803,7 +821,7 @@ function GoalsCard({
             onChange={(event) => setTargetWeightText(event.target.value)}
             aria-describedby={fields.targetWeightKg.errorId}
             aria-invalid={fields.targetWeightKg.errors?.length ? true : undefined}
-            className="h-11 sm:h-9"
+            className={NUMBER_FIELD_CLASS}
           />
           <input type="hidden" name={fields.targetWeightKg.name} value={targetWeightKgForSubmit} />
           <FieldError id={fields.targetWeightKg.errorId} errors={fields.targetWeightKg.errors} />
@@ -811,7 +829,7 @@ function GoalsCard({
 
         <FieldError id={form.errorId} errors={form.errors} />
 
-        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')} className="h-11 sm:h-9">
+        <SubmitButton pending={isSaving} pendingLabel={t('goals.saving')}>
           {t('goals.save')}
         </SubmitButton>
       </fetcher.Form>
@@ -830,42 +848,48 @@ export default function SettingsNutrition({ loaderData }: Route.ComponentProps) 
   const [weightUnit] = useState<WeightUnit>(readStoredWeightUnit);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      {/* First on the page: the style decides which of the numbers below are
-          kept at all, so it is asked before them. KEYED off the stored style
-          AND the stored goals: a save that changes the style resets the card's
-          own selection to what was written, and a save on the goals card below
-          re-derives the preselected style, the carb chip and the calorie
-          field from the new numbers. */}
-      <EatingStyleCard
-        key={eatingStyleCardKey({ style, goals })}
-        style={style}
-        goals={goals}
-        latestWeightKg={latestWeightKg}
-        reproductiveStatus={reproductiveStatus}
-      />
-      {/* Right after the style: the style decides which numbers exist, this
-          decides which one the diary shows first. KEYED by the stored pick
-          and by whether a calorie target exists, so a save re-seeds the
-          selection and the hint's reserved line follows the targets card. */}
-      <MainGoalCard
-        key={`${mainGoal}:${goals.kcalTarget === null ? 'no-kcal' : 'kcal'}`}
-        mainGoal={mainGoal}
-        kcalTarget={goals.kcalTarget}
-      />
-      {/* KEYED for the same reason the style card is: the fields are
-          uncontrolled, Conform seeds them from `defaultValue` once, and a save
-          on the style card above rewrites these very numbers. Before this key,
-          saving "low calorie" left a removed 50 g carb limit on screen until
-          the person navigated away and back. The key moves only when the STORE
-          moves, so nobody is remounted mid-typing. */}
-      <GoalsCard
-        key={goalsCardKey(goals)}
-        goals={goals}
-        proteinSuggestion={proteinSuggestion}
-        weightUnit={weightUnit}
-        suggestedKcalTarget={suggestedKcalTarget}
-      />
-    </div>
+    <SettingsSplit
+      main={
+        <>
+          {/* First on the page: the style decides which of the numbers are kept
+              at all, so it is asked before them. KEYED off the stored style AND
+              the stored goals: a save that changes the style resets the card's
+              own selection to what was written, and a save on the goals card
+              re-derives the preselected style, the carb chip and the calorie
+              field from the new numbers. */}
+          <EatingStyleCard
+            key={eatingStyleCardKey({ style, goals })}
+            style={style}
+            goals={goals}
+            latestWeightKg={latestWeightKg}
+            reproductiveStatus={reproductiveStatus}
+          />
+          {/* Right after the style: the style decides which numbers exist, this
+              decides which one the diary shows first. KEYED by the stored pick
+              and by whether a calorie target exists, so a save re-seeds the
+              selection and the hint's reserved line follows the targets card. */}
+          <MainGoalCard
+            key={`${mainGoal}:${goals.kcalTarget === null ? 'no-kcal' : 'kcal'}`}
+            mainGoal={mainGoal}
+            kcalTarget={goals.kcalTarget}
+          />
+        </>
+      }
+      aside={
+        // KEYED for the same reason the style card is: the fields are
+        // uncontrolled, Conform seeds them from `defaultValue` once, and a save
+        // on the style card rewrites these very numbers. Before this key, saving
+        // "low calorie" left a removed 50 g carb limit on screen until the person
+        // navigated away and back. The key moves only when the STORE moves, so
+        // nobody is remounted mid-typing.
+        <GoalsCard
+          key={goalsCardKey(goals)}
+          goals={goals}
+          proteinSuggestion={proteinSuggestion}
+          weightUnit={weightUnit}
+          suggestedKcalTarget={suggestedKcalTarget}
+        />
+      }
+    />
   );
 }

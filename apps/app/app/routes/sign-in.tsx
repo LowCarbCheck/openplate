@@ -39,8 +39,11 @@ import { useTranslation } from 'react-i18next';
 
 import { AccountsNeedHttps } from '#app/components/accounts-need-https';
 import { RouteErrorBoundary } from '#app/components/route-error-boundary';
+import { DOOR_CARD_CLASS, DOOR_TITLE_CLASS, DoorShell } from '#app/components/door-shell';
 import { FirstPullStatus } from '#app/components/first-pull-status';
+import { Link } from '#app/components/link';
 import { SignInPanel } from '#app/components/sign-in-panel';
+import { Button } from '#app/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#app/components/ui/card';
 import { useCanRunAccounts } from '#app/hooks/use-can-run-accounts';
 import { useLanguageFromLink } from '#app/hooks/use-language-from-link';
@@ -51,6 +54,7 @@ import { consumeSyncInvite } from '#app/lib/join-link';
 import type { SignInDestination } from '#app/lib/sign-in-flow';
 import { clearAccountHint, readAccountHint } from '#app/lib/sync/sync-session';
 import { useAppNavigate } from '#app/hooks/use-app-navigate';
+import { cn } from '#app/lib/utils';
 
 export { RouteErrorBoundary as ErrorBoundary };
 
@@ -114,14 +118,19 @@ export default function SignIn() {
     // replaces the form on a device that holds another account's diary. A
     // centred card grew both ways and moved its own title; anchored at the
     // top, only its bottom edge moves.
-    <main className="flex min-h-screen flex-col items-center justify-start bg-background px-4 py-10 text-foreground sm:py-16">
-      <Card className="w-full max-w-md">
+    <DoorShell className="flex min-h-screen flex-col items-center justify-start bg-background px-4 py-10 text-foreground sm:py-16">
+      <Card className={cn(DOOR_CARD_CLASS, 'max-w-md')}>
         <CardHeader>
-          <CardTitle>{t('signIn.title')}</CardTitle>
-          <CardDescription>{t('signIn.body')}</CardDescription>
+          <CardTitle className={DOOR_TITLE_CLASS}>{t('signIn.title')}</CardTitle>
+          <CardDescription>{t(serverUrl === null ? 'signIn.unavailable' : 'signIn.body')}</CardDescription>
         </CardHeader>
         <CardContent>
-          {serverUrl === null && <p className="text-sm text-muted-foreground">{t('signIn.unavailable')}</p>}
+          {/* NO ACCOUNTS HERE, so there is no form to describe: the card says so, and the way on is the way back. */}
+          {serverUrl === null && (
+            <Button asChild variant="outline" className="h-11 md:h-10 md:px-6">
+              <Link to="/welcome">{t('chrome.back')}</Link>
+            </Button>
+          )}
           {serverUrl !== null && !canRunAccounts && <AccountsNeedHttps />}
           {serverUrl !== null && canRunAccounts && (
             <SignedOutBody
@@ -140,7 +149,7 @@ export default function SignIn() {
           )}
         </CardContent>
       </Card>
-    </main>
+    </DoorShell>
   );
 }
 

@@ -55,6 +55,7 @@ import {
   selectInvites,
   type InviteStatusFilter,
 } from '#app/lib/admin/invite-filter';
+import { SettingsEmpty } from '#app/components/settings/settings-empty';
 
 export interface InviteTableProps {
   invites: InviteView[];
@@ -102,13 +103,18 @@ export function InviteTable({ invites, status, onStatusChange, now, onResend, on
       <div className="flex min-h-9 items-center text-xs text-muted-foreground">
         <output><Figures text={t('admin.invites.result', { count: shown.length })} /></output>
       </div>
-      {shown.length === 0 ?
-        <p className="text-sm text-muted-foreground">{t(EMPTY_KEY[status])}</p>
-      : <ul className="divide-y border">
-          {shown.map((invite) => (
-            <InviteRow key={invite.id} invite={invite} now={now} onResend={onResend} onRevoke={onRevoke} />
-          ))}
-        </ul>
+      {
+        shown.length === 0 ?
+          <SettingsEmpty icon="mail">{t(EMPTY_KEY[status])}</SettingsEmpty>
+          // One list from edge to edge of the card from `md`, no box inside it.
+        : <div className="@container md:-mx-(--card-pad) md:-mb-(--card-pad)">
+            <ul className="divide-y border md:border-x-0 md:border-b-0">
+              {shown.map((invite) => (
+                <InviteRow key={invite.id} invite={invite} now={now} onResend={onResend} onRevoke={onRevoke} />
+              ))}
+            </ul>
+          </div>
+
       }
     </div>
   );
@@ -156,12 +162,15 @@ function InviteRow({
   }
 
   return (
-    <li className="space-y-3 p-4" data-invite-status={invite.status}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <li
+      className="space-y-3 p-4 md:px-(--card-pad) @2xl:grid @2xl:grid-cols-[minmax(0,1fr)_7rem_16rem] @2xl:items-center @2xl:gap-x-4 @2xl:space-y-0"
+      data-invite-status={invite.status}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3 @2xl:contents">
         <div className="min-w-0">
-          <p className="flex min-w-0 items-center gap-2 font-medium">
+          <p className="flex min-w-0 items-center gap-2 font-medium md:text-sm">
             <span className="truncate">{hasAddress ? invite.email : t('admin.invites.addressErased')}</span>
-            <Badge variant="outline" className={invite.status === 'pending' ? 'border-primary/60 text-primary' : ''}>
+            <Badge variant="outline" className="shrink-0">
               {t(BADGE_KEY[invite.status])}
             </Badge>
           </p>
@@ -192,21 +201,24 @@ function InviteRow({
             )}
           </p>
         </div>
-        <Badge variant={invite.role === 'admin' ? 'default' : 'secondary'}>
+        <Badge variant="secondary" className="w-fit">
           {invite.role === 'admin' ? t('admin.role.admin') : t('admin.role.standard')}
         </Badge>
       </div>
 
-      {error !== null && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error !== null && (
+        <p className="text-sm text-red-600 @2xl:order-last @2xl:col-span-full @2xl:mt-2 dark:text-red-400">{error}</p>
+      )}
 
       {(canResend || canRevoke) && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 @2xl:justify-end">
           {canResend && (
             <Button
               type="button"
               size="sm"
               variant="outline"
-              className="relative"
+              // The small size pads a button with an icon 2 px less a side. This icon stands over the label.
+              className="relative has-[>svg]:px-3"
               disabled={isBusy}
               onClick={() => void run(() => onResend({ id: invite.id }))}
             >

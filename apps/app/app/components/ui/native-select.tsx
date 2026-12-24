@@ -8,6 +8,7 @@
 import type { ComponentProps } from 'react';
 
 import { BrandIcon } from '#app/components/brand-icons';
+import { FIELD_CLASS } from '#app/lib/field-class';
 import { cn } from '#app/lib/utils';
 
 export function NativeSelect({ className, children, ...props }: ComponentProps<'select'>) {
@@ -17,8 +18,8 @@ export function NativeSelect({ className, children, ...props }: ComponentProps<'
         {...props}
         data-slot="native-select"
         className={cn(
-          'h-11 w-full min-w-0 appearance-none border border-input bg-transparent py-1 pl-3 pr-9 text-base text-foreground shadow-xs outline-none transition-[color,box-shadow] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-muted/40 md:h-9 md:text-sm',
-          'focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
+          FIELD_CLASS,
+          'h-11 w-full appearance-none py-1 pl-3 pr-9 text-base md:h-9 md:text-sm',
           '[&>option]:bg-popover [&>option]:text-popover-foreground',
           className,
         )}

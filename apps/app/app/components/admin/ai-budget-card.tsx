@@ -48,7 +48,7 @@ type Translate = ReturnType<typeof useTranslation>['t'];
  */
 function Bar({ percent }: { percent: number }): ReactElement {
   return (
-    <div className="h-2 w-full bg-muted" aria-hidden="true" data-ai-budget-bar={percent}>
+    <div className="col-span-full h-2 w-full bg-muted" aria-hidden="true" data-ai-budget-bar={percent}>
       <div className="h-full bg-primary" style={{ width: `${percent}%` }} />
     </div>
   );
@@ -96,7 +96,7 @@ function KeyLayout({ t, line }: { t: Translate; line: AiKeyBudgetLine }): ReactE
     : t('admin.aiBudget.noLimit');
   return (
     <div className="space-y-2">
-      <p className="text-2xl font-semibold font-mono tabular-nums">{leftLabel}</p>
+      <p className="text-2xl font-semibold tabular-nums md:text-xl">{leftLabel}</p>
       {line.kind === 'limited' ?
         <Bar percent={line.leftPercent} />
       : <div className="invisible h-2" aria-hidden="true" />}
@@ -121,12 +121,13 @@ function CapacityCell({
       t('admin.aiBudget.unitsNoLimit', { used: formatCount(line.used) })
     : t('admin.aiBudget.units', { used: formatCount(line.used), limit: formatCount(line.limit) });
   return (
-    <div className="space-y-1">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="space-y-1">
-        <span className="block text-sm font-mono tabular-nums">{value}</span>
+    // From `md` the name and the figure share a line over their bar.
+    <div className="space-y-1 md:grid md:grid-cols-[auto_minmax(0,1fr)] md:items-baseline md:gap-x-4 md:gap-y-1.5 md:space-y-0">
+      <dt className="text-xs text-muted-foreground md:text-sm">{label}</dt>
+      <dd className="space-y-1 md:contents">
+        <span className="block text-sm tabular-nums md:text-right">{value}</span>
         {line.usedPercent === null ?
-          <div className="invisible h-2" aria-hidden="true" />
+          <div className="invisible col-span-full h-2" aria-hidden="true" />
         : <Bar percent={line.usedPercent} />}
       </dd>
     </div>
@@ -161,9 +162,9 @@ export function AiBudgetCard({ load }: AiBudgetCardProps): ReactElement {
         <CardTitle>{t('admin.aiBudget.title')}</CardTitle>
         <CardDescription>{t('admin.aiBudget.body')}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <section className="space-y-2">
-          <h3 className="text-sm font-medium">{t('admin.aiBudget.keyHeading')}</h3>
+      <CardContent className="space-y-4 md:grid md:grid-cols-2 md:space-y-0">
+        <section className="space-y-2 md:space-y-3 md:pr-8">
+          <h3 className="font-body text-sm font-medium">{t('admin.aiBudget.keyHeading')}</h3>
           <div className="grid">
             <div className="invisible [grid-area:1/1]" aria-hidden="true">
               <KeyLayout t={t} line={STAND_IN_KEY} />
@@ -173,11 +174,13 @@ export function AiBudgetCard({ load }: AiBudgetCardProps): ReactElement {
             </div>
           </div>
         </section>
-        <section className="space-y-2">
-          <h3 className="text-sm font-medium">{t('admin.aiBudget.capacityHeading')}</h3>
+        <section className="space-y-2 md:space-y-3 md:border-l md:pl-8">
+          <h3 className="font-body text-sm font-medium">{t('admin.aiBudget.capacityHeading')}</h3>
           {/* `invisible` rather than `hidden`: it keeps the box, and takes the
               stand-in numbers out of the accessibility tree. */}
-          <dl className={`grid gap-3 sm:grid-cols-2 ${view.capacity === null ? 'invisible' : ''}`}>
+          <dl
+            className={`grid gap-3 sm:grid-cols-2 md:grid-cols-1 md:gap-5 ${view.capacity === null ? 'invisible' : ''}`}
+          >
             {(view.capacity ?? STAND_IN_CAPACITY).map((line) => (
               <CapacityCell key={line.id} t={t} line={line} formatCount={(value) => count.format(value)} />
             ))}

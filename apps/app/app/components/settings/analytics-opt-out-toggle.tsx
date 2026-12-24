@@ -22,10 +22,8 @@
  */
 import { useEffect, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BrandIcon } from '#app/components/brand-icons';
 
-import { SETTINGS_INSET_CLASS } from '#app/components/settings/settings-section';
-import { Label } from '#app/components/ui/label';
+import { SwitchCard } from '#app/components/settings/switch-card';
 import { Switch } from '#app/components/ui/switch';
 import { usePublicConfig } from '#app/hooks/use-public-config';
 import { browserAsksNotToTrack, hasOptedOutOfAnalytics, setAnalyticsOptOut } from '#app/lib/analytics-opt-out';
@@ -59,28 +57,25 @@ export function AnalyticsOptOutToggle(): ReactElement | null {
   }
 
   return (
-    <div
+    <SwitchCard
       id={VISIT_COUNTING_ANCHOR}
-      data-slot="settings-inset"
-      className={cn(SETTINGS_INSET_CLASS, 'scroll-mt-20 space-y-3 px-4 py-4')}
-    >
-      {/* The ROW is the target, not the 32px track. */}
-      <div className="flex min-h-11 items-center justify-between gap-4">
-        <Label htmlFor="analytics-counting" className="flex items-center gap-2 text-sm font-medium">
-          <BrandIcon name="chart" className="h-5 w-5 text-primary" />
-          {t('preferences.analytics.label')}
-        </Label>
+      className="scroll-mt-20"
+      htmlFor="analytics-counting"
+      icon="chart"
+      label={t('preferences.analytics.label')}
+      control={
         <Switch
           id="analytics-counting"
           checked={isCounting}
           disabled={isBrowserSignal}
           onCheckedChange={handleToggle}
         />
-      </div>
-      <p className="text-sm text-muted-foreground">{t('preferences.analytics.description')}</p>
-      <p className={cn('text-sm text-muted-foreground', !isBrowserSignal && 'invisible')} aria-hidden={!isBrowserSignal}>
+      }
+    >
+      <p>{t('preferences.analytics.description')}</p>
+      <p className={cn(!isBrowserSignal && 'invisible')} aria-hidden={!isBrowserSignal}>
         {t('preferences.analytics.browserSignal')}
       </p>
-    </div>
+    </SwitchCard>
   );
 }

@@ -45,7 +45,8 @@
       "carbsSummary": "{{value}} g de glucides",
       "description": "Les aliments que tu as ajoutés toi-même. Modifie les valeurs ou supprimes-en un ici.",
       "editAria": "Modifier {{name}}",
-      "empty": "Tu n'as encore ajouté aucun aliment. Utilise « Ajouter manuellement » pour en créer un. Il apparaîtra ici.",
+      "emptyHowTo": "Utilise « Ajouter manuellement » pour en créer un. Il apparaîtra ici.",
+      "emptyLead": "Tu n'as pas encore ajouté d'aliments.",
       "fallbackName": "Aliment",
       "name": "Nom",
       "per100g": "pour 100 g : {{summary}}",
@@ -330,7 +331,8 @@
       "broccoli": "brocoli",
       "flaxseed": "graines de lin",
       "almonds": "amandes"
-    }
+    },
+    "emptyTitle": "Enregistre un aliment pour aujourd'hui"
   },
   "cautions": {
     "contains": {
@@ -1000,6 +1002,8 @@
       "deleteLabel": "Supprimer le jeûne du {{when}}",
       "deleteTitle": "Supprimer ce jeûne ?",
       "empty": "Aucun jeûne pour l'instant. Ton premier s'affichera ici.",
+      "goal": "Objectif",
+      "length": "Durée",
       "stillOpen": "Encore en cours",
       "stillOpenHint": "Commencé le {{when}}, jamais terminé.",
       "title": "Tes jeûnes"
@@ -1280,7 +1284,7 @@
       "body": "Choisis un plafond quotidien de glucides nets, un plancher de protéines, une cible calorique, ou rien du tout. openplate n'invente jamais une cible que tu n'as pas fixée.",
       "points": {
         "grid": "Analyses conserve un historique sur 13 semaines des jours où tu as atteint tes objectifs, jours manquants compris.",
-        "ring": "Un anneau sur ton journal indique ce qu'il reste pour aujourd'hui.",
+        "ring": "Une barre sur ton journal indique ce qu'il reste pour aujourd'hui.",
         "tone": "Dépasser un objectif s'affiche sous la forme d'un nombre orange. Ce n'est jamais un blâme contre toi.",
         "weight": "Pèse-toi quand tu le souhaites ; le graphique atténue le bruit d'un jour sur l'autre."
       },
@@ -1567,7 +1571,8 @@
       "notPublished": "Aucune valeur de référence publiée pour cet élément.",
       "segmentLactation": "Allaitement",
       "segmentPregnancy": "Grossesse",
-      "segmentSexAge": "{{sex}}, {{band}}"
+      "segmentSexAge": "{{sex}}, {{band}}",
+      "shared": "Référence : {{segment}} · {{source}}"
     },
     "snapshot": {
       "coverageNone": "Aucun aliment saisi ici n'indique de valeurs pour les vitamines ou les minéraux. Les assiettes estimées par l'IA et les aliments que tu as saisis toi-même n'en ont pas.",
@@ -2101,7 +2106,8 @@
         "allowanceSpentPlans": "Tu as épuisé tes analyses par IA du jour. Réessaie demain, ou consulte les forfaits.",
         "allowanceSpentWeek": "Tu as utilisé tes analyses IA de la semaine. Elles reviennent le {{weekday}} à {{time}}.",
         "allowanceSpentWeekPlans": "Tu as utilisé tes analyses IA de la semaine. Elles reviennent le {{weekday}} à {{time}}, ou consulte les forfaits.",
-        "allowanceSpentWeekUndated": "Tu as utilisé tes analyses IA de la semaine. Elles reviennent au début de la semaine prochaine."
+        "allowanceSpentWeekUndated": "Tu as utilisé tes analyses IA de la semaine. Elles reviennent au début de la semaine prochaine.",
+        "unreadable": "L'IA a renvoyé une réponse illisible. Réessaie."
       },
       "readPhoto": "Impossible de lire cette photo. Essaie avec une autre.",
       "titles": {
@@ -2266,7 +2272,7 @@
       "importHeading": "Importer une sauvegarde",
       "importSuccess": "Sauvegarde importée. Ton journal inclut désormais les données importées.",
       "importing": "Importation…",
-      "photosNote": "Les photos d'assiette ne sont pas incluses dans ce téléchargement : elles sont conservées uniquement sur cet appareil (voir « Photos sur cet appareil » ci-dessous), sans jamais être intégrées dans une sauvegarde ou un export. Ton téléchargement ne contient que les chiffres saisis.",
+      "photosNote": "Les photos d'assiette ne sont pas incluses dans ce téléchargement : elles sont conservées uniquement sur cet appareil (voir « Photos sur cet appareil »), sans jamais être intégrées dans une sauvegarde ou un export. Ton téléchargement ne contient que les chiffres saisis.",
       "keysNote": "Ton téléchargement JSON contient la clé privée utilisée quand quelqu'un partage son journal avec toi, ainsi que la graine de ton pseudonyme de recherche. Garde ce fichier en lieu sûr, tout comme ton journal.",
       "preparing": "Préparation…",
       "share": {
@@ -2506,7 +2512,7 @@
     },
     "mainGoal": {
       "lead": "Le chiffre que ton journal affiche en premier.",
-      "noTargetHint": "Tu n'as pas encore d'objectif de calories. Définis-en un ci-dessous pour afficher une barre.",
+      "noTargetHint": "Tu n'as pas encore d'objectif de calories. Définis-en un pour afficher une barre.",
       "save": "Enregistrer l'objectif principal",
       "saved": "Objectif principal enregistré",
       "title": "Objectif principal"
@@ -2534,6 +2540,7 @@
     },
     "capabilities": {
       "lead": "Ce serveur a des limites.",
+      "nothingNamed": "Ce serveur ne précise aucune limite.",
       "tasks": "Ce serveur ne gère pas {{tasks, list}}.",
       "task": {
         "plateImage": "photos d'assiette",
@@ -2786,6 +2793,7 @@
       "noEntries": "Aucune entrée dans ce journal pour le moment.",
       "dayNetCarbs": "{{grams}} g de glucides nets",
       "entryGrams": "{{grams}} g",
+      "disclaimer": "Totaux descriptifs tirés uniquement de ce journal. Ceci n'est ni un conseil médical ni un diagnostic.",
       "gone": "Ce journal n'est pas disponible. Le partage a peut-être été interrompu, ou rien n'a encore été synchronisé."
     }
   },
@@ -3086,7 +3094,7 @@
       "noEntry": "Aucune entrée",
       "overGoal": "Au-dessus de ton objectif",
       "average": "Moyenne sur 7 jours",
-      "totalCarbs": "Contour : glucides totaux, l'écart correspond aux fibres et aux polyols"
+      "totalCarbs": "Contour : glucides totaux"
     },
     "loading": "Chargement de ta progression…",
     "metric": {
@@ -3107,12 +3115,6 @@
       "averaged": "Tu as consommé en moyenne <strong>{{value}}</strong> de glucides nets par jour",
       "eatingWindow": "Plage horaire des repas médiane de ~{{duration}} sur {{days}} jours",
       "estimateShare": "~{{percent}} % des calories de cette semaine sont estimées par l'IA",
-      "macro": {
-        "carbs": "Glucides",
-        "fat": "Lipides",
-        "fiber": "Fibres",
-        "protein": "Protéines"
-      },
       "metProtein": "{{days}} jours enregistrés sur {{total}} ont atteint ton objectif de {{goal}} g de protéines",
       "noChange": "aucun changement",
       "noEntries": "Aucune entrée enregistrée cette semaine pour l'instant.",
@@ -3179,7 +3181,6 @@
       "noteGrams": "Chaque part correspond au poids en grammes de ce macro par rapport au total des trois réunis.",
       "titleGrams": "Tes macros en poids",
       "average": "Moyenne",
-      "share": "{{macro}} {{percent}}%",
       "row": "{{date}}: {{ratio}}",
       "partial": "{{date}} : certains macronutriments manquent, la répartition n'est donc pas disponible"
     },
@@ -3949,13 +3950,14 @@
     "leadPhoto": "Ce que tu as chez toi. Prends une étagère en photo.",
     "leadWords": "Ce que tu as chez toi. Écris la liste.",
     "leadClosed": "Ce que tu as chez toi. Tiens la liste à la main.",
+    "needsProvider": "Connecte une IA pour analyser tes étagères à partir d'une photo.",
     "empty": "Rien ici pour le moment. Prends ton frigo en photo, ou écris ce que tu as.",
     "emptyPhoto": "Rien ici pour le moment. Prends ton réfrigérateur en photo.",
     "emptyWords": "Rien ici pour le moment. Écris ce que tu as.",
     "composerLabel": "Qu'est-ce que tu as ?",
     "reading": "Lecture de tes éléments...",
     "door": {
-      "title": "Qu'y a-t-il dans le frigo ?",
+      "title": "Que contient ton garde-manger ?",
       "line": "Prends une étagère en photo et garde la liste sur cet appareil."
     },
     "units": {
@@ -4012,13 +4014,28 @@
       "netCarbs": "Glucides nets",
       "fiber": "Fibres",
       "fat": "Lipides",
-      "ofLeft": "sur {{left}} restant"
+      "ofLeft": "sur {{left}} restant",
+      "reached": "objectif atteint"
     },
     "errors": {
       "title": "L'opération a échoué",
       "failed": "Impossible de composer un repas. Réessaie dans un instant.",
       "noModel": "Cette instance n'a pas de modèle d'IA actuellement, impossible de générer un repas. Réessaie plus tard.",
       "logFailed": "Impossible d'enregistrer cela dans ton journal. Réessaie dans un instant."
+    },
+    "needsAi": {
+      "title": "Les idées de repas nécessitent une IA",
+      "body": "Une IA génère les recettes à partir de ton garde-manger et de ce qu'il te reste pour la journée. Ton garde-manger fonctionne aussi sans IA."
+    },
+    "units": {
+      "piece_one": "{{amount}} pièce",
+      "piece_other": "{{amount}} pièces",
+      "g": "{{amount}} g",
+      "ml": "{{amount}} ml",
+      "tbsp_one": "{{amount}} c. à s.",
+      "tbsp_other": "{{amount}} c. à s.",
+      "tsp_one": "{{amount}} c. à c.",
+      "tsp_other": "{{amount}} c. à c."
     }
   },
   "awards": {
@@ -4368,7 +4385,8 @@
     "tagsAndSymptomsHeading": "Étiquettes de digestion et symptômes",
     "timelineHeading": "Chronologie quotidienne",
     "empty": "Aucun repas ni bilan consigné sur cette période de 30 jours.",
-    "disclaimer": "Registre personnel uniquement. Décomptes descriptifs issus de ton propre journal, sans valeur de conseil médical ni de diagnostic."
+    "disclaimer": "Registre personnel uniquement. Décomptes descriptifs issus de ton propre journal, sans valeur de conseil médical ni de diagnostic.",
+    "symptomsColumn": "Symptômes"
   },
   "experiments": {
     "title": "Auto-expérimentations",

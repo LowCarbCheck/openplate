@@ -8,8 +8,8 @@
  * becoming the only place the hours are visible.
  *
  * SIZE IS THE CONTRACT. The pill is `min-h-9` inside a `min-h-16` header, so it
- * cannot change the header's height. A stage label only appears from `md:` up,
- * where there is room for it.
+ * cannot change the header's height. A stage label only appears from `lg:` up:
+ * at `md` the sidebar leaves the header 464 px, and the title needs them.
  *
  * IT ARRIVES LATE, AND IT MUST MOVE NOTHING ALREADY DRAWN. A running fast is
  * read from the device after the first paint, so the pill comes a frame after
@@ -30,11 +30,13 @@ import { useTranslation } from 'react-i18next';
 import { BrandIcon } from '#app/components/brand-icons';
 
 import { Link } from '#app/components/link';
+import { useAvatarLabel } from '#app/hooks/use-avatar-label';
 import { useCurrentFast } from '#app/hooks/use-current-fast';
 import { useFeatureGate } from '#app/hooks/use-feature-gate';
 import { usePulseToday } from '#app/hooks/use-pulse-today';
 import { othersFastingLine } from '#app/lib/pulse';
-import { formatFastDuration, resolveFastTimeline } from '#app/models/fasting';
+import { cn } from '#app/lib/utils';
+import { formatFastDuration, resolveFastTimeline, type Translate } from '#app/models/fasting';
 import { stageAt } from '#app/models/fasting-stages';
 import type { LocalFast } from '#app/lib/local-store';
 
@@ -45,7 +47,7 @@ export interface FastChipProps {
   /** The clock reading every figure is derived against. */
   nowMs: number;
   /**
-   * The fasting stage, e.g. "Fat burning", shown from `md:` up after a middle
+   * The fasting stage, e.g. "Fat burning", shown from `lg:` up after a middle
    * dot. A STRING, not a stage id: the stage module is its own concern and the
    * chip should not grow an opinion about how stages are named.
    */
@@ -57,13 +59,41 @@ export interface FastChipProps {
    * rather than data, so it belongs where the whole state is already read out.
    */
   othersFasting?: number | null;
+  /**
+   * The account's name is still on its way to the avatar button. Where that
+   * button draws a name, the chip is not drawn until the name is, or it would
+   * stand 160 px away from the circle and then jump to the name.
+   */
+  isNamePending?: boolean;
+}
+
+/** The words of the pill: the hours so far, or "in" and the hours until the start. */
+function chipText({ ms, isScheduled, t }: { ms: number; isScheduled: boolean; t: Translate }): string {
+  const duration = formatFastDuration(ms, t);
+  return isScheduled ? t('fasting.chip.startsIn', { duration }) : duration;
+}
+
+const HOUR_MS = 3_600_000;
+
+/**
+ * For a phone under 360 px, where "15 h 12 min" left the page title "Fas...": the full hours, "15 h". The first hour
+ * has none, so it keeps its minutes.
+ */
+function wholeHours(ms: number): number {
+  return ms < HOUR_MS ? ms : ms - (ms % HOUR_MS);
 }
 
 /**
  * The chip. Tokens only, never a colour literal: the brand teal is defined in
  * `openplate-brand` and reaches this file as `primary`.
  */
-export function FastChip({ fast, nowMs, stageLabel, othersFasting = null }: FastChipProps): ReactElement {
+export function FastChip({
+  fast,
+  nowMs,
+  stageLabel,
+  othersFasting = null,
+  isNamePending = false,
+}: FastChipProps): ReactElement {
   const { t } = useTranslation();
   const timeline = resolveFastTimeline(fast, nowMs);
 
@@ -71,8 +101,9 @@ export function FastChip({ fast, nowMs, stageLabel, othersFasting = null }: Fast
   // returns an open fast, so this is a two-arm branch, not a switch with dead
   // arms.
   const isScheduled = timeline.status === 'scheduled';
-  const duration = formatFastDuration(isScheduled ? timeline.startsInMs : timeline.elapsedMs, t);
-  const text = isScheduled ? t('fasting.chip.startsIn', { duration }) : duration;
+  const ms = isScheduled ? timeline.startsInMs : timeline.elapsedMs;
+  const duration = formatFastDuration(ms, t);
+  const text = chipText({ ms, isScheduled, t });
   const stateLabel =
     isScheduled ? t('fasting.chip.scheduledLabel', { duration }) : t('fasting.chip.activeLabel', { duration });
   // A second sentence, appended rather than woven in, so the state is read out
@@ -87,14 +118,21 @@ export function FastChip({ fast, nowMs, stageLabel, othersFasting = null }: Fast
     <Link
       to="/fasting"
       aria-label={label}
-      className="ml-auto mr-1 inline-flex min-h-9 shrink-0 items-center gap-1.5 border border-primary/30 bg-primary/5 px-2.5 text-xs font-medium font-mono tabular-nums text-primary hover:bg-primary/10"
+      className={cn(
+        'ml-auto mr-1 inline-flex min-h-9 shrink-0 items-center gap-1.5 border border-primary/30 bg-primary/5 px-2.5 text-xs font-medium tabular-nums text-primary hover:bg-primary/10 md:text-sm',
+        // The widths at which `avatar-menu.tsx` draws the name.
+        isNamePending && 'sm:max-md:hidden lg:hidden',
+      )}
     >
-      <BrandIcon name="fasting" className="size-3.5 shrink-0" />
-      <span>{text}</span>
+      <BrandIcon name="fasting" className="size-3.5 shrink-0 md:size-4" />
       {/* The `aria-label` on the anchor above already carries the whole
-          sentence, so this is presentation only and needs no separator of its
-          own for assistive tech. */}
-      {stageLabel !== undefined && <span className="hidden md:inline">{`· ${stageLabel}`}</span>}
+          sentence, so this is presentation only. One run of text, so the dot
+          has a word space on both sides. */}
+      <span className="max-[360px]:hidden">
+        {text}
+        {stageLabel !== undefined && <span className="hidden lg:inline">{` · ${stageLabel}`}</span>}
+      </span>
+      <span className="min-[360px]:hidden">{chipText({ ms: wholeHours(ms), isScheduled, t })}</span>
     </Link>
   );
 }
@@ -117,6 +155,7 @@ export function FastChipSlot(): ReactElement | null {
   // component's life on every route. See `use-pulse-today.ts` for why that is an
   // option on the hook and not a conditional call.
   const pulseToday = usePulseToday({ enabled: fast !== null && isFastingOpen });
+  const isNamePending = useAvatarLabel().kind === 'pending';
   if (fast === null || !isFastingOpen) return null;
 
   // A SCHEDULED fast carries no stage: nothing has started, so there is
@@ -125,5 +164,13 @@ export function FastChipSlot(): ReactElement | null {
   const timeline = resolveFastTimeline(fast, nowMs);
   const stageLabel = timeline.status === 'scheduled' ? undefined : t(stageAt(timeline.elapsedMs).nameKey);
 
-  return <FastChip fast={fast} nowMs={nowMs} stageLabel={stageLabel} othersFasting={othersFastingLine(pulseToday)} />;
+  return (
+    <FastChip
+      fast={fast}
+      nowMs={nowMs}
+      stageLabel={stageLabel}
+      othersFasting={othersFastingLine(pulseToday)}
+      isNamePending={isNamePending}
+    />
+  );
 }

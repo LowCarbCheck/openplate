@@ -109,7 +109,7 @@ describe('what the care sheet says', () => {
         CARE_SHEET_BODY,
         // A paragraph with a number in it is wrapped in `Figures`, one without is not.
         new RegExp(
-          `<p className="text-sm text-muted-foreground">(?:<Figures text=)?\\{t\\('fasting\\.care\\.${key}'\\)\\}(?: />)?</p>`,
+          `<p className="text-sm text-muted-foreground">\\s*(?:<Figures text=)?\\{t\\('fasting\\.care\\.${key}'\\)\\}(?: />)?\\s*</p>`,
         ),
         `the sheet no longer renders a paragraph for fasting.care.${key}`,
       );
@@ -136,7 +136,7 @@ describe('what the care sheet says', () => {
   });
 
   it('carries the sheet title, so the sheet is not an unlabelled slab', () => {
-    assert.match(CARE_SHEET_BODY, /<SheetTitle>\{t\('fasting\.care\.title'\)\}<\/SheetTitle>/);
+    assert.match(CARE_SHEET_BODY, /<SheetTitle\b[^>]*>\{t\('fasting\.care\.title'\)\}<\/SheetTitle>/);
     assert.equal(careCopy.title, 'Before a long fast');
   });
 });

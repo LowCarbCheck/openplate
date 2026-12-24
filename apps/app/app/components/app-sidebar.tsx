@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { BrandIcon, type BrandIconName } from '#app/components/brand-icons';
-import { cn } from '#app/lib/utils';
 import {
   Sidebar,
   SidebarContent,
@@ -13,7 +12,7 @@ import {
   SidebarMenuButton,
   SidebarGroupLabel,
   SidebarSeparator,
-  useSidebar,
+  SidebarTrigger,
 } from '#app/components/ui/sidebar';
 import { useLocation } from 'react-router';
 import { Link } from '#app/components/link';
@@ -32,7 +31,7 @@ import { useTranslation } from 'react-i18next';
 export type NavigationGroup = 'primary' | 'footer';
 
 export type NavigationItem = {
-  /** Catalog key, not a literal label — see the catalog comment for why. */
+  /** Catalog key, not a literal label, see the catalog comment for why. */
   labelKey: string;
   to: string;
   icon: BrandIconName;
@@ -204,8 +203,8 @@ export const moreSheetNavigationItems: NavigationItem[] = primaryNavigationItems
 const PAGE_OWNERS = new Map([
   ['/check-in', '/dashboard'],
   ['/label-check', '/dashboard'],
-  ['/experiments', '/dashboard'],
   ['/catch-up', '/dashboard'],
+  ['/experiments', '/trends'],
   ['/summary', '/trends'],
   ['/awards', '/trends'],
   ['/household', '/settings'],
@@ -245,38 +244,34 @@ export function activeNavigationHref(
   }, null);
 }
 
+/**
+ * The mark and the word, the way to the app's home.
+ *
+ * THE MARK NEVER MOVES. It stands over the column of icons, in a box as wide as
+ * a row button on the rail, and the word is cut off by the link's own edge when
+ * the panel narrows. The word stays in the document, so the link has a name on
+ * the rail too.
+ */
 function Logo() {
-  const { state } = useSidebar();
-  const isCollapsed = state === 'collapsed';
-
   return (
     <Link
       // The in-app brand mark points at the app home, not at the diary.
       to="/dashboard"
-      className={cn(
-        'flex items-center gap-3 transition-all duration-200 ease-in-out hover:opacity-80 px-4',
-        // Collapsed rail is `--sidebar-width-icon` (3rem) minus the header's own
-        // `p-2` padding (see `SidebarHeader`), leaving exactly 2rem (the mark's
-        // own `w-8`) of room — the same math `SidebarMenuButton` relies on when
-        // it drops to `size-8! p-2!` under `group-data-[collapsible=icon]`. Any
-        // leftover horizontal padding/gap here eats into that budget and
-        // squeezes the mark, so both collapse to zero and the mark centers.
-        isCollapsed && 'gap-0 px-0 justify-center',
-      )}
+      className="mr-11 flex h-9 min-w-0 items-center gap-2 overflow-hidden pl-1 outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:mr-0"
     >
-      <img src="/icons/icon-192.png?v=2" alt="" className="h-8 w-8 shrink-0" />
-      {!isCollapsed && <Wordmark besideMark className="text-lg text-sidebar-foreground" />}
+      <img src="/icons/icon-192.png?v=2" alt="" className="size-7 shrink-0" />
+      <Wordmark besideMark className="text-lg text-sidebar-foreground" />
     </Link>
   );
 }
 
-/** One sidebar row — shared by the primary group and the footer group. */
+/** One sidebar row, shared by the primary group and the footer group. */
 function NavigationRow({ item, isActive }: { item: NavigationItem; isActive: boolean }) {
   const { t } = useTranslation();
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={isActive}>
+      <SidebarMenuButton asChild isActive={isActive} tooltip={t(item.labelKey)}>
         <Link to={item.to}>
           <BrandIcon name={item.icon} />
           <span>{t(item.labelKey)}</span>
@@ -290,15 +285,17 @@ function NavigationRow({ item, isActive }: { item: NavigationItem; isActive: boo
  * The project site and the source code, under Settings. They lead out of the
  * app, so they are quieter than a destination: small, muted, and side by side
  * on one line. On the collapsed icon rail they stack as two icons, each named
- * by its tooltip, because `SidebarMenuButton` clips the label there. External
- * anchors, so a plain `<a>` and not the router's `Link`.
+ * by its tooltip, because `SidebarMenuButton` clips the label there. The second
+ * one takes the line the version leaves, so the foot keeps its height and
+ * Settings keeps its place. External anchors, so a plain `<a>` and not the
+ * router's `Link`.
  */
 export function SidebarProjectLinks() {
   const links = useProjectLinks();
   return (
     <SidebarMenu
       data-slot="sidebar-project-links"
-      className="flex-row group-data-[collapsible=icon]:flex-col"
+      className="flex-row gap-0 group-data-[collapsible=icon]:flex-col"
     >
       {links.map(({ href, label, icon }) => (
         <SidebarMenuItem key={href}>
@@ -340,14 +337,22 @@ export function AppSidebar({ showsPlanEntry, ...props }: AppSidebarProps) {
           `app-wrapper.tsx`): at `md`+ these two rules sit at the same `y` and
           meet in the middle of the screen, so an untinted one here would show
           up as a colour break halfway across the chrome. */}
-      <SidebarHeader className="h-16 border-b border-primary/20 px-0">
-        <div className="flex h-full items-center group-data-[collapsible=icon]:justify-center">
-          <Logo />
-        </div>
+      <SidebarHeader className="relative h-16 shrink-0 justify-center gap-0 border-b border-primary/20 px-3 py-0">
+        <Logo />
+        {/* ONE BUTTON WITH TWO PLACES, not one per state: a second button would
+            take the focus away from a keyboard that has just pressed the first.
+            Open, it ends the brand's line. On the rail it is the first item,
+            36 px high over the line where the group's label was, so no row
+            makes room for it. */}
+        <SidebarTrigger className="absolute right-3 top-3.5 z-10 text-muted-foreground hover:text-sidebar-foreground group-data-[collapsible=icon]:left-3 group-data-[collapsible=icon]:right-auto group-data-[collapsible=icon]:top-[4.75rem]" />
       </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>{t('nav.groupYourDay')}</SidebarGroupLabel>
+      {/* The label stands above the box that scrolls, not in it: on the rail its
+          line is where the toggle is, and that must not scroll away. */}
+      <div className="shrink-0 px-3 pt-3">
+        <SidebarGroupLabel>{t('nav.groupYourDay')}</SidebarGroupLabel>
+      </div>
+      <SidebarContent className="gap-0">
+        <SidebarGroup className="px-3 pb-3 pt-1">
           <SidebarMenu>
             {primaryNavigationItems.map((item) => (
               <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />
@@ -370,8 +375,8 @@ export function AppSidebar({ showsPlanEntry, ...props }: AppSidebarProps) {
             space left: there the rail scrolls, as it already does for the
             plan entry. */}
         {session.account?.role === 'admin' && (
-          <SidebarGroup data-nav-entry="admin" className="pt-0">
-            <SidebarSeparator className="mx-0 mb-2" />
+          <SidebarGroup data-nav-entry="admin" className="px-3 pb-3 pt-0">
+            <SidebarSeparator className="mx-0 mb-3" />
             <SidebarMenu>
               <NavigationRow item={adminNavigationItem} isActive={adminActiveHref === adminNavigationItem.to} />
             </SidebarMenu>
@@ -387,7 +392,7 @@ export function AppSidebar({ showsPlanEntry, ...props }: AppSidebarProps) {
             the footer instead, it grew the footer upward, and the footer's
             own top edge moving is a layout shift the browser reports. */}
         {showsPlanEntry && (
-          <SidebarGroup data-nav-entry="plan" className="mt-auto">
+          <SidebarGroup data-nav-entry="plan" className="mt-auto px-3 pb-3 pt-0">
             <SidebarMenu>
               <NavigationRow item={planNavigationItem} isActive={activeHref === planNavigationItem.to} />
             </SidebarMenu>
@@ -397,9 +402,12 @@ export function AppSidebar({ showsPlanEntry, ...props }: AppSidebarProps) {
       {/* Settings is configuration, not a destination you visit daily, so it
           sits below a rule at the bottom of the rail rather than as a sixth
           equal row. On a phone it is in the avatar menu, and a row at the top
-          of the More sheet (M259). */}
-      <SidebarFooter>
-        <SidebarSeparator className="mx-0" />
+          of the More sheet (M259).
+
+          ONE BLOCK, TWO QUIET LINES UNDER IT: the two links, then the build,
+          each 32 px high and starting under the icon of the row above. */}
+      <SidebarFooter className="gap-0 px-3 pb-2 pt-0">
+        <SidebarSeparator className="mx-0 mb-3" />
         <SidebarMenu>
           {footerNavigationItems.map((item) => (
             <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />
@@ -409,8 +417,8 @@ export function AppSidebar({ showsPlanEntry, ...props }: AppSidebarProps) {
         {/* Which build this is, readable without navigating. Hidden on the
             collapsed icon rail, where there is no room for a version string and
             the whole row would render as unreadable clipped text. */}
-        <div className="px-2 pb-1 group-data-[collapsible=icon]:hidden">
-          <AppBuildStamp />
+        <div className="flex h-8 items-center px-2 group-data-[collapsible=icon]:hidden">
+          <AppBuildStamp className="whitespace-nowrap" />
         </div>
       </SidebarFooter>
       <SidebarRail />

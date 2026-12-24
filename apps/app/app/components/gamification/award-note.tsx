@@ -40,9 +40,10 @@ import { reportError } from '#app/lib/report-error';
  * The note, or nothing.
  *
  * @param hidden - whether the person switched the streak and the awards off.
+ * @param className - its place on the page, passed to the card.
  * @returns the one-line note for the oldest unacknowledged award, or null.
  */
-export function AwardNote({ hidden }: { hidden: boolean }): ReactElement | null {
+export function AwardNote({ hidden, className }: { hidden: boolean; className?: string }): ReactElement | null {
   const { t } = useTranslation();
   const [award, setAward] = useState<LocalAward | null>(null);
 
@@ -90,8 +91,8 @@ export function AwardNote({ hidden }: { hidden: boolean }): ReactElement | null 
   if (definition === undefined) return null;
 
   return (
-    <Card className="border-primary/40">
-      <CardContent className="flex items-center gap-2 p-4 text-sm font-medium">
+    <Card className={className}>
+      <CardContent className="flex items-center gap-2 p-4 text-sm font-medium md:gap-3 md:px-(--card-pad)">
         <BrandIcon name="award" className="h-5 w-5 shrink-0 text-primary" />
         {t('awards.note', { title: t(definition.titleKey) })}
       </CardContent>

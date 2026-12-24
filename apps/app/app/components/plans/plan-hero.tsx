@@ -83,10 +83,10 @@ export interface PlanHeroProps {
 /** The one hero of the plan page (DESIGN.md section 2): the words on the left, the meter on the right. */
 export function PlanHero({ children, meter }: PlanHeroProps) {
   return (
-    <section data-slot="plan-hero" className="surface-brand @container border p-5 shadow-sm">
-      <div className="flex flex-col gap-5 @2xl:flex-row @2xl:items-start @2xl:gap-10">
+    <section data-slot="plan-hero" className="surface-brand @container border p-5 md:p-(--card-pad)">
+      <div className="flex flex-col gap-5 @xl:flex-row @xl:items-start @xl:gap-8 @2xl:gap-10">
         <div className="min-w-0 flex-1 space-y-3">{children}</div>
-        <div className="w-full shrink-0 @2xl:w-80">
+        <div className="w-full shrink-0 @xl:w-60 @2xl:w-80">
           <PlanMeter meter={meter} />
         </div>
       </div>

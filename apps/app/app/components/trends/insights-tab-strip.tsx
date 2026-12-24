@@ -7,14 +7,15 @@
  *
  * `grid-cols-4`, not a wrapping flex row: four equal columns can never
  * scroll sideways, which is the phone-first budget this strip is written
- * against (checked at 360 px). From 48rem of room it stops stretching across
- * the whole page and sits at the width of its four labels, eight rem each.
+ * against (checked at 360 px). From `md` it is an ordinary switch, 36 px tall
+ * and as wide as its four labels, and no longer a bar across the page.
  */
 import { Link } from '#app/components/link';
 import { useTranslation } from 'react-i18next';
 import { ALL_MEALS, DEFAULT_TREND_METRIC } from '#app/lib/trend-chart';
 import type { TrendMetric, TrendSlot } from '#app/lib/trend-chart';
 import { INSIGHTS_TABS, type InsightsTab } from '#app/lib/insights-tabs';
+import { segmentClass } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
 
 /** One tab's catalog key, keyed by its own value. */
@@ -77,7 +78,7 @@ export function InsightsTabStrip({
       role="tablist"
       aria-label={t('trends.title')}
       data-slot="insights-tab-strip"
-      className="grid grid-cols-4 gap-1 border bg-card p-1"
+      className="grid grid-cols-4 gap-1 border bg-card p-1 md:inline-grid md:gap-0 md:p-px"
     >
       {INSIGHTS_TABS.map((tab) => {
         const isActive = tab === active;
@@ -89,13 +90,14 @@ export function InsightsTabStrip({
             role="tab"
             aria-selected={isActive}
             className={cn(
-              'flex min-h-11 min-w-0 items-center justify-center px-1 py-1.5 text-center',
+              segmentClass(isActive),
+              'min-w-0 px-1 py-1.5 md:px-3 md:py-1 lg:px-5',
               // NOT `truncate`: three of the four German labels and two of the
               // Turkish ones need more than a quarter of a 360px phone, and a
               // navigation label that ends in an ellipsis is a navigation
-              // label nobody can read. They wrap, or they hyphenate.
-              'hyphens-auto break-words text-xs font-medium leading-tight transition-colors sm:text-sm',
-              isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
+              // label nobody can read. They wrap, or they hyphenate, and from
+              // `md` the strip is wide enough for each name on one line.
+              'hyphens-auto break-words leading-tight sm:text-sm md:whitespace-nowrap',
             )}
           >
             {t(TAB_LABEL_KEYS[tab])}

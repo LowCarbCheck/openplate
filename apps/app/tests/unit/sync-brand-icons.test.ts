@@ -175,6 +175,13 @@ describe('the brand icon sync refuses, and writes nothing, when', () => {
     assert.ok(!existsSync(join(run.out, MODULE_FILE)));
   });
 
+  it('an icon softens a shape at an opacity of its own', () => {
+    const run = sync({ files: brand(fixtureIcons({ diary: canonical(1, ' fill="currentColor" fill-opacity="0.3"') })) });
+    assert.notEqual(run.status, 0);
+    assert.match(run.output, /diary: .*soft tone of the set/);
+    assert.ok(!existsSync(join(run.out, MODULE_FILE)));
+  });
+
   it('the manifest predates the line icons', () => {
     const run = sync({ files: { 'assets/MANIFEST.json': JSON.stringify({ producedBy: 'an older ship.ts' }) } });
     assert.notEqual(run.status, 0);

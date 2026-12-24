@@ -90,8 +90,10 @@ import type { WeightUnit } from '#app/lib/weight-units';
 import { WAYS_TO_LOG, WAYS_TO_LOG_SPEECH_PRIVACY_KEY } from '#app/lib/ways-to-log';
 import type { WayToLog } from '#app/lib/ways-to-log';
 import { FieldError } from '#app/components/field-error';
-import { CHOICE_IDLE_CLASS, CHOICE_PICKED_CLASS } from '#app/lib/choice-class';
+import { CHOICE_IDLE_CLASS, CHOICE_PICKED_CLASS, SEGMENTED_CLASS, segmentClass } from '#app/lib/choice-class';
 import { cn } from '#app/lib/utils';
+import { SECTION_EYEBROW_CLASS } from '#app/components/typography';
+import { StepRail } from '#app/components/onboarding/step-rail';
 import { ProgressBar } from '#app/components/progress-bar';
 import { SubmitButton } from '#app/components/submit-button';
 import { Button } from '#app/components/ui/button';
@@ -561,10 +563,17 @@ export default function Onboarding({ loaderData, actionData }: Route.ComponentPr
   return (
     <div className="min-h-screen bg-background">
       <ProgressBar />
-      <div className="mx-auto flex min-h-screen w-full max-w-lg flex-col px-4 py-8 sm:py-12">
+      {/* TWO PANES FROM `lg`. The left one is the ground and the width of the app's own menu, and the right one has
+          the app's page frame, so every step, and the app after the last one, starts at the same left edge. The brand and the trust note are the same elements a phone draws above
+          the card: here they lie on that pane, at its top and at its foot. */}
+      <div className="mx-auto flex min-h-screen w-full max-w-lg flex-col px-4 py-8 sm:py-12 lg:grid lg:max-w-none lg:grid-cols-[16rem_minmax(0,1fr)] lg:p-0">
+        <div
+          aria-hidden="true"
+          className="hidden border-r border-sidebar-border bg-sidebar lg:col-start-1 lg:row-start-1 lg:block"
+        />
         <OnboardingHeader step={step} />
         {step === 'focus' && <LocalFirstExplainer diaryHasServerCopy={diaryHasServerCopy} />}
-        <main className="mt-8 flex-1">
+        <main className="mt-8 flex-1 lg:col-start-2 lg:row-start-1 lg:mt-0">
           {/* The first step keeps the id `focus` (see `ONBOARDING_STEPS`): the
               question it asks changed, the URL and the funnel step name did
               not, so a bookmarked `?step=focus` still lands on the first
@@ -585,23 +594,22 @@ function OnboardingHeader({ step }: { step: OnboardingStep }) {
   const { t } = useTranslation();
   const current = onboardingStepNumber(step);
   return (
-    <header className="flex flex-col items-center gap-6">
+    <header className="flex flex-col items-center gap-6 lg:sticky lg:top-0 lg:col-start-1 lg:row-start-1 lg:items-stretch lg:gap-0 lg:self-start lg:text-sidebar-foreground">
       {/* The real brand mark, same asset and same treatment the sidebar and
           the public header already use — this was still the generic Layers
           icon in a teal square, i.e. the scaffold placeholder, on the very
           first screen a new user ever sees. */}
-      <span className="flex items-center gap-2.5">
-        <img src="/icons/icon-192.png?v=2" alt="" className="h-8 w-8" />
-        <Wordmark besideMark className="text-xl" />
+      <span className="flex items-center gap-2.5 lg:h-16 lg:gap-2 lg:border-b lg:border-primary/20 lg:px-4">
+        <img src="/icons/icon-192.png?v=2" alt="" className="h-8 w-8 lg:size-7" />
+        <Wordmark besideMark className="text-xl lg:text-lg" />
       </span>
-      <p className="sr-only"><Figures text={t('onboarding.stepOf', { current, total: ONBOARDING_STEPS.length })} /></p>
-      <div className="flex items-center gap-2">
+      <p className={cn(SECTION_EYEBROW_CLASS, 'surface-menu max-lg:sr-only lg:px-5 lg:pt-6 lg:pb-3')}>
+        <Figures text={t('onboarding.stepOf', { current, total: ONBOARDING_STEPS.length })} />
+      </p>
+      <StepRail step={step} className="surface-menu hidden lg:mx-3 lg:block" />
+      <div className="flex items-center gap-2 lg:hidden">
         {ONBOARDING_STEPS.map((stepId, index) => (
-          <span
-            key={stepId}
-            aria-hidden="true"
-            className={cn('h-2 transition-all', dotClass(index + 1, current))}
-          />
+          <span key={stepId} aria-hidden="true" className={cn('h-2 transition-all', dotClass(index + 1, current))} />
         ))}
       </div>
     </header>
@@ -627,7 +635,7 @@ function LocalFirstExplainer({ diaryHasServerCopy }: { diaryHasServerCopy: boole
   // screen is the point of this card.
   const { serverHoldsTheDiary } = useInstancePolicy();
   return (
-    <div className="mt-6 space-y-2 border bg-muted/30 p-4 text-sm">
+    <div className="mt-6 space-y-2 border bg-muted/30 p-4 text-sm lg:sticky lg:bottom-0 lg:col-start-1 lg:row-start-1 lg:mx-5 lg:self-end lg:border-x-0 lg:border-b-0 lg:bg-transparent lg:px-0 lg:py-5 lg:text-xs lg:leading-relaxed lg:text-sidebar-foreground/80">
       <p className="flex items-start gap-2">
         <BrandIcon name="shield-check" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         <span>
@@ -680,20 +688,57 @@ function dotClass(position: number, current: number): string {
   return 'w-2 bg-muted';
 }
 
+/** The app's page frame (`PAGE_FRAME_CLASS`) for a box that is a phone's card below `lg` and must keep its own padding there. */
+const PANE_FRAME_CLASS = 'lg:mx-auto lg:w-full lg:max-w-[76rem] lg:px-8';
+
+/** The one card a step draws in the pane, around its fields. On a phone the step's own card is around them already. */
+const PANE_CARD_CLASS = 'lg:border lg:bg-card lg:p-(--card-pad)';
+
+/**
+ * The bar the step's buttons stand in from `lg`: the foot of the window, across the pane.
+ *
+ * FIXED, so Continue is at one point of the screen on every step and at every scroll position. It used to be the
+ * last row of a card whose height each step decided, so it moved a hand's width from step to step. The pane keeps
+ * `lg:pb-24` free for it, and `FOCUS_CLEAR_CLASS` keeps a focused field out from under it.
+ */
+const PANE_BAR_CLASS = 'lg:fixed lg:right-0 lg:bottom-0 lg:left-64 lg:z-10 lg:border-t lg:bg-background';
+const FOCUS_CLEAR_CLASS = 'lg:[&_:is(input,button,a,label)]:scroll-mb-28';
+
+/** The wizard's chip: a label around a hidden radio or checkbox. 44 px on a phone, 32 px from `md`, like every chip. */
+function wizardChipClass(isSelected: boolean): string {
+  return cn(
+    chipClass(isSelected),
+    'flex min-h-11 cursor-pointer items-center border px-4 py-2 text-sm transition-colors md:min-h-8 md:px-3 md:py-1',
+    'has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring',
+  );
+}
+
 /**
  * Shared step card: title, calm one-line description, and body. Every step's
  * copy reassures that choices are changeable later (DESIGN.md tone).
  */
-function StepShell({ title, description, children }: { title: string; description: string; children: ReactNode }) {
+function StepShell({
+  title,
+  description,
+  contentClassName,
+  children,
+}: {
+  title: string;
+  description: string;
+  contentClassName?: string;
+  children: ReactNode;
+}) {
   return (
-    <Card>
-      <CardHeader>
+    // ONE CARD ON A PHONE, NO CARD IN THE PANE. From `lg` the pane is the page: the title and the sentence stand on
+    // its ground, and each step draws one card around what it asks. A card around those would be a card in a card.
+    <Card className="lg:border-0 lg:bg-transparent">
+      <CardHeader className={cn(PANE_FRAME_CLASS, 'lg:pt-14 lg:pb-8')}>
         <CardTitle data-slot="onboarding-step-title" className="text-2xl tracking-tight text-balance">
           {title}
         </CardTitle>
-        <CardDescription className="text-base">{description}</CardDescription>
+        <CardDescription className="text-base lg:max-w-[68ch]">{description}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-6">{children}</CardContent>
+      <CardContent className={cn('space-y-6', PANE_FRAME_CLASS, 'lg:pb-24', contentClassName)}>{children}</CardContent>
     </Card>
   );
 }
@@ -740,30 +785,38 @@ function StepActions({
   const skipLabel =
     isBusy && submittedIntent === INTENT.SKIP ? t('onboarding.actions.skipping') : t('onboarding.actions.skip');
   return (
-    <div className="flex flex-col items-center gap-1 pt-2">
-      <SubmitButton
-        name="_intent"
-        value={primaryIntent}
-        pending={isBusy && submittedIntent === primaryIntent}
-        pendingLabel={primaryPendingLabel}
-        disabled={isBusy}
-        size="lg"
-        className="h-11 w-full"
+    <div className={PANE_BAR_CLASS}>
+      <div
+        className={cn(
+          'flex flex-col items-center gap-1 pt-2 md:flex-row-reverse md:gap-2',
+          PANE_FRAME_CLASS,
+          'lg:py-4',
+        )}
       >
-        {t('onboarding.actions.continue')}
-      </SubmitButton>
-      {canSkip && (
-        <Button
-          type="submit"
+        <SubmitButton
           name="_intent"
-          value={INTENT.SKIP}
-          variant="link"
+          value={primaryIntent}
+          pending={isBusy && submittedIntent === primaryIntent}
+          pendingLabel={primaryPendingLabel}
           disabled={isBusy}
-          className="h-11 text-muted-foreground md:h-9"
+          size="lg"
+          className="max-md:h-11 max-md:w-full md:min-w-36"
         >
-          {skipLabel}
-        </Button>
-      )}
+          {t('onboarding.actions.continue')}
+        </SubmitButton>
+        {canSkip && (
+          <Button
+            type="submit"
+            name="_intent"
+            value={INTENT.SKIP}
+            variant="link"
+            disabled={isBusy}
+            className="h-11 text-muted-foreground md:h-10"
+          >
+            {skipLabel}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }
@@ -816,19 +869,31 @@ export function StyleStep({ loaderData, errors }: { loaderData: StyleStepData; e
   const definition = style === null ? null : eatingStyle(style);
   return (
     <StepShell title={t('onboarding.style.title')} description={t('onboarding.step.style.description')}>
-      <Form method="post" className="space-y-6">
+      {/* THE LIST BESIDE WHAT IT ASKS, from `lg`: the five ways of eating are one card with hairline rows, and the
+          number that matters most, the carb limit and the calories stand in a column at its right, in the slots
+          `StyleFollowUpCell` holds for them. Under the list, as on a phone, they were a hole in the middle of a
+          card until a style was picked. */}
+      <Form
+        method="post"
+        className={cn(
+          'space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-8 lg:space-y-0',
+          FOCUS_CLEAR_CLASS,
+        )}
+      >
         <TimezoneField />
-        <div className="space-y-3">
-          {EATING_STYLES.map((candidate) => (
-            <StyleOptionCard
-              key={candidate.id}
-              style={candidate}
-              isSelected={style === candidate.id}
-              onSelect={() => setStyle(candidate.id)}
-            />
-          ))}
+        <div className="space-y-6 lg:row-span-2 lg:space-y-3">
+          <div className="space-y-3 lg:space-y-0 lg:border lg:bg-card">
+            {EATING_STYLES.map((candidate) => (
+              <StyleOptionCard
+                key={candidate.id}
+                style={candidate}
+                isSelected={style === candidate.id}
+                onSelect={() => setStyle(candidate.id)}
+              />
+            ))}
+          </div>
+          <FieldError id="eatingStyle-error" errors={errors.style === undefined ? undefined : [t(errors.style)]} />
         </div>
-        <FieldError id="eatingStyle-error" errors={errors.style === undefined ? undefined : [t(errors.style)]} />
         {/* NOTHING BELOW MOVES ON A PICK (owner report, 2026-10-01). The main
             goal is on screen from the first paint, with nothing ticked until a
             style or a tap decides, and every follow-up a style can ask sits in
@@ -884,7 +949,11 @@ function StyleOptionCard({
       // would otherwise be read out as part of every option.
       aria-label={t(style.labelKey)}
       className={cn(
-        'flex min-h-11 cursor-pointer items-start gap-3 border p-4 transition-all focus-within:ring-2 focus-within:ring-primary',
+        'flex min-h-11 cursor-pointer items-start gap-3 border p-4 transition-colors',
+        'has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-2 has-[input:focus-visible]:outline-ring',
+        // A row of the list, not a box: only the hairline above it stays. Not `divide-y`, a row that takes its own
+        // border away would take that hairline with it.
+        'lg:border-x-0 lg:border-t-0 lg:border-border lg:px-(--card-pad) lg:last:border-b-0',
         styleCardClass(isSelected),
       )}
     >
@@ -894,7 +963,7 @@ function StyleOptionCard({
         value={style.id}
         checked={isSelected}
         onChange={onSelect}
-        className="mt-1 accent-primary"
+        className="mt-1 checked:border-foreground checked:bg-transparent checked:text-foreground"
       />
       {/* `min-w-0` and a hint that WRAPS (M243 spec 06). This is what made the
           whole document 409 px wide on a 360 px Italian phone, and 374 px in
@@ -921,15 +990,16 @@ function StyleOptionCard({
 }
 
 /**
- * Border/fill for a style card by selection state.
+ * Border/fill for a style card by selection state. Picked is INK, the edge and the radio's dot, like every other
+ * choice in the app: teal is the button under the list.
  *
  * The hover edge is the brand TOKEN, not a raw palette green (M243 spec 06,
  * DESIGN.md section 11): `teal-300` is a colour `openplate-brand` does not own
  * and the app therefore may not type.
  */
 function styleCardClass(isSelected: boolean): string {
-  if (isSelected) return 'border-primary bg-accent/40';
-  return 'border-border hover:border-primary/40';
+  if (isSelected) return 'border-foreground bg-accent/40 lg:bg-muted/60';
+  return 'border-border hover:border-primary/40 lg:hover:bg-muted/60';
 }
 
 /**
@@ -1138,17 +1208,11 @@ function CarbPresetPicker({
 }) {
   const { t } = useTranslation();
   return (
-    <fieldset className="space-y-2 border border-dashed p-4">
-      <legend className="px-1 text-sm font-medium">{t('onboarding.carbPreset.legend')}</legend>
+    <fieldset className="space-y-2 border border-dashed p-4 lg:border-0 lg:p-0">
+      <legend className="px-1 text-sm font-medium lg:px-0">{t('onboarding.carbPreset.legend')}</legend>
       <div className="flex flex-wrap gap-2">
         {STYLE_CARB_PRESETS.map((preset) => (
-          <label
-            key={preset.id}
-            className={cn(
-              chipClass(selected === preset.id),
-              'flex min-h-11 cursor-pointer items-center border px-4 py-2 text-sm transition-colors focus-within:ring-2 focus-within:ring-primary',
-            )}
-          >
+          <label key={preset.id} className={wizardChipClass(selected === preset.id)}>
             <input
               type="radio"
               name={isActive ? CARB_PRESET_FIELD : undefined}
@@ -1177,10 +1241,10 @@ function CarbPresetPicker({
           </span>
         ))}
       </p>
-      <FieldError
-        id="carbPreset-error"
-        errors={errorKey === undefined ? undefined : [t(errorKey)]}
-      />
+      {/* The line's room is held from `md`: Continue without a limit pushed the calorie field below it down by 28 px. */}
+      <div className="md:min-h-5">
+        <FieldError id="carbPreset-error" errors={errorKey === undefined ? undefined : [t(errorKey)]} />
+      </div>
     </fieldset>
   );
 }
@@ -1206,13 +1270,7 @@ function MainGoalPicker({ selected, onSelect }: { selected: MainGoalId | null; o
       <legend className="text-sm font-medium">{t('onboarding.mainGoal.label')}</legend>
       <div className="flex flex-wrap gap-2 pt-1">
         {MAIN_GOAL_IDS.map((goal) => (
-          <label
-            key={goal}
-            className={cn(
-              chipClass(selected === goal),
-              'flex min-h-11 cursor-pointer items-center border px-4 py-2 text-sm transition-colors focus-within:ring-2 focus-within:ring-primary',
-            )}
-          >
+          <label key={goal} className={wizardChipClass(selected === goal)}>
             <input
               type="radio"
               name={MAIN_GOAL_FIELD}
@@ -1265,7 +1323,7 @@ function KcalTargetField({
   const { t } = useTranslation();
   const hasError = errorKey !== undefined;
   return (
-    <div className="space-y-2 border border-dashed p-4">
+    <div className="space-y-2 border border-dashed p-4 lg:border-0 lg:p-0">
       <Label htmlFor={KCAL_TARGET_FIELD}>{t('onboarding.kcal.requiredLabel')}</Label>
       <Input
         id={KCAL_TARGET_FIELD}
@@ -1281,9 +1339,11 @@ function KcalTargetField({
         onChange={(event) => onValueChange(event.target.value)}
         aria-invalid={hasError ? true : undefined}
         aria-describedby={hasError ? 'kcalTarget-error' : undefined}
-        className="h-11"
       />
-      <FieldError id="kcalTarget-error" errors={hasError ? [t(errorKey)] : undefined} />
+      {/* Its room is held from `md` as above, or Continue drops from under the pointer that pressed it. */}
+      <div className="md:min-h-5">
+        <FieldError id="kcalTarget-error" errors={hasError ? [t(errorKey)] : undefined} />
+      </div>
     </div>
   );
 }
@@ -1306,17 +1366,16 @@ function convertWeightDisplay(display: string, fromUnit: WeightUnit, toUnit: Wei
 function WeightUnitToggle({ unit, onChange }: { unit: WeightUnit; onChange: (unit: WeightUnit) => void }) {
   const { t } = useTranslation();
   return (
-    <fieldset
-      aria-label={t('onboarding.weight.unitToggleLabel')}
-      className="inline-flex border p-0.5 text-sm"
-    >
+    <fieldset aria-label={t('onboarding.weight.unitToggleLabel')} className={SEGMENTED_CLASS}>
       {WEIGHT_UNITS.map((candidate) => (
         <button
           key={candidate}
           type="button"
           aria-pressed={unit === candidate}
           onClick={() => onChange(candidate)}
-          className={cn(chipClass(unit === candidate), 'min-h-8 px-3 py-1 uppercase transition-colors')}
+          // A phone keeps the switch it has always had: a row of its own over two fields, in capitals. From `md` the
+          // units read as they do in the settings.
+          className={cn(segmentClass(unit === candidate), 'max-md:min-h-8 max-md:text-sm max-md:uppercase')}
         >
           {candidate}
         </button>
@@ -1370,7 +1429,6 @@ function WeightField({
         onChange={(event) => onDisplayChange(event.target.value)}
         aria-invalid={errorKey ? true : undefined}
         aria-describedby={errorKey ? errorId : undefined}
-        className="h-11"
       />
       <input type="hidden" name={id} value={toWeightSubmitValue(display, unit)} />
       <FieldError id={errorId} errors={errorKey ? [t(errorKey)] : undefined} />
@@ -1392,40 +1450,48 @@ function WeightStep({ loaderData, errors }: { loaderData: OnboardingLoaderData; 
 
   return (
     <StepShell title={t('onboarding.step.weight.title')} description={t('onboarding.step.weight.description')}>
-      <Form method="post" className="space-y-6">
+      <Form method="post" className={cn('space-y-6', FOCUS_CLEAR_CLASS)}>
         <TimezoneField />
         {/* Set by the style step when `high-protein` was picked with no
             weigh-in on file: the floor fell back to the reference, and this is
             the one place that says why a weight would change it. */}
         {loaderData.needsWeight && (
-          <p className="border border-dashed p-4 text-sm text-muted-foreground">
+          <p className="border border-dashed p-4 text-sm text-muted-foreground lg:max-w-2xl lg:border-0 lg:bg-muted/60">
             {t('onboarding.style.needsWeight')}
           </p>
         )}
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-medium">{t('onboarding.weight.units')}</p>
-          <WeightUnitToggle unit={unit} onChange={changeUnit} />
-        </div>
-        <WeightField
-          id="currentWeightKg"
-          label={t('onboarding.weight.current')}
-          unit={unit}
-          display={currentDisplay}
-          onDisplayChange={setCurrentDisplay}
-          placeholderKg={72.5}
-          errorKey={errors.currentWeightKg}
-        />
-        <div className="space-y-2">
+        {/* Both weights share one unit, so the switch stands over them, and from `lg` the two fields side by side. */}
+        <div
+          className={cn(
+            'space-y-6 lg:grid lg:max-w-2xl lg:grid-cols-2 lg:items-start lg:gap-x-6 lg:gap-y-5 lg:space-y-0',
+            PANE_CARD_CLASS,
+          )}
+        >
+          <div className="flex items-center justify-between gap-2 lg:col-span-2">
+            <p className="text-sm font-medium">{t('onboarding.weight.units')}</p>
+            <WeightUnitToggle unit={unit} onChange={changeUnit} />
+          </div>
           <WeightField
-            id="targetWeightKg"
-            label={t('onboarding.weight.target')}
+            id="currentWeightKg"
+            label={t('onboarding.weight.current')}
             unit={unit}
-            display={targetDisplay}
-            onDisplayChange={setTargetDisplay}
-            placeholderKg={68}
-            errorKey={errors.targetWeightKg}
+            display={currentDisplay}
+            onDisplayChange={setCurrentDisplay}
+            placeholderKg={72.5}
+            errorKey={errors.currentWeightKg}
           />
-          <p className="text-xs text-muted-foreground">{t('onboarding.weight.hint')}</p>
+          <div className="space-y-2 lg:contents">
+            <WeightField
+              id="targetWeightKg"
+              label={t('onboarding.weight.target')}
+              unit={unit}
+              display={targetDisplay}
+              onDisplayChange={setTargetDisplay}
+              placeholderKg={68}
+              errorKey={errors.targetWeightKg}
+            />
+            <p className="text-xs text-muted-foreground lg:col-span-2 lg:text-sm">{t('onboarding.weight.hint')}</p>
+          </div>
         </div>
         <StepActions primaryIntent={INTENT.SAVE_WEIGHT} primaryPendingLabel={t('onboarding.actions.saving')} />
       </Form>
@@ -1463,19 +1529,7 @@ function ChipRadioGroup({
       <p className="text-xs text-muted-foreground">{hint}</p>
       <div className="flex flex-wrap gap-2 pt-1">
         {options.map((option) => (
-          <label
-            key={option.value}
-            className={cn(
-              // `focus-within:ring-*` on the label, not the (visually hidden)
-              // input — this codebase's convention for a "chip wraps an
-              // sr-only radio" control, see `theme-selector.tsx`. Without it,
-              // tabbing through these chips gave a keyboard user no visible
-              // focus indicator (M123/13 second-review finding 3 — the same
-              // gap `carb-basis-field.tsx` copied this component's shape from).
-              chipClass(selected === option.value),
-              'flex min-h-11 cursor-pointer items-center border px-4 py-2 text-sm transition-colors focus-within:ring-2 focus-within:ring-primary',
-            )}
-          >
+          <label key={option.value} className={wizardChipClass(selected === option.value)}>
             <input
               type="radio"
               name={name}
@@ -1491,6 +1545,26 @@ function ChipRadioGroup({
     </fieldset>
   );
 }
+
+/**
+ * Lays `ReproductiveStatusFields` out for a wide window: the date and the week count beside each other, and from
+ * `xl` that pair beside the chips. The pair is held open from the first paint whatever is picked (its
+ * `reserveLayout`). Under the chips it was a hole of 230 px at the end of the card for everybody it does not concern,
+ * and at their right it is the end of a row.
+ */
+const REPRODUCTIVE_LAYOUT_CLASS = cn(
+  'md:[&_[data-slot=reproductive-date-cell]>div]:grid md:[&_[data-slot=reproductive-date-cell]>div]:grid-cols-2',
+  'md:[&_[data-slot=reproductive-date-cell]>div]:content-start md:[&_[data-slot=reproductive-date-cell]>div]:gap-x-6',
+  'md:[&_[data-slot=reproductive-date-cell]>div]:gap-y-2 md:[&_[data-slot=reproductive-date-cell]>div]:space-y-0',
+  'md:[&_[data-slot=reproductive-date-cell]>div>*]:col-start-1',
+  'md:[&_label[for$=-weeks]]:col-start-2! md:[&_label[for$=-weeks]]:row-start-1',
+  'md:[&_label[for$=-weeks]+p]:col-start-2! md:[&_label[for$=-weeks]+p]:row-start-2',
+  'md:[&_input[id$=-weeks]]:col-start-2! md:[&_input[id$=-weeks]]:row-start-3',
+  'xl:[&>fieldset]:grid xl:[&>fieldset]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xl:[&>fieldset]:grid-rows-[auto_auto_1fr]',
+  'xl:[&>fieldset]:gap-x-12 xl:[&>fieldset]:gap-y-2 xl:[&>fieldset]:space-y-0 xl:[&>fieldset>legend]:pb-2',
+  'xl:[&_[data-slot=reproductive-date-cell]]:col-start-2 xl:[&_[data-slot=reproductive-date-cell]]:row-span-3 xl:[&_[data-slot=reproductive-date-cell]]:row-start-1',
+  'xl:[&_[data-slot=reproductive-date-cell]>div]:pt-0',
+);
 
 /** A plain optional number field with its own "why we ask" line underneath the label. */
 function BodyNumberField({
@@ -1513,7 +1587,7 @@ function BodyNumberField({
   const { t } = useTranslation();
   const errorId = `${id}-error`;
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 md:row-span-4 md:grid md:grid-rows-subgrid md:space-y-0">
       <Label htmlFor={id}>{label}</Label>
       <p className="text-xs text-muted-foreground">{hint}</p>
       <Input
@@ -1526,7 +1600,6 @@ function BodyNumberField({
         onChange={(event) => onValueChange(event.target.value)}
         aria-invalid={errorKey ? true : undefined}
         aria-describedby={errorKey ? errorId : undefined}
-        className="h-11"
       />
       <FieldError id={errorId} errors={errorKey ? [t(errorKey)] : undefined} />
     </div>
@@ -1544,14 +1617,6 @@ function BodyNumberField({
  * stays on the device is in the step description rather than repeated per
  * field (DESIGN.md §10.7 — one phrasing per idea).
  */
-/** The wizard's chip, as the two shared fieldsets on the body step take it: a label wrapping a hidden input. */
-function bodyStepChipClass(isSelected: boolean): string {
-  return cn(
-    chipClass(isSelected),
-    'flex min-h-11 cursor-pointer items-center border px-4 py-2 text-sm transition-colors focus-within:ring-2 focus-within:ring-primary',
-  );
-}
-
 function BodyStep({
   loaderData,
   errors,
@@ -1586,47 +1651,62 @@ function BodyStep({
         diaryHasServerCopy ? 'onboarding.step.body.descriptionSynced' : 'onboarding.step.body.description',
       )}
     >
-      <Form method="post" className="space-y-6">
+      <Form method="post" className={cn('space-y-6', FOCUS_CLEAR_CLASS)}>
         <TimezoneField />
-        <BodyNumberField
-          id="heightCm"
-          label={t('bodyMetrics.height.label')}
-          hint={t('bodyMetrics.height.hint')}
-          placeholder={t('bodyMetrics.height.placeholder')}
-          value={heightCm}
-          onValueChange={setHeightCm}
-          errorKey={errors.heightCm}
-        />
-        <BodyNumberField
-          id="birthYear"
-          label={t('bodyMetrics.birthYear.label')}
-          hint={t('bodyMetrics.birthYear.hint')}
-          placeholder={t('bodyMetrics.birthYear.placeholder')}
-          value={birthYear}
-          onValueChange={setBirthYear}
-          errorKey={errors.birthYear}
-        />
-        <ChipRadioGroup
-          name="biologicalSex"
-          legend={t('bodyMetrics.sex.legend')}
-          hint={t('bodyMetrics.sex.hint')}
-          options={sexOptions}
-          selected={biologicalSex}
-          onSelect={setBiologicalSex}
-        />
-        {/* The same fieldset `/settings/profile` shows, component and all
+        {/* ONE CARD from `xl`: height, year and sex at the left, the fourteen allergens at the right of a hairline, and
+            the pregnancy question across the foot. Between `lg` and `xl` the pane has room for one column. */}
+        <div
+          className={cn(
+            'space-y-6 xl:grid xl:grid-cols-[minmax(0,1fr)_26rem] xl:grid-rows-[auto_1fr] xl:gap-6 xl:space-y-0',
+            PANE_CARD_CLASS,
+          )}
+        >
+          {/* Side by side from `md`, label under label and box beside box, however many lines each reason takes. */}
+          <div className="space-y-6 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-2 md:space-y-0">
+            <BodyNumberField
+              id="heightCm"
+              label={t('bodyMetrics.height.label')}
+              hint={t('bodyMetrics.height.hint')}
+              placeholder={t('bodyMetrics.height.placeholder')}
+              value={heightCm}
+              onValueChange={setHeightCm}
+              errorKey={errors.heightCm}
+            />
+            <BodyNumberField
+              id="birthYear"
+              label={t('bodyMetrics.birthYear.label')}
+              hint={t('bodyMetrics.birthYear.hint')}
+              placeholder={t('bodyMetrics.birthYear.placeholder')}
+              value={birthYear}
+              onValueChange={setBirthYear}
+              errorKey={errors.birthYear}
+            />
+          </div>
+          <div>
+            <ChipRadioGroup
+              name="biologicalSex"
+              legend={t('bodyMetrics.sex.legend')}
+              hint={t('bodyMetrics.sex.hint')}
+              options={sexOptions}
+              selected={biologicalSex}
+              onSelect={setBiologicalSex}
+            />
+          </div>
+          {/* The same fieldset `/settings/profile` shows, component and all
             (M219/02 D4c): a person with a food allergy wants it set on day
             one, and this is already the one screen that asks for health
             data. The sentence about what a chip is not is part of the
             component, so it is said here too. Still optional: Skip walks
             past it and leaves the list empty, which means no chip. */}
-        <AllergenFields
-          value={allergens}
-          onChange={setAllergens}
-          name={ALLERGENS_FIELD}
-          chipClassName={bodyStepChipClass}
-        />
-        {/* The same fieldset `/settings/life-phase` shows, component and all, so the
+          <div className="xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:border-l xl:pl-6">
+            <AllergenFields
+              value={allergens}
+              onChange={setAllergens}
+              name={ALLERGENS_FIELD}
+              chipClassName={wizardChipClass}
+            />
+          </div>
+          {/* The same fieldset `/settings/life-phase` shows, component and all, so the
             wizard and the settings page cannot drift about what may be entered
             here. It asks anyone who did not answer "male", it reveals one date
             beside the chosen chip, and `none` is always right there to put the
@@ -1641,33 +1721,36 @@ function BodyStep({
             2026-10-01): a sex pick above it and a status pick inside it swap
             what shows inside a box that keeps its height, so the allergens no
             longer sit below something that grows and shrinks. */}
-        <ReproductiveStatusFields
-          biologicalSex={biologicalSex}
-          value={reproductive}
-          onChange={setReproductive}
-          today={loaderData.today}
-          statusName="reproductiveStatus"
-          dueDateField={{
-            name: 'pregnancyDueDate',
-            id: 'pregnancyDueDate',
-            errorId: 'pregnancyDueDate-error',
-            errors:
-              errors.pregnancyDueDate ?
-                [t(errors.pregnancyDueDate, { weeks: MAX_WEEKS_UNTIL_DUE_DATE })]
-              : undefined,
-          }}
-          lactationStartDateField={{
-            name: 'lactationStartDate',
-            id: 'lactationStartDate',
-            errorId: 'lactationStartDate-error',
-            errors:
-              errors.lactationStartDate ?
-                [t(errors.lactationStartDate, { weeks: MAX_WEEKS_UNTIL_DUE_DATE })]
-              : undefined,
-          }}
-          chipClassName={bodyStepChipClass}
-          reserveLayout
-        />
+          <div className={cn('xl:col-span-2 xl:border-t xl:pt-6', REPRODUCTIVE_LAYOUT_CLASS)}>
+            <ReproductiveStatusFields
+              biologicalSex={biologicalSex}
+              value={reproductive}
+              onChange={setReproductive}
+              today={loaderData.today}
+              statusName="reproductiveStatus"
+              dueDateField={{
+                name: 'pregnancyDueDate',
+                id: 'pregnancyDueDate',
+                errorId: 'pregnancyDueDate-error',
+                errors:
+                  errors.pregnancyDueDate ?
+                    [t(errors.pregnancyDueDate, { weeks: MAX_WEEKS_UNTIL_DUE_DATE })]
+                  : undefined,
+              }}
+              lactationStartDateField={{
+                name: 'lactationStartDate',
+                id: 'lactationStartDate',
+                errorId: 'lactationStartDate-error',
+                errors:
+                  errors.lactationStartDate ?
+                    [t(errors.lactationStartDate, { weeks: MAX_WEEKS_UNTIL_DUE_DATE })]
+                  : undefined,
+              }}
+              chipClassName={wizardChipClass}
+              reserveLayout
+            />
+          </div>
+        </div>
         <StepActions primaryIntent={INTENT.SAVE_BODY} primaryPendingLabel={t('onboarding.actions.saving')} />
       </Form>
     </StepShell>
@@ -1705,30 +1788,43 @@ export function FirstFoodStep({ diaryHasServerCopy }: { diaryHasServerCopy: bool
   const laterLabel =
     isBusy && destination === '/diary' ? t('onboarding.firstFood.finishing') : t('onboarding.firstFood.later');
   return (
-    <StepShell title={t('onboarding.step.firstFood.title')} description={t('onboarding.step.firstFood.description')}>
-      <Form method="post" className="space-y-3">
+    <StepShell
+      title={t('onboarding.step.firstFood.title')}
+      description={t('onboarding.step.firstFood.description')}
+      // Two notes side by side under the three ways, and no gap of their own: they bring one from a phone.
+      contentClassName="lg:grid lg:grid-cols-2 lg:gap-x-6 lg:gap-y-6 lg:space-y-0"
+    >
+      <Form method="post" className={cn('space-y-3 lg:col-span-2', FOCUS_CLEAR_CLASS)}>
         <TimezoneField />
         <input type="hidden" name="_intent" value={INTENT.FINISH} />
-        {WAYS_TO_LOG.map((way) => (
-          <WayToLogCard key={way.id} way={way} isBusy={isBusy} activeDestination={destination} />
-        ))}
+        {/* Three cards in a column on a phone. From `lg` one card with a hairline between the ways, and from `xl`
+            the three stand beside each other. */}
+        <div className="space-y-3 lg:space-y-0 lg:border lg:bg-card xl:grid xl:grid-cols-3">
+          {WAYS_TO_LOG.map((way) => (
+            <WayToLogCard key={way.id} way={way} isBusy={isBusy} activeDestination={destination} />
+          ))}
+        </div>
         {/* Directly under the speak card. Speaking IS a way to log now, so
             this line is no longer about what the microphone cannot do; it is
             the one privacy fact the card cannot carry in its own two lines,
             that the recording goes to the browser's maker and only TEXT ever
             leaves this app. See `ways-to-log.ts`. */}
         <p className="text-xs text-muted-foreground">{t(WAYS_TO_LOG_SPEECH_PRIVACY_KEY)}</p>
-        <div className="pt-1 text-center">
-          <Button
-            type="submit"
-            name="destination"
-            value="/diary"
-            variant="link"
-            disabled={isBusy}
-            className="h-11 text-muted-foreground md:h-9"
-          >
-            {laterLabel}
-          </Button>
+        {/* AT THE LEFT END OF THE BAR, not where Continue was: a second press of Continue that lands on this step
+            would leave the lesson before it was read. */}
+        <div className={PANE_BAR_CLASS}>
+          <div className={cn('pt-1 text-center lg:text-left', PANE_FRAME_CLASS, 'lg:py-4')}>
+            <Button
+              type="submit"
+              name="destination"
+              value="/diary"
+              variant="link"
+              disabled={isBusy}
+              className="h-11 text-muted-foreground md:h-10 lg:-ml-4"
+            >
+              {laterLabel}
+            </Button>
+          </div>
         </div>
       </Form>
       <FirstFoodKeyNote diaryHasServerCopy={diaryHasServerCopy} />
@@ -1762,20 +1858,26 @@ function WayToLogCard({
       pendingLabel={t('onboarding.firstFood.opening')}
       disabled={isBusy}
       variant="outline"
-      className="h-auto w-full justify-start gap-4 whitespace-normal p-4 text-left md:h-auto"
+      className="h-auto w-full justify-start gap-4 whitespace-normal p-4 text-left md:h-auto lg:gap-5 lg:border-x-0 lg:border-t-0 lg:border-border lg:bg-transparent lg:p-(--card-pad) lg:last:border-b-0 lg:hover:bg-muted/60 lg:has-[>svg]:px-(--card-pad) lg:dark:bg-transparent lg:dark:hover:bg-muted/60 xl:flex-col xl:items-start xl:border-r xl:border-b-0 xl:last:border-r-0"
     >
       {/* The drawing is decoration around the label, so its absence while the
           chunk loads must not move the text: the fallback reserves the box. */}
       <Suspense fallback={<span className="size-10 shrink-0" aria-hidden="true" />}>
         <WayToLogAnimation way={way.id} />
       </Suspense>
-      <span className="flex flex-col gap-0.5">
-        <span className="text-sm font-medium">{t(way.titleKey)}</span>
-        <span className="text-xs font-normal text-muted-foreground">{t(way.descriptionKey)}</span>
+      <span className="flex flex-col gap-0.5 lg:gap-1.5">
+        <span className="text-sm font-medium lg:text-base lg:font-semibold">{t(way.titleKey)}</span>
+        <span className="text-xs font-normal text-muted-foreground lg:text-sm lg:leading-relaxed">
+          {t(way.descriptionKey)}
+        </span>
       </span>
     </SubmitButton>
   );
 }
+
+/** The quiet box the two notes under the three ways stand in. */
+const FOOTNOTE_CLASS =
+  'mt-4 flex items-start gap-2 bg-muted/50 px-4 py-3 text-xs text-muted-foreground lg:mt-0 lg:gap-3 lg:bg-muted/70 lg:py-4 lg:text-sm lg:leading-relaxed';
 
 /**
  * Soft, low-key note that photo scanning needs a connection to an AI
@@ -1802,10 +1904,7 @@ function FirstFoodKeyNote({ diaryHasServerCopy }: { diaryHasServerCopy: boolean 
   const isBusy = navigation.state !== 'idle';
   const isOpening = isBusy && navigation.formData?.get('destination') === '/settings/ai?next=diary';
   return (
-    <Form
-      method="post"
-      className="mt-4 flex items-start gap-2 bg-muted/50 px-4 py-3 text-xs text-muted-foreground"
-    >
+    <Form method="post" className={FOOTNOTE_CLASS}>
       <TimezoneField />
       <input type="hidden" name="_intent" value={INTENT.FINISH} />
       <BrandIcon name="key" className="mt-0.5 h-4 w-4 shrink-0" />
@@ -1943,7 +2042,7 @@ export function FirstFoodInstallFootnote({ affordance, promptInstall }: InstallA
 
   if (affordance === 'cannot-install') {
     return (
-      <div className="mt-4 flex items-start gap-2 bg-muted/50 px-4 py-3 text-xs text-muted-foreground">
+      <div className={FOOTNOTE_CLASS}>
         <BrandIcon name="download" className="mt-0.5 h-4 w-4 shrink-0" />
         <p>{t('install.phoneNote', { appName: APP_NAME })}</p>
       </div>
@@ -1951,7 +2050,7 @@ export function FirstFoodInstallFootnote({ affordance, promptInstall }: InstallA
   }
 
   return (
-    <div className="mt-4 flex items-start gap-2 bg-muted/50 px-4 py-3 text-xs text-muted-foreground">
+    <div className={FOOTNOTE_CLASS}>
       <BrandIcon name="download" className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="flex flex-col items-start gap-2">
         <p>

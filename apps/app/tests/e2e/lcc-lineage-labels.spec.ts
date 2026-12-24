@@ -288,7 +288,8 @@ test('the wordmark is the one thin thing, the retired serif is nowhere, and the 
   // Before onboarding: the public screens.
   for (const route of PUBLIC_WORDMARK_ROUTES) {
     await page.goto(route);
-    await expect(page.locator('a, button').first(), `${route}: the screen is up`).toBeVisible();
+    // The first one ON SCREEN: `/welcome` opens with the desktop's brand pane, whose links a phone does not draw.
+    await expect(page.locator('a, button').filter({ visible: true }).first(), `${route}: the screen is up`).toBeVisible();
     expect(
       (await thinTexts(page)).filter((text) => text !== WORDMARK_TEXT),
       `${route}: something other than the word "${WORDMARK_TEXT}" is drawn in the wordmark's weight`,

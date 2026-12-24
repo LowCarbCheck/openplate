@@ -44,7 +44,7 @@ const HISTORY_DAYS = 40;
 /** A desktop gives the page a column at least this wide, against the 672 px it had. */
 const DESKTOP_PAGE_MIN_PX = 1000;
 
-/** The control block on a desktop is one row: a select is 32 px and the range strip about 36. */
+/** The control block on a desktop is one row: the two selects and the range strip are 36 px each. */
 const DESKTOP_CONTROLS_MAX_PX = 56;
 
 /** On a phone it is two rows (two selects, then the range strip), against about 330 px before. */

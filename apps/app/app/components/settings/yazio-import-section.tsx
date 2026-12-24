@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { Figures } from '#app/components/figures';
 import { BrandIcon } from '#app/components/brand-icons';
 
+import { SETTINGS_ACTION_ROW_CLASS, SETTINGS_PART_CLASS } from '#app/components/settings/settings-section';
 import { Button } from '#app/components/ui/button';
 import { numberLocale } from '#app/i18n/date-locale';
 import { useProjectSiteUrl } from '#app/hooks/use-project-site-url';
@@ -36,6 +37,7 @@ import {
 } from '#app/lib/local-store';
 import { trackYazioImported } from '#app/lib/matomo-events';
 import { publishStatus } from '#app/lib/status';
+import { cn } from '#app/lib/utils';
 import {
   YAZIO_SKIP_REASONS,
   countDaysAlreadyLogged,
@@ -195,21 +197,23 @@ export function YazioImportSection() {
   // `scroll-mt-20`: the pinned app header (see `app-wrapper.tsx`) would
   // otherwise cover the heading when the guide links here by hash.
   return (
-    <div id={YAZIO_IMPORT_ANCHOR} className="scroll-mt-20 space-y-2 border-t pt-4">
-      <p className="text-sm font-medium">{t('settings.data.yazio.heading')}</p>
-      <p className="text-xs text-muted-foreground">{t('settings.data.yazio.description')}</p>
-      <p className="text-xs">
-        <a
-          href={guideUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-slot="yazio-guide-link"
-          className="text-primary underline underline-offset-4"
-        >
-          {t('settings.data.yazio.guideLink')}
-          <BrandIcon name="external-link" className="ml-1 inline h-3 w-3 align-baseline" />
-        </a>
-      </p>
+    <div id={YAZIO_IMPORT_ANCHOR} className={cn('scroll-mt-20', SETTINGS_PART_CLASS, SETTINGS_ACTION_ROW_CLASS)}>
+      <div className="space-y-2 text-xs md:space-y-1 md:text-sm">
+        <p className="text-sm font-medium">{t('settings.data.yazio.heading')}</p>
+        <p className="text-muted-foreground">{t('settings.data.yazio.description')}</p>
+        <p>
+          <a
+            href={guideUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-slot="yazio-guide-link"
+            className="text-primary underline underline-offset-4"
+          >
+            {t('settings.data.yazio.guideLink')}
+            <BrandIcon name="external-link" className="ml-1 inline h-3 w-3 align-baseline" />
+          </a>
+        </p>
+      </div>
       <input
         ref={fileInputRef}
         type="file"
@@ -224,7 +228,7 @@ export function YazioImportSection() {
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full justify-center sm:h-10 sm:w-auto"
+        className="w-full sm:w-auto"
         disabled={isWriting}
         onClick={() => fileInputRef.current?.click()}
       >
@@ -232,7 +236,7 @@ export function YazioImportSection() {
         {t('settings.data.yazio.pickButton')}
       </Button>
       {state.kind === 'error' && (
-        <p role="alert" data-slot="yazio-error" className="text-xs text-destructive-ink">
+        <p role="alert" data-slot="yazio-error" className="text-xs text-destructive-ink md:col-span-2 md:text-sm">
           {t(ERROR_KEYS[state.error])}
         </p>
       )}
@@ -269,7 +273,7 @@ function YazioPreview({
   const formatKg = (kg: number): string => formatMeasureIn(i18n.language, kg, 'kg');
 
   return (
-    <div data-slot="yazio-preview" className="space-y-2">
+    <div data-slot="yazio-preview" className="space-y-2 md:col-span-2 md:space-y-3 md:bg-muted/50 md:p-4">
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
         <dt className="text-muted-foreground">{t('settings.data.yazio.preview.entries')}</dt>
         <dd data-slot="yazio-entry-count" className="font-mono tabular-nums">
@@ -298,7 +302,7 @@ function YazioPreview({
         {weighInPlan !== null && weighInPlan.firstKg !== null && weighInPlan.lastKg !== null && (
           <>
             <dt className="text-muted-foreground">{t('settings.data.yazio.preview.weightRange')}</dt>
-            <dd data-slot="yazio-weight-range" className="font-mono tabular-nums">
+            <dd data-slot="yazio-weight-range" className="tabular-nums">
               {t('settings.data.yazio.preview.weightRangeValue', {
                 first: formatKg(weighInPlan.firstKg),
                 last: formatKg(weighInPlan.lastKg),
@@ -336,7 +340,7 @@ function YazioPreview({
         {hasAnythingToWrite(preview) && (
           <Button
             type="button"
-            className="h-11 w-full justify-center sm:h-10 sm:w-auto"
+            className="w-full sm:w-auto"
             disabled={isWriting}
             data-slot="yazio-confirm"
             onClick={onConfirm}
@@ -347,7 +351,7 @@ function YazioPreview({
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full justify-center sm:h-10 sm:w-auto"
+          className="w-full sm:w-auto"
           disabled={isWriting}
           data-slot="yazio-cancel"
           onClick={onCancel}

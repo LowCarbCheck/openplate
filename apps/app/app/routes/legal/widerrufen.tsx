@@ -46,7 +46,13 @@ import { z } from 'zod';
 import type { Route } from './+types/widerrufen';
 import { ContentArticle, ContentBlocks } from '#app/components/content-article';
 import { CredentialSubmitButton } from '#app/components/credential-submit-button';
-import { DeclarationSubmitError, ReservedFieldError, type DeclarationFailure } from '#app/components/declaration-form-parts';
+import {
+  DECLARATION_FORM_CLASS,
+  UNCHECKED_FIELD_CLASS,
+  DeclarationSubmitError,
+  ReservedFieldError,
+  type DeclarationFailure,
+} from '#app/components/declaration-form-parts';
 import PublicWrapper from '#app/components/public-wrapper';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
@@ -64,7 +70,9 @@ export async function loader({ request }: Route.LoaderArgs) {
   return { page: await loadContentPageOrThrow({ request, slug: 'widerrufen' }) };
 }
 
-export const meta: Route.MetaFunction = ({ loaderData }) => [{ title: contentPageTitle(loaderData?.page.title ?? null) }];
+export const meta: Route.MetaFunction = ({ loaderData }) => [
+  { title: contentPageTitle(loaderData?.page.title ?? null) },
+];
 
 /** Duplicated per module by this repo's own convention — see `app/lib/sync/setup-flow.ts`. */
 type Translate = (key: string, params?: Readonly<Record<string, string | number | boolean | Date>>) => string;
@@ -153,7 +161,7 @@ export default function Widerrufen({ loaderData }: Route.ComponentProps) {
       >
         {serverUrl === null ?
           <ContentBlocks blocks={unavailable} />
-        : <form {...getFormProps(form)} className="not-prose mt-8 space-y-6">
+        : <form {...getFormProps(form)} className={DECLARATION_FORM_CLASS}>
             <div className="space-y-2">
               <Label htmlFor={fields.name.id}>{t('declarations.withdraw.nameLabel')}</Label>
               <Input {...getInputProps(fields.name, { type: 'text' })} autoComplete="name" />
@@ -171,17 +179,17 @@ export default function Widerrufen({ loaderData }: Route.ComponentProps) {
               <ReservedFieldError id={fields.email.errorId} errors={fields.email.errors} />
             </div>
 
-            <div className="space-y-2">
+            <div className={UNCHECKED_FIELD_CLASS}>
               <Label htmlFor={fields.contractReference.id}>{t('declarations.withdraw.contractReferenceLabel')}</Label>
               <Input {...getInputProps(fields.contractReference, { type: 'text' })} />
             </div>
 
-            <div className="space-y-2">
+            <div className={UNCHECKED_FIELD_CLASS}>
               <Label htmlFor={fields.requestedDate.id}>{t('declarations.withdraw.requestedDateLabel')}</Label>
               <Input {...getInputProps(fields.requestedDate, { type: 'date' })} />
             </div>
 
-            <CredentialSubmitButton disabled={isSubmitting} className="h-11 w-full sm:w-auto">
+            <CredentialSubmitButton disabled={isSubmitting} className="h-11 w-full sm:w-auto md:h-10 md:px-6">
               {t('declarations.withdraw.submit')}
             </CredentialSubmitButton>
 

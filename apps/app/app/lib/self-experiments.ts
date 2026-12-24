@@ -170,8 +170,9 @@ export function summarizeSelfExperiment({
     .map(([tag, counts]) => ({ tag, testDays: counts.testDays, controlDays: counts.controlDays }))
     .toSorted((left, right) => right.testDays + right.controlDays - (left.testDays + left.controlDays));
 
+  // The stored mode in words, "coin flip": a person copies this line and an AI reads it.
   const shareCardLine =
-    `${experiment.title} (${experiment.mode}): discomfort logged on ${testDaysDiscomfort} of ${testDaysLogged} test days, ` +
+    `${experiment.title} (${experiment.mode.replaceAll('_', ' ')}): discomfort logged on ${testDaysDiscomfort} of ${testDaysLogged} test days, ` +
     `${controlDaysDiscomfort} of ${controlDaysLogged} control days.`;
 
   return {

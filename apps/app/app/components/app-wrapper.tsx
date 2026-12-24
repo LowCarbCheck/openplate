@@ -13,8 +13,8 @@ import { LimitRibbon } from '#app/components/plans/limit-ribbon';
 import { HeaderStatus } from './header-status';
 import { ProgressBar } from './progress-bar';
 import { UpdateRibbon } from './update-ribbon';
-import { SidebarInset, SidebarProvider, SidebarTrigger } from './ui/sidebar';
-import { Separator } from './ui/separator';
+import { SidebarInset, SidebarProvider } from './ui/sidebar';
+import { PAGE_FRAME_CLASS } from './page-frame';
 import { usePlanNavigationEntry } from '#app/hooks/use-plan-navigation-entry';
 import { APP_NAME } from '#app/lib/brand';
 import { cn } from '#app/lib/utils';
@@ -124,13 +124,10 @@ function useTypingOnAShortViewport(): boolean {
 export default function AppWrapper({
   title,
   backTo,
-  isWideColumn = false,
   children,
 }: {
   title?: string;
   backTo?: string;
-  /** Whether the page's column is `max-w-3xl` and not `max-w-2xl`, so the Back link starts where the page does. */
-  isWideColumn?: boolean;
   children: React.ReactNode;
 }) {
   // ONE READ FOR BOTH NAVIGATIONS, the sidebar and the phone's avatar menu,
@@ -148,7 +145,7 @@ export default function AppWrapper({
             while the header stays. The sheet itself is portalled, so where
             this sits moves no box. */}
         <MoreSheetProvider showsPlanEntry={showsPlanEntry}>
-          <InnerContent title={title} backTo={backTo} isWideColumn={isWideColumn} showsPlanEntry={showsPlanEntry}>
+          <InnerContent title={title} backTo={backTo} showsPlanEntry={showsPlanEntry}>
             {children}
           </InnerContent>
         </MoreSheetProvider>
@@ -161,13 +158,11 @@ export default function AppWrapper({
 function InnerContent({
   title,
   backTo,
-  isWideColumn,
   showsPlanEntry,
   children,
 }: {
   title?: string;
   backTo?: string;
-  isWideColumn: boolean;
   showsPlanEntry: boolean;
   children: React.ReactNode;
 }) {
@@ -226,14 +221,12 @@ function InnerContent({
             8 px and the browser counted a layout shift, even though every
             control inside stayed centred where it was.
             `tests/e2e/trial-recap-line-fits.spec.ts` reads it. */}
-        <div className="flex min-w-0 items-center gap-2.5 self-stretch px-4 w-full">
-          {/* Desktop only: below `md` the mark beside it and the bottom bar's
-              More tab are the doors to the pages the bar does not carry, and a
-              hamburger here would be a third. Only the desktop sidebar (visible
-              at `md`+, see `Sidebar`'s own `hidden md:block`) needs this
-              toggle. */}
-          <SidebarTrigger className="-ml-1 hidden md:inline-flex" />
-          <Separator orientation="vertical" className="mr-2 h-4 hidden md:block" />
+        {/* THE PAGE'S OWN FRAME (`PAGE_FRAME_CLASS`), the same string the box
+            around the page below wears, so the title and the page start on one
+            x and the avatar ends on the frame's right edge at every width.
+            Nothing may stand left of the title from `md`: the sidebar's toggle
+            is in the sidebar. */}
+        <div className={cn(PAGE_FRAME_CLASS, 'flex min-w-0 items-center gap-2.5 self-stretch')}>
           <HeaderMark />
           {/* `min-w-0` so this flex child can shrink below its status text's
               intrinsic width; without it a long status (a blocked-notification
@@ -324,8 +317,9 @@ function InnerContent({
 
                     `truncate` stays only as the last safety net, so a title
                     that slips through ends in an ellipsis instead of wrapping
-                    the header onto a second line. Desktop keeps `md:text-xl`. */}
-                <h1 className="truncate text-lg font-semibold leading-tight tracking-tight md:text-xl">
+                    the header onto a second line. From `md` it is 24 px, the
+                    page title of every desktop screen (DESIGN.md section 4). */}
+                <h1 className="truncate text-lg font-semibold leading-tight tracking-tight md:text-2xl">
                   {title || APP_NAME}
                 </h1>
               </div>
@@ -343,7 +337,11 @@ function InnerContent({
                 gets shorter. Nothing is reserved: most people have no fast.
                 `tests/e2e/header-fast-chip-moves-nothing.spec.ts` reads it. */}
             <FastChipSlot />
-            <div className="flex shrink-0 items-center gap-3">
+            {/* RIGHT TO LEFT, AND REVERSED BACK, so the order on screen is the order here. This box and the button in
+                it are held at the frame's right edge and grow to the left when a name arrives. The browser takes a
+                box's place from its starting corner, and from the left one it counted a layout shift in which
+                nothing on screen moved. */}
+            <div className="flex shrink-0 flex-row-reverse items-center gap-3 [direction:rtl]">
               {/* No markup at all: it beats a "still fasting" signal while a
                   fast is running and this tab is visible, and it is mounted
                   beside the chip for the chip's own reason, a fast runs
@@ -375,32 +373,55 @@ function InnerContent({
         </div>
       </header>
       {backTo && (
-        // The padding is the page's own (`p-4 md:p-6` below), and the column
-        // inside is the page's column, so on a wide screen the link stands
-        // over the left edge of what it leads back from.
-        <div className="bg-muted/50 border-b px-4 py-2 md:px-6">
-          <div className={cn('mx-auto', isWideColumn ? 'max-w-3xl' : 'max-w-2xl')}>
-          {/* `min-h-11 py-2` makes the way back a 44px target; `-my-2` spends
-              that height on the bar's own padding rather than on new chrome,
-              so the bar grows 4px instead of 20 and the link's box covers it
-              edge to edge. It was 20px tall on every settings sub-page. The
-              `md:` line puts the pointer-sized bar back. */}
-          <Link
-            to={backTo}
-            data-slot="back-link"
-            className="-my-2 flex min-h-11 w-fit items-center py-2 text-sm text-muted-foreground transition-colors hover:text-foreground md:my-0 md:min-h-0 md:py-0"
-          >
-            <BrandIcon name="arrow-left" className="w-4 h-4 mr-2" />
-            {t('chrome.back')}
-          </Link>
+        // A BAND ON A PHONE, A LINE OF TEXT FROM `md`: there it stands on the
+        // frame's left edge, 32 px under the header and 16 px over the page.
+        // The inner box is the phone page's own column (`PageColumn`).
+        <div
+          className={cn(
+            PAGE_FRAME_CLASS,
+            'border-b bg-muted/50 py-2 md:border-b-0 md:bg-transparent md:pb-0 md:pt-8',
+            // A step inside a page has a way back of its own, and from `md` it stands in this very place.
+            'md:has-[+_*_[data-slot=portion-step]]:invisible',
+          )}
+        >
+          <div className="mx-auto max-w-2xl md:mx-0 md:max-w-none">
+            {/* `min-h-11 py-2` makes the way back a 44px target; `-my-2` spends
+                that height on the bar's own padding rather than on new chrome,
+                so the bar grows 4px instead of 20 and the link's box covers it
+                edge to edge. It was 20px tall on every settings sub-page. The
+                `md:` line puts the pointer-sized line back. */}
+            <Link
+              to={backTo}
+              data-slot="back-link"
+              className="-my-2 flex min-h-11 w-fit items-center py-2 text-sm text-muted-foreground transition-colors hover:text-foreground md:my-0 md:min-h-0 md:py-0"
+            >
+              <BrandIcon name="arrow-left" className="mr-2 size-4 md:mr-2.5" />
+              {t('chrome.back')}
+            </Link>
           </div>
         </div>
       )}
       {/* Bottom padding clears the mobile `BottomNav` so page content is never
           occluded; the sidebar owns navigation at md+. 6rem = the h-14 bar plus
           the safe area plus the raised plus button's overhang and ring
-          (M129/04), content must clear the circle, not just the bar. */}
-      <div className="flex-1 p-4 pb-[calc(env(safe-area-inset-bottom)+6rem)] md:p-6 md:pb-6">{children}</div>
+          (M129/04), content must clear the circle, not just the bar.
+
+          32 px under the header from `md`, 16 px under a Back link.
+
+          `md:[&>.mx-auto]:mx-0`: A PAGE NEVER CENTRES ITSELF INSIDE THE FRAME.
+          Its outer element is `mx-auto max-w-2xl` on a phone, and from `md` this
+          sets it on the frame's left edge, under the title. `PageColumn` says
+          the same for itself; this line holds it for a page that has none. */}
+      <div
+        data-slot="page-frame"
+        className={cn(
+          PAGE_FRAME_CLASS,
+          'flex-1 pt-4 pb-[calc(env(safe-area-inset-bottom)+6rem)] md:pb-12 md:[&>.mx-auto]:mx-0',
+          backTo ? 'md:pt-4' : 'md:pt-8',
+        )}
+      >
+        {children}
+      </div>
       {/* HIDDEN, NOT UNMOUNTED, and hidden from a WRAPPER rather than from the
           bar itself. The bar is `fixed`, so `display: none` on this div takes
           it off the screen without moving a single pixel of the page: the

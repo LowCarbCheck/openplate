@@ -28,12 +28,22 @@ import { SETTINGS_INSET_CLASS, SettingsGroup, SettingsSection } from '../../app/
 import { renderUnwrapped } from './unwrap-figures';
 
 /** The section, with whatever props the assertion is about. */
-function renderSection(props: { label: string; description?: string; contentClassName?: string }): string {
+function renderSection(props: {
+  label: string;
+  description?: string;
+  contentClassName?: string;
+  repeatsPageTitle?: boolean;
+}): string {
   return renderUnwrapped(
     <SettingsSection {...props}>
       <span>the control</span>
     </SettingsSection>,
   );
+}
+
+/** The class tokens of the first paragraph. */
+function classesOfParagraph(markup: string): string[] {
+  return (/<p class="([^"]*)"/.exec(markup)?.[1] ?? '').split(/\s+/);
 }
 
 describe('SettingsSection', () => {
@@ -47,6 +57,17 @@ describe('SettingsSection', () => {
   it('renders the description under the label when there is one', () => {
     const markup = renderSection({ label: 'Display language', description: 'Which language the app speaks.' });
     assert.match(markup, /<p class="[^"]*text-muted-foreground[^"]*">Which language the app speaks\.<\/p>/);
+  });
+
+  it('draws the description as the page lead when the label only repeats the page title', () => {
+    const description = 'Which language the app speaks.';
+    const lead = classesOfParagraph(renderSection({ label: 'Language', description, repeatsPageTitle: true }));
+    assert.ok(lead.includes('md:text-base'), lead.join(' '));
+    // CONTROL: under a label of its own it is a quiet line of 14 px, and it stands 8 px under that label.
+    const line = classesOfParagraph(renderSection({ label: 'Language', description }));
+    assert.ok(!line.includes('md:text-base') && line.includes('md:-mt-1'), line.join(' '));
+    // Both read as running text, so neither loses its line height to the size beside it.
+    for (const classes of [lead, line]) assert.ok(classes.includes('leading-relaxed'), classes.join(' '));
   });
 
   it('the control: renders no description paragraph when none is given', () => {

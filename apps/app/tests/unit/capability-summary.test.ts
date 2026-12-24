@@ -108,8 +108,10 @@ describe('summarizeCapabilities', () => {
   });
 });
 
-function render(capabilities: ProviderCapabilities): string {
-  return renderToStaticMarkup(withI18n(createElement(ProviderCapabilitySummary, { capabilities })));
+const NOTHING_NAMED_KEY = 'settingsAi.capabilities.nothingNamed';
+
+function render(capabilities: ProviderCapabilities, settled = true): string {
+  return renderToStaticMarkup(withI18n(createElement(ProviderCapabilitySummary, { capabilities, settled })));
 }
 const slotClass = (markup: string): string =>
   /<div data-slot="provider-capability-summary" class="([^"]*)"/u.exec(markup)?.[1] ?? '';
@@ -139,18 +141,32 @@ describe('the line and its box', () => {
     assert.ok(!markup.includes(lookup(capabilityTaskKey('describe')) ?? 'MISSING'));
   });
 
-  it('draws no line for a full server, and the same box either way', () => {
+  it('draws no shortfall for a full server, and the same box either way', () => {
     const full = render(FULL_PROVIDER_CAPABILITIES);
-    assert.ok(!full.includes('<p>'), 'a full server gets a line');
+    assert.ok(!full.includes('<p>'), 'a full server gets a shortfall line');
     assert.ok(render(PLATE_ONLY).includes('<p>'), 'a short server gets no line');
     assert.match(slotClass(full), /\bmin-h-20\b/, 'the box holds no height');
     assert.equal(slotClass(full), slotClass(render(PLATE_ONLY)), 'the box differs between the two');
+    assert.equal(slotClass(full), slotClass(render(FULL_PROVIDER_CAPABILITIES, false)), 'the box waits for the answer');
+  });
+
+  it('says from md that a full server named nothing, and only after it answered', () => {
+    const quietLine = `<p class="max-md:hidden">${lookup(NOTHING_NAMED_KEY) ?? 'MISSING'}</p>`;
+    assert.ok(render(FULL_PROVIDER_CAPABILITIES).includes(quietLine), 'the box is an empty hole on a wide screen');
+    // The controls: a server that has not answered has named nothing yet, and a short one has.
+    assert.ok(!render(FULL_PROVIDER_CAPABILITIES, false).includes('<p'), 'the line is there before the answer');
+    assert.ok(!render(PLATE_ONLY).includes(quietLine), 'the line stands beside a shortfall');
   });
 
   it('does not use a dash anywhere in the shipped sentences', () => {
     // The control: the pattern can fail, against an em dash written as an escape.
     assert.ok(DASHES.test('a\u2014b'));
-    for (const key of [CAPABILITY_LEAD_KEY, CAPABILITY_TASKS_KEY, 'settingsAi.capabilities.flagsPartial']) {
+    for (const key of [
+      CAPABILITY_LEAD_KEY,
+      CAPABILITY_TASKS_KEY,
+      'settingsAi.capabilities.flagsPartial',
+      NOTHING_NAMED_KEY,
+    ]) {
       assert.ok(!DASHES.test(lookup(key) ?? ''), `${key} carries a dash`);
     }
   });

@@ -80,6 +80,7 @@ import { showFoodAddedToast } from '#app/lib/food-added-toast';
 import { readDayCarbTotals } from '#app/lib/day-carb-totals';
 import { getCarbStatus, carbStatusBadgeClass } from '#app/utils/carb-status';
 import { choiceChipClass } from '#app/lib/choice-class';
+import { FOCUS_RING_CLASS } from '#app/lib/focus-class';
 import { cn } from '#app/lib/utils';
 import { trackCustomFoodDeleted, trackCustomFoodEdited, trackFoodLogged } from '#app/lib/matomo-events';
 import { noteActivity } from '#app/lib/gamification/record';
@@ -88,6 +89,7 @@ import { OfflineBanner } from '#app/components/offline-banner';
 import { LoggingToBanner } from '#app/components/logging-to-banner';
 import { SearchResultRow } from '#app/components/add/search-result-row';
 import { QueryPartChips, SEARCH_CHIP_CLASS } from '#app/components/add/query-part-chips';
+import { PageColumn, PageSplit } from '#app/components/page-frame';
 import { queryPartsToOffer } from '#app/lib/query-parts';
 import { useAiIntake } from '#app/components/add/use-ai-connection';
 import { NoAiIntakeNotice } from '#app/components/add/no-ai-intake-notice';
@@ -138,7 +140,10 @@ function currentLanguage(): string {
 export function HydrateFallback() {
   const { t } = useTranslation();
   return (
-    <output className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground" aria-live="polite">
+    <output
+      className="mx-auto block max-w-2xl py-16 text-center text-sm text-muted-foreground md:mx-0 md:py-0 md:text-left"
+      aria-live="polite"
+    >
       {t('add.loading')}
     </output>
   );
@@ -1128,6 +1133,9 @@ interface LogDateContext {
 const MEAL_SELECT_FIELD_CLASS =
   'grid gap-2 [&_[data-slot=select-trigger]]:min-h-11 md:[&_[data-slot=select-trigger]]:min-h-0';
 
+/** The portion chips, under both fields from `md`. */
+const PORTION_CHIPS_CLASS = 'flex flex-wrap gap-2 md:order-1 md:col-span-2';
+
 /** Provenance header key for the portion step, per source. */
 const SOURCE_HEADER_KEYS = {
   recent: 'add.portion.source.recent',
@@ -1280,8 +1288,7 @@ export function PortionStep({
   // otherwise stated-weight relative-size chips ("Small (75 g)") — see
   // `deriveFallbackPortionChoices` — so there's always something to tap, never
   // a bare grams box with a number to invent from nothing.
-  const portionChoices =
-    candidate.defaultPortion ? derivePortionChoices(candidate.defaultPortion, i18n.language) : [];
+  const portionChoices = candidate.defaultPortion ? derivePortionChoices(candidate.defaultPortion, i18n.language) : [];
   const fallbackPortionChoices =
     candidate.defaultPortion ? [] : deriveFallbackPortionChoices(candidate.defaultGrams, t);
   const selectedQuantity =
@@ -1293,17 +1300,29 @@ export function PortionStep({
   // as the field's own "doesn't correspond to a whole portion choice" contract.
   const selectedPortion: DisplayPortion | null =
     candidate.defaultPortion && selectedQuantity !== null ?
-      { unit: candidate.defaultPortion.unit, quantity: selectedQuantity, gramsPerUnit: candidate.defaultPortion.gramsPerUnit }
+      {
+        unit: candidate.defaultPortion.unit,
+        quantity: selectedQuantity,
+        gramsPerUnit: candidate.defaultPortion.gramsPerUnit,
+      }
     : null;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <PageColumn width="reading" data-slot="portion-step" className="space-y-4 md:relative">
+      {/* ONE WAY BACK FROM `md`. The shell's Back leaves for the diary and stood 96 px over this one, in another
+          style. On this step the shell keeps the room of its link and hides the link (`app-wrapper.tsx`), and this
+          one stands in that place in the same style, so the row of methods between them does not move. */}
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className={cn(
+          'inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground md:absolute md:-top-24 md:left-0 md:gap-2.5',
+          FOCUS_RING_CLASS,
+        )}
       >
-        <BrandIcon name="chevron-left" className="h-4 w-4" /> {t('add.portion.back')}
+        <BrandIcon name="chevron-left" className="h-4 w-4 md:hidden" />
+        <BrandIcon name="arrow-left" className="size-4 max-md:hidden" />
+        {t('add.portion.back')}
       </button>
       {logContext.date && logContext.label && (
         <LoggingToBanner label={logContext.label} switchToTodayHref={logContext.switchToTodayHref} />
@@ -1325,7 +1344,14 @@ export function PortionStep({
               navigation's own flag (`startRedirectNavigation`, router.js:624-628
               and :1024), so without this the stack would end `[ /add, /diary ]`
               and the Back gesture would land on the form just submitted. */}
-          <Form method="post" replace {...getFormProps(form)} className="space-y-4">
+          {/* FROM `md` THE TWO QUESTIONS SHARE A ROW, how much and which meal, and what they add up to stands
+              under them beside the button. The phone keeps one column in the document's order. */}
+          <Form
+            method="post"
+            replace
+            {...getFormProps(form)}
+            className="space-y-4 md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-4 md:space-y-0"
+          >
             <input type="hidden" name="_intent" value="log" />
             <input type="hidden" name="returnTo" value={returnTo} />
             {logContext.date && <input type="hidden" name="date" value={logContext.date} />}
@@ -1389,7 +1415,7 @@ export function PortionStep({
               />
             ))}
 
-            <div className="grid gap-2">
+            <div className="grid content-start gap-2">
               <Label htmlFor={fields.quantityGrams.id}>{t('add.portion.grams')}</Label>
               <Input
                 id={fields.quantityGrams.id}
@@ -1397,7 +1423,6 @@ export function PortionStep({
                 type="number"
                 step="0.1"
                 inputMode="decimal"
-                className="h-11"
                 value={gramsInput}
                 onChange={(event) => setGramsInput(event.target.value)}
               />
@@ -1405,7 +1430,7 @@ export function PortionStep({
             </div>
 
             {portionChoices.length > 0 && (
-              <div className="flex flex-wrap gap-2">
+              <div className={PORTION_CHIPS_CLASS}>
                 {portionChoices.map((choice) => (
                   <button
                     key={choice.quantity}
@@ -1421,7 +1446,7 @@ export function PortionStep({
             )}
 
             {portionChoices.length === 0 && fallbackPortionChoices.length > 0 && (
-              <div className="flex flex-wrap gap-2">
+              <div className={PORTION_CHIPS_CLASS}>
                 {fallbackPortionChoices.map((choice) => (
                   <button
                     key={choice.label}
@@ -1436,18 +1461,26 @@ export function PortionStep({
               </div>
             )}
 
-            {!macrosKnown && <p className="text-xs text-muted-foreground">{t('add.portion.macrosUnknown')}</p>}
+            {!macrosKnown && (
+              <p className="text-xs text-muted-foreground md:order-2 md:col-span-2">{t('add.portion.macrosUnknown')}</p>
+            )}
             {macrosKnown && preview && carbStatus && (
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 md:order-2 md:col-span-2">
                 <span
                   className={cn(
-                    'inline-flex w-fit items-center px-2 py-0.5 font-label text-xs font-medium',
+                    'inline-flex w-fit items-center px-2 py-0.5 text-xs font-medium tabular-nums',
                     carbStatusBadgeClass[carbStatus],
                   )}
                 >
-                  <Figures text={t('add.portion.netCarbs', { value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion) })} />
+                  <Figures
+                    text={t('add.portion.netCarbs', {
+                      value: formatMacroNumberIn(i18n.language, preview.netCarbsForPortion),
+                    })}
+                  />
                 </span>
-                {mutedPreview && <span className="text-xs text-muted-foreground">{mutedPreview}</span>}
+                {mutedPreview && (
+                  <span className="text-xs text-muted-foreground tabular-nums md:text-sm">{mutedPreview}</span>
+                )}
               </div>
             )}
 
@@ -1457,7 +1490,7 @@ export function PortionStep({
               label={t('add.portion.meal')}
               value={mealType}
               onChange={setMealType}
-              className={MEAL_SELECT_FIELD_CLASS}
+              className={cn(MEAL_SELECT_FIELD_CLASS, 'md:order-0 md:content-start')}
             />
 
             {candidate.url && (
@@ -1465,19 +1498,23 @@ export function PortionStep({
                 href={candidate.url}
                 target="_blank"
                 rel="noreferrer"
-                className="flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline md:min-h-0"
+                className="flex min-h-11 items-center text-xs text-primary underline-offset-4 hover:underline md:order-3 md:col-span-2 md:min-h-0 md:justify-self-start"
               >
                 {t('add.portion.viewDetails')}
               </a>
             )}
 
-            <SubmitButton pending={isSaving} pendingLabel={t('add.portion.submitPending')} className="h-11 w-full md:h-9">
+            <SubmitButton
+              pending={isSaving}
+              pendingLabel={t('add.portion.submitPending')}
+              className="h-11 w-full md:order-4 md:col-span-2 md:mt-2 md:h-10 md:w-auto md:justify-self-start md:px-6"
+            >
               {t('add.portion.submit')}
             </SubmitButton>
           </Form>
         </CardContent>
       </Card>
-    </div>
+    </PageColumn>
   );
 }
 
@@ -1513,7 +1550,9 @@ function ManualAddForm({
     <Card>
       <CardHeader>
         <CardTitle>{t('add.manual.title')}</CardTitle>
-        <CardDescription><Figures text={t('add.manual.description')} /></CardDescription>
+        <CardDescription>
+          <Figures text={t('add.manual.description')} />
+        </CardDescription>
       </CardHeader>
       <CardContent>
         {/* `replace`, for the same reason the search form above carries it:
@@ -1525,17 +1564,13 @@ function ManualAddForm({
           <input type="hidden" name={fields.macroBasis.name} value={macroBasis} />
           <div className="grid gap-2">
             <Label htmlFor={fields.name.id}>{t('add.manual.name')}</Label>
-            <Input
-              {...getInputProps(fields.name, { type: 'text' })}
-              className="h-11"
-              placeholder={t('add.manual.namePlaceholder')}
-            />
+            <Input {...getInputProps(fields.name, { type: 'text' })} placeholder={t('add.manual.namePlaceholder')} />
             <FieldError id={fields.name.errorId} errors={fields.name.errors} />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
               <Label htmlFor={fields.quantityGrams.id}>{t('add.manual.grams')}</Label>
-              <Input {...getInputProps(fields.quantityGrams, { type: 'number', step: '0.1' })} className="h-11" />
+              <Input {...getInputProps(fields.quantityGrams, { type: 'number', step: '0.1' })} />
               <FieldError id={fields.quantityGrams.errorId} errors={fields.quantityGrams.errors} />
             </div>
             <MealSelectField
@@ -1552,8 +1587,17 @@ function ManualAddForm({
 
           <Collapsible>
             <CollapsibleTrigger asChild>
-              <Button type="button" variant="ghost" size="sm" className="min-h-11 gap-1 px-0 md:min-h-8">
-                <BrandIcon name="chevron-down" className="h-4 w-4" /> {t('add.manual.nutritionToggle')}
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="group min-h-11 gap-1 px-0 md:-ml-3 md:has-[>svg]:px-3"
+              >
+                <BrandIcon
+                  name="chevron-down"
+                  className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180"
+                />{' '}
+                {t('add.manual.nutritionToggle')}
               </Button>
             </CollapsibleTrigger>
             {/* Fine-tune: forceMount keeps the inputs in the DOM (so they always submit) while collapsed. */}
@@ -1589,10 +1633,12 @@ function ManualAddForm({
                   <FieldError id={fields.servingGrams.errorId} errors={fields.servingGrams.errors} />
                 </div>
               )}
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-3 gap-4 md:items-end">
                 {MACRO_FIELD_LABEL_KEYS.map(([key, labelKey]) => (
                   <div key={key} className="grid gap-1">
-                    <Label htmlFor={fields[key].id}>{t(labelKey)}</Label>
+                    <Label htmlFor={fields[key].id} className="md:leading-tight">
+                      {t(labelKey)}
+                    </Label>
                     <Input {...getInputProps(fields[key], { type: 'number', step: '0.1' })} />
                     <FieldError id={fields[key].errorId} errors={fields[key].errors} />
                   </div>
@@ -1675,6 +1721,10 @@ export function groupCandidatesBySource(candidates: readonly AddSearchCandidate[
 }
 
 /** One labeled group of result rows; renders nothing when empty. */
+/** A phone gives every food a card of its own, 12 px apart. From `md` the list is one card (`LIST_CARD_CLASS`). */
+const RESULT_LIST_CLASS =
+  'space-y-3 [--row-pad:0.75rem] md:space-y-0 md:divide-y md:divide-border md:border md:bg-card md:[--row-pad:var(--card-pad)]';
+
 function CandidateSection({
   title,
   items,
@@ -1685,19 +1735,88 @@ function CandidateSection({
   onSelect: (candidate: AddSearchCandidate) => void;
 }) {
   if (items.length === 0) return null;
+  const isPictureList = items.some((candidate) => candidate.imageUrl);
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 md:space-y-3">
       <SectionEyebrow>{title}</SectionEyebrow>
-      <div className="space-y-3">
+      <ul className={RESULT_LIST_CLASS}>
         {items.map((candidate) => (
-          <SearchResultRow
-            key={`${candidate.source}:${candidate.name}`}
-            candidate={candidate}
-            onSelect={() => onSelect(candidate)}
-          />
+          <li key={`${candidate.source}:${candidate.name}`} className="max-md:border max-md:bg-card">
+            <SearchResultRow
+              candidate={candidate}
+              onSelect={() => onSelect(candidate)}
+              isInPictureList={isPictureList}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
+  );
+}
+
+/**
+ * The list with nothing in it: a first visit, or words no food answers to.
+ *
+ * TWO DRAWINGS OF ONE BOX. A phone keeps the dashed panel it always had, a
+ * plate over one sentence. From `md` the same box is the page's main column, so
+ * it is drawn as an empty page is (`EmptyPanel`, DESIGN.md section 6): the
+ * plate at the left, a title, and the way on under the sentence. The hand made
+ * entry is a button here only where its own link stands in the side column.
+ *
+ * @param message - the sentence for this state, already translated.
+ * @param hasStarters - offers the starter searches, which only a first visit needs.
+ * @param onPickStarter - puts a starter word into the search box.
+ * @param onAddManually - opens the manual form. Left out where the manual link is the next line of the page.
+ */
+function SearchEmpty({
+  message,
+  hasStarters,
+  onPickStarter,
+  onAddManually,
+}: {
+  message: string;
+  hasStarters: boolean;
+  onPickStarter: (term: string) => void;
+  onAddManually?: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <section
+      data-slot="search-empty"
+      className="flex flex-col items-center gap-4 border border-dashed border-border bg-muted/40 px-5 py-8 text-center max-md:order-3 md:min-h-88 md:flex-row md:gap-8 md:border-solid md:bg-card md:p-12 md:text-left"
+    >
+      <PlateGlyph className="size-14 shrink-0 text-primary/60 md:size-32 md:text-primary" />
+      <div className="flex min-w-0 flex-col items-center gap-4 md:flex-1 md:items-start">
+        <div className="md:space-y-2">
+          {hasStarters && (
+            <h2 className="text-xl font-semibold tracking-tight text-balance max-md:hidden">{t('describe.label')}</h2>
+          )}
+          <p className="text-sm text-muted-foreground md:max-w-[52ch] md:text-base md:leading-relaxed">{message}</p>
+        </div>
+        {hasStarters && (
+          <div className="flex flex-wrap justify-center gap-2 md:justify-start">
+            {STARTER_SEARCH_SUGGESTION_KEYS.map((suggestionKey) => {
+              const term = t(suggestionKey);
+              return (
+                <button
+                  key={suggestionKey}
+                  type="button"
+                  onClick={() => onPickStarter(term)}
+                  className={SEARCH_CHIP_CLASS}
+                >
+                  {term}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        {onAddManually !== undefined && (
+          <Button type="button" variant="outline" className="max-md:hidden md:mt-2" onClick={onAddManually}>
+            <BrandIcon name="add" /> {t('add.manual.title')}
+          </Button>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -1829,55 +1948,139 @@ function SearchStep({
     hasConfidentMatch: hasConfidentSearchMatch(candidates),
   });
 
+  const hasUsual = usualOffers.length > 0;
+
+  const banner = logContext.date && logContext.label && (
+    <div className="max-md:order-2">
+      <LoggingToBanner label={logContext.label} switchToTodayHref={logContext.switchToTodayHref} />
+    </div>
+  );
+
+  const results = (
+    <>
+      {candidates.length > 0 && (
+        <div className="space-y-4 max-md:order-3 md:space-y-8">
+          <CandidateSection title={t('add.search.sections.recent')} items={grouped.recent} onSelect={onSelect} />
+          <CandidateSection title={t('add.search.sections.custom')} items={grouped.custom} onSelect={onSelect} />
+          <CandidateSection title={t('add.search.sections.curated')} items={grouped.curated} onSelect={onSelect} />
+        </div>
+      )}
+
+      {!throttled && candidates.length === 0 && (
+        <SearchEmpty
+          message={searchEmptyMessage({ query, hasAnyRecent, t })}
+          hasStarters={query === ''}
+          onPickStarter={setSearchValue}
+          onAddManually={hasUsual ? () => setShowManual(true) : undefined}
+        />
+      )}
+
+      {!throttled && queryParts.length > 0 && (
+        <div className="max-md:order-4">
+          <QueryPartChips parts={queryParts} label={t('add.search.parts.lead')} onSelect={setSearchValue} />
+        </div>
+      )}
+    </>
+  );
+
+  /** What to do when the list does not have it: write the food by hand, or open the person's own foods. */
+  const doors = (
+    <div className="flex flex-wrap items-center justify-between gap-3 max-md:order-5">
+      {/* `min-h-11` and no bigger words (M243 spec 05b). The drawn box was
+          about 20 px, which `lcc-lineage-tap-targets.spec.ts` froze as the
+          last real offender on this screen. The negative margin keeps the
+          row's own height where it was, so the padding buys the finger its
+          floor without moving the layout. */}
+      <button
+        type="button"
+        aria-expanded={showManual}
+        onClick={() => setShowManual((open) => !open)}
+        className={cn(
+          '-my-3 inline-flex min-h-11 items-center py-3 text-sm text-muted-foreground underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-current md:my-0 md:min-h-8 md:py-0',
+          FOCUS_RING_CLASS,
+        )}
+      >
+        {t('add.search.addManually')}
+      </button>
+      <ManageCustomFoodsSheet foods={customFoods} />
+    </div>
+  );
+
+  const manualForm = showManual && (
+    <div className="max-md:order-6">
+      <ManualAddForm returnTo={returnTo} logDate={logContext.date} lastResult={manualResult} />
+    </div>
+  );
+
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <PageColumn width="full" className="space-y-6 md:space-y-8">
       <OfflineBanner message={t('add.search.offlineBanner')} />
 
       <div className="grid gap-2">
         <Label htmlFor="food-search">{t('add.search.label')}</Label>
-        <div className="relative">
-          <BrandIcon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            id="food-search"
-            ref={searchInputRef}
-            type="search"
-            value={searchValue}
-            onChange={(event) => setSearchValue(event.target.value)}
-            // ENTER SUBMITS THE SENTENCE, it does not merely search: the
-            // results below already update as you type, so a keystroke that
-            // did nothing but re-run them would be the one key on the
-            // keyboard with no effect. Suppressed without a provider, where
-            // there is nothing for it to do.
-            onKeyDown={(event) => {
-              if (event.key !== 'Enter') return;
-              if (!hasAiProvider) return;
-              event.preventDefault();
-              submitToAi(searchValue, 'text');
-            }}
-            placeholder={t('add.search.placeholder')}
-            // THE PLACEHOLDER IS ONE STEP SMALLER THAN THE VALUE (M243 spec
-            // 05b). The field is 16 px on a phone so iOS does not zoom it on
-            // focus, and at 16 px the German "Nach einem Lebensmittel suchen…"
-            // wants 310 px in the wider face against 278 px of room, so the
-            // last three words were simply cut. Only the hint shrinks; a typed
-            // food name stays at the field's own size.
-            className="h-11 pl-9 pr-11 placeholder:text-sm md:h-11"
-          />
-          <ClearSearchButton
-            isEmpty={searchValue === ''}
-            onClear={() => {
-              setSearchValue('');
-              searchInputRef.current?.focus();
-            }}
-          />
-        </div>
-        {/* THE PRIMARY ACTION ON THIS SCREEN. A whole meal in one sentence
+        {/* FROM `md` THE BUTTON STANDS INSIDE THE FIELD'S RIGHT END, so the box is one bar over the whole frame.
+            It is placed there by hand and not by a column of its own: a device with no AI draws no button, and
+            the field must not be narrower for it, or grow when the answer lands. */}
+        <div className="relative grid gap-2">
+          <div className="relative">
+            <BrandIcon
+              name="search"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              id="food-search"
+              ref={searchInputRef}
+              type="search"
+              value={searchValue}
+              onChange={(event) => setSearchValue(event.target.value)}
+              // ENTER SUBMITS THE SENTENCE, it does not merely search: the
+              // results below already update as you type, so a keystroke that
+              // did nothing but re-run them would be the one key on the
+              // keyboard with no effect. Suppressed without a provider, where
+              // there is nothing for it to do.
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter') return;
+                if (!hasAiProvider) return;
+                event.preventDefault();
+                submitToAi(searchValue, 'text');
+              }}
+              placeholder={t('add.search.placeholder')}
+              // THE PLACEHOLDER IS ONE STEP SMALLER THAN THE VALUE (M243 spec
+              // 05b). The field is 16 px on a phone so iOS does not zoom it on
+              // focus, and at 16 px the German "Nach einem Lebensmittel suchen…"
+              // wants 310 px in the wider face against 278 px of room, so the
+              // last three words were simply cut. Only the hint shrinks; a typed
+              // food name stays at the field's own size.
+              // THE RIGHT OF THE FIELD IS THE AI BUTTON'S, from `md` and only where there is one. Kept free without
+              // it, the cross floated 200 px from the edge and the placeholder was cut in front of empty space.
+              className={cn('pl-9 pr-11 placeholder:text-sm md:h-10', hasAiProvider && 'md:pr-64')}
+            />
+            {/* The clear key is a fixed 44 px square: 2 px up puts its cross on the middle of a 40 px field.
+                Its place from `md` depends on the AI answer, so it waits for it: drawn before, the cross of a
+                search that came back with the page jumped 208 px. */}
+            <div
+              className={cn(
+                'absolute top-0 right-0 size-11 md:-top-0.5',
+                hasAiProvider && 'md:right-52',
+                aiConnection === 'unknown' && 'md:invisible',
+              )}
+            >
+              <ClearSearchButton
+                isEmpty={searchValue === ''}
+                onClear={() => {
+                  setSearchValue('');
+                  searchInputRef.current?.focus();
+                }}
+              />
+            </div>
+          </div>
+          {/* THE PRIMARY ACTION ON THIS SCREEN. A whole meal in one sentence
             beats six searches, so it sits directly under the box, full width,
             and the database rows keep rendering below for the person who wants
             one exact entry in one tap. Disabled rather than hidden while the
             box is empty: a button that appears as you type moves the layout
             under your thumb. */}
-        {/* ONE BOX FOR BOTH ANSWERS, drawn from the first paint (2026-10-13).
+          {/* ONE BOX FOR BOTH ANSWERS, drawn from the first paint (2026-10-13).
             Whether this device has an AI is known only after a read, and the
             screen used to draw nothing until then: the answer then pushed
             "Add manually" and everything under it down by 56 to 108 px, and a
@@ -1890,123 +2093,90 @@ function SearchStep({
             offer and counts as seen once it is in the viewport, and a hidden
             card is still in the viewport, so it waits for a known `absent`
             as before. */}
-        <div data-slot="ai-intake-answer" className="grid [&>*]:col-start-1 [&>*]:row-start-1">
-          <div
-            data-ai-intake-layer="connected"
-            className={cn('grid gap-2', !hasAiProvider && 'invisible [&_*]:transition-none')}
-            inert={!hasAiProvider}
-            aria-hidden={hasAiProvider ? undefined : true}
-          >
-            <Button
-              type="button"
-              onClick={() => submitToAi(searchValue, 'text')}
-              disabled={searchValue.trim() === ''}
-              className="h-11 w-full"
+          <div data-slot="ai-intake-answer" className="grid [&>*]:col-start-1 [&>*]:row-start-1">
+            <div
+              data-ai-intake-layer="connected"
+              className={cn('grid gap-2', !hasAiProvider && 'invisible [&_*]:transition-none')}
+              inert={!hasAiProvider}
+              aria-hidden={hasAiProvider ? undefined : true}
             >
-              <BrandIcon name="sparkles" className="h-4 w-4" /> {t('add.aiIntake.submit')}
-            </Button>
-            <p className="text-xs text-muted-foreground">
-              <Figures text={t('add.aiIntake.hint')} />
-            </p>
-          </div>
-          {/* NO AI, so no button that cannot work. The search below is
+              <Button
+                type="button"
+                onClick={() => submitToAi(searchValue, 'text')}
+                disabled={searchValue.trim() === ''}
+                className="w-full md:absolute md:top-1 md:right-1 md:h-8 md:w-50"
+              >
+                <BrandIcon name="sparkles" className="h-4 w-4" /> {t('add.aiIntake.submit')}
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                <Figures text={t('add.aiIntake.hint')} />
+              </p>
+            </div>
+            {/* NO AI, so no button that cannot work. The search below is
               unaffected and needs no AI at all, which is what this says
               before it offers the way to get one, and which way out is
               offered depends on why there is none. */}
-          <div
-            data-ai-intake-layer="absent"
-            className={cn(aiConnection !== 'absent' && 'invisible [&_*]:transition-none')}
-            inert={aiConnection !== 'absent'}
-            aria-hidden={aiConnection === 'absent' ? undefined : true}
-          >
-            {(aiConnection === 'absent' || aiDoor.kind !== 'plans') && (
-              <NoAiIntakeNotice
-                door={aiDoor}
-                byokMessage={t('add.aiIntake.needsProvider')}
-                byokLinkLabel={t('add.aiIntake.connect')}
-                byokHref="/settings/ai?next=add"
-              />
-            )}
-          </div>
-        </div>
-        {!isOnline && searchValue.trim() !== query && (
-          <p className="text-xs text-muted-foreground">{t('add.search.offlinePending')}</p>
-        )}
-        {throttled && (
-          <output className="block text-xs text-muted-foreground">
-            {t('add.search.throttled', { when: describeSearchPause(retryAfterMs, t) })}
-          </output>
-        )}
-      </div>
-
-      {/* "Your usual <slot>", directly under the intake input: the one tap that
-          beats typing for somebody who eats the same thing at this hour every
-          day. Renders nothing at all when there is no habit yet, so a first
-          week looks exactly as it did. The slot is the loader's, never
-          re-derived here (see `UsualAtSlot`). */}
-      <UsualAtSlot slot={usualSlot} offers={usualOffers} />
-
-      {logContext.date && logContext.label && (
-        <LoggingToBanner label={logContext.label} switchToTodayHref={logContext.switchToTodayHref} />
-      )}
-
-      {candidates.length > 0 && (
-        <div className="space-y-4">
-          <CandidateSection title={t('add.search.sections.recent')} items={grouped.recent} onSelect={onSelect} />
-          <CandidateSection title={t('add.search.sections.custom')} items={grouped.custom} onSelect={onSelect} />
-          <CandidateSection title={t('add.search.sections.curated')} items={grouped.curated} onSelect={onSelect} />
-        </div>
-      )}
-
-      {!throttled && candidates.length === 0 && (
-        // Same placeholder treatment as the diary's empty day: a dashed panel
-        // with the plate mark at a legible size, so "no results yet" reads as
-        // a designed state instead of a gap in the page. The dashes carry that
-        // meaning; the edge is an ordinary hairline (M243/04).
-        <div className="surface-brand-soft flex flex-col items-center gap-4 border border-dashed border-border px-5 py-8 text-center">
-          <PlateGlyph className="h-14 w-14 text-primary/60" />
-          <p className="text-sm text-muted-foreground">{searchEmptyMessage({ query, hasAnyRecent, t })}</p>
-          {query === '' && (
-            <div className="flex flex-wrap justify-center gap-2">
-              {STARTER_SEARCH_SUGGESTION_KEYS.map((suggestionKey) => {
-                const term = t(suggestionKey);
-                return (
-                  <button
-                    key={suggestionKey}
-                    type="button"
-                    onClick={() => setSearchValue(term)}
-                    className={SEARCH_CHIP_CLASS}
-                  >
-                    {term}
-                  </button>
-                );
-              })}
+            <div
+              data-ai-intake-layer="absent"
+              className={cn(aiConnection !== 'absent' && 'invisible [&_*]:transition-none')}
+              inert={aiConnection !== 'absent'}
+              aria-hidden={aiConnection === 'absent' ? undefined : true}
+            >
+              {(aiConnection === 'absent' || aiDoor.kind !== 'plans') && (
+                <NoAiIntakeNotice
+                  door={aiDoor}
+                  byokMessage={t('add.aiIntake.needsProvider')}
+                  byokLinkLabel={t('add.aiIntake.connect')}
+                  byokHref="/settings/ai?next=add"
+                />
+              )}
             </div>
+          </div>
+          {!isOnline && searchValue.trim() !== query && (
+            <p className="text-xs text-muted-foreground">{t('add.search.offlinePending')}</p>
+          )}
+          {throttled && (
+            <output className="block text-xs text-muted-foreground">
+              {t('add.search.throttled', { when: describeSearchPause(retryAfterMs, t) })}
+            </output>
           )}
         </div>
-      )}
-
-      {!throttled && (
-        <QueryPartChips parts={queryParts} label={t('add.search.parts.lead')} onSelect={setSearchValue} />
-      )}
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {/* `min-h-11` and no bigger words (M243 spec 05b). The drawn box was
-            about 20 px, which `lcc-lineage-tap-targets.spec.ts` froze as the
-            last real offender on this screen. The negative margin keeps the
-            row's own height where it was, so the padding buys the finger its
-            floor without moving the layout. */}
-        <button
-          type="button"
-          onClick={() => setShowManual((open) => !open)}
-          className="-my-3 inline-flex min-h-11 items-center py-3 text-sm text-muted-foreground underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-current"
-        >
-          {t('add.search.addManually')}
-        </button>
-        <ManageCustomFoodsSheet foods={customFoods} />
       </div>
-      {showManual && <ManualAddForm returnTo={returnTo} logDate={logContext.date} lastResult={manualResult} />}
-    </div>
+
+      {/* THE DATABASE LIST IS THE SUBJECT, and the habit of this hour stands beside it with the two ways out of
+          the list. A phone keeps its one column, so there the parts of both columns carry their place in it. A
+          person with no habit yet has nothing to put beside the list, so it takes the frame, in the phone's order. */}
+      {!hasUsual && (
+        <>
+          {banner}
+          {results}
+          {doors}
+          {manualForm}
+        </>
+      )}
+      {hasUsual && (
+        <PageSplit
+          phoneOrder="mixed"
+          aside={
+            <>
+              {/* "Your usual <slot>": the one tap that beats typing for somebody
+                  who eats the same thing at this hour every day. The slot is the
+                  loader's, never re-derived here (see `UsualAtSlot`). */}
+              <UsualAtSlot slot={usualSlot} offers={usualOffers} className="max-md:order-1" />
+              {doors}
+            </>
+          }
+          main={
+            <>
+              {/* First from `md`, beside the link that opened it, and last on a phone, under that link. */}
+              {manualForm}
+              {banner}
+              {results}
+            </>
+          }
+        />
+      )}
+    </PageColumn>
   );
 }
 

@@ -21,6 +21,7 @@
 import { useTranslation } from 'react-i18next';
 import { BrandIcon } from '#app/components/brand-icons';
 
+import { SettingsEmpty } from '#app/components/settings/settings-empty';
 import { Button } from '#app/components/ui/button';
 import {
   AlertDialog,
@@ -59,15 +60,18 @@ export function ShareGrantsPanel({
 }) {
   const { t } = useTranslation();
 
-  if (grants.length === 0) return <p className="text-sm text-muted-foreground">{t('sharing.grants.empty')}</p>;
+  if (grants.length === 0) return <SettingsEmpty icon="users">{t('sharing.grants.empty')}</SettingsEmpty>;
 
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-3 md:-mx-(--card-pad) md:space-y-0 md:border-t">
       {grants.map((grant) => {
         const presentation = STATUS_PRESENTATION[grant.status];
         const name = grant.label ?? t('sharing.grants.unnamed', { accountId: grant.granteeAccountId });
         return (
-          <li key={grant.granteeAccountId} className="border bg-card p-4">
+          <li
+            key={grant.granteeAccountId}
+            className="border bg-card p-4 md:border-0 md:border-b md:px-(--card-pad) md:last:border-b-0 md:last:pb-0"
+          >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 space-y-1">
                 <p className="text-sm font-medium">{name}</p>
