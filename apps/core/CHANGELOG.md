@@ -7,6 +7,10 @@ change moves the minor.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A version parser in the image carries its security fix.** semver updates to 7.8.6. This release fixes a pattern that a crafted version range could make very slow. The server never loads this package: it is in the image only because the database library lists an unused driver. This change requires no configuration updates and no migrations.
+
 ## [0.42.1] - 2026-12-24
 
 ### Security
