@@ -7,6 +7,10 @@ change moves the minor.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A version parser used by the image library carries its security fix.** semver updates to 7.8.6. This release fixes a pattern that a crafted version range could make very slow. sharp uses the parser only at startup to compare its own version numbers. Requests never reached the code. No setting changes.
+
 ## [0.3.3] - 2026-11-02
 
 ### Fixed
